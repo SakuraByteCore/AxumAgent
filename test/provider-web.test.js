@@ -79,19 +79,27 @@ test("provider web fetches models and saves default config", async () => {
     assert.equal(configJson.providers[0].hasApiKey, true);
     assert.equal(configJson.providers[0].apiKey, "test-key");
 
-    const defaultHighSaveRes = await webFetch(`${base}/api/save?token=${token}`, {
+    const editRes = await webFetch(`${base}/api/save?token=${token}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: `http://127.0.0.1:${mockPort}/v1`, apiKey: "test-key", model: "mock-a", name: "localmock", originalName: "localmock", maxTokens: 32000 }),
+      body: JSON.stringify({ baseUrl: `http://127.0.0.1:${mockPort}/v1`, apiKey: "test-key", models: [{ id: "mock-b", reasoningEffort: "low" }, { id: "mock-a", default: true }], name: "localmock", originalName: "localmock", maxTokens: 32000 }),
     });
-    assert.equal(defaultHighSaveRes.status, 200);
-    const defaultHighSettingsJson = JSON.parse(fs.readFileSync(path.join(agentDir, "settings.json"), "utf8"));
-    assert.equal(defaultHighSettingsJson.defaultThinkingLevel, "high");
-    const defaultHighConfigRes = await webFetch(`${base}/api/config?token=${token}`);
-    assert.equal(defaultHighConfigRes.status, 200);
-    const defaultHighConfigJson = await defaultHighConfigRes.json();
-    assert.equal(defaultHighConfigJson.defaultModel, "mock-a");
-    assert.equal(defaultHighConfigJson.defaultThinkingLevel, "high");
+    assert.equal(editRes.status, 200);
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(agentDir, "settings.json"), "utf8")), settingsJson);
+    const editedConfigRes = await webFetch(`${base}/api/config?token=${token}`);
+    assert.equal(editedConfigRes.status, 200);
+    const editedConfig = await editedConfigRes.json();
+    assert.equal(editedConfig.defaultModel, "mock-b");
+    assert.equal(editedConfig.defaultThinkingLevel, "medium");
+    assert.equal(editedConfig.providers[0].defaultModel, "mock-a");
+    assert.equal(editedConfig.providers[0].modelConfigs[0].reasoningEffort, "low");
+
+    const setDefaultRes = await webFetch(`${base}/api/providers/default?token=${token}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ provider: "localmock", model: "mock-a" }),
+    });
+    assert.equal(setDefaultRes.status, 200);
 
     const promptRes = await webFetch(`${base}/api/system-prompt?token=${token}&scope=global&mode=append`);
     assert.equal(promptRes.status, 200);
@@ -472,7 +480,16 @@ test("provider web exposes new-provider entry and keeps both providers after a s
     assert.equal(configRes.status, 200);
     const configJson = await configRes.json();
     assert.equal(configJson.providers.length, 2);
-    assert.equal(configJson.defaultProvider, "secondmock");
+    assert.equal(configJson.defaultProvider, "firstmock");
+    const editRes = await webFetch(`${base}/api/save?token=${token}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...saveBody, name: "secondmock", originalName: "secondmock", apiKey: "updated-key" }),
+    });
+    assert.equal(editRes.status, 200);
+    const edited = await (await webFetch(`${base}/api/config?token=${token}`)).json();
+    assert.equal(edited.providers.find((provider) => provider.id === "secondmock").apiKey, "updated-key");
+    assert.equal(edited.defaultProvider, "firstmock");
   } finally {
     await new Promise((resolve) => server.close(resolve));
     await new Promise((resolve) => mock.close(resolve));
@@ -577,6 +594,8 @@ test("provider web save renames the provider instead of cloning", async () => {
     const conflict = await save({ ...mk("beta"), originalName: "gamma" });
     assert.equal(conflict.status, 400);
     assert.match(conflict.body, /already exists/);
+    const settings = JSON.parse(fs.readFileSync(path.join(agentDir, "settings.json"), "utf8"));
+    assert.deepEqual(settings, { defaultProvider: "beta", defaultModel: "m-1", defaultThinkingLevel: "high" });
     const modelsAfter = JSON.parse(fs.readFileSync(modelsFile, "utf8"));
     assert.deepEqual(Object.keys(modelsAfter.providers).sort(), ["beta", "gamma"]);
   } finally {
