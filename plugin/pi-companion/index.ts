@@ -1774,13 +1774,18 @@ pi.registerCommand("claude", {
 				if (capped !== undefined) selectedModel.maxTokens = capped;
 			}
 
-			const applied = await pi.setModel(selectedModel);
+			// Axum forwards this option to Pi's model selection/restore path.
+			const setTemporaryModel = pi.setModel as (
+				model: typeof selectedModel,
+				options: { temporary: true },
+			) => Promise<boolean>;
+			const applied = await setTemporaryModel.call(pi, selectedModel, { temporary: true });
 			if (!applied) {
 				ctx.ui.notify(`Failed to switch to ${entry.provider}/${entry.model} (no API key available).`, "error");
 				return;
 			}
 			if (entry.reasoningEffort !== undefined) pi.setThinkingLevel(entry.reasoningEffort);
-			ctx.ui.notify(`Model switched to ${entry.provider}/${entry.model} for this session only.`, "info");
+			ctx.ui.notify(`Model switched to ${entry.provider}/${entry.model} for this session only (not restored on resume).`, "info");
 		},
 	});
 

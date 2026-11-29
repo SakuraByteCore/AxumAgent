@@ -291,7 +291,7 @@ Extra flags still compose: `/spawn -m gpt-5 …` works, because each preset is j
 ```
 
 Each entry is shown as `provider/model`, and the default is marked `  (default)`. Pick any model to switch to it immediately.
-The switch applies to the current session only. It does not change `defaultProvider`/`defaultModel` in `~/.pi/agent/settings.json`, so other running sessions and later sessions keep their existing model defaults.
+The switch applies only while the current session is open. It does not save the model or thinking level as a default. New sessions use their usual defaults; resuming or forking a conversation does not restore the temporary selection. Earlier replies stay in the history. Use `/model` and its “set as default” action to change the default model.
 
 Image-capable models must declare `"input": ["text", "image"]` in `models.json`. Provider edits preserve this declaration; the companion refreshes it before input and tool calls. Images stay with the current model: `/vision` fallback routing is removed.
 

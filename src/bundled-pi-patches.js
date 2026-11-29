@@ -2211,6 +2211,97 @@ function patchPiSessionSelectorLastUserPreview(content) {
   return patched;
 }
 
+const TEMPORARY_MODEL_ENTRY = "axum:temporary-model";
+
+// Keep the full transcript, but exclude temporary selections and their turns
+// from the settings Pi restores. A native model_change closes the temporary span.
+function getRestorableModelSelection(branch) {
+  const entries = [];
+  let isTemporary = false;
+  for (const entry of branch) {
+    if (entry.type === "custom" && entry.customType === TEMPORARY_MODEL_ENTRY) {
+      isTemporary = true;
+      continue;
+    }
+    if (entry.type === "model_change") isTemporary = false;
+    if (!isTemporary) entries.push(entry);
+  }
+  return { entries, isTemporary };
+}
+
+function replaceTemporaryModelAnchor(source, anchor, replacement) {
+  if (!source.includes(anchor)) throw new Error(`Unable to patch Pi temporary model selection: ${anchor}`);
+  return source.replace(anchor, replacement);
+}
+
+export function patchPiTemporaryModelLoader(source) {
+  if (!source.includes("return runtime.setModel(model);")) return source;
+  return replaceTemporaryModelAnchor(source, "setModel(model) {\n            assertActive();\n            return runtime.setModel(model);", "setModel(model, options) {\n            assertActive();\n            return runtime.setModel(model, options);");
+}
+
+export function patchPiTemporaryModelSession(source) {
+  if (!source.includes("async setModel(model, options = {})") || source.includes(TEMPORARY_MODEL_ENTRY)) return source;
+  const replace = (anchor, replacement) => { source = replaceTemporaryModelAnchor(source, anchor, replacement); };
+  replace("    _recordSelection() {", "    _axumTemporaryModel = false;\n    _recordSelection() {");
+  replace("const recorded = getBranchSelection(this.sessionManager.getBranch(), getModel);", `const branch = this.sessionManager.getBranch();
+        // /tree can move the leaf away from the last model selection.
+        const boundary = branch.findLast(entry => entry.type === "model_change" || (entry.type === "custom" && entry.customType === ${JSON.stringify(TEMPORARY_MODEL_ENTRY)}));
+        const branchIsTemporary = boundary?.type === "custom";
+        if (this._axumTemporaryModel) {
+            if (!branchIsTemporary) this.sessionManager.appendCustomEntry(${JSON.stringify(TEMPORARY_MODEL_ENTRY)});
+            return;
+        }
+        if (branchIsTemporary) {
+            this.sessionManager.appendModelChange(model.provider, model.id);
+            this.sessionManager.appendThinkingLevelChange(this.thinkingLevel);
+            return;
+        }
+        const recorded = getBranchSelection(branch, getModel);`);
+  replace("    async setModel(model, options = {}) {", `    _appendAxumModelSelection(model, temporary = false) {
+        const wasTemporary = this._axumTemporaryModel;
+        this._axumTemporaryModel = temporary;
+        if (!temporary) this.sessionManager.appendModelChange(model.provider, model.id);
+        else if (!wasTemporary) this.sessionManager.appendCustomEntry(${JSON.stringify(TEMPORARY_MODEL_ENTRY)});
+        return wasTemporary && !temporary;
+    }
+    async setModel(model, options = {}) {`);
+  for (const [target, temporary, previous, eventSource] of [
+    ["model", ", options.temporary === true && !options.persist", "previousModel", "set"],
+    ["next.model", "", "currentModel", "cycle"],
+    ["nextModel", "", "currentModel", "cycle"],
+  ]) {
+    const switchAnchor = `this.agent.state.model = ${target};\n        this.sessionManager.appendModelChange(${target}.provider, ${target}.id);`;
+    replace(switchAnchor, `this.agent.state.model = ${target};\n        const recordThinking = this._appendAxumModelSelection(${target}${temporary});`);
+    // Preserve the durable thinking level even if it equals the temporary one.
+    const emit = `\n        await this._emitModelSelect(${target}, ${previous}, "${eventSource}");`;
+    replace(`this.setThinkingLevel(thinkingLevel);${emit}`, `this.setThinkingLevel(thinkingLevel, { recordThinking });${emit}`);
+  }
+  replace("        if (isChanging) {\n            this.sessionManager.appendThinkingLevelChange(effectiveLevel);", `        if (isChanging || options.recordThinking) this.sessionManager.appendThinkingLevelChange(effectiveLevel);
+        if (isChanging) {`);
+  replace("setModel: async (model) => {\n                if (!this._modelRuntime.hasConfiguredAuth(model.provider))\n                    return false;\n                await this.setModel(model);", `setModel: async (model, options) => {
+                if (!this._modelRuntime.hasConfiguredAuth(model.provider))
+                    return false;
+                await this.setModel(model, { temporary: options?.temporary === true });`);
+  return source;
+}
+
+export function patchPiTemporaryModelRestore(source) {
+  if (source.includes(TEMPORARY_MODEL_ENTRY)) return source;
+  const helper = getRestorableModelSelection.toString().replace("TEMPORARY_MODEL_ENTRY", JSON.stringify(TEMPORARY_MODEL_ENTRY));
+  source = replaceTemporaryModelAnchor(source, "export async function createAgentSession(", `${helper}\n\nexport async function createAgentSession(`);
+  source = replaceTemporaryModelAnchor(source, 'const hasThinkingEntry = sessionManager.getBranch().some((entry) => entry.type === "thinking_level_change");', `const { entries: modelSelectionBranch, isTemporary } = getRestorableModelSelection(sessionManager.getBranch());
+    const savedThinking = modelSelectionBranch.findLast((entry) => entry.type === "thinking_level_change");`);
+  source = replaceTemporaryModelAnchor(source, "getBranchSelection(sessionManager.getBranch(),", "getBranchSelection(modelSelectionBranch,");
+  source = replaceTemporaryModelAnchor(source, `thinkingLevel = hasThinkingEntry
+            ? existingSession.thinkingLevel
+            : (settingsManager.getDefaultThinkingLevel() ?? DEFAULT_THINKING_LEVEL);`, `thinkingLevel = savedThinking?.thinkingLevel ?? settingsManager.getDefaultThinkingLevel() ?? DEFAULT_THINKING_LEVEL;`);
+  return replaceTemporaryModelAnchor(source, `if (hasExistingSession) {
+        if (!hasThinkingEntry) {`, `if (hasExistingSession) {
+        // Close an ended temporary span before this activation writes new turns.
+        if (isTemporary && model) sessionManager.appendModelChange(model.provider, model.id);
+        if (!savedThinking || isTemporary) {`);
+}
+
 function patchFileInPlace(filePath, ...patchers) {
   const original = fs.readFileSync(filePath, "utf8");
   const patched = patchers.reduce((content, apply) => apply(content), original);
@@ -2297,8 +2388,11 @@ export function applyBundledPiPatches(options) {
 
   const agentSessionPath = path.join(piRoot, "dist", "core", "agent-session.js");
   results.push(fs.existsSync(agentSessionPath)
-    ? patchFileInPlace(agentSessionPath, patchPiRetryJitter, patchPiAgentSessionConnectionRetry, patchPiAgentSessionAllErrorsRetry, buildPiRetryConfigurableDelayPatch("settings.fixedDelayMs"), patchPiBackgroundCompaction, patchPiSystemPromptRefresh)
+    ? patchFileInPlace(agentSessionPath, patchPiRetryJitter, patchPiAgentSessionConnectionRetry, patchPiAgentSessionAllErrorsRetry, buildPiRetryConfigurableDelayPatch("settings.fixedDelayMs"), patchPiBackgroundCompaction, patchPiSystemPromptRefresh, patchPiTemporaryModelSession)
     : { patched: false, file: agentSessionPath });
+
+  const sdkPath = path.join(piRoot, "dist", "core", "sdk.js");
+  if (fs.existsSync(sdkPath)) results.push(patchFileInPlace(sdkPath, patchPiTemporaryModelRestore));
 
   const extensionRunnerPath = path.join(piRoot, "dist", "core", "extensions", "runner.js");
   if (fs.existsSync(extensionRunnerPath)) {
@@ -2373,7 +2467,7 @@ export function applyBundledPiPatches(options) {
   const piInteractiveModePath = path.join(piRoot, "dist", "modes", "interactive", "interactive-mode.js");
   const piExtensionLoaderPath = path.join(piRoot, "dist", "core", "extensions", "loader.js");
   if (fs.existsSync(piExtensionLoaderPath)) {
-    results.push(patchFileInPlace(piExtensionLoaderPath, patchPiDispatchOnlyLoader, patchPiJitiLazyLoader));
+    results.push(patchFileInPlace(piExtensionLoaderPath, patchPiDispatchOnlyLoader, patchPiJitiLazyLoader, patchPiTemporaryModelLoader));
   }
   results.push(fs.existsSync(piInteractiveModePath)
     ? patchFileInPlace(piInteractiveModePath, patchPiVersionNotificationSuppress, patchPiLoadedSkillsExtensionsHide, patchPiStartupChangelogCollapse, patchPiAltScreenScrollOnSubmit, patchPiSubagentsCommandsAutocompleteHide, patchPiMemoryDispatchCommandsAutocompleteHide, patchPiModelTodoCommandsAutocompleteHide, patchPiExtensionTerminalInputFocusGate)
