@@ -43,6 +43,10 @@ Install Axum globally from the main branch tarball:
 npm install -g https://github.com/SakuraByteCore/AxumAgent/archive/refs/heads/main.tar.gz
 ```
 
+Global installation also registers `pi` in the npm global executable directory. Tools such as Magpie can discover it on `PATH` without a prior Axum session. `pi [args...]` uses the same entry as `axum code [args...]`: Axum defaults, bundled extensions, configuration and sessions stay shared. `pi --version` reports the bundled Pi version; `axum --version` reports the Axum version.
+
+Keep the npm global executable directory on the external tool's `PATH`; restart tools opened before installation. If another package owns `pi` in the same npm prefix, npm reports `EEXIST`. Uninstall that package or use a separate prefix instead of forcing an overwrite.
+
 Start the agent directly:
 
 ```bash

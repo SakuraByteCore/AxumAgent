@@ -88,6 +88,10 @@
 npm install -g https://github.com/SakuraByteCore/AxumAgent/archive/refs/heads/main.tar.gz
 ```
 
+全局安装会在 npm 全局命令目录注册 `pi`。Magpie 等工具通过 `PATH` 即可发现它，无需先启动 Axum。`pi [args...]` 与 `axum code [args...]` 共用入口，沿用 Axum 默认配置、打包扩展、配置目录和会话。`pi --version` 输出打包 Pi 的版本；`axum --version` 输出 Axum 的版本。
+
+外部工具的 `PATH` 需包含 npm 全局命令目录；安装后重启此前打开的工具。若同一 npm prefix 已有其他包占用 `pi`，npm 会报 `EEXIST`。卸载原包或使用独立 prefix，不强制覆盖。
+
 直接启动代理:
 
 ```bash

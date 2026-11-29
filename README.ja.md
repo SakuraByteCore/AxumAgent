@@ -72,6 +72,10 @@ main ブランチの tarball から Axum をグローバルインストール:
 npm install -g https://github.com/SakuraByteCore/AxumAgent/archive/refs/heads/main.tar.gz
 ```
 
+グローバルインストールは npm のグローバル実行ファイルディレクトリに `pi` も登録します。Magpie などのツールは、Axum の初回起動前でも `PATH` から検出できます。`pi [args...]` は `axum code [args...]` と同じ入口を使い、Axum の既定設定・同梱拡張・設定ディレクトリ・セッションを共有します。`pi --version` は同梱 Pi のバージョン、`axum --version` は Axum のバージョンを表示します。
+
+外部ツールの `PATH` に npm のグローバル実行ファイルディレクトリを含めてください。インストール前から開いていたツールは再起動してください。同じ npm prefix で別のパッケージが `pi` を所有する場合、npm は `EEXIST` を返します。そのパッケージをアンインストールするか、別の prefix を使い、強制上書きは避けてください。
+
 そのままエージェントを起動:
 
 ```bash

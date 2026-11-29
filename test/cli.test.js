@@ -300,6 +300,38 @@ function writeAgentSettings(agentDir) {
   writeModelsConfig(agentDir);
 }
 
+test("npm registers pi as the Axum coding entry without replacing existing commands", () => {
+  const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  assert.deepEqual(packageJson.bin, { axum: "bin/axum.js", code: "bin/code.js", pi: "bin/code.js" });
+  const lock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
+  assert.deepEqual(lock.packages[""].bin, packageJson.bin);
+});
+
+test("the pi entry preserves Axum defaults, extensions and Pi CLI arguments", (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-cli-pi-entry-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const cache = path.join(dir, "cache");
+  const agentDir = path.join(dir, "agent");
+  const envFile = path.join(dir, "env.json");
+  writePiEnvProbeCache(cache, envFile);
+  writeAgentSettings(agentDir);
+  const env = writeWin32TestEnv(process.env, { AXUM_BUNDLED_PI_DIR: cache, PI_CODING_AGENT_DIR: agentDir });
+  const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  const cases = [[], ["--help"], ["--version"], ["--mode", "rpc", "--session", "session with spaces.jsonl"], ["--safe", "--provider=custom", "--model", "custom-model", "--thinking", "low"]];
+  for (const args of cases) {
+    const expected = spawnSync(process.execPath, ["bin/axum.js", "code", ...args], { env, encoding: "utf8", timeout: 30000 });
+    assert.equal(expected.status, 0, expected.stderr);
+    const expectedProbe = JSON.parse(fs.readFileSync(envFile, "utf8"));
+    const actual = spawnSync(process.execPath, [packageJson.bin.pi, ...args], { env, encoding: "utf8", timeout: 30000 });
+    assert.equal(actual.status, 0, actual.stderr);
+    const actualProbe = JSON.parse(fs.readFileSync(envFile, "utf8"));
+    assert.deepEqual(actualProbe, expectedProbe, `pi must match axum code for ${JSON.stringify(args)}`);
+    assert.equal(actualProbe.args[0], "-ne");
+    assert.equal(actualProbe.args.includes("--safe"), false);
+    assert.equal(actualProbe.args.includes("-e"), !args.includes("--safe"));
+  }
+});
+
 test("axum code injects versioned NODE_COMPILE_CACHE under the bundled cache root", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-cli-v8cache-"));
   const agentDir = path.join(dir, "agent");
