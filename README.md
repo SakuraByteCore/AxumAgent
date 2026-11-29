@@ -221,6 +221,16 @@ It shows a diff before saving. If the file was changed externally, saving is ref
 
 Saved rules are picked up automatically by the next user message in the same session. No restart or `/reload` is required. Project-level rules keep Pi's normal trust and priority rules.
 
+## Plan Mode
+
+Run `/plan` to enter read-only mode without starting a model turn, then describe the task. Use `/plan <requirement>` to enter and send the task in one step with your plan template.
+
+- The terminal opens a review menu when the plan is ready. Use `/plan review` to reopen it. Send feedback to revise the plan; this invalidates the previous approval option.
+- Choose **Approve and implement** or run `/plan approve` to implement the current proposal under normal tool permissions. Run `/plan cancel` to leave without executing it.
+- Planning allows file inspection but blocks edits, most shell commands, and tools outside the read-only allowlist. Scheduled `/loop` runs wait until planning ends. Resuming a session restores its planning state.
+
+Plan mode governs model tool calls, not commands you run yourself. `/blueprint` still relays a plan separately; `/build` keeps its own prompt workflow.
+
 ## Customize the `/plan` Prompt
 
 `/plan` supports a user-level prompt override file:

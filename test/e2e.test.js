@@ -425,7 +425,7 @@ test("e2e: pi-companion /plan loads a user template from the isolated home", asy
 	});
 });
 
-test("e2e: pi-companion /plan rejects an empty requirement without sending a prompt", async () => {
+test("e2e: pi-companion /plan enters read-only mode without sending a prompt", async () => {
 	const sandbox = createSandbox("plan-empty");
 	await withHome(sandbox.home, async () => {
 		const install = (await import("../plugin/pi-companion/index.ts")).default;
@@ -436,7 +436,7 @@ test("e2e: pi-companion /plan rejects an empty requirement without sending a pro
 		await pi.commands.get("plan").handler("   ", ctx);
 		assert.equal(pi.messages.length, 0);
 		assert.deepEqual(notifications, [
-			{ message: "Please provide a requirement: /plan <requirement>", level: "warning" },
+			{ message: "Plan mode on (read-only). Enter a task, or use /plan cancel to leave.", level: "info" },
 		]);
 	});
 });

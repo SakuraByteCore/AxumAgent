@@ -361,7 +361,8 @@ test("plan command applies the same no-code rules for CJK input", withBareHome(a
   assert.ok(pi.messages[0].message.includes("【总则】\n需求：实现登录功能"), "should splice requirement");
   assert.match(pi.messages[0].message, /角色：首席规划官/);
   assert.match(pi.messages[0].message, /【模式铁律】/);
-  assert.match(pi.messages[0].message, /全程处于规划态，直到我明确说“开始写”或“生成”才可实施/);
+  assert.match(pi.messages[0].message, /全程处于规划态，直到用户在审查菜单批准或执行 \/plan approve 才可实施/);
+  assert.match(pi.messages[0].message, /即使用户说“开始写”或“生成”，也不能代替批准/);
   assert.match(pi.messages[0].message, /<proposed_plan>/);
 }));
 

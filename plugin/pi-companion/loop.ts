@@ -41,7 +41,7 @@ function describe(task: LoopTask): string {
 function result(text: string) { return { content: [{ type: "text" as const, text }], details: {} }; }
 function errorText(error: unknown): string { return error instanceof Error ? error.message : String(error); }
 
-export function registerLoop(pi: ExtensionAPI, options: SchedulerOptions = {}): void {
+export function registerLoop(pi: ExtensionAPI, options: SchedulerOptions = {}, isPlanActive: () => boolean = () => false): void {
   const scheduler = new LoopScheduler(options);
   let context: ExtensionContext | undefined;
   let sessionId: string | undefined;
@@ -67,7 +67,7 @@ export function registerLoop(pi: ExtensionAPI, options: SchedulerOptions = {}): 
     });
   };
   const dispatchReadyDynamic = () => {
-    if (immediate || disabled() || !scheduler.due()?.dynamic) return;
+    if (immediate || disabled() || isPlanActive() || !scheduler.due()?.dynamic) return;
     // Yield past Pi's settled hooks before checking idle and pending user input.
     immediate = setImmediate(() => { immediate = undefined; dispatch(); });
     immediate.unref?.();
@@ -88,7 +88,7 @@ export function registerLoop(pi: ExtensionAPI, options: SchedulerOptions = {}): 
 
   async function tick(): Promise<void> {
     const ctx = context;
-    if (!ctx || dispatching || scheduler.busy || disabled() || identity(ctx) !== sessionId || !ctx.isIdle() || ctx.hasPendingMessages()) return;
+    if (!ctx || dispatching || scheduler.busy || disabled() || isPlanActive() || identity(ctx) !== sessionId || !ctx.isIdle() || ctx.hasPendingMessages()) return;
     const task = scheduler.due();
     if (!task) return;
     const currentGeneration = generation;
@@ -96,7 +96,7 @@ export function registerLoop(pi: ExtensionAPI, options: SchedulerOptions = {}): 
     try {
       const prompt = task.useDefault ? await readLoopPrompt(ctx.cwd) : task.prompt;
       // File reads yield to user input/session switches; recheck before dispatch.
-      if (generation !== currentGeneration || identity(ctx) !== sessionId || disabled() || !ctx.isIdle() || ctx.hasPendingMessages()) return;
+      if (generation !== currentGeneration || identity(ctx) !== sessionId || disabled() || isPlanActive() || !ctx.isIdle() || ctx.hasPendingMessages()) return;
       if (!scheduler.begin(task.id)) return;
       const instruction = task.dynamic
         ? `\n\n[动态 /loop ${task.id}] 每轮执行上面的提示词，并核对其验收条件。只有确认全部通过才调用 ScheduleWakeup({ stop: true })；有失败、阻塞或缺少证据时不得标记通过。未通过时可调用 ScheduleWakeup 指定下轮延迟 delaySeconds（60–3600）及原因 reason；不调用则本轮结束后立即续跑。不要另建计时任务。`

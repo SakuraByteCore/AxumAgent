@@ -14,7 +14,7 @@ function schedulerFixture() {
   const scheduler = new LoopScheduler({ now: () => now, random: () => 0.5, id: () => (++serial).toString(16).padStart(8, "0") });
   return { scheduler, advance(value) { now = value; }, now: () => now };
 }
-function harness(t) {
+function harness(t, isPlanActive) {
   t.mock.timers.enable({ apis: ["Date", "setInterval"], now: start });
   const commands = new Map(), tools = new Map(), handlers = new Map(), messages = [], notifications = [], entries = [];
   let keyHandler, serial = 0;
@@ -32,7 +32,7 @@ function harness(t) {
     appendEntry(customType, data) { entries.push({ type: "custom", customType, data: structuredClone(data) }); },
     sendUserMessage(text, options) { messages.push({ text, options }); ctx.idle = false; },
   };
-  registerLoop(pi, { id: () => (++serial).toString(16).padStart(8, "0"), random: () => 0 });
+  registerLoop(pi, { id: () => (++serial).toString(16).padStart(8, "0"), random: () => 0 }, isPlanActive);
   const emit = async (name, event = {}) => handlers.get(name)?.(event, ctx);
   t.after(() => emit("session_shutdown"));
   const tool = async (name, params = {}) => tools.get(name).execute("call", params, undefined, undefined, ctx);
@@ -166,6 +166,26 @@ test("registered command defers fixed jobs, honors busy/user queues and never ex
   h.ctx.idle = true; await h.emit("agent_settled"); await h.tick(); assert.equal(h.messages.length, 1, "no backlog burst");
   const listing = await h.tool("CronList"); assert.match(listing.content[0].text, /00000001/);
   await h.tool("CronDelete", { id: "00000001" }); await h.tick(60 * MINUTE); assert.equal(h.messages.length, 1);
+});
+
+test("planning defers due fixed and dynamic tasks without dropping their prompts", async t => {
+  let planning = true;
+  const h = harness(t, () => planning);
+  await h.emit("session_start", { reason: "startup" });
+  await h.command("1m fixed during planning");
+  await h.command("dynamic during planning");
+  await h.tick(2 * MINUTE);
+  await h.emit("agent_settled");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(h.messages, []);
+  planning = false;
+  await h.tick();
+  assert.match(h.messages[0]?.text, /^dynamic during planning/);
+  await h.tool("ScheduleWakeup", { stop: true });
+  h.ctx.idle = true;
+  await h.emit("agent_settled");
+  await h.tick();
+  assert.equal(h.messages[1]?.text, "fixed during planning");
 });
 
 test("dynamic command starts on idle tick, rearm tools work and Esc cancels only waiting dynamic loops", async t => {
