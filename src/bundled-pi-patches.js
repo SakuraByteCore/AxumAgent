@@ -229,6 +229,23 @@ export function patchPiGoalRegressionGuard(content) {
   return content.replace(anchor, `${anchor}\n${clauses.map((clause) => `        ${clause},`).join("\n")}`);
 }
 
+export function patchPiGoalAutoResumeSettings(content) {
+  if (!content.includes("normalizeGoalSettings") ||
+      content.includes("const autoResumeOnContinuationLimit =")) return content;
+  const fields = ["autoResumeOnContinuationLimit", "autoResumeOnNoProgress"];
+  const declarations = fields.map((field) => `\tconst ${field} = Object.hasOwn(value, "${field}") ? Reflect.get(value, "${field}") : true;`).join("\n");
+  const validation = `\tif (${fields.map((field) => `typeof ${field} !== "boolean"`).join(" || ")}) return undefined;`;
+  return content
+    .replace("export interface GoalSettings {",
+      "export interface GoalSettings {\n" + fields.map((field) => `\t${field}?: boolean;`).join("\n"))
+    .replace(/(export const DEFAULT_GOAL_SETTINGS(?:\s*:\s*GoalSettings)?\s*=\s*\{)/,
+      "$1\n" + fields.map((field) => `\t${field}: true,`).join("\n"))
+    .replace(/([\t ]*)return \{\n([\t ]*)toolVisibility:/,
+      (_, indent, fieldIndent) => `${declarations}\n${validation}\n${indent}return {\n${fields.map((field) => `${fieldIndent}${field},`).join("\n")}\n${fieldIndent}toolVisibility:`)
+    .replace(/([\t ]*)toolVisibility: normalized\.toolVisibility,/,
+      (_, indent) => fields.map((field) => `${indent}${field}: normalized.${field},`).join("\n") + `\n${indent}toolVisibility: normalized.toolVisibility,`);
+}
+
 function patchPiGoalLinkSyncFallback(content) {
   if (content.includes(PI_GOAL_LINKSYNC_FALLBACK_PATCH_MARKER)) return content;
 
@@ -306,6 +323,24 @@ function patchPiGoalAutoResume(content) {
     T + T + "this.clearBudgetWrapUp();",
     T + T + "this.blockStaleGoalToolCalls();",
   ].join("\n");
+
+  // Safety checks can synchronously replace the intent and dispatch its successor.
+  // Never send the captured, now-cancelled intent after the nested call returns.
+  const ownershipMarker = "AXUM_PI_GOAL_CONTINUATION_OWNERSHIP";
+  if (!content.includes("if (this.continuationIntent !== intent)") &&
+      (content.includes("autoResumeOnNoProgress") ||
+       content.includes(PI_GOAL_AUTO_RESUME_PATCH_MARKER) || content.includes(needle))) {
+    content = content.replace(
+      /^([\t ]*)if \(ctx\.isIdle\?\.\(\) !== true \|\| hasPendingMessages\(ctx\)\) return false;/m,
+      (anchor, indent) => [
+        `${indent}// ${ownershipMarker}: safety checks may replace or cancel this intent.`,
+        `${indent}if (this.continuationIntent !== intent) {`,
+        `${indent}\treturn this.continuationDelivery?.goalId === intent.goalId;`,
+        `${indent}}`,
+        anchor,
+      ].join("\n"),
+    );
+  }
 
   const branch = [
     T + "if (goal?.status !== \"active\") return false;",
@@ -2315,10 +2350,12 @@ export function applyBundledPiPatches(options) {
   }
 
   const piGoalRoot = resolveBundledPackageRoot(PI_GOAL_PACKAGE, options);
-  const piGoalSettingsPath = path.join(piGoalRoot, "src", "settings.ts");
-  results.push(fs.existsSync(piGoalSettingsPath)
-    ? patchFileInPlace(piGoalSettingsPath, patchPiGoalLinkSyncFallback)
-    : { patched: false, file: piGoalSettingsPath });
+  for (const extension of ["ts", "js"]) {
+    const settingsPath = path.join(piGoalRoot, "src", `settings.${extension}`);
+    results.push(fs.existsSync(settingsPath)
+      ? patchFileInPlace(settingsPath, patchPiGoalLinkSyncFallback, patchPiGoalAutoResumeSettings)
+      : { patched: false, file: settingsPath });
+  }
   // Patch sources and compiled caches so existing installations receive the rule.
   for (const extension of ["ts", "js"]) {
     const promptsPath = path.join(piGoalRoot, "src", `prompts.${extension}`);
@@ -2326,10 +2363,12 @@ export function applyBundledPiPatches(options) {
       ? patchFileInPlace(promptsPath, patchPiGoalRegressionGuard)
       : { patched: false, file: promptsPath });
   }
-  const piGoalRuntimePath = path.join(piGoalRoot, "src", "runtime.ts");
-  results.push(fs.existsSync(piGoalRuntimePath)
-    ? patchFileInPlace(piGoalRuntimePath, patchPiGoalAutoResume)
-    : { patched: false, file: piGoalRuntimePath });
+  for (const extension of ["ts", "js"]) {
+    const runtimePath = path.join(piGoalRoot, "src", `runtime.${extension}`);
+    results.push(fs.existsSync(runtimePath)
+      ? patchFileInPlace(runtimePath, patchPiGoalAutoResume)
+      : { patched: false, file: runtimePath });
+  }
 
   const piInteractiveModePath = path.join(piRoot, "dist", "modes", "interactive", "interactive-mode.js");
   const piExtensionLoaderPath = path.join(piRoot, "dist", "core", "extensions", "loader.js");

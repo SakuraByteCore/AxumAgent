@@ -47,11 +47,17 @@ test("bundled patches update goal sources and warm JS caches without duplicate i
   t.after(() => fs.rmSync(cache, { recursive: true, force: true }));
   const modules = path.join(cache, "node_modules");
   const goalRoot = path.join(modules, "@narumitw", "pi-goal");
+  const runtimeSource = `const autoResumeOnNoProgress = true;
+function dispatch(ctx) {
+  const intent = this.continuationIntent;
+  if (ctx.isIdle?.() !== true || hasPendingMessages(ctx)) return false;
+}`;
   for (const [file, text] of [
     ["@earendil-works/pi-tui/dist/stdin-buffer.js", "// looksLikeUnbracketedPaste"],
     ["@earendil-works/pi-coding-agent/dist/utils/pi-user-agent.js", "// AXUM_PI_USER_AGENT_CUSTOM"],
     ["@narumitw/pi-goal/package.json", '{"type":"module"}'],
     ["@narumitw/pi-goal/src/prompts.ts", source.replace('"Goal-mode rules:",', `"Goal-mode rules:",\n        ${JSON.stringify(PI_GOAL_REGRESSION_GUARD_CLAUSE)},`)],
+    ["@narumitw/pi-goal/src/runtime.ts", runtimeSource],
   ]) {
     const target = path.join(modules, file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -65,6 +71,9 @@ test("bundled patches update goal sources and warm JS caches without duplicate i
     assert.ok(results.some((result) => result.file === file && result.patched));
     assert.ok(fs.readFileSync(file, "utf8").includes(PI_GOAL_REGRESSION_GUARD_CLAUSE));
     assert.ok(fs.readFileSync(file, "utf8").includes(JSON.stringify(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE)));
+    const runtimePath = path.join(goalRoot, "src", `runtime.${extension}`);
+    assert.ok(results.some((result) => result.file === runtimePath && result.patched));
+    assert.ok(fs.readFileSync(runtimePath, "utf8").includes("if (this.continuationIntent !== intent)"));
   }
   assert.ok(applyBundledPiPatches(options).every((result) => !result.patched));
   compileExtensionPackage({ packageRoot: goalRoot });
