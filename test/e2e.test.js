@@ -112,6 +112,7 @@ function createFakeExtensions(sandbox) {
 	writePackage(sandbox.cache, "pi-companion", {
 		"index.ts": "",
 		"skills/claude-driver/SKILL.md": "# claude-driver test fixture\n",
+		"skills/add-provider/SKILL.md": "# add-provider test fixture\n",
 	});
 }
 

@@ -228,7 +228,7 @@ pkg("@earendil-works/pi-agent-core", { "dist/index.js": "" });
 pkg("@earendil-works/pi-tui", { "dist/index.js": "", "dist/stdin-buffer.js": stdinBuffer });
 pkg("pi-bar", { "index.ts": "" });
 pkg("@narumitw/pi-goal", { "src/index.ts": "" });
-pkg("pi-companion", { "index.ts": "", "skills/claude-driver/SKILL.md": "cold-install-skill" });
+pkg("pi-companion", { "index.ts": "", "skills/claude-driver/SKILL.md": "cold-install-skill", "skills/add-provider/SKILL.md": "cold-install-provider-skill" });
 pkg("pi-hashline-edit-pro", { "index.ts": "" });
 pkg("@gamaraan/todos-tool", { "src/index.ts": "" });
 pkg("pi-agent", { "index.ts": "" });
@@ -258,6 +258,7 @@ pkg("pi-remote-control", { "index.js": "" });
   assert.equal(fs.readFileSync(artifact, "utf8"), "cached output");
   assert.equal(fs.readFileSync(calls, "utf8"), "run" + String.fromCharCode(10));
   assert.equal(fs.readFileSync(path.join(os.homedir(), ".agents/skills/claude-driver/SKILL.md"), "utf8"), "cold-install-skill");
+  assert.equal(fs.readFileSync(path.join(os.homedir(), ".agents/skills/add-provider/SKILL.md"), "utf8"), "cold-install-provider-skill");
   const source = path.join(pluginDir, "index.ts");
   fs.writeFileSync(source, "corrupted source");
   ensureBundledPi(options);
@@ -702,10 +703,14 @@ test("ensureBundledSkills syncs bundled skills to agent skills root", async () =
       ),
       "SKILL:pi-companion:claude-driver"
     );
+    const providerSkill = path.join(fakeHome, ".agents/skills/add-provider/SKILL.md");
+    assert.equal(fs.readFileSync(providerSkill, "utf8"), "SKILL:pi-companion:add-provider");
+    fs.writeFileSync(providerSkill, "outdated");
     const target = path.join(fakeHome, ".agents/skills/claude-driver/SKILL.md");
     fs.utimesSync(target, 1, 1);
     ensureBundledSkills(cache, { platform: "linux", env: {} });
     assert.equal(fs.statSync(target).mtimeMs, 1000);
+    assert.equal(fs.readFileSync(providerSkill, "utf8"), "SKILL:pi-companion:add-provider");
     fs.writeFileSync(target, "broken");
     ensureBundledSkills(cache, { platform: "linux", env: {} });
     assert.equal(fs.readFileSync(target, "utf8"), "SKILL:pi-companion:claude-driver");
