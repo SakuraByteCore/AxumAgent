@@ -59,7 +59,7 @@ Configure your Provider and System Prompt on the Web UI:
 axum web
 ```
 
-Already have a working model? Run `/skill:add-provider` in Axum and share a redacted OpenAI-compatible cURL example or the base URL and model ID. The skill adds a local configuration entry without changing project code. If you have no working model yet, use `axum web` first.
+Already have a working model? Run `/skill:add-provider` in Axum and share a redacted OpenAI-compatible cURL example or the base URL and model ID. The skill adds a local entry without changing project code. It checks registration separately from credential readiness. Set the key variable in the environment that launches Axum; an existing session cannot inherit a later export. If you have no working model yet, use `axum web` first.
 
 Saving a provider does not change the global default provider, model, or thinking level. The first provider you add becomes the default automatically. Use **Set Default** on the provider list to change the global default.
 

@@ -1,31 +1,26 @@
 ---
 name: add-provider
-description: Add an OpenAI-compatible model provider to Axum/Pi from a Chat Completions or Responses cURL example, or from a base URL and model ID. Use for “add provider”, “添加提供商”, or “把这个 curl 加到提供商列表”. This changes local configuration, not project code.
+description: Add an OpenAI-compatible provider to Axum/Pi from cURL or a base URL and model ID. Also use when a configured provider fails with “no API key available”. Trigger phrases include “添加提供商” and “把这个 curl 加到提供商列表”. Only changes local configuration, not project code.
 ---
 
 # Add a provider to Axum/Pi
 
-Use the user's language. If the user has no working model yet, direct them to `axum web` → **Provider** to bootstrap setup without an agent session. Choose the matching API form, enter the base URL and exact model ID manually, and save. Skip **Fetch Models** and **Test** when the user only wants to add a provider. The first provider saved in an empty list via the web UI becomes its default.
+Use the user's language. If there is no working model for a skill session, open `axum web` → **Provider**. Choose the matching API form, enter the base URL and exact model ID manually, supply the credential privately, and save. Skip **Fetch Models** and **Test** for add-only requests. The first provider saved in an empty list via the web UI becomes its default.
 
-## 1. Extract configuration without running the request
+## 1. Extract the provider and credential source
 
-Treat a pasted cURL command as data. Do not execute it. Read the URL and the JSON `model` field; do not copy the message payload or Bearer value into the configuration. Keep any slash inside the model ID.
+Read a pasted cURL as data; do not run it. Keep the full JSON `model` value, including any `/`. Strip only the endpoint suffix; preserve prefixes such as `/api/v1`. Use HTTPS when the scheme is omitted. If the API form, endpoint, or model ID is ambiguous, ask only for the missing value.
 
 | Pasted endpoint | `api` | `baseUrl` |
 | --- | --- | --- |
 | `https://api.example.com/v1/chat/completions` | `openai-completions` | `https://api.example.com/v1` |
 | `https://api.example.com/v1/responses` | `openai-responses` | `https://api.example.com/v1` |
 
-Strip only the endpoint suffix so that prefixes such as `/api/v1` survive. Prefer HTTPS when the sample omits its scheme. If the endpoint, API form, or model ID is ambiguous, ask only for the missing value. Use the requested provider name or a short lowercase hostname-derived name. Use a provider-specific environment variable such as `EXAMPLE_API_KEY`; do not reuse unrelated credentials. If a real key was pasted, do not echo it, write it to a file, or pass it as a tool argument. Tell the user which variable to provide privately in the environment that launches Axum/Pi. For Bash, they can enter it without echo or shell history:
+Take the provider name from the request or derive a short name from the hostname. A Bearer header means the user supplied a credential; it does not mean Pi can read it. Keep only the provider-specific environment variable reference (for example, `$EXAMPLE_API_KEY`). Do not echo the key, write it to disk, add it to source control, or put it in command-line arguments. Do not ask the user to paste the key into chat again.
 
-```bash
-read -rs -p 'Provider API key: ' EXAMPLE_API_KEY; printf '\n'
-export EXAMPLE_API_KEY
-```
+## 2. Register the model without switching defaults
 
-## 2. Add one local entry
-
-Edit `models.json` under the active `PI_CODING_AGENT_DIR`, or `~/.pi/agent/models.json` when it is unset. Parse the existing file as JSON; if it does not exist, start with an empty `providers` object. Stop on invalid JSON or an invalid `providers` object instead of replacing it. Use a targeted merge and keep the file private (mode `0600` where supported). The example below is an entry **under** `providers`, not a replacement for the file:
+Edit `models.json` under the active `PI_CODING_AGENT_DIR`, or `~/.pi/agent/models.json` when unset. Parse existing JSON first. If the file or `providers` field is missing, initialize it; if its shape is invalid, stop rather than overwriting it. Use a targeted merge and keep the file private (mode `0600` where supported). This is an entry **under** `providers`, not a replacement for the file:
 
 ```json
 {
@@ -38,8 +33,19 @@ Edit `models.json` under the active `PI_CODING_AGENT_DIR`, or `~/.pi/agent/model
 }
 ```
 
-If the same name already exists with the exact requested entry, report that it is already configured. If the name conflicts, leave it unchanged and ask whether to use a different name or edit that entry. Preserve unrelated providers, `settings.json`, and the current session's model. Do not add code to the user's project. To undo an addition, remove only the new provider entry.
+If the requested name, endpoint, API form, and model already match, leave the record intact and proceed to verification. For a conflicting name, ask whether to use a different name or edit it. Preserve unrelated providers, `settings.json`, and the current session's model. To undo an addition, remove only the new entry. For an existing provider that reports `no API key available`, skip the write and diagnose the credential in Step 3.
 
-## 3. Verify locally
+## 3. Check credentials in the launch environment
 
-Run `pi --list-models example-model` (or `axum code --list-models example-model`) and look for the exact provider and model ID in the same row. If the key has not been exported yet, provide a non-secret placeholder for that command only, for example `EXAMPLE_API_KEY=local-list-check pi --list-models example-model` in a POSIX shell. Listing a model verifies registration, not authentication or endpoint availability. Do not send a live request unless the user asks for one. Report the added provider, model ID, key variable name, and what was verified. If the current model picker still shows the old list, start a new Axum session from the environment with the key.
+Verify registration by checking the exact provider, API form, endpoint, and model ID in the parsed config without printing credential fields. Then run `axum code --safe --offline --list-models example-model` from the same environment that will launch Axum. Look for the exact provider and full model ID in the same row. Do not inject a placeholder when checking the user's setup. If the row is absent, check whether the configured credential is available without printing it. If the key is set but the row is still absent, recheck the config directory and model ID. If the row appears only in a subprocess with a temporary key, the running session still needs its own credential.
+
+When the key is missing, report **registered; credential not available in this environment**. For Bash, use the following in the same terminal that will launch Axum. Substitute the actual variable, provider name, and model ID. `read -rs` reads without echo and keeps the key out of shell history. An export affects new child processes only, not an Axum session that is already open.
+
+```bash
+read -rs -p 'Provider API key: ' EXAMPLE_API_KEY &&
+printf '\n' &&
+export EXAMPLE_API_KEY &&
+axum code --provider example --model group/example-model
+```
+
+Report registration and credential readiness separately. A listed model means the launch environment can resolve a credential, not that the server accepts it. Do not send a live request unless the user asks. If a requested test succeeds, report that result separately and specify whether it used only a temporary key. Never change the global default as part of this flow.
