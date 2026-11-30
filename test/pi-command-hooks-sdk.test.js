@@ -16,7 +16,7 @@ test("real SDK: command hooks block actual writes and continue once at Stop", { 
   fs.mkdirSync(path.join(root, "hooks"));
   for (const file of ["command-hooks.ts", "hooks.ts"]) fs.copyFileSync(path.resolve("plugin/pi-companion", file), path.join(root, "hooks", file));
   compileExtensionPackage({ packageRoot: path.join(root, "hooks") });
-  fs.symlinkSync(path.join(modules, "@earendil-works/pi-coding-agent/node_modules"), path.join(root, "node_modules"), process.platform === "win32" ? "junction" : "dir");
+  fs.symlinkSync(modules, path.join(root, "node_modules"), process.platform === "win32" ? "junction" : "dir");
   const sdk = await import(pathToFileURL(sdkFile).href);
   const aiFile = path.join(modules, "@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/index.js");
   const ai = await import(pathToFileURL(fs.existsSync(aiFile) ? aiFile : path.join(modules, "@earendil-works/pi-ai/dist/index.js")).href);

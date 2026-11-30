@@ -1952,20 +1952,11 @@ function buildPiRetryConfigurableDelayPatch(getterExpr) {
 // values fall back to the same default as the lane constants.
 function patchPiSettingsRetryFixedDelay(content) {
   if (content.includes("retry?.fixedDelayMs")) return content;
-  const needle = [
-    "            baseDelayMs: this.settings.retry?.baseDelayMs ?? 2000,",
-    "            maxAgentDelayMs: this.settings.retry?.maxAgentDelayMs ?? DEFAULT_MAX_AGENT_RETRY_DELAY_MS,",
-    "        };",
-  ].join("\n");
-  if (!content.includes(needle)) {
+  const needle = /^            baseDelayMs: this\.settings\.retry\?\.baseDelayMs \?\? (?:2000|SETTINGS_DEFAULTS\.retry\.baseDelayMs),$/m;
+  if (!needle.test(content)) {
     throw new Error("unable to patch bundled Pi settings manager: retry settings anchor not found");
   }
-  return content.replace(needle, [
-    "            baseDelayMs: this.settings.retry?.baseDelayMs ?? 2000,",
-    "            fixedDelayMs: Number.isFinite(this.settings.retry?.fixedDelayMs) && this.settings.retry.fixedDelayMs > 0 ? Math.floor(this.settings.retry.fixedDelayMs) : 3000,",
-    "            maxAgentDelayMs: this.settings.retry?.maxAgentDelayMs ?? DEFAULT_MAX_AGENT_RETRY_DELAY_MS,",
-    "        };",
-  ].join("\n"));
+  return content.replace(needle, "$&\n            fixedDelayMs: Number.isFinite(this.settings.retry?.fixedDelayMs) && this.settings.retry.fixedDelayMs > 0 ? Math.floor(this.settings.retry.fixedDelayMs) : 3000,");
 }
 
 function patchPiSubagentsProactiveDelegation(content) {
@@ -2033,6 +2024,9 @@ function patchPiSubagentsLatencyOrchestrator(content) {
 
 function patchPiUserAgent(content) {
   if (content.includes(PI_USER_AGENT_CUSTOM_MARKER)) return content;
+
+  // Pi 1.x delegates its own requests to pi-ai's identity formatter, too.
+  if (content.includes('return formatUserAgent({ userAgent: "detailed", version });')) return content;
   
   const needle = 'export function getPiUserAgent(version) {\n    const runtime = process.versions.bun ? `bun/${process.versions.bun}` : `node/${process.version}`;\n    return `pi/${version} (${process.platform}; ${runtime}; ${process.arch})`;\n}';
   
@@ -2057,6 +2051,15 @@ function patchPiUserAgent(content) {
 
 function patchPiAiUserAgent(content) {
   if (content.includes(PI_USER_AGENT_CUSTOM_MARKER)) return content;
+
+  const identityAnchor = "export function formatUserAgent(identity) {";
+  if (content.includes(identityAnchor)) {
+    return content.replace(identityAnchor, `// ${PI_USER_AGENT_CUSTOM_MARKER}
+${identityAnchor}
+    if (typeof process !== "undefined" && process.env.AXUM_USER_AGENT) {
+        return process.env.AXUM_USER_AGENT;
+    }`);
+  }
 
   // pi-ai ships its own browser-safe getPiUserAgent() (no version arg); every
   // LLM API request header builder (anthropic-messages, openai-responses, ...)
@@ -2092,6 +2095,10 @@ export function patchPiSessionReadStreamCleanup(content) {
   const loop = "        for await (const line of rl) {";
   const afterLoop = "        if (!header)\n            return null;";
   const original = content.slice(start, end);
+  // Pi 1.x already closes the file and checks cancellation outside readline.
+  if (original.includes('const stream = createReadStream(filePath, { encoding: "utf8" });') &&
+      /finally \{\s+stream\.destroy\(\);\s+\}/.test(original) &&
+      original.includes("signal?.throwIfAborted();\n        if (!header)")) return content;
   if (start < 0 || end < 0 || ![input, setup, loop, afterLoop].every((anchor) => original.includes(anchor))) {
     throw new Error("unable to patch bundled Pi session stream cleanup: buildSessionInfo anchors not found");
   }
@@ -2118,13 +2125,9 @@ function patchPiSessionLastUserMessage(content) {
   if (content.includes(PI_SESSION_LAST_USER_MESSAGE_MARKER)) return content;
 
   const declaresNeedle = '        let firstMessage = "";';
-  const collectNeedle = [
-    '            if (!firstMessage && message.role === "user") {',
-    "                firstMessage = textContent;",
-    "            }",
-  ].join("\n");
+  const collectNeedle = /^( +)if \(!firstMessage && message\.role === "user"\) \{\n\1    firstMessage = textContent;\n\1\}/m;
   const returnNeedle = '            firstMessage: firstMessage || "(no messages)",';
-  if (!content.includes(declaresNeedle) || !content.includes(collectNeedle) || !content.includes(returnNeedle)) {
+  if (!content.includes(declaresNeedle) || !collectNeedle.test(content) || !content.includes(returnNeedle)) {
     // Upstream may restructure buildSessionInfo in a future release. The
     // last-user-message field is a UX need, not a correctness one, so skip
     // instead of hard-failing startup when the block shape changes.
@@ -2137,11 +2140,11 @@ function patchPiSessionLastUserMessage(content) {
   );
   patched = patched.replace(
     collectNeedle,
-    [
-      collectNeedle,
-      '            if (message.role === "user") {',
-      "                lastUserMessage = textContent;",
-      "            }",
+    (original, indent) => [
+      original,
+      `${indent}if (message.role === "user") {`,
+      `${indent}    lastUserMessage = textContent;`,
+      `${indent}}`,
     ].join("\n"),
   );
   patched = patched.replace(
@@ -2243,7 +2246,7 @@ export function patchPiTemporaryModelSession(source) {
   if (!source.includes("async setModel(model, options = {})") || source.includes(TEMPORARY_MODEL_ENTRY)) return source;
   const replace = (anchor, replacement) => { source = replaceTemporaryModelAnchor(source, anchor, replacement); };
   replace("    _recordSelection() {", "    _axumTemporaryModel = false;\n    _recordSelection() {");
-  replace("const recorded = getBranchSelection(this.sessionManager.getBranch(), getModel);", `const branch = this.sessionManager.getBranch();
+  const recordTemporarySelection = `
         // /tree can move the leaf away from the last model selection.
         const boundary = branch.findLast(entry => entry.type === "model_change" || (entry.type === "custom" && entry.customType === ${JSON.stringify(TEMPORARY_MODEL_ENTRY)}));
         const branchIsTemporary = boundary?.type === "custom";
@@ -2251,12 +2254,17 @@ export function patchPiTemporaryModelSession(source) {
             if (!branchIsTemporary) this.sessionManager.appendCustomEntry(${JSON.stringify(TEMPORARY_MODEL_ENTRY)});
             return;
         }
-        if (branchIsTemporary) {
+        if (branchIsTemporary && model) {
             this.sessionManager.appendModelChange(model.provider, model.id);
             this.sessionManager.appendThinkingLevelChange(this.thinkingLevel);
             return;
         }
-        const recorded = getBranchSelection(branch, getModel);`);
+`;
+  if (source.includes("this._recordModelSelection(branch);")) {
+    replace("        this._recordModelSelection(branch);", `        const model = this.model;${recordTemporarySelection}        this._recordModelSelection(branch);`);
+  } else {
+    replace("const recorded = getBranchSelection(this.sessionManager.getBranch(), getModel);", `const branch = this.sessionManager.getBranch();${recordTemporarySelection}        const recorded = getBranchSelection(branch, getModel);`);
+  }
   replace("    async setModel(model, options = {}) {", `    _appendAxumModelSelection(model, temporary = false) {
         const wasTemporary = this._axumTemporaryModel;
         this._axumTemporaryModel = temporary;
@@ -2352,17 +2360,17 @@ export function applyBundledPiPatches(options) {
   }
   results.push(patchFileInPlace(piUserAgentPath, patchPiUserAgent));
 
-  // LLM API request headers come from the pi-ai package's own
-  // browser-safe getPiUserAgent() copy, not the pi-coding-agent dist one above.
-  // Patch every pi-user-agent.js copy reachable from the coding agent.
-  const piAiUserAgentPaths = [
-    path.join(resolveBundledPackageRoot(PI_AI_PACKAGE, options), "dist", "utils", "pi-user-agent.js"),
-    path.join(piRoot, "node_modules", "@earendil-works", "pi-ai", "dist", "utils", "pi-user-agent.js"),
-    path.join(resolveBundledPackageRoot("@earendil-works/pi-agent-core", options), "node_modules", "@earendil-works", "pi-ai", "dist", "utils", "pi-user-agent.js"),
+  // Pi 1.x centralizes User-Agent in identity.js; older copies use pi-user-agent.js.
+  const piAiRoots = [
+    resolveBundledPackageRoot(PI_AI_PACKAGE, options),
+    path.join(piRoot, "node_modules", "@earendil-works", "pi-ai"),
+    path.join(resolveBundledPackageRoot("@earendil-works/pi-agent-core", options), "node_modules", "@earendil-works", "pi-ai"),
   ];
-  for (const uaPath of piAiUserAgentPaths) {
-    if (!fs.existsSync(uaPath)) continue;
-    results.push(patchFileInPlace(uaPath, patchPiAiUserAgent));
+  for (const root of piAiRoots) {
+    for (const name of ["pi-user-agent.js", "identity.js"]) {
+      const uaPath = path.join(root, "dist", "utils", name);
+      if (fs.existsSync(uaPath)) results.push(patchFileInPlace(uaPath, patchPiAiUserAgent));
+    }
   }
 
   // Lower the stock 300s HTTP idle timeout so upstream-cancelled streams that

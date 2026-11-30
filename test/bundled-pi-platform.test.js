@@ -15,7 +15,7 @@ test("detects Termux/Android environments", () => {
 test("checks available Pi extensions on Android", () => {
   const packages = supportedBundledPiPackages({ platform: "android", env: {} });
   assert.deepEqual(packages, [
-    "@earendil-works/pi-coding-agent@0.99.2",
+    "@earendil-works/pi-coding-agent@1.7.0",
     "pi-bar@file:plugin/pi-bar",
     "@narumitw/pi-goal@0.31.0",
     "pi-companion@file:plugin/pi-companion",
@@ -32,7 +32,7 @@ test("checks available Pi extensions on Android", () => {
 test("keeps same bundled Pi extensions on Linux desktop platforms", () => {
   const packages = supportedBundledPiPackages({ platform: "linux", env: {} });
   assert.deepEqual(packages, [
-    "@earendil-works/pi-coding-agent@0.99.2",
+    "@earendil-works/pi-coding-agent@1.7.0",
     "pi-bar@file:plugin/pi-bar",
     "@narumitw/pi-goal@0.31.0",
     "pi-companion@file:plugin/pi-companion",
@@ -50,7 +50,7 @@ test("keeps same bundled Pi extensions on Linux desktop platforms", () => {
 test("Windows excludes bundled extensions that cannot load from published TS sources", () => {
   const packages = supportedBundledPiPackages({ platform: "win32", env: {} });
   assert.deepEqual(packages, [
-    "@earendil-works/pi-coding-agent@0.99.2",
+    "@earendil-works/pi-coding-agent@1.7.0",
     "pi-bar@file:plugin/pi-bar",
     "@narumitw/pi-goal@0.31.0",
     "pi-companion@file:plugin/pi-companion",

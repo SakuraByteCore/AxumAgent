@@ -140,6 +140,8 @@ test('production index dispatch: SDK child, scoped tools, live bridge, independe
    const record=wait.result.details.records[0];
    assert.equal(record.state,valid?'completed':'failed',JSON.stringify(record));
    assert.equal(record.structuredResult.valid,valid);
+   // Child completion and the parent turn that receives its result settle separately.
+   await parent.waitForIdle();
    const delivered=parent.agent.state.messages.find(m=>m.role==='custom'&&m.details?.agentId===record.id);
    assert.ok(delivered);assert.equal(delivered.details.structuredResult.valid,valid);assert.equal(delivered.details.ok,valid);
   }
