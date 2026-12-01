@@ -29,6 +29,7 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
     select: async (title, options) => { reviews.push({ title, options }); return choice; } };
   const sessionDir = path.join(root, "sessions");
   const target = path.join(root, "result.txt");
+  const interruptedTarget = path.join(root, "interrupted-result.txt");
   fs.writeFileSync(path.join(root, "source.txt"), "source evidence");
   let turns = 0, requests = [], sourceCalls = 0;
   const call = (name, args) => ({ type: "toolCall", id: `tool-${++sourceCalls}`, name, arguments: args });
@@ -39,17 +40,27 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
     const steps = context.messages.slice(last + 1).filter(message => message.role === "toolResult");
     if (!steps.length) { turns++; requests.push({ prompt, system: context.systemPrompt ?? context.messages.filter(message => message.role === "system").map(message => message.content).join("\n") }); }
     const initial = prompt.includes("inspect fixture");
+    const failAfterSubmission = prompt === "inspect interruption" && steps.length === 1;
     const approved = prompt.startsWith("[Axum: the user approved");
     let content = [text("No proposal in this response.")];
     if (initial && !steps.length) content = [call("read", { path: "source.txt" }), call("bash", { command: "cat source.txt" }),
       call("write", { path: target, content: "UNAPPROVED" }), call("bash", { command: "touch result.txt" }), call("fixture_mutator", {})];
     if (initial && steps.length === 5) content = [call("ExitPlanMode", { plan: "# Original proposal" })];
     if (initial && steps.length === 6) content = [text("Submitted with the tool.")];
+    if (prompt === "inspect interruption" && !steps.length) content = [call("ExitPlanMode", { plan: "# Interrupted proposal" })];
     if (prompt === "revise plan") content = [text("<proposed_plan>\n# Revised proposal\n</proposed_plan>")];
-    if (approved && !steps.length) content = [call("write", { path: target, content: prompt.includes("Revised proposal") ? "approved revision" : "approved original" })];
+    if (approved && !steps.length) {
+      const interrupted = prompt.includes("Interrupted proposal");
+      const result = interrupted ? "approved interrupted plan" : prompt.includes("Revised proposal") ? "approved revision" : "approved original";
+      content = [call("write", { path: interrupted ? interruptedTarget : target, content: result })];
+    }
+    if (failAfterSubmission) content = [];
     const message = { role: "assistant", content, api: model.api, provider: model.provider, model: model.id, timestamp: Date.now(),
-      stopReason: content[0].type === "toolCall" ? "toolUse" : "stop", usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } } };
-    const output = new ai.AssistantMessageEventStream(); output.push({ type: "done", reason: message.stopReason, message }); output.end(message); return output;
+      ...(failAfterSubmission ? { errorMessage: "Fixture model failed after submitting the plan" } : {}),
+      stopReason: failAfterSubmission ? "error" : content[0].type === "toolCall" ? "toolUse" : "stop", usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } } };
+    const output = new ai.AssistantMessageEventStream();
+    output.push(failAfterSubmission ? { type: "error", reason: "error", error: message } : { type: "done", reason: message.stopReason, message });
+    output.end(message); return output;
   };
   async function open(manager, mode = "tui") {
     const loader = new sdk.DefaultResourceLoader({ cwd: root, agentDir: root, settingsManager: settings, noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true,
@@ -108,5 +119,27 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
   await command(separate, "/plan inspect fixture", 2);
   assert.match(requests.at(-2).prompt, /需求：inspect fixture/);
   assert.equal(fs.readFileSync(target, "utf8"), "approved original");
+  await t.test("keeps a submitted plan reviewable after the model errors", async () => {
+    choice = undefined;
+    const interrupted = await open(sdk.SessionManager.create(root, sessionDir));
+    const reviewCount = reviews.length;
+    await command(interrupted, "/plan");
+    await command(interrupted, "inspect interruption", 1);
+    const toolResult = interrupted.agent.state.messages.find(message => message.role === "toolResult" && message.toolName === "ExitPlanMode");
+    const failure = interrupted.agent.state.messages.findLast(message => message.role === "assistant");
+    assert.ok(toolResult, "ExitPlanMode must submit before the model fails");
+    assert.equal(toolResult.isError, false);
+    assert.equal(failure.stopReason, "error");
+    assert.equal(statuses.get("axum-plan"), "Plan: awaiting review");
+    assert.equal(reviews.length, reviewCount + 1);
+    assert.equal(fs.existsSync(interruptedTarget), false);
+
+    const restored = await open(sdk.SessionManager.open(interrupted.sessionManager.getSessionFile(), sessionDir), "rpc");
+    assert.equal(statuses.get("axum-plan"), "Plan: awaiting review");
+    await command(restored, "/plan approve", 1);
+    assert.equal(statuses.get("axum-plan"), undefined);
+    assert.equal(fs.readFileSync(interruptedTarget, "utf8"), "approved interrupted plan");
+    assert.doesNotMatch(requests.at(-1).system, /Axum Plan Mode/);
+  });
   assert.deepEqual(errors, []);
 });

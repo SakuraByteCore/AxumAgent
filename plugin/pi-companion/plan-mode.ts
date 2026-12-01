@@ -24,9 +24,13 @@ function readState(snapshot: object): PlanState {
 
 export function registerPlanMode(pi: ExtensionAPI, buildPrompt: (requirement: string) => Promise<string>) {
   let state: PlanState = INACTIVE;
-  let submitted: { plan: string; userTimestamp: number | undefined } | undefined;
+  let submitted: { plan: string; userEntryId: string | undefined } | undefined;
   let reviewOpen = false;
   let sessionGeneration = 0;
+
+  function lastUserEntryId(ctx: ExtensionContext) {
+    return ctx.sessionManager.getBranch().findLast(entry => entry.type === "message" && entry.message.role === "user")?.id;
+  }
 
   function showStatus(ctx: ExtensionContext) {
     ctx.ui.setStatus?.("axum-plan", state.active ? (state.proposal ? "Plan: awaiting review" : "Plan: read-only") : undefined);
@@ -136,8 +140,7 @@ export function registerPlanMode(pi: ExtensionAPI, buildPrompt: (requirement: st
     parameters: Type.Object({ plan: Type.String({ minLength: 1 }) }),
     async execute(_id, { plan }, _signal, _onUpdate, ctx) {
       if (!state.active || !plan.trim()) throw new Error("ExitPlanMode requires an active /plan and a non-empty plan.");
-      const lastUser = ctx.sessionManager.getBranch().findLast(entry => entry.type === "message" && entry.message.role === "user");
-      submitted = { plan: plan.trim(), userTimestamp: lastUser?.type === "message" ? lastUser.message.timestamp : undefined };
+      submitted = { plan: plan.trim(), userEntryId: lastUserEntryId(ctx) };
       return { content: [{ type: "text", text: "Plan submitted, not approved. End this turn and wait for user review." }], details: {} };
     },
   });
@@ -148,19 +151,23 @@ export function registerPlanMode(pi: ExtensionAPI, buildPrompt: (requirement: st
     if (state.proposal) update(ctx, { active: true });
   });
   pi.on("agent_end", (event, ctx) => {
-    const submission = submitted;
-    submitted = undefined;
     if (!state.active || ctx.hasPendingMessages?.() || ("willRetry" in event && event.willRetry)) return;
     const last = event.messages.at(-1);
     if (last?.role !== "assistant" || last.stopReason !== "stop") return;
+    const userEntryId = lastUserEntryId(ctx);
+    if (submitted && submitted.userEntryId === userEntryId) return;
     const text = last.content.flatMap(part => part.type === "text" ? [part.text] : []).join("\n");
-    const lastUser = event.messages.findLast(message => message.role === "user");
-    const proposal = (submission && submission.userTimestamp === lastUser?.timestamp ? submission.plan : undefined) ?? PROPOSED_PLAN.exec(text)?.[1]?.trim();
-    if (!proposal) return;
-    update(ctx, { active: true, proposal });
-    ctx.ui.notify(READY, "info");
+    const plan = PROPOSED_PLAN.exec(text)?.[1]?.trim();
+    if (plan) submitted = { plan, userEntryId };
   });
   pi.on("agent_settled", (_event, ctx) => {
+    // A successful tool submission survives errors or retries in the model's closing response.
+    const submission = submitted;
+    submitted = undefined;
+    if (state.active && submission && !ctx.hasPendingMessages?.() && submission.userEntryId === lastUserEntryId(ctx)) {
+      update(ctx, { active: true, proposal: submission.plan });
+      ctx.ui.notify(READY, "info");
+    }
     if (ctx.mode !== "tui" || !state.active || !state.proposal) return;
     const ready = state;
     const proposal = state.proposal;
