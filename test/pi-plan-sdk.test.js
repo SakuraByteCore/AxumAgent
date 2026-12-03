@@ -17,7 +17,9 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
   const packageRoot = path.join(root, "companion");
   fs.cpSync("plugin/pi-companion", packageRoot, { recursive: true, filter: file => path.basename(file) !== "node_modules" });
   fs.symlinkSync(modules, path.join(root, "node_modules"), "junction");
-  assert.ok(JSON.parse(fs.readFileSync(path.join(packageRoot, "package.json"))).files.includes("plan-mode.ts"));
+  const packagedFiles = JSON.parse(fs.readFileSync(path.join(packageRoot, "package.json"))).files;
+  assert.ok(packagedFiles.includes("plan-mode.ts"));
+  assert.ok(packagedFiles.includes("plan-prompt.md"));
   assert.ok(compileExtensionPackage({ packageRoot }).compiled.includes("plan-mode.ts"));
   const runtime = await sdk.ModelRuntime.create({ modelsPath: null, authPath: path.join(root, "auth.json"), refreshOnCreate: false });
   runtime.registerProvider("plan-fixture", { api: "openai-completions", apiKey: "offline-fixture", baseUrl: "http://invalid.local",
@@ -116,8 +118,11 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
   const before = turns;
   await command(session, "/plan approve"); assert.equal(turns, before);
   choice = "Approve and implement";
+  const templateMarker = "Edited bundled template fixture";
+  fs.appendFileSync(path.join(packageRoot, "plan-prompt.md"), templateMarker + "\n");
   await command(separate, "/plan inspect fixture", 2);
   assert.match(requests.at(-2).prompt, /需求：inspect fixture/);
+  assert.ok(requests.at(-2).prompt.includes(templateMarker));
   assert.equal(fs.readFileSync(target, "utf8"), "approved original");
   await t.test("keeps a submitted plan reviewable after the model errors", async () => {
     choice = undefined;
