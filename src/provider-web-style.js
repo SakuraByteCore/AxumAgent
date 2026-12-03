@@ -157,6 +157,9 @@ label:has(input[type="checkbox"]){min-height:44px;align-content:center}
 
 .model-list,.test-list{display:grid;gap:8px;margin-top:8px}
 .model-item,.test-item{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+.model-item{flex-wrap:wrap}
+.m-context{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
+.m-context input[data-context]{width:128px;max-width:100%;min-height:44px}
 .model-item .m-id{flex:1;min-width:0;font:13px var(--mono);overflow-wrap:anywhere}
 .model-item select{max-width:38%!important;min-height:44px;border:1px solid var(--fieldLine);font-size:12px}
 .m-del{border:0;background:transparent}
@@ -303,7 +306,6 @@ label:has(input[type="checkbox"]){min-height:44px;align-content:center}
 .sidebar-controls{grid-template-columns:68px 72px}
 .sidebar{gap:12px}
 .content{padding-left:16px;padding-right:16px}
-.model-item{flex-wrap:wrap}
 .model-item .m-id{flex-basis:calc(100% - 28px)}
 .model-item select{max-width:none!important;flex:1}
 .model-item .m-del{margin-left:auto}
