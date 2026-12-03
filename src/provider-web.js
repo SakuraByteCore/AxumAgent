@@ -31,17 +31,31 @@ function json(res, status, body) {
 }
 
 const MAX_JSON_BODY_BYTES = 4 * 1024 * 1024;
+const MAX_BACKUP_IMPORT_BYTES = 8 * 1024 * 1024;
+// Allow callers to embed the formatted download as-is, with either overwrite value.
+const BACKUP_IMPORT_WRAPPER_BYTES = Buffer.byteLength('{"config":,"overwrite":false}');
 
-async function readJson(req) {
-  let body = "";
+async function readJson(req, maxBytes = MAX_JSON_BODY_BYTES) {
+  const chunks = [];
   let bytes = 0;
   for await (const chunk of req) {
-    bytes += Buffer.byteLength(chunk);
-    if (bytes <= MAX_JSON_BODY_BYTES) body += chunk;
+    bytes += chunk.length;
+    if (bytes <= maxBytes) chunks.push(chunk);
   }
-  if (bytes > MAX_JSON_BODY_BYTES) throw new Error("Request body too large");
-  if (!body) return {};
-  return JSON.parse(body);
+  if (bytes > maxBytes) throw new Error("Request body too large");
+  if (!bytes) return {};
+  return JSON.parse(Buffer.concat(chunks, bytes).toString("utf8"));
+}
+
+function sendProviderBackup(res, config, name) {
+  const backup = JSON.stringify(config, null, 2);
+  if (Buffer.byteLength(backup) + BACKUP_IMPORT_WRAPPER_BYTES > MAX_BACKUP_IMPORT_BYTES) {
+    throw new Error(`Backup exceeds the ${MAX_BACKUP_IMPORT_BYTES / 1048576} MiB import limit; export fewer sessions or export providers individually`);
+  }
+  const stamp = new Date().toISOString().slice(0, 10);
+  const scope = name === undefined ? "providers" : "provider";
+  res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "content-disposition": `attachment; filename="axum-${scope}-${stamp}.json"` });
+  res.end(backup);
 }
 
 const TEST_TIMEOUT_MS = 20000;
@@ -648,10 +662,7 @@ export async function startProviderWeb(options = {}) {
         const name = url.searchParams.get("name") ?? undefined;
         const config = providerExportConfig(name);
         if (name === undefined) config.promptHistory = exportPromptHistory({ env: process.env }).items;
-        const stamp = new Date().toISOString().slice(0, 10);
-        res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "content-disposition": `attachment; filename="axum-${name === undefined ? "providers" : "provider"}-${stamp}.json"` });
-        res.end(JSON.stringify(config, null, 2));
-        return;
+        return sendProviderBackup(res, config, name);
       }
       if (req.method === "POST" && url.pathname === "/api/providers/export") {
         const body = await readJson(req);
@@ -661,13 +672,10 @@ export async function startProviderWeb(options = {}) {
           if (files.length) config.sessions = exportSessions({ files, env: process.env }).sessions;
           config.promptHistory = exportPromptHistory({ env: process.env }).items;
         }
-        const stamp = new Date().toISOString().slice(0, 10);
-        res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "content-disposition": `attachment; filename="axum-${body.name === undefined ? "providers" : "provider"}-${stamp}.json"` });
-        res.end(JSON.stringify(config, null, 2));
-        return;
+        return sendProviderBackup(res, config, body.name);
       }
       if (req.method === "POST" && url.pathname === "/api/providers/import") {
-        const body = await readJson(req);
+        const body = await readJson(req, MAX_BACKUP_IMPORT_BYTES);
         const result = importProviders({ config: body.config, overwrite: body.overwrite !== false });
         const sessions = Array.isArray(body.config?.sessions) ? body.config.sessions : [];
         if (sessions.length) result.sessions = importSessions({ sessions, env: process.env, overwrite: Boolean(body.overwrite) });

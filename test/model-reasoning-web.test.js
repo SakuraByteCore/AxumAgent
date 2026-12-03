@@ -56,15 +56,15 @@ test("model strength controls persist independently across defaults, providers a
   } });
   $("providersList").querySelectorAll = selector => selector === "[data-provider-tokens]" ? providerInputs : [];
   const failures = [];
-  const context = vm.createContext({ $, Headers, token, currentModels: [], currentDefaultId: "", currentModelEfforts: new Map(),
-    loadedProvider: null, providerLoaded: false, allDefaultProvider: "", allDefaultModel: "",
+  const context = vm.createContext({ $, Headers, token, currentModels: [], currentDefaultId: "", currentModelEfforts: new Map(), contextWindowEdits: new Map(),
+    loadedProvider: null, providerLoaded: false, allDefaultProvider: "", allDefaultModel: "", allDefaultThinkingLevel: "",
     providerDefaults: { maxTokens: 32000, reasoningEffort: "high" }, providerLastValid: { maxTokens: 32000, reasoningEffort: "high" },
     DEFAULT_API_FORM: "openai-completions", T: key => key, esc: String, setComboModels() {}, setApiForm() {},
     setTokenField(id, value) { $(id).value = value; }, currentApiForm: () => "openai-completions",
     step() {}, setStatus(kind, message) { if (kind === "err") failures.push(message); }, loadExisting() {},
     fetch: (route, options) => fetch(new URL(route, url), options),
   });
-  for (const name of ["apiFetch", "renderModelList", "addModel", "removeModel", "currentModelConfig", "fillProvider", "newProviderForm", "renderProviderList"]) {
+  for (const name of ["apiFetch", "savedModelContext", "modelListingContext", "renderModelList", "addModel", "removeModel", "currentModelConfig", "fillProvider", "newProviderForm", "providerDefaultThinkingLevel", "renderProviderList"]) {
     const start = script.indexOf("function " + name + "(");
     assert.ok(start >= 0, name);
     const next = script.slice(start + 9).search(/(?:async )?function \w+\(/);
@@ -95,7 +95,7 @@ test("model strength controls persist independently across defaults, providers a
   assert.equal(config.defaultThinkingLevel, "off");
   context.allDefaultProvider = "alpha";
   context.allDefaultModel = "second";
-  context.fillProvider(alpha, "second", "off");
+  context.fillProvider(alpha, "off");
   assert.equal(context.currentModelEfforts.get("shared"), "high");
   assert.equal(context.currentModelEfforts.get("second"), "off");
   context.newProviderForm();
@@ -112,7 +112,11 @@ test("model strength controls persist independently across defaults, providers a
   config = await (await request("/api/config")).json();
   assert.equal(config.providers.find(p => p.id === "alpha").modelConfigs[0].reasoningEffort, "high");
   assert.equal(config.providers.find(p => p.id === "beta").modelConfigs[0].reasoningEffort, "max");
-  assert.equal(config.defaultThinkingLevel, "max");
+  assert.equal(config.defaultProvider, "alpha", "saving another provider must keep the global default");
+  assert.equal(config.defaultThinkingLevel, "off");
+  const selectBeta = await request("/api/providers/default", { provider: "beta", model: "shared" });
+  assert.equal(selectBeta.status, 200);
+  assert.equal((await (await request("/api/config")).json()).defaultThinkingLevel, "max");
   const select = await request("/api/providers/default", { provider: "alpha", model: "second" });
   assert.equal(select.status, 200);
   assert.equal((await (await request("/api/config")).json()).defaultThinkingLevel, "off");
@@ -121,7 +125,7 @@ test("model strength controls persist independently across defaults, providers a
   const saved = JSON.parse(fs.readFileSync(path.join(dir, "models.json"), "utf8"));
   assert.deepEqual(saved.providers.alpha.models.map(m => m.reasoningEffort), ["high", "off"]);
   context.allProviders = config.providers;
-  context.fillProvider(alpha, "second", "off");
+  context.fillProvider(alpha, "off");
   context.renderProviderList();
   assert.deepEqual(providerInputs.map(input => input.value), ["32000", "32000"]);
   const input = providerInputs[0];

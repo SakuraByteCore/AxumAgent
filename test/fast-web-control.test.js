@@ -32,7 +32,7 @@ test("rendered Fast checkbox save handler persists off/on/off through authentica
   $("apiKey").value = "***";
   $("apiShape").value = "openai-completions";
   const failures = [];
-  const context = vm.createContext({ $, currentModelEfforts: new Map(), currentModels: ["mock"], currentDefaultId: "mock", loadedProvider: null,
+  const context = vm.createContext({ $, currentModelEfforts: new Map(), contextWindowEdits: new Map(), currentModels: ["mock"], currentDefaultId: "mock", loadedProvider: null,
     token, Headers, encodeURIComponent, JSON, Number,
     providerLastValid: { maxTokens: 16, reasoningEffort: "off" }, providerDefaults: { maxTokens: 16, reasoningEffort: "off" },
     currentApiForm: () => $("apiShape").value,
@@ -42,6 +42,7 @@ test("rendered Fast checkbox save handler persists off/on/off through authentica
     fetch: (url, options) => fetch(new URL(url, target), options),
   });
   vm.runInContext(script.slice(script.indexOf("function apiFetch("), script.indexOf("const PRESETS=")), context);
+  vm.runInContext(script.slice(script.indexOf("function modelListingContext("), script.indexOf("function renderModelList(")), context);
   vm.runInContext(script.slice(start, end), context);
   for (const enabled of [false, true, false]) {
     $("fastMode").checked = enabled;

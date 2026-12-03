@@ -1,6 +1,9 @@
 import "./helpers/isolated-home.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import http from "node:http";
+import { createHash } from "node:crypto";
+import { setTimeout as delay } from "node:timers/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -97,4 +100,112 @@ test("Web export actions send only the chosen provider or the existing bulk sess
   ]);
   assert.equal(downloads, 2);
   assert.deepEqual(statuses, [{ type: "ok", message: "exported" }, { type: "ok", message: "exported" }]);
+});
+
+function postBackup(url, token, body) {
+  return fetch(new URL("/api/providers/import", url), {
+    method: "POST", headers: { "x-axum-token": token, "content-type": "application/json" }, body,
+  });
+}
+
+async function transferFixture(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-backup-roundtrip-"));
+  const previous = process.env.PI_CODING_AGENT_DIR;
+  process.env.PI_CODING_AGENT_DIR = root;
+  t.after(() => {
+    if (previous === undefined) delete process.env.PI_CODING_AGENT_DIR;
+    else process.env.PI_CODING_AGENT_DIR = previous;
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+  const { server, url } = await startProviderWeb({ openBrowser: false });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const html = await (await fetch(url)).text();
+  return { root, url, token: JSON.parse(html.match(/const token=("[^"]+")/)[1]) };
+}
+
+const digest = bytes => createHash("sha256").update(bytes).digest("hex");
+
+test("combined downloads above 4 MiB restore intact through the current import caller", async t => {
+  const { root, url, token } = await transferFixture(t);
+  const session = "project/demo.jsonl";
+  const sessionContent = JSON.stringify({ type: "session", id: "demo", note: "会".repeat(750_000) }) + "\n";
+  const historyContent = JSON.stringify("史".repeat(750_000)) + "\n";
+  const history = path.join("project", "prompt-history");
+  fs.mkdirSync(path.join(root, "sessions", "project"), { recursive: true });
+  fs.writeFileSync(path.join(root, "sessions", session), sessionContent);
+  fs.writeFileSync(path.join(root, "sessions", history), historyContent);
+  const providers = { demo: { api: "openai-completions", baseUrl: "https://example.invalid/v1", models: [{ id: "模型😀", contextWindow: 1000000 }] } };
+  fs.writeFileSync(path.join(root, "models.json"), JSON.stringify({ providers }));
+  fs.writeFileSync(path.join(root, "settings.json"), JSON.stringify({ defaultProvider: "demo", defaultModel: "模型😀" }));
+  const response = await fetch(new URL("/api/providers/export", url), {
+    method: "POST", headers: { "x-axum-token": token, "content-type": "application/json" }, body: JSON.stringify({ files: [session] }),
+  });
+  assert.equal(response.status, 200);
+  const download = await response.text();
+  const browserPayload = JSON.stringify({ config: JSON.parse(download), overwrite: true });
+  assert.ok(Buffer.byteLength(browserPayload) > 4 * 1024 * 1024);
+
+  const target = path.join(root, "restore");
+  process.env.PI_CODING_AGENT_DIR = target;
+  const restored = await postBackup(url, token, browserPayload);
+  assert.equal(restored.status, 200);
+  const imported = await restored.json();
+  assert.equal(imported.sessions.added, 1);
+  assert.equal(imported.promptHistory.added, 1);
+  assert.equal(imported.defaultRestored, true);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(target, "models.json"), "utf8")).providers, providers);
+  assert.equal(digest(fs.readFileSync(path.join(target, "sessions", session))), digest(sessionContent));
+  assert.equal(digest(fs.readFileSync(path.join(target, "sessions", history))), digest(historyContent));
+
+  // API clients can also wrap the formatted download directly, without compacting it.
+  const skipped = await postBackup(url, token, `{"config":${download},"overwrite":false}`);
+  assert.equal(skipped.status, 200);
+  const result = await skipped.json();
+  assert.equal(result.skipped, 1);
+  assert.equal(result.sessions.skipped, 1);
+  assert.equal(result.promptHistory.skipped, 1);
+});
+
+test("chunked UTF-8 restores multilingual names and models without changing their bytes", async t => {
+  const { root, url, token } = await transferFixture(t);
+  const providers = { "提供商": { baseUrl: "https://example.invalid/v1", api: "openai-completions", models: [{ id: "模型😀" }] } };
+  const body = Buffer.from(JSON.stringify({ config: { providers } }));
+  const nameSplit = body.indexOf(Buffer.from("提")) + 1;
+  const emojiSplit = body.indexOf(Buffer.from("😀")) + 2;
+  const req = http.request(new URL("/api/providers/import", url), {
+    method: "POST", headers: { "x-axum-token": token, "content-type": "application/json", "transfer-encoding": "chunked" },
+  });
+  const status = new Promise((resolve, reject) => {
+    req.once("error", reject);
+    req.once("response", res => { res.resume(); res.once("end", () => resolve(res.statusCode)); });
+  });
+  req.write(body.subarray(0, nameSplit));
+  await delay(40);
+  req.write(body.subarray(nameSplit, emojiSplit));
+  await delay(40);
+  req.end(body.subarray(emojiSplit));
+  assert.equal(await status, 200);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, "models.json"), "utf8")).providers, providers);
+});
+
+test("oversized backup exports fail before download, and oversized imports do not write config", async t => {
+  const { root, url, token } = await transferFixture(t);
+  const modelsFile = path.join(root, "models.json");
+  const original = JSON.stringify({ providers: { demo: { baseUrl: "https://example.invalid/v1", models: [], label: "大".repeat(2_850_000) } } });
+  fs.writeFileSync(modelsFile, original);
+  const headers = { "x-axum-token": token, "content-type": "application/json" };
+  for (const [route, options] of [
+    ["/api/providers/export", {}],
+    ["/api/providers/export?name=demo", {}],
+    ["/api/providers/export", { method: "POST", body: JSON.stringify({ name: "demo" }) }],
+  ]) {
+    const response = await fetch(new URL(route, url), { headers, ...options });
+    assert.equal(response.status, 400);
+    assert.equal(response.headers.has("content-disposition"), false);
+    assert.match((await response.json()).error, /Backup exceeds the 8 MiB import limit/);
+  }
+  const oversized = await postBackup(url, token, `{"config":${original},"overwrite":true}`);
+  assert.equal(oversized.status, 400);
+  assert.match((await oversized.json()).error, /Request body too large/);
+  assert.equal(digest(fs.readFileSync(modelsFile)), digest(original));
 });

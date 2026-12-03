@@ -375,8 +375,7 @@ export function exportSessions({ files, env = process.env, maxBytes = MAX_SESSIO
     sessions.push({ file, bytes, content });
   }
 
-  // Guard the round-trip: the import endpoint rejects bodies over 4 MB, and the
-  // JSON envelope inflates CJK/control characters, so measure encoded bytes.
+  // Budget the encoded JSON rather than raw session text, which can expand when escaped.
   const encodedBytes = Buffer.byteLength(JSON.stringify(sessions), "utf8");
   if (encodedBytes > maxBytes) {
     throw new Error(
