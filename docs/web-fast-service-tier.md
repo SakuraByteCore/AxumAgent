@@ -1,11 +1,19 @@
 # Web Fast service tier
 
-Run `axum web`, open **Provider**, then use **Fast service tier** below max output tokens and save. The checkbox defaults off and applies to the models saved in that provider form. It is disabled for non-OpenAI protocols. English, Japanese and Chinese labels are included.
+Run `axum web`, open **Provider → Preferences → Fast service tier**, and save the provider. **Off** is the default. **Fast** sends `service_tier: "fast"`; **Ultrafast** sends `service_tier: "ultrafast"`. Only OpenAI Chat and Responses providers can select a tier. The provider must support the exact value; selecting it does not guarantee higher throughput.
 
-The setting is Axum-owned metadata in the agent directory’s `axum.json` (`fastModels`, keyed by provider ID and model ID). It does not add unsupported properties to Pi’s `models.json`, change the selected model, or affect unrelated providers. It is a provider/model preference, not a new per-session flag. Saving off removes the selection; the next request, including in an existing session, is assembled without Axum’s `service_tier` field.
+## Implementation
 
-`axum chat` starts the packaged Pi Web server with an Axum-owned Node preload. A narrowly matched, checked in-memory transform decorates the Pi SDK’s existing `onPayload` callback after extension hooks. The OpenAI Responses/Chat adapters invoke that callback on their final request JSON. Only selected `openai-responses` and `openai-completions` models receive top-level literal `service_tier: "fast"`; no `priority` substitution, global fetch patch, installed dependency edits, or extra deployment step is used. A changed SDK callback fails explicitly instead of pretending the setting worked.
+Axum stores the model IDs for each provider in `axum.json`. Existing `fastModels` arrays retain their meaning; `ultrafastModels` stores the new tier. This change does not add fields to Pi's `models.json`. A provider save applies the tier to all the models in the form; changing the tier or renaming the provider removes the old assignment. Off stops Axum from injecting `service_tier` without removing a value supplied by another component.
 
-Web host continuations and retries reuse the same SDK payload callback. Web’s in-process child sessions use their own resolved provider/model, so the preference follows that model rather than forcibly inheriting a parent’s request flag. Tool-free chat sessions also work (the implementation does not rely on extensions being enabled). Terminal `axum code` and other protocols are untouched.
+`npm run code` (`axum code`) and `axum chat` share the same request hook. If the Web settings page and the running session use the same agent directory, saving a tier takes effect on the next request for that provider and model. No restart is needed for a session already running this version. Requests already sent are not modified. Axum sends the literal tier rather than substituting `priority`. An incompatible SDK payload hook fails explicitly.
 
-Verification uses only local mock upstreams. `test/fast-service-tier.test.js` captures real SDK HTTP bodies for Chat and Responses off/on/off, including repeated prompts in a running session. `test/fast-web-control.test.js` executes the actual rendered checkbox save handler against the authenticated Web API. Neither test needs a paid upstream account.
+`GET /api/config` adds `fastTier` alongside the legacy `fastMode` boolean (true only when all models are Fast). `POST /api/save` accepts optional `fastTier` (`off`, `fast`, `ultrafast`); requests with only `fastMode` retain their previous interpretation. No endpoint or legacy field was removed.
+
+## Verification and rollback
+
+The original verification covered the Web form, SDK retries, and the packaged `axum chat` host, but did not cover the `npm run code` entry point. The Web hint incorrectly described the tier as Web-chat-only; the terminal already used the same request hook.
+
+A follow-up test saved each tier through the Web API while one `npm run code` RPC session stayed active. For both Chat and Responses, the first request after each save carried the expected sequence: omitted → `fast` → `ultrafast` → omitted. The test initially mistook an intermediate retry event for turn completion; disabling retries in the fixture isolated the first request after each save. The original 50 targeted tests and Web host integration also passed against local mock upstreams. No real provider was contacted.
+
+To stop sending Ultrafast, save **Fast** or **Off**. Rolling back the implementation preserves existing `fastModels` preferences; the previous version ignores `ultrafastModels`.

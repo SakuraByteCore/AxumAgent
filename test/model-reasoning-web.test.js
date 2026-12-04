@@ -34,7 +34,7 @@ test("model strength controls persist independently across defaults, providers a
   const $ = id => {
     assert.notEqual(id, "maxTokens", "removed global output control must not be accessed");
     assert.notEqual(id, "reasoningEffort", "removed global control must not be accessed");
-    if (!controls.has(id)) controls.set(id, { value: "", checked: false });
+    if (!controls.has(id)) controls.set(id, { value: id === "fastMode" ? "off" : "" });
     return controls.get(id);
   };
   const nodes = new Map();

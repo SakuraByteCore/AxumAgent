@@ -6,10 +6,10 @@ import os from "node:os";
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { saveFastModels } from "../src/fast-service-tier.js";
+import { saveProviderFastTier } from "../src/fast-service-tier.js";
 
 // Opt-in because this starts the real packaged Next server, not a mock route.
-test("production axum chat Web host emits Fast off/on/off for Chat and Responses", { skip: process.env.AXUM_FAST_WEB_E2E !== "1", timeout: 60000 }, async t => {
+test("production axum chat Web host emits Fast and Ultrafast across on/off switches for Chat and Responses", { skip: process.env.AXUM_FAST_WEB_E2E !== "1", timeout: 60000 }, async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-fast-host-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const captured = [];
@@ -46,8 +46,8 @@ test("production axum chat Web host emits Fast off/on/off for Chat and Responses
   }
   for (const provider of ["chat", "responses"]) {
     const { sessionId } = await post("/api/agent/new", { cwd: dir, provider, modelId: "mock", toolNames: [], thinkingLevel: "off", type: "ensure_session" });
-    for (const enabled of [false, true, false]) {
-      saveFastModels(provider, ["mock"], enabled, path.join(dir, "axum.json"));
+    for (const tier of ["off", "fast", "ultrafast", "off"]) {
+      saveProviderFastTier(provider, ["mock"], tier, { file: path.join(dir, "axum.json") });
       const before = captured.length;
       await post('/api/agent/' + sessionId, { type: "prompt", message: "local capture only" });
       const deadline = Date.now() + 5000;
@@ -56,8 +56,8 @@ test("production axum chat Web host emits Fast off/on/off for Chat and Responses
       const req = captured.at(-1);
       assert.equal(req.url, provider === "chat" ? "/v1/chat/completions" : "/v1/responses");
       assert.equal(req.body.model, "mock");
-      assert.equal(Object.hasOwn(req.body, "service_tier"), enabled);
-      if (enabled) assert.equal(req.body.service_tier, "fast");
+      assert.equal(Object.hasOwn(req.body, "service_tier"), tier !== "off");
+      if (tier !== "off") assert.equal(req.body.service_tier, tier);
       // Wait for the host turn to leave streaming before the next prompt.
       for (let i = 0; i < 100; i++) {
         const state = await post('/api/agent/' + sessionId, { type: "get_state" });

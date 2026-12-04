@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import http from "node:http";
 import test from "node:test";
-import { applyFastServiceTier, readFastModels, saveFastModels } from "../src/fast-service-tier.js";
+import { applyFastServiceTier, fastControl, readFastModels, saveFastModels, saveProviderFastTier } from "../src/fast-service-tier.js";
 import { instrumentWebSdk } from "../src/pi-web-fast-loader.js";
 
 function temporary(t) {
@@ -32,6 +32,24 @@ test("Fast defaults off, preserves Axum settings, scopes by model/protocol, and 
   assert.deepEqual(applyFastServiceTier(payload, { ...model, provider: "renamed" }, file), payload);
 });
 
+test("legacy /fast control handles Ultrafast for the active model without changing its siblings", t => {
+  const dir = temporary(t);
+  const previous = process.env.PI_CODING_AGENT_DIR;
+  process.env.PI_CODING_AGENT_DIR = dir;
+  t.after(() => { if (previous === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = previous; });
+  const model = { provider: "local", id: "mock", api: "openai-responses" };
+  const sibling = { ...model, id: "sibling" };
+  const payload = { input: [] };
+  saveProviderFastTier(model.provider, [model.id, sibling.id], "ultrafast");
+  assert.deepEqual(fastControl.status(model), { enabled: true, supported: true });
+  fastControl.set(model, false);
+  assert.deepEqual(fastControl.status(model), { enabled: false, supported: true });
+  assert.equal(applyFastServiceTier(payload, model), payload);
+  fastControl.set(model, true);
+  assert.equal(applyFastServiceTier(payload, model).service_tier, "fast");
+  assert.equal(applyFastServiceTier(payload, sibling).service_tier, "ultrafast");
+});
+
 test("SDK instrumentation fails loudly on an incompatible callback", () => {
   assert.throws(() => instrumentWebSdk("changed SDK"), /unsupported Pi SDK/);
 });
@@ -40,7 +58,7 @@ let sdkAvailable = true;
 try { import.meta.resolve("@earendil-works/pi-coding-agent"); }
 catch { sdkAvailable = false; }
 
-test("real Web SDK sends top-level literal fast off/on/off for Chat and Responses, including retries and continued prompts", { skip: !sdkAvailable, timeout: 30000 }, async t => {
+test("real Web SDK sends top-level literal fast and ultrafast across on/off switches for Chat and Responses, including retries and continued prompts", { skip: !sdkAvailable, timeout: 30000 }, async t => {
   const dir = temporary(t);
   const previous = process.env.PI_CODING_AGENT_DIR;
   process.env.PI_CODING_AGENT_DIR = dir;
@@ -68,21 +86,21 @@ test("real Web SDK sends top-level literal fast off/on/off for Chat and Response
     assert.ok(model);
     const { session } = await createAgentSessionFromServices({ services, model, tools: [], sessionManager: SessionManager.inMemory(dir) });
     try {
-      for (const enabled of [false, true, false]) {
-        saveFastModels(provider, ["mock"], enabled, path.join(dir, "axum.json"));
+      for (const tier of ["off", "fast", "ultrafast", "off"]) {
+        saveProviderFastTier(provider, ["mock"], tier, { file: path.join(dir, "axum.json") });
         const before = captured.length;
         await session.prompt("capture only").catch(() => {});
         assert.equal(captured.length, before + 2);
         for (const attempt of captured.slice(before)) {
-          assert.equal(Object.hasOwn(attempt.body, "service_tier"), enabled);
-          if (enabled) assert.equal(attempt.body.service_tier, "fast");
+          assert.equal(Object.hasOwn(attempt.body, "service_tier"), tier !== "off");
+          if (tier !== "off") assert.equal(attempt.body.service_tier, tier);
         }
         const request = captured.at(-1);
         assert.equal(request.url, provider === "chat" ? "/v1/chat/completions" : "/v1/responses");
         assert.equal(request.body.model, "mock");
         assert.ok(provider === "chat" ? Array.isArray(request.body.messages) : Array.isArray(request.body.input));
-        assert.equal(Object.hasOwn(request.body, "service_tier"), enabled);
-        if (enabled) assert.equal(request.body.service_tier, "fast");
+        assert.equal(Object.hasOwn(request.body, "service_tier"), tier !== "off");
+        if (tier !== "off") assert.equal(request.body.service_tier, tier);
       }
     } finally { session.dispose(); }
   }

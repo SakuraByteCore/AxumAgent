@@ -6,7 +6,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { startProviderWeb } from "../src/provider-web.js";
 
-test("rendered Fast checkbox save handler persists off/on/off through authenticated Web API", async t => {
+test("rendered Fast tier control saves and restores off/fast/ultrafast/off through the Web API", async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-fast-control-"));
   const previous = process.env.PI_CODING_AGENT_DIR;
   process.env.PI_CODING_AGENT_DIR = dir;
@@ -16,9 +16,11 @@ test("rendered Fast checkbox save handler persists off/on/off through authentica
   const target = new URL(url);
   const html = await (await fetch(url)).text();
   assert.match(html, /<label for="fastMode"/);
-  assert.match(html, /type="checkbox" id="fastMode"/);
-  assert.doesNotMatch(html, /id="fastMode"[^>]*checked/);
-  for (const key of ["fastMode", "fastModeHint"]) assert.equal(html.split('"' + key + '":').length - 1, 3);
+  assert.match(html, /<select id="fastMode"/);
+  assert.match(html, /<option value="off"[^>]* selected>/);
+  assert.ok(html.includes('<option value="fast">Fast</option>'));
+  assert.ok(html.includes('<option value="ultrafast">Ultrafast</option>'));
+  for (const key of ["fastMode", "fastModeOff", "fastModeHint"]) assert.equal(html.split('"' + key + '":').length - 1, 3);
   const token = JSON.parse(html.match(/const token=("[^"]+")/)[1]);
   const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
   assert.ok(script);
@@ -44,15 +46,33 @@ test("rendered Fast checkbox save handler persists off/on/off through authentica
   vm.runInContext(script.slice(script.indexOf("function apiFetch("), script.indexOf("const PRESETS=")), context);
   vm.runInContext(script.slice(script.indexOf("function modelListingContext("), script.indexOf("function renderModelList(")), context);
   vm.runInContext(script.slice(start, end), context);
-  for (const enabled of [false, true, false]) {
-    $("fastMode").checked = enabled;
+  const fill = script.slice(script.indexOf("function currentModelConfig("), script.indexOf("function newProviderForm("));
+  Object.assign(context, { allDefaultProvider: "local", allDefaultModel: "mock", setComboModels: () => {}, setApiForm: api => { $("apiShape").value = api; }, renderModelList: () => {} });
+  vm.runInContext(fill, context);
+  for (const tier of ["off", "fast", "ultrafast", "off"]) {
+    $("fastMode").value = tier;
     await $("save").onclick();
     assert.deepEqual(failures, []);
     const config = await (await fetch(new URL('/api/config', target), { headers: { 'x-axum-token': token } })).json();
-    assert.equal(config.providers[0].fastMode, enabled);
+    assert.equal(config.providers[0].fastTier, tier);
+    assert.equal(config.providers[0].fastMode, tier === "fast");
+    $("fastMode").value = "";
+    context.fillProvider(config.providers[0], "off");
+    assert.equal($("fastMode").value, tier);
     const metadata = JSON.parse(fs.readFileSync(path.join(dir, "axum.json"), "utf8"));
-    assert.deepEqual(metadata.fastModels, enabled ? { local: ["mock"] } : {});
+    assert.deepEqual(metadata.fastModels, tier === "fast" ? { local: ["mock"] } : {});
+    assert.deepEqual(metadata.ultrafastModels, tier === "ultrafast" ? { local: ["mock"] } : {});
     assert.equal(JSON.stringify(JSON.parse(fs.readFileSync(path.join(dir, "models.json")))).includes("service_tier"), false);
-    context.loadedProvider = { id: "local" };
   }
+  const saveLegacy = (fields) => fetch(new URL('/api/save', target), {
+    method: 'POST', headers: { 'x-axum-token': token, 'content-type': 'application/json' },
+    body: JSON.stringify({ originalName: "local", name: "local", baseUrl: $("baseUrl").value, apiKey: "mock-key", api: "openai-completions", model: "mock", ...fields }),
+  });
+  const getProvider = async () => (await (await fetch(new URL('/api/config', target), { headers: { 'x-axum-token': token } })).json()).providers[0];
+  assert.equal((await saveLegacy({ fastMode: true })).status, 200);
+  assert.equal((await getProvider()).fastTier, "fast");
+  assert.equal((await saveLegacy({ fastTier: "bogus" })).ok, false);
+  assert.equal((await getProvider()).fastTier, "fast");
+  assert.equal((await saveLegacy({ api: "anthropic-messages", fastTier: "ultrafast" })).status, 200);
+  assert.equal((await getProvider()).fastTier, "off");
 });
