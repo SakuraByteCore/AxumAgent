@@ -37,7 +37,7 @@ test("workspace navigation, theme preferences and save guards keep their contrac
       assert.ok(dictionary[key]?.trim(), `${language}: missing visible translation ${key}`);
     }
   }
-  const names = ["provider", "prompt", "retry", "sessions", "history", "settings"];
+  const names = ["provider", "prompt", "retry", "sessions", "history", "transfer", "settings"];
   const controls = new Map();
   const $ = id => {
     if (!controls.has(id)) controls.set(id, element(id));
@@ -53,10 +53,10 @@ test("workspace navigation, theme preferences and save guards keep their contrac
   const context = vm.createContext({ $, document, T: key => `copy:${key}`,
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
   });
-  for (const loader of ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadSettings", "loadPromptHistory"]) {
+  for (const loader of ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadSettings", "loadPromptHistory", "updateBackupSessionHint"]) {
     context[loader] = () => loads.push(loader);
   }
-  vm.runInContext(script.slice(script.indexOf("function updatePageHeading("), script.indexOf("let initialTab=")), context);
+  vm.runInContext(script.slice(script.indexOf("const TAB_TITLES="), script.indexOf("async function loadSettings()")), context);
   for (const name of [...names, "invalid-stored-tab"]) {
     const selected = names.includes(name) ? name : "provider";
     context.activateTab(name);
@@ -71,7 +71,20 @@ test("workspace navigation, theme preferences and save guards keep their contrac
     assert.match(document.title, /^copy:tab/);
     assert.equal($("pageDescription").textContent, `copy:${selected}Description`);
   }
-  assert.deepEqual(loads, ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadPromptHistory", "loadSettings"]);
+  assert.deepEqual(loads, ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadPromptHistory", "updateBackupSessionHint", "loadSettings"]);
+  const transferMarkup = html.slice(html.indexOf('id="transferPanel"'), html.indexOf('id="settingsPanel"'));
+  for (const id of ["exportProviders", "importProviders", "importFile", "transferStatus"]) {
+    assert.equal([...html.matchAll(new RegExp(`id="${id}"`, "g"))].length, 1);
+    assert.match(transferMarkup, new RegExp(`id="${id}"`));
+  }
+  context.initTabs();
+  $("transferTab").onclick();
+  assert.equal(storage.get("axumTab"), "transfer");
+  for (const id of controls.keys()) controls.set(id, element(id));
+  context.initTabs();
+  assert.equal($("transferTab").getAttribute("aria-selected"), "true");
+  assert.equal($("transferPanel").hidden, false);
+  assert.equal($("providerPanel").hidden, true);
   vm.runInContext(script.slice(script.indexOf("const savedTheme="), script.indexOf("const tablist=")), context);
   assert.equal(document.documentElement.dataset.theme, "dark");
   for (const theme of ["light", "system"]) {

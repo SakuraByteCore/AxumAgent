@@ -63,7 +63,7 @@ Already have a working model? Run `/skill:add-provider` in Axum and share a reda
 
 Saving a provider does not change the global default provider, model, or thinking level. The first provider you add becomes the default automatically. Use **Set Default** on the provider list to change the global default.
 
-Click **Export** on a saved provider to download only that provider as JSON, including its API key and model settings. **Import providers** accepts this file and overwrites the complete record when the name already exists; unrelated providers stay unchanged. Single-provider exports omit sessions and prompt history. If the exported provider is the current default, its default selection is restored on import. **Export all providers** keeps the existing bulk migration behavior. Keep exported files private; export the old record before importing to restore it later.
+Use the **Import / Export** tab in `axum web` to download a JSON backup or import one. A backup includes all providers and both global and project prompt history. To include sessions, select them in the **Sessions** tab before downloading. Import replaces matching providers, sessions, and prompt history groups. Click **Export** on a saved provider to download only that provider, without sessions or prompt history. Exporting the current default provider also preserves the default selection. Keep exported files private: they can contain API keys.
 
 Chat in the browser with the bundled pi-web UI (shares providers and sessions with `axum code`):
 

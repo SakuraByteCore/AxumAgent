@@ -64,7 +64,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { appendPromptHistoryEntry, globalPromptHistoryPath, loadPromptHistory, promptHistoryPath, rewritePromptHistory } from "./prompt-history.ts";
+import { globalPromptHistoryPath, loadPromptHistory, MAX_PROMPT_HISTORY_ENTRIES, promptHistoryPath, rewritePromptHistory } from "./prompt-history.ts";
 import { displayWidth, takeDisplayTail, truncateDisplayToWidth } from "./display-width.ts";
 import { BalanceCache, probeSub2ApiBalance } from "./sub2api-balance.ts";
 import { createStaleSafeEmit, isStaleRuntimeError } from "./runtime-safety.ts";
@@ -601,6 +601,7 @@ function fitTpsBorder(label: string, width: number, border: ColorFn): string {
 export class DashedBorderEditor extends RuntimeCustomEditor {
   appearance: "codex" | "classic" = "classic";
   private dashedBorderFn: ColorFn | undefined;
+  private handlingEditorInput = false;
 
   constructor(
     tui: TUI,
@@ -698,7 +699,12 @@ export class DashedBorderEditor extends RuntimeCustomEditor {
     if (navigating && (previous || next || !this.isShowingAutocomplete()) && !this.isInPaste && this.jumpMode === null) {
       if (this.refreshHistoryPosition(previous ? -1 : next ? 1 : up ? -1 : 1)) return;
     }
-    super.handleInput(data);
+    this.handlingEditorInput = true;
+    try {
+      super.handleInput(data);
+    } finally {
+      this.handlingEditorInput = false;
+    }
   }
 
   private refreshHistoryPosition(direction: -1 | 1): boolean {
@@ -736,20 +742,14 @@ export class DashedBorderEditor extends RuntimeCustomEditor {
     return true;
   }
 
-  /**
-   * Persist genuinely new submissions to the project history file so ↑ works
-   * across process restarts. The base class normalizes (trim + consecutive
-   * dedup), so only a history head that actually changed and is not already
-   * on disk is appended; entries replayed from a resumed session hit the
-   * persisted-entries set and are skipped instead of duplicating the file.
-   */
   override addToHistory(text: string): void {
+    // Pi also calls addToHistory while rendering an old session. Only the
+    // synchronous call from Enter or a follow-up key represents a new use.
+    if (!this.handlingEditorInput) return;
+    const entry = text.trim();
+    if (!entry) return;
     refreshPromptHistory();
-    const previous = sharedPromptHistory[0];
-    super.addToHistory(text);
-    const newest = sharedPromptHistory[0];
-    if (!newest || newest === previous || persistedPromptEntries.has(newest)) return;
-    persistPromptEntry(newest);
+    persistPromptEntry(entry);
   }
 }
 
@@ -768,7 +768,6 @@ const globalPromptHistory: string[] = [];
 // disk order is oldest-first and the editor array is newest-first. Re-read
 // before navigation and writes so external edits are visible without /reload.
 let promptHistoryFile: string | undefined;
-const persistedPromptEntries = new Set<string>();
 let promptHistoryLoaded = false;
 let promptHistoryError: string | undefined;
 
@@ -792,8 +791,6 @@ function refreshPromptHistory(readOnly = true): void {
 	promptHistoryFile = projectFile;
 	projectPromptHistory.splice(0, projectPromptHistory.length, ...entries.reverse());
 	globalPromptHistory.splice(0, globalPromptHistory.length, ...globalEntries.reverse());
-	persistedPromptEntries.clear();
-	for (const entry of [...entries, ...globalEntries]) persistedPromptEntries.add(entry);
 	rebuildSharedPromptHistory();
 	promptHistoryLoaded = true;
 }
@@ -801,10 +798,10 @@ function refreshPromptHistory(readOnly = true): void {
 function persistPromptEntry(entry: string): void {
 	if (!promptHistoryFile) return;
 	try {
-		appendPromptHistoryEntry(promptHistoryFile, entry);
-		persistedPromptEntries.add(entry);
-		const entries = loadPromptHistory(promptHistoryFile);
-		projectPromptHistory.splice(0, projectPromptHistory.length, ...entries.reverse());
+		const recent = [...new Set([entry, ...projectPromptHistory])].slice(0, MAX_PROMPT_HISTORY_ENTRIES);
+		if (recent.length === projectPromptHistory.length && recent.every((text, index) => text === projectPromptHistory[index])) return;
+		rewritePromptHistory(promptHistoryFile, recent.slice().reverse());
+		projectPromptHistory.splice(0, projectPromptHistory.length, ...recent);
 		rebuildSharedPromptHistory();
 	} catch (error) {
 		// Persist failure must stay visible, not silently degrade: the editor
@@ -828,9 +825,6 @@ function deletePromptEntries(texts: string[]): number {
 		if (targets.has(projectPromptHistory[index]!)) projectPromptHistory.splice(index, 1);
 	}
 	rebuildSharedPromptHistory();
-	for (const text of persistedPromptEntries) {
-		if (!sharedPromptHistory.includes(text)) persistedPromptEntries.delete(text);
-	}
 	if (!promptHistoryFile) return targets.size;
 	try {
 		rewritePromptHistory(promptHistoryFile, projectPromptHistory.slice().reverse());

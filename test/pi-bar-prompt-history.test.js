@@ -118,9 +118,9 @@ test("pi-bar wires persistence into the dashed border editor", () => {
 	const ctor = indexSource.match(/class DashedBorderEditor[\s\S]*?\n  }\n/)?.[0] ?? "";
 	assert.match(ctor, /super\(tui, theme, keybindings, options\);\s*\n\s*ensurePromptHistoryLoaded\(\);/);
 	assert.match(ctor, /history = sharedPromptHistory/);
-	// addToHistory only persists a changed head that is not already on disk.
+	// The host sends both actual submissions and replayed messages to addToHistory.
 	assert.match(indexSource, /override addToHistory\(text: string\): void \{/);
-	assert.match(indexSource, /persistedPromptEntries\.has\(newest\)\) return;/);
+	assert.match(indexSource, /if \(!this\.handlingEditorInput\) return;/);
 	assert.match(indexSource, /\.\/prompt-history/);
 	assert.match(indexSource, /globalPromptHistoryPath\(AGENT_DIR\)/);
 	assert.match(indexSource, /globalPromptHistory\.splice\(0, globalPromptHistory\.length, \.\.\.globalEntries\.reverse\(\)\)/);
@@ -130,11 +130,9 @@ test("the /history command opens a picker that deletes via rewrite", () => {
 	assert.match(indexSource, /registerCommand\("history"/);
 	assert.match(indexSource, /class PromptHistoryPicker/);
 	assert.match(indexSource, /ctx\.ui\.custom\(/);
-	// Deletion splices the shared array in place, prunes the dedup ledger,
-	// and rewrites the disk file oldest-first from the survivors.
+	// Deletion updates the shared array and rewrites the survivors oldest-first.
 	assert.match(indexSource, /function deletePromptEntries\(texts: string\[\]\): number \{/);
 	assert.match(indexSource, /projectPromptHistory\.splice\(index, 1\)/);
-	assert.match(indexSource, /persistedPromptEntries\.delete\(text\)/);
 	assert.match(indexSource, /rewritePromptHistory\(promptHistoryFile, projectPromptHistory\.slice\(\)\.reverse\(\)\)/);
 	assert.match(indexSource, /this\.rows = projectPromptHistory\.slice\(\)/);
 	// Picker keys: arrows, space toggle, ctrl+a select-all, enter, escape.
@@ -206,12 +204,46 @@ test("live editor history refresh preserves navigation, drafts and external writ
 		assert.equal(key("\x10"), "completion-history", "dedicated history binding refreshes even with completion open");
 	});
 	await t.test("submissions reload disk and allow explicitly resubmitting a deleted entry", () => {
+		editor.onSubmit = text => editor.addToHistory(text);
+		const submit = text => { editor.setText(text); key("\r"); };
 		write(["obsolete", "keep"], ["global"]); editor.setText(""); key("\x1b[A");
-		write(["keep"], ["global"]); editor.addToHistory("fresh");
+		write(["keep"], ["global"]); submit("fresh");
 		assert.deepEqual(readEntries(project), ["keep", "fresh"]);
 		editor.addToHistory("global"); assert.deepEqual(readEntries(project), ["keep", "fresh"]);
-		write(["keep"], ["global"]); editor.addToHistory("fresh");
+		write(["keep"], ["global"]); submit("fresh");
 		assert.deepEqual(readEntries(project), ["keep", "fresh"]);
+		submit("global");
+		assert.deepEqual(readEntries(global), ["global"], "local reuse leaves the shared library unchanged");
+		assert.deepEqual(readEntries(project), ["keep", "fresh", "global"]);
+		assert.equal(key("\x1b[A"), "global");
+		assert.equal(key("\x1b[A"), "fresh");
+		assert.equal(key("\x1b[A"), "keep");
+		assert.equal(key("\x1b[A"), "keep", "global reuse appears only once in the merged editor history");
+	});
+	await t.test("browsing is read-only; Enter moves the 13th entry to the front without duplicates", () => {
+		const entries = Array.from({ length: 15 }, (_, i) => `prompt-${i + 1}`);
+		const reused = entries.at(-13);
+		write(entries);
+		editor.setText("");
+		editor.onSubmit = text => editor.addToHistory(text);
+		for (let i = 0; i < 13; i++) key("\x1b[A");
+		assert.equal(editor.getText(), reused);
+		assert.deepEqual(readEntries(project), entries);
+		key("\r");
+		const expected = [...entries.filter(text => text !== reused), reused];
+		assert.deepEqual(readEntries(project), expected);
+		assert.equal(key("\x1b[A"), reused);
+		const reopened = new mod.DashedBorderEditor({ terminal: { rows: 24 }, requestRender() {} }, theme, bindings);
+		reopened.handleInput("\x1b[A");
+		assert.equal(reopened.getText(), reused);
+	});
+	await t.test("session replay cannot refresh existing entries or insert transcript-only messages", () => {
+		write(["older", "latest"], ["global"]);
+		editor.setText("");
+		for (const entry of ["latest", "older", "transcript only", "global"]) editor.addToHistory(entry);
+		assert.deepEqual(readEntries(project), ["older", "latest"]);
+		assert.deepEqual(readEntries(global), ["global"]);
+		assert.equal(key("\x1b[A"), "latest");
 	});
 	await t.test("picker deletion synchronizes before rewriting and leaves global history intact", async () => {
 		const commands = new Map();

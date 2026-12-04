@@ -26,6 +26,9 @@ test("single provider transfers preserve unrelated data and overwrite matching n
   const settings = { defaultProvider: "alpha", defaultModel: "m-1", defaultThinkingLevel: "high", language: "zh" };
   fs.writeFileSync(modelsFile, JSON.stringify(original));
   fs.writeFileSync(settingsFile, JSON.stringify(settings));
+  fs.writeFileSync(path.join(dir, "prompt-history-global"), JSON.stringify("global: omitted from single-provider export") + "\n");
+  fs.mkdirSync(path.join(dir, "sessions", "project"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "sessions", "project", "prompt-history"), JSON.stringify("project: omitted from single-provider export") + "\n");
   const { server, url } = await startProviderWeb({ openBrowser: false });
   t.after(() => new Promise(resolve => server.close(resolve)));
   const html = await (await fetch(url)).text();
@@ -91,7 +94,7 @@ test("Web export actions send only the chosen provider or the existing bulk sess
     T: key => key,
     setStatus: (type, message) => statuses.push({ type, message }),
   });
-  vm.runInContext(source.slice(source.indexOf("async function exportProviderAction("), source.indexOf("$('importProviders').onclick=")), context);
+  vm.runInContext(source.slice(source.indexOf("function setTransferStatus("), source.indexOf("$('importProviders').onclick=")), context);
   await context.exportProviderAction("beta");
   await controls.get("exportProviders").onclick();
   assert.deepEqual(requests, [
@@ -99,7 +102,8 @@ test("Web export actions send only the chosen provider or the existing bulk sess
     { url: "/api/providers/export", body: { files: ["project/session.jsonl"] } },
   ]);
   assert.equal(downloads, 2);
-  assert.deepEqual(statuses, [{ type: "ok", message: "exported" }, { type: "ok", message: "exported" }]);
+  assert.deepEqual(statuses, [{ type: "ok", message: "exported" }]);
+  assert.equal(controls.get("transferStatus").textContent, "backupExported");
 });
 
 function postBackup(url, token, body) {
@@ -134,6 +138,9 @@ test("combined downloads above 4 MiB restore intact through the current import c
   fs.mkdirSync(path.join(root, "sessions", "project"), { recursive: true });
   fs.writeFileSync(path.join(root, "sessions", session), sessionContent);
   fs.writeFileSync(path.join(root, "sessions", history), historyContent);
+  const globalEntries = ["共享提示词 😀", "Global prompt\nsecond line"];
+  const globalContent = globalEntries.map(entry => JSON.stringify(entry) + "\n").join("");
+  fs.writeFileSync(path.join(root, "prompt-history-global"), globalContent);
   const providers = { demo: { api: "openai-completions", baseUrl: "https://example.invalid/v1", models: [{ id: "模型😀", contextWindow: 1000000 }] } };
   fs.writeFileSync(path.join(root, "models.json"), JSON.stringify({ providers }));
   fs.writeFileSync(path.join(root, "settings.json"), JSON.stringify({ defaultProvider: "demo", defaultModel: "模型😀" }));
@@ -142,7 +149,12 @@ test("combined downloads above 4 MiB restore intact through the current import c
   });
   assert.equal(response.status, 200);
   const download = await response.text();
-  const browserPayload = JSON.stringify({ config: JSON.parse(download), overwrite: true });
+  const backup = JSON.parse(download);
+  assert.deepEqual(backup.promptHistory.map(({ project, scope }) => ({ project, scope })), [
+    { project: "__global__", scope: "global" }, { project: "project", scope: "project" },
+  ]);
+  assert.deepEqual(backup.promptHistory[0].entries, globalEntries);
+  const browserPayload = JSON.stringify({ config: backup, overwrite: true });
   assert.ok(Buffer.byteLength(browserPayload) > 4 * 1024 * 1024);
 
   const target = path.join(root, "restore");
@@ -151,11 +163,19 @@ test("combined downloads above 4 MiB restore intact through the current import c
   assert.equal(restored.status, 200);
   const imported = await restored.json();
   assert.equal(imported.sessions.added, 1);
-  assert.equal(imported.promptHistory.added, 1);
+  assert.equal(imported.promptHistory.added, 3);
   assert.equal(imported.defaultRestored, true);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(target, "models.json"), "utf8")).providers, providers);
   assert.equal(digest(fs.readFileSync(path.join(target, "sessions", session))), digest(sessionContent));
   assert.equal(digest(fs.readFileSync(path.join(target, "sessions", history))), digest(historyContent));
+  assert.equal(fs.readFileSync(path.join(target, "prompt-history-global"), "utf8"), globalContent);
+  const historyResponse = await fetch(new URL("/api/prompt-history", url), { headers: { "x-axum-token": token } });
+  assert.equal(historyResponse.status, 200);
+  const { projects } = await historyResponse.json();
+  assert.deepEqual(projects.map(({ dir, scope, total }) => ({ dir, scope, total })), [
+    { dir: "__global__", scope: "global", total: 2 }, { dir: "project", scope: "project", total: 1 },
+  ]);
+  assert.deepEqual(projects[0].entries.map(({ text }) => text), globalEntries.toReversed());
 
   // API clients can also wrap the formatted download directly, without compacting it.
   const skipped = await postBackup(url, token, `{"config":${download},"overwrite":false}`);
@@ -163,7 +183,7 @@ test("combined downloads above 4 MiB restore intact through the current import c
   const result = await skipped.json();
   assert.equal(result.skipped, 1);
   assert.equal(result.sessions.skipped, 1);
-  assert.equal(result.promptHistory.skipped, 1);
+  assert.equal(result.promptHistory.skipped, 3);
 });
 
 test("chunked UTF-8 restores multilingual names and models without changing their bytes", async t => {
