@@ -64,7 +64,7 @@ test("model strength controls persist independently across defaults, providers a
     step() {}, setStatus(kind, message) { if (kind === "err") failures.push(message); }, loadExisting() {},
     fetch: (route, options) => fetch(new URL(route, url), options),
   });
-  for (const name of ["apiFetch", "savedModelContext", "modelListingContext", "renderModelList", "addModel", "removeModel", "currentModelConfig", "fillProvider", "newProviderForm", "providerDefaultThinkingLevel", "renderProviderList"]) {
+  for (const name of ["apiFetch", "savedModelContext", "moreActionsButton", "modelListingContext", "renderModelList", "addModel", "removeModel", "currentModelConfig", "fillProvider", "newProviderForm", "providerDefaultThinkingLevel", "renderProviderList"]) {
     const start = script.indexOf("function " + name + "(");
     assert.ok(start >= 0, name);
     const next = script.slice(start + 9).search(/(?:async )?function \w+\(/);
@@ -72,6 +72,7 @@ test("model strength controls persist independently across defaults, providers a
       : name === "newProviderForm" ? script.indexOf("let allProviders=", start) : start + 9 + next;
     vm.runInContext(script.slice(start, end), context);
   }
+  vm.runInContext(script.slice(script.indexOf("function updateKeyVisibilityIcon("), script.indexOf("$('saveRetry').onclick=")), context);
   const saveStart = script.indexOf("$('save').onclick=");
   vm.runInContext(script.slice(saveStart, script.indexOf(";async function loadCommandSettings", saveStart)), context);
   $("providerName").value = "alpha";

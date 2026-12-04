@@ -37,6 +37,12 @@ test("workspace navigation, theme preferences and save guards keep their contrac
       assert.ok(dictionary[key]?.trim(), `${language}: missing visible translation ${key}`);
     }
   }
+  assert.doesNotMatch(html, /id="pageDescription"|class="(?:topbar|brand-caption|side)"/);
+  const font = await fetch(new URL("assets/geist-sans.woff2", url));
+  assert.equal(font.status, 200);
+  assert.equal(font.headers.get("content-type"), "font/woff2");
+  assert.equal(Buffer.from(await font.arrayBuffer()).subarray(0, 4).toString(), "wOF2");
+  assert.equal([...html.matchAll(/<svg[^>]*width="18" height="18"[^>]*class="reicon"/g)].length, 10);
   const names = ["provider", "prompt", "retry", "sessions", "history", "transfer", "settings"];
   const controls = new Map();
   const $ = id => {
@@ -44,11 +50,10 @@ test("workspace navigation, theme preferences and save guards keep their contrac
     return controls.get(id);
   };
   const storage = new Map([["axumTheme", "dark"]]);
-  const side = element("side");
   const loads = [];
   const document = {
     documentElement: { dataset: {} },
-    querySelector: selector => selector === ".side" ? side : names.map(name => $(name + "Tab")).find(tab => tab.classList.contains("active")),
+    querySelector: () => names.map(name => $(name + "Tab")).find(tab => tab.classList.contains("active")),
   };
   const context = vm.createContext({ $, document, T: key => `copy:${key}`,
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
@@ -66,10 +71,9 @@ test("workspace navigation, theme preferences and save guards keep their contrac
       assert.equal($(key + "Panel").hidden, key !== selected);
       assert.match(html, new RegExp(`id="${key}Panel" role="tabpanel" aria-labelledby="${key}Tab"`));
     }
-    assert.equal(side.hidden, selected !== "provider");
     assert.equal(storage.get("axumTab"), selected);
     assert.match(document.title, /^copy:tab/);
-    assert.equal($("pageDescription").textContent, `copy:${selected}Description`);
+    assert.equal($("pageTitle").textContent, document.title.replace(" · Axum", ""));
   }
   assert.deepEqual(loads, ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadPromptHistory", "updateBackupSessionHint", "loadSettings"]);
   const transferMarkup = html.slice(html.indexOf('id="transferPanel"'), html.indexOf('id="settingsPanel"'));

@@ -19,14 +19,6 @@ function resolveSessionFile(file, sessionsDir) {
   return resolved;
 }
 
-function readSessionText(filePath) {
-  try {
-    return fs.readFileSync(filePath, "utf8");
-  } catch {
-    return "";
-  }
-}
-
 function parseSessionMeta(text) {
   const chunk = text.slice(0, 4096);
   const nl = chunk.indexOf("\n");
@@ -46,38 +38,51 @@ function parseSessionMeta(text) {
   }
 }
 
-function extractSessionDetails(text, maxSummaryChars) {
-  let summary = "";
-  let summaryFound = false;
-  let messageCount = 0;
-  for (const line of text.split("\n")) {
-    if (!line.trim()) continue;
-    let obj;
-    try {
-      obj = JSON.parse(line);
-    } catch {
-      continue;
+const SESSION_SCAN_CHUNK = 64 * 1024;
+const SESSION_SCAN_CONCURRENCY = 16;
+
+async function* sessionChunks(filePath, size, signal) {
+  if (size <= SESSION_SCAN_CHUNK) {
+    const contents = await fs.promises.readFile(filePath, { encoding: "utf8", signal });
+    for (let offset = 0; offset < contents.length; offset += SESSION_SCAN_CHUNK) {
+      yield contents.slice(offset, offset + SESSION_SCAN_CHUNK);
     }
-    if (obj.type !== "message") continue;
-    messageCount += 1;
-    if (summaryFound) continue;
-    const msg = obj.message;
-    if (!msg || msg.role !== "user") continue;
-    const content = msg.content;
-    if (typeof content === "string") {
-      summary = content.slice(0, maxSummaryChars);
-      summaryFound = true;
-    } else if (Array.isArray(content)) {
-      for (const part of content) {
-        if (part && part.type === "text" && part.text) {
-          summary = part.text.slice(0, maxSummaryChars);
-          summaryFound = true;
-          break;
-        }
-      }
+    return;
+  }
+  yield* fs.createReadStream(filePath, { encoding: "utf8", highWaterMark: SESSION_SCAN_CHUNK, signal });
+}
+
+async function scanSession(filePath, size, maxSummaryChars, signal) {
+  let meta;
+  let summary;
+  let messageCount = 0;
+  let tail = "";
+  const scanLine = (line) => {
+    if (meta === undefined) {
+      meta = parseSessionMeta(line);
+      return;
+    }
+    if (!line.trim()) return;
+    let entry;
+    try { entry = JSON.parse(line); } catch { return; }
+    if (entry?.type !== "message") return;
+    messageCount++;
+    if (summary !== undefined || entry.message?.role !== "user") return;
+    const { content } = entry.message;
+    const text = typeof content === "string" ? content : Array.isArray(content)
+      ? content.find(part => part?.type === "text" && part.text)?.text : undefined;
+    if (typeof text === "string") summary = text.slice(0, maxSummaryChars);
+  };
+  for await (const chunk of sessionChunks(filePath, size, signal)) {
+    const lines = (tail + chunk).split("\n");
+    tail = lines.pop();
+    for (const line of lines) {
+      scanLine(line);
+      if (meta === null) return null;
     }
   }
-  return { summary, messageCount };
+  if (tail) scanLine(tail);
+  return meta ? { ...meta, summary: summary ?? "", messageCount } : null;
 }
 
 function restoreCwdFromDirName(dirName) {
@@ -86,76 +91,80 @@ function restoreCwdFromDirName(dirName) {
   return dirName ? dirName.replace(/^-+/, "") : "";
 }
 
-export function listSessions({ env = process.env, maxSummaryChars = 200, limitPerProject = 500 } = {}) {
+// Store only list summaries, never transcripts. A fresh directory scan still sees disk changes.
+export function createSessionLister({ env = process.env, maxSummaryChars = 200, limitPerProject = 500 } = {}) {
   const sessionsDir = getSessionsDir(env);
-  if (!fs.existsSync(sessionsDir)) return { projects: [] };
-
-  const projectEntries = fs.readdirSync(sessionsDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .sort();
-
-  const projects = [];
-  for (const dir of projectEntries) {
-    const projectDir = path.join(sessionsDir, dir.name);
-    const files = fs.readdirSync(projectDir)
-      .filter((f) => f.endsWith(".jsonl"))
-      .sort()
-      .reverse()
-      .slice(0, limitPerProject);
-
-    const sessions = [];
-    for (const fileName of files) {
-      const filePath = path.join(projectDir, fileName);
-      let stat;
-      try {
-        stat = fs.statSync(filePath);
-      } catch {
-        continue;
+  let previous = new Map();
+  return async ({ signal } = {}) => {
+    let projectEntries;
+    try {
+      projectEntries = await fs.promises.readdir(sessionsDir, { withFileTypes: true });
+    } catch (error) {
+      if (error.code === "ENOENT") {
+        previous.clear();
+        return { projects: [] };
       }
-      const text = readSessionText(filePath);
-      const meta = parseSessionMeta(text);
-      if (!meta) {
-        sessions.push({
-          file: dir.name + "/" + fileName,
-          exists: true,
-          size: stat.size,
-          mtime: stat.mtime.toISOString(),
-          id: "",
-          timestamp: "",
-          cwd: "",
-          summary: "",
-          messageCount: 0,
-        });
-        continue;
+      throw error;
+    }
+    const next = new Map();
+    const projects = [];
+    for (const dir of projectEntries) {
+      signal?.throwIfAborted();
+      if (!dir.isDirectory()) continue;
+      const projectDir = path.join(sessionsDir, dir.name);
+      let names;
+      try { names = await fs.promises.readdir(projectDir); } catch (error) {
+        if (error.code === "ENOENT") continue;
+        throw error;
       }
-      const { summary, messageCount } = extractSessionDetails(text, maxSummaryChars);
-      sessions.push({
-        file: dir.name + "/" + fileName,
-        fileName,
-        projectDir: dir.name,
-        exists: true,
-        size: stat.size,
-        mtime: stat.mtime.toISOString(),
-        id: meta.id,
-        timestamp: meta.timestamp,
-        cwd: meta.cwd,
-        version: meta.version,
-        summary,
-        messageCount,
-      });
+      const files = names.filter(name => name.endsWith(".jsonl")).sort().reverse().slice(0, limitPerProject);
+      const rows = new Array(files.length);
+      let cursor = 0;
+      await Promise.all(Array.from({ length: Math.min(SESSION_SCAN_CONCURRENCY, files.length) }, async () => {
+        while (cursor < files.length) {
+          signal?.throwIfAborted();
+          const index = cursor++;
+          rows[index] = await loadSessionSummary({ dir: dir.name, fileName: files[index], projectDir, maxSummaryChars, signal, previous, next });
+        }
+      }));
+      const sessions = rows.filter(Boolean);
+      if (sessions.length) projects.push({ dir: dir.name, cwdHint: sessions[0].cwd || restoreCwdFromDirName(dir.name), count: sessions.length, sessions });
     }
-    if (sessions.length) {
-      projects.push({
-        dir: dir.name,
-        cwdHint: sessions[0]?.cwd || restoreCwdFromDirName(dir.name),
-        count: sessions.length,
-        sessions,
-      });
-    }
-  }
-  return { projects };
+    signal?.throwIfAborted();
+    previous = next;
+    return { projects };
+  };
 }
 
+async function loadSessionSummary({ dir, fileName, projectDir, maxSummaryChars, signal, previous, next }) {
+  const file = `${dir}/${fileName}`;
+  const filePath = path.join(projectDir, fileName);
+  let stat;
+  try { stat = await fs.promises.stat(filePath); } catch { return; }
+  const cached = previous.get(file);
+  const revision = `${stat.ino}:${stat.size}:${stat.mtimeMs}:${stat.ctimeMs}`;
+  if (cached?.revision === revision) {
+    next.set(file, cached);
+    return cached.row;
+  }
+  let details;
+  let cacheable = true;
+  try {
+    details = stat.isFile() ? await scanSession(filePath, stat.size, maxSummaryChars, signal) : null;
+  } catch {
+    signal?.throwIfAborted();
+    cacheable = false;
+  }
+  const common = { file, exists: true, size: stat.size, mtime: stat.mtime.toISOString() };
+  const row = details ? { ...common, fileName, projectDir: dir, ...details }
+    : { ...common, id: "", timestamp: "", cwd: "", summary: "", messageCount: 0 };
+  if (cacheable) next.set(file, { revision, row });
+  return row;
+}
+
+export function listSessions(options) {
+  return createSessionLister(options)();
+}
 
 function toolResultText(part) {
   const content = part.content;

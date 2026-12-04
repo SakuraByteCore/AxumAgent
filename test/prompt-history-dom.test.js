@@ -2,7 +2,7 @@
 // the Prompt history tree without a browser. Exercises project-level
 // select/unselect-all interaction (button rendering, label flipping, filter
 // awareness) against the real renderHistoryTree implementation.
-import fs from "node:fs";
+import { startProviderWeb } from "../src/provider-web.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -70,22 +70,16 @@ function makeEl() {
   return e;
 }
 
-function loadInlineScript() {
-  const raw = fs.readFileSync(new URL("../src/provider-web.js", import.meta.url), "utf8");
-  const start = raw.indexOf("<script>");
-  const end = raw.indexOf("</script>", start);
-  let js = raw.slice(start + "<script>".length, end);
-  js = js
-    .split("${JSON.stringify(token)}").join('"tok"')
-    .split("${JSON.stringify(presets)}").join("[]")
-    .split("${JSON.stringify(apiForms)}").join('[{"id":"openai","fetchable":true}]')
-    .split("${JSON.stringify(DEFAULT_API_FORM)}").join('"openai"')
-    .split("${JSON.stringify({maxTokens:DEFAULT_MODEL_MAX_TOKENS})}").join('{"maxTokens":32000}');
+async function loadInlineScript(t) {
+  const { server, url } = await startProviderWeb({ openBrowser: false });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const html = await (await fetch(url)).text();
+  const js = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
   assert.ok(!/\$\{/.test(js), "inline script must have no unresolved placeholders");
   return js;
 }
 
-function makeEnv() {
+function makeEnv(js) {
   const cache = new Map();
   const tree = makeEl();
   const side = makeEl();
@@ -104,7 +98,6 @@ function makeEnv() {
     createElement() { return makeEl(); },
   };
   const fetch = () => Promise.resolve({ ok: false, status: 400, json: () => Promise.resolve({ error: "stub" }) });
-  const js = loadInlineScript();
   const fn = new Function(
     "document",
     "fetch",
@@ -121,8 +114,8 @@ function makeEnv() {
   return api;
 }
 
-test("prompt history project toggle selects, unselects and respects the search filter", () => {
-  const api = makeEnv();
+test("prompt history project toggle selects, unselects and respects the search filter", async t => {
+  const api = makeEnv(await loadInlineScript(t));
   api.setCache([
     { dir: "--a--", cwdHint: "/proj/a", duplicates: 0, entries: [{ index: 0, text: "x", length: 1 }, { index: 1, text: "y", length: 1 }] },
     { dir: "--b--", cwdHint: "/proj/b", duplicates: 0, entries: [{ index: 0, text: "z", length: 1 }] },
@@ -160,8 +153,8 @@ test("prompt history project toggle selects, unselects and respects the search f
   assert.ok(!api.selectedHistory.has("--a--::0"), "filtered-out entry stays unselected");
 });
 
-test("global prompts render with individual controls and never enter batch selection", () => {
-  const api = makeEnv();
+test("global prompts render with individual controls and never enter batch selection", async t => {
+  const api = makeEnv(await loadInlineScript(t));
   api.setCache([
     { dir: "__global__", cwdHint: "Global", scope: "global", duplicates: 0, entries: [{ index: 0, text: "shared", length: 6 }] },
     { dir: "--a--", cwdHint: "/proj/a", scope: "project", duplicates: 0, entries: [{ index: 0, text: "local", length: 5 }] },

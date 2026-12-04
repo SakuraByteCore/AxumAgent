@@ -70,7 +70,7 @@ test("web model contexts use manual overrides, listing metadata, catalog and pre
     setStatus(kind, message) { if (kind === "err") errors.push(message); }, loadExisting() {},
     fetch: (route, options) => fetch(new URL(route, url), options),
   });
-  for (const name of ["apiFetch", "setComboModels", "savedModelContext", "modelListingContext", "renderModelList", "addModel", "currentModelConfig", "fillProvider", "newProviderForm", "fetchModelsAction", "applyPreset"]) {
+  for (const name of ["apiFetch", "setComboModels", "savedModelContext", "moreActionsButton", "modelListingContext", "renderModelList", "addModel", "currentModelConfig", "fillProvider", "newProviderForm", "fetchModelsAction", "applyPreset"]) {
     const match = new RegExp("(?:async )?function " + name + "\\(").exec(script);
     assert.ok(match, name);
     const start = match.index;
@@ -80,6 +80,7 @@ test("web model contexts use manual overrides, listing metadata, catalog and pre
       : name === "applyPreset" ? script.indexOf("PRESETS.forEach", start) : start + match[0].length + next;
     vm.runInContext(script.slice(start, end), context);
   }
+  vm.runInContext(script.slice(script.indexOf("function updateKeyVisibilityIcon("), script.indexOf("$('saveRetry').onclick=")), context);
   const saveStart = script.indexOf("$('save').onclick=");
   vm.runInContext(script.slice(saveStart, script.indexOf(";async function loadCommandSettings", saveStart)), context);
   const readModels = () => JSON.parse(fs.readFileSync(path.join(dir, "models.json"))).providers;

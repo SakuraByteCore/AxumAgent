@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { deleteAllSessions, deleteSession, deleteSessions, exportSessions, getSessionsDir, importSessions, listSessions, readSession } from "../src/session-store.js";
+import { createSessionLister, deleteAllSessions, deleteSession, deleteSessions, exportSessions, getSessionsDir, importSessions, listSessions, readSession } from "../src/session-store.js";
 
 function makeEnv(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-sessions-"));
@@ -29,16 +29,16 @@ const TOOL_MSG = JSON.stringify({ type: "message", id: "m3", timestamp: "2024-01
 ] } });
 const TOOL_RESULT_MSG = JSON.stringify({ type: "message", id: "m4", timestamp: "2024-01-02T03:04:09Z", message: { role: "user", content: [{ type: "tool_result", content: [{ type: "text", text: "a.txt" }] }] } });
 
-test("listSessions returns empty projects when sessions dir is missing", (t) => {
+test("listSessions returns empty projects when sessions dir is missing", async (t) => {
   const env = makeEnv(t);
-  assert.deepEqual(listSessions({ env }), { projects: [] });
+  assert.deepEqual(await listSessions({ env }), { projects: [] });
 });
 
-test("listSessions reports meta, summary and messageCount", (t) => {
+test("listSessions reports meta, summary and messageCount", async (t) => {
   const env = makeEnv(t);
   writeSession(env, "-work-proj", "2024.jsonl", [SESSION_LINE, USER_MSG, ASSISTANT_MSG]);
 
-  const { projects } = listSessions({ env });
+  const { projects } = await listSessions({ env });
   assert.equal(projects.length, 1);
   assert.equal(projects[0].dir, "-work-proj");
   assert.equal(projects[0].cwdHint, "/work/proj");
@@ -52,18 +52,18 @@ test("listSessions reports meta, summary and messageCount", (t) => {
   assert.equal(s.exists, true);
 });
 
-test("listSessions truncates summary to maxSummaryChars", (t) => {
+test("listSessions truncates summary to maxSummaryChars", async (t) => {
   const env = makeEnv(t);
   const long = JSON.stringify({ type: "message", id: "m1", message: { role: "user", content: "x".repeat(500) } });
   writeSession(env, "p", "a.jsonl", [SESSION_LINE, long]);
-  const { projects } = listSessions({ env, maxSummaryChars: 10 });
+  const { projects } = await listSessions({ env, maxSummaryChars: 10 });
   assert.equal(projects[0].sessions[0].summary, "x".repeat(10));
 });
 
-test("listSessions tolerates files without a session header", (t) => {
+test("listSessions tolerates files without a session header", async (t) => {
   const env = makeEnv(t);
   writeSession(env, "p", "broken.jsonl", ["not json", USER_MSG]);
-  const { projects } = listSessions({ env });
+  const { projects } = await listSessions({ env });
   const s = projects[0].sessions[0];
   assert.equal(s.id, "");
   assert.equal(s.messageCount, 0);
@@ -238,4 +238,37 @@ test("importSessions reports traversal failures per entry", (t) => {
   assert.equal(result.added, 0);
   assert.equal(result.failed.length, 1);
   assert.equal(result.failed[0].reason, "Invalid session file path");
+});
+
+test("the list cache refreshes changed, added and removed files while keeping order and the project limit", async (t) => {
+  const env = makeEnv(t);
+  const oldFile = writeSession(env, "p", "a.jsonl", [SESSION_LINE, USER_MSG]);
+  const list = createSessionLister({ env, limitPerProject: 2 });
+  const rows = async () => (await list()).projects[0]?.sessions ?? [];
+  assert.deepEqual((await rows()).map(row => row.file), [oldFile]);
+  assert.equal((await rows())[0].messageCount, 1);
+  const updated = writeSession(env, "p", "a.jsonl", [SESSION_LINE, USER_MSG, ASSISTANT_MSG]);
+  const newest = writeSession(env, "p", "c.jsonl", [SESSION_LINE]);
+  assert.deepEqual((await rows()).map(row => [row.file, row.messageCount]), [[newest, 0], [updated, 2]]);
+  const middle = writeSession(env, "p", "b.jsonl", [SESSION_LINE, USER_MSG]);
+  assert.deepEqual((await rows()).map(row => row.file), [newest, middle]);
+  deleteSession({ env, file: newest });
+  assert.deepEqual((await rows()).map(row => row.file), [middle, updated]);
+  deleteAllSessions({ env });
+  assert.deepEqual(await rows(), []);
+});
+
+test("streamed list counts exact messages and recovers a UTF-8 summary across chunks", async (t) => {
+  const env = makeEnv(t);
+  const content = "猫".repeat(50);
+  const prefix = SESSION_LINE + "\n" + JSON.stringify({ type: "custom", filler: "" }) + "\n";
+  const userPrefix = '{"type":"message","message":{"role":"user","content":"';
+  const padding = 65535 - Buffer.byteLength(prefix + userPrefix, "utf8");
+  const custom = JSON.stringify({ type: "custom", filler: "a".repeat(padding) });
+  const session = [SESSION_LINE, custom, userPrefix + content + '"}}', "bad json", "null", ASSISTANT_MSG].join("\n");
+  const file = writeSession(env, "p", "stream.jsonl", []);
+  fs.writeFileSync(path.join(getSessionsDir(env), file), session);
+  const { projects } = await listSessions({ env });
+  assert.equal(projects[0].sessions[0].summary, content);
+  assert.equal(projects[0].sessions[0].messageCount, 2);
 });

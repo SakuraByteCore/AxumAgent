@@ -46,6 +46,7 @@ test("rendered Fast tier control saves and restores off/fast/ultrafast/off throu
   vm.runInContext(script.slice(script.indexOf("function apiFetch("), script.indexOf("const PRESETS=")), context);
   vm.runInContext(script.slice(script.indexOf("function modelListingContext("), script.indexOf("function renderModelList(")), context);
   vm.runInContext(script.slice(start, end), context);
+  vm.runInContext(script.slice(script.indexOf("function updateKeyVisibilityIcon("), script.indexOf("$('saveRetry').onclick=")), context);
   const fill = script.slice(script.indexOf("function currentModelConfig("), script.indexOf("function newProviderForm("));
   Object.assign(context, { allDefaultProvider: "local", allDefaultModel: "mock", setComboModels: () => {}, setApiForm: api => { $("apiShape").value = api; }, renderModelList: () => {} });
   vm.runInContext(fill, context);

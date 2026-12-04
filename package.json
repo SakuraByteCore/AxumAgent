@@ -25,7 +25,9 @@
     "node": ">=22.19.0"
   },
   "dependencies": {
-    "@agegr/pi-web": "0.8.11"
+    "@agegr/pi-web": "0.8.11",
+    "geist": "1.9.2",
+    "reicon": "1.2.6"
   },
   "files": [
     "bin/",
