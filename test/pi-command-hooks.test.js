@@ -107,7 +107,18 @@ test("timeout kills descendant processes before returning", async (t) => {
   assert.match(result.reason, /timed out/);
   const pid = Number(fs.readFileSync(path.join(f.cwd, "descendant.pid"), "utf8"));
   let alive = true;
-  try { process.kill(pid, 0); } catch (error) { if (error.code !== "ESRCH") throw error; alive = false; }
+  try {
+    process.kill(pid, 0);
+    if (process.platform === "linux" || process.platform === "android") {
+      // A zombie retains its PID until reaped, but cannot execute after the hook returns.
+      const stat = fs.readFileSync(`/proc/${pid}/stat`, "utf8");
+      const state = stat[stat.lastIndexOf(")") + 2];
+      alive = state !== "Z" && state !== "X";
+    }
+  } catch (error) {
+    if (error.code !== "ESRCH" && error.code !== "ENOENT") throw error;
+    alive = false;
+  }
   assert.equal(alive, false, "the descendant must not outlive the hook");
 });
 

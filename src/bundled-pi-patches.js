@@ -2337,6 +2337,108 @@ export function patchHashlineGrep(content) {
     .replace(importAnchor, importAnchor + '\nimport { stripBOM, toLF } from "./replace-diff";');
 }
 
+const HASHLINE_SEARCH_HELPER = "hashline-search.mjs";
+
+export function patchHashlineSearch(content) {
+  if (content.includes("AXUM_HASHLINE_SEARCH_VALIDATED")) return content;
+  if (content.includes(`from "./${HASHLINE_SEARCH_HELPER}"`)) return patchHashlineSearchValidation(content);
+  const scanStart = content.indexOf("      const state: ScanState =");
+  const scanEnd = content.indexOf("\n    },\n  });", scanStart);
+  const walkStart = content.indexOf("interface ScanState {");
+  const searchStart = content.indexOf("async function searchFile(", walkStart);
+  if (walkStart < 0 || searchStart < 0 || scanStart < 0 || scanEnd < 0) {
+    throw new Error("unable to patch hashline grep: scan layout changed");
+  }
+  content = content.slice(0, scanStart) + `      if (!baseStat.isFile() && !baseStat.isDirectory()) {
+        throw new Error("[E_ACCESS] Search path must be a file or directory");
+      }
+      return searchHashline({
+        root: base, isFile: baseStat.isFile(), request: req, glob: globRegex, globRoot, limit, signal,
+        binDir: join(getAgentDir(), "bin"), maxFileBytes: MAX_BYTES,
+        search: (absPath: string, remaining: number, scanSignal: AbortSignal, scanState: { unreadable: boolean }, rowBudget: number) =>
+          searchFile(absPath, ctx.cwd, regex, context, remaining, scanSignal, scanState, rowBudget),
+        record: (hit: FileHit) => recordServedSafe(hit.path, hit.hashes, "grep", new Set(hit.fileHashes)),
+      });` + content.slice(scanEnd);
+  content = content.slice(0, walkStart) + content.slice(searchStart);
+  const searchFileStart = content.indexOf("async function searchFile(");
+  const searchFileEnd = content.indexOf("const grepToolSchema", searchFileStart);
+  if (searchFileEnd < 0) throw new Error("unable to patch hashline grep: schema layout changed");
+  const searchFile = content.slice(searchFileStart, searchFileEnd)
+    .replace("  globRoot: string,\n", "")
+    .replace("  globRegex: RegExp | undefined,\n", "")
+    .replace("  maxMatches: number,", "  maxMatches: number,\n  signal: AbortSignal,\n  state: { unreadable: boolean },\n  rowBudget: number,")
+    .replace(/  if \(globRegex\) \{[\s\S]*?\n  \}\n/, "")
+    .replaceAll("if (isSkipableLoadError(error)) return undefined;", String.raw`if (isSkipableLoadError(error)) {
+      if (errCode(error)) state.unreadable = true;
+      return undefined;
+    }
+    if (error instanceof Error && /^\[E_(ACCESS|NOT_FOUND)\]/.test(error.message)) {
+      state.unreadable = true;
+      return undefined;
+    }`)
+    .replace("preloadedFile: file", "preloadedFile: file, signal")
+    .replace("  const matchLines: number[] = [];", "  abortIf(signal);\n  const matchLines: number[] = [];")
+    .replace("    if (regex.test(lines[i]!)) matchLines.push(i);", `    if (!regex.test(lines[i]!)) continue;
+    matchLines.push(i);
+    if (matchLines.length > maxMatches) break;`)
+    .replace(/  const shown = new Set<number>\(\);[\s\S]*?  const sorted = \[\.\.\.shown\]\.sort\(\(a, b\) => a - b\);/, `  const sorted: number[] = [];
+  let nextRow = 0;
+  for (const i of keptMatches) {
+    const end = Math.min(lines.length - 1, i + context);
+    for (let j = Math.max(nextRow, i - context); j <= end && sorted.length <= rowBudget; j++) sorted.push(j);
+    if (sorted.length > rowBudget) break;
+    nextRow = end + 1;
+  }`);
+  if (!searchFile.includes("if (sorted.length > rowBudget) break;") || !searchFile.includes("if (matchLines.length > maxMatches) break;")) {
+    throw new Error("unable to patch hashline grep: match output layout changed");
+  }
+  const patched = (content.slice(0, searchFileStart) + searchFile + content.slice(searchFileEnd))
+    .replace('import { readdir, stat } from "fs/promises";', 'import { stat } from "fs/promises";')
+    .replace(/^const (SKIP_DIRS|MAX_SCAN_FILES|MAX_SHOWN_ROWS) = .*;\n/gm, "")
+    .replace('import { Type } from "typebox";', `import { Type } from "typebox";
+import { getAgentDir } from "@earendil-works/pi-coding-agent";
+import { MAX_BYTES } from "./constants";
+import { searchHashline } from "./${HASHLINE_SEARCH_HELPER}";`);
+  return patchHashlineSearchValidation(patched);
+}
+
+function patchHashlineSearchValidation(content) {
+  const matchStart = content.indexOf("  const matchLines: number[] = [];");
+  const matchEnd = content.indexOf("  if (matchLines.length === 0) return undefined;", matchStart);
+  if (matchStart < 0 || matchEnd < 0) throw new Error("unable to patch hashline grep: matcher layout changed");
+  return (content.slice(0, matchStart) + "  const matchLines = await match(lines, maxMatches);\n" + content.slice(matchEnd))
+    .replace("  rowBudget: number,", "  rowBudget: number,\n  match: (lines: string[], maxMatches: number) => number[] | Promise<number[]>,")
+    .replace("request: req, glob:", "request: req, regex, glob:")
+    .replace("rowBudget: number) =>\n          searchFile(absPath, ctx.cwd, regex, context, remaining, scanSignal, scanState, rowBudget)",
+      "rowBudget: number, match: (lines: string[], maxMatches: number) => number[] | Promise<number[]>) =>\n          searchFile(absPath, ctx.cwd, context, remaining, scanSignal, scanState, rowBudget, match)")
+    .replace("  regex: RegExp,\n", "")
+    .replace("  abortIf(signal);\n  const matchLines", "  signal.throwIfAborted();\n  const matchLines")
+    .replaceAll("  } catch (error) {\n    if (isSkipableLoadError(error)) {", "  } catch (error) {\n    signal.throwIfAborted();\n    if (isSkipableLoadError(error)) {")
+    .replaceAll("Number.isInteger(request.", "Number.isSafeInteger(request.")
+    .replace("  if (request.context !== undefined", String.raw`  // AXUM_HASHLINE_SEARCH_VALIDATED
+  for (const key of ["path", "glob"] as const) {
+    const value = request[key];
+    if (value !== undefined && (typeof value !== "string" || value.includes("\0"))) {
+      throw new Error("[E_BAD_SHAPE] Grep request field " + key + " must be a string without NUL.");
+    }
+  }
+  for (const key of ["literal", "ignoreCase"] as const) {
+    if (request[key] !== undefined && typeof request[key] !== "boolean") {
+      throw new Error("[E_BAD_SHAPE] Grep request field " + key + " must be a boolean.");
+    }
+  }
+  if (request.context !== undefined`);
+}
+
+export function installHashlineSearch(sourceDir) {
+  const grepPath = path.join(sourceDir, "grep.ts");
+  if (!fs.existsSync(grepPath)) return undefined;
+  const source = fs.readFileSync(new URL(`./${HASHLINE_SEARCH_HELPER}`, import.meta.url));
+  const target = path.join(sourceDir, HASHLINE_SEARCH_HELPER);
+  if (!fs.existsSync(target) || !source.equals(fs.readFileSync(target))) fs.writeFileSync(target, source);
+  return patchFileInPlace(grepPath, patchHashlineGrep, patchHashlineSearch);
+}
+
 export function applyBundledPiPatches(options) {
   const results = [];
 
@@ -2446,10 +2548,8 @@ export function applyBundledPiPatches(options) {
     results.push(patchFileInPlace(toolsManagerPath, patchTermuxAutoInstall));
   }
 
-  const hashlineGrepPath = path.join(resolveBundledPackageRoot("pi-hashline-edit-pro", options), "src", "grep.ts");
-  if (fs.existsSync(hashlineGrepPath)) {
-    results.push(patchFileInPlace(hashlineGrepPath, patchHashlineGrep));
-  }
+  const hashlineSearch = installHashlineSearch(path.join(resolveBundledPackageRoot("pi-hashline-edit-pro", options), "src"));
+  if (hashlineSearch) results.push(hashlineSearch);
 
   const piGoalRoot = resolveBundledPackageRoot(PI_GOAL_PACKAGE, options);
   for (const extension of ["ts", "js"]) {

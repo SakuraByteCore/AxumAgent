@@ -14,10 +14,10 @@ export function registerDeliveryAudit(pi: ExtensionAPI): void {
 	const uncheckedPaths = new Set<string>();
 	let armed = false;
 	let audited = false;
-	pi.on("input", (event) => {
+	pi.on("input", (event, ctx) => {
 		// Extension-owned runs (/loop, /goal, child deliveries, etc.) keep their
-		// own stop rules. A new steer/follow-up supersedes the current audit.
-		armed = !event.streamingBehavior && event.source !== "extension";
+		// own stop rules. Input during a run supersedes the current audit.
+		armed = event.source !== "extension" && ctx.isIdle();
 	});
 	pi.on("before_agent_start", (_event, ctx) => {
 		uncheckedPaths.clear();
