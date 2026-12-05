@@ -61,7 +61,7 @@ const visibleWidth = piTui.visibleWidth ?? displayWidth;
 const truncateToWidth = piTui.truncateToWidth ?? truncateDisplayToWidth;
 const matchesKey = piTui.matchesKey ?? ((_data: string, _keyId: string) => false);
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { unwatchFile, watch, watchFile } from "node:fs";
+import { watch } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -2222,9 +2222,25 @@ export default function (pi: ExtensionAPI): void {
 			redraw.unref();
 		};
 		let watcher: ReturnType<typeof watch> | undefined;
+		let pollTimer: ReturnType<typeof setInterval> | undefined;
 		const usePolling = () => {
 			watcher?.close();
-			watchFile(userAgentConfigPath, { persistent: false, interval: CONFIG_POLL_FALLBACK_MS }, queueRedraw);
+			// Capture the missing-file state synchronously. watchFile can take its first sample after the save.
+			const revision = () => {
+				try {
+					const stat = statSync(userAgentConfigPath, { throwIfNoEntry: false });
+					return stat && `${stat.ino}:${stat.size}:${stat.mtimeMs}:${stat.ctimeMs}`;
+				} catch { return undefined; }
+			};
+			let previous = revision();
+			queueRedraw();
+			pollTimer = setInterval(() => {
+				const current = revision();
+				if (current === previous) return;
+				previous = current;
+				queueRedraw();
+			}, CONFIG_POLL_FALLBACK_MS);
+			pollTimer.unref();
 		};
 		try {
 			// Watch the directory so replacing axum.json does not orphan the watcher.
@@ -2238,7 +2254,7 @@ export default function (pi: ExtensionAPI): void {
 		stopConfigWatch = () => {
 			watcher?.off("error", usePolling);
 			watcher?.close();
-			unwatchFile(userAgentConfigPath, queueRedraw);
+			clearInterval(pollTimer);
 			clearTimeout(redraw);
 			stopConfigWatch = undefined;
 		};
