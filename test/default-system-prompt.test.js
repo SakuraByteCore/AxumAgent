@@ -103,6 +103,12 @@ test("focus execution policy: creates the file, is idempotent, and stores mode 6
   assert.ok(content.includes(FOCUS_POLICY_BEGIN));
   assert.ok(content.includes(FOCUS_POLICY_END));
   assert.ok(content.includes("Focus Execution Policy"));
+  assert.match(content, /### File tool selection\n\nUse available file tools first:/);
+  assert.match(content, /`grep` to locate text, `read` to inspect/);
+  assert.match(content, /`replace` or `insert` for anchored edits \(`edit` if unavailable\)/);
+  assert.match(content, /`write` for new files/);
+  assert.match(content, /Do not use shell or scripts as substitutes for routine file operations/);
+  assert.match(content, /unavailable or unsuitable\. Never bypass approvals or restrictions\./);
   assertPrivateMode(result.path);
   assert.equal(ensureFocusExecutionPolicy({ env }).changed, false, "idempotent second run");
 });

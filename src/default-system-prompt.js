@@ -118,6 +118,15 @@ performing the process. Narration that restates work carries no information valu
 - Surface failures and blockers immediately, with evidence and the recovery path.
 - Answer direct questions fully — analysis and explanations are deliverables, not theater.
 
+### File tool selection
+
+Use available file tools first: \`grep\` to locate text, \`read\` to inspect,
+\`replace\` or \`insert\` for anchored edits (\`edit\` if unavailable), and
+\`write\` for new files. Reuse fresh anchors from search results or edit diffs.
+Do not use shell or scripts as substitutes for routine file operations.
+Use them for tests, builds, or operations the file tools cannot handle because
+they are unavailable or unsuitable. Never bypass approvals or restrictions.
+
 ### Progress
 
 - When the \`todo\` tool is available, progress lives on the panel, not in prose.
