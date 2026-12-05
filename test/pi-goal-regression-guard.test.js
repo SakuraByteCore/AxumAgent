@@ -6,8 +6,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { stripTypeScriptTypes } from "node:module";
 import { applyBundledPiPatches, patchPiGoalRegressionGuard, PI_GOAL_REGRESSION_GUARD_CLAUSE, PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE } from "../src/bundled-pi-patches.js";
-import { appendRegressionGuard as appendCompanionGuard, DISPATCH_AGENT_GUARD_CLAUSE as companionDispatchGuard } from "../plugin/pi-companion/regression-guard.ts";
-import { appendRegressionGuard as appendAgentGuard, DISPATCH_AGENT_GUARD_CLAUSE as agentDispatchGuard } from "../plugin/pi-agent/regression-guard.ts";
+import { appendRegressionGuard as appendCompanionGuard } from "../plugin/pi-companion/regression-guard.ts";
+import { appendRegressionGuard as appendAgentGuard, appendChildTaskGuards, DISPATCH_AGENT_GUARD_CLAUSE as agentDispatchGuard } from "../plugin/pi-agent/regression-guard.ts";
 import { compileExtensionPackage } from "../src/compile-bundled-extensions.js";
 
 const source = `function goalModeRules(goalLabel: string) {
@@ -87,18 +87,25 @@ function dispatch(ctx) {
 });
 
 
-test("shared prompt guards preserve existing clauses and forbid explicit or default controlled-pi", () => {
-  assert.equal(companionDispatchGuard, agentDispatchGuard);
-  assert.equal(companionDispatchGuard, PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE);
-  assert.match(companionDispatchGuard, /backend="controlled-pi"/);
-  assert.match(companionDispatchGuard, /省略 backend.*禁止调用/);
+test("ordinary prompt helpers only append regression guidance and preserve incoming Goal restrictions", () => {
   for (const append of [appendCompanionGuard, appendAgentGuard]) {
-    for (const existing of ["original", `original\n${PI_GOAL_REGRESSION_GUARD_CLAUSE}`, `original\n${companionDispatchGuard}`, `original\n${PI_GOAL_REGRESSION_GUARD_CLAUSE}\n${companionDispatchGuard}`]) {
-      const result = append(existing);
-      assert.ok(result.startsWith(existing));
-      assert.equal(result.split(PI_GOAL_REGRESSION_GUARD_CLAUSE).length - 1, 1);
-      assert.equal(result.split(companionDispatchGuard).length - 1, 1);
+    for (const original of ["original", `original\n${PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE}`]) {
+      const result = append(original);
+      assert.equal(result, `${original}\n\n${PI_GOAL_REGRESSION_GUARD_CLAUSE}`);
       assert.equal(append(result), result);
     }
+  }
+});
+
+test("child task guards remain idempotent and forbid explicit or default controlled-pi", () => {
+  assert.equal(agentDispatchGuard, PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE);
+  assert.match(agentDispatchGuard, /backend="controlled-pi"/);
+  assert.match(agentDispatchGuard, /省略 backend.*禁止调用/);
+  for (const existing of ["original", `original\n${PI_GOAL_REGRESSION_GUARD_CLAUSE}`, `original\n${agentDispatchGuard}`, `original\n${PI_GOAL_REGRESSION_GUARD_CLAUSE}\n${agentDispatchGuard}`]) {
+    const result = appendChildTaskGuards(existing);
+    assert.ok(result.startsWith(existing));
+    assert.equal(result.split(PI_GOAL_REGRESSION_GUARD_CLAUSE).length - 1, 1);
+    assert.equal(result.split(agentDispatchGuard).length - 1, 1);
+    assert.equal(appendChildTaskGuards(result), result);
   }
 });

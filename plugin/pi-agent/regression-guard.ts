@@ -3,8 +3,10 @@ export const REGRESSION_GUARD_CLAUSE = "【禁止回归】若本次任务涉及�
 export const DISPATCH_AGENT_GUARD_CLAUSE = "【禁止委派】禁止调用 dispatch_agent 的 backend=\"controlled-pi\"；省略 backend 也视为 controlled-pi，禁止调用。任务由主线程直接完成，不得改用其他工具、别名或外部进程绕过。";
 
 export function appendRegressionGuard(text: string): string {
-	for (const clause of [REGRESSION_GUARD_CLAUSE, DISPATCH_AGENT_GUARD_CLAUSE]) {
-		if (!text.includes(clause)) text += `\n\n${clause}`;
-	}
-	return text;
+	return text.includes(REGRESSION_GUARD_CLAUSE) ? text : `${text}\n\n${REGRESSION_GUARD_CLAUSE}`;
+}
+
+export function appendChildTaskGuards(text: string): string {
+	const prompt = appendRegressionGuard(text);
+	return prompt.includes(DISPATCH_AGENT_GUARD_CLAUSE) ? prompt : `${prompt}\n\n${DISPATCH_AGENT_GUARD_CLAUSE}`;
 }

@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { appendRegressionGuard } from "./regression-guard.ts";
+import { appendChildTaskGuards } from "./regression-guard.ts";
 
 // Built-in plan prompt skeleton — mirrors pi-companion's /plan fallback exactly and must stay
 // in sync with ~/.pi/agent/plan-prompt.md so /agent -P and /plan produce identical prompts when
@@ -60,7 +60,7 @@ export async function buildPlanPrompt(
 	templatePath: string = planTemplatePath(),
 ): Promise<string> {
 	if (!existsSync(templatePath)) {
-		return appendRegressionGuard(PLAN_PROMPT_PREFIX + requirement + PLAN_PROMPT_MIDDLE + PLAN_PROMPT_SUFFIX);
+		return appendChildTaskGuards(PLAN_PROMPT_PREFIX + requirement + PLAN_PROMPT_MIDDLE + PLAN_PROMPT_SUFFIX);
 	}
 	const template = await readFile(templatePath, "utf8");
 	if (!template.trim()) {
@@ -71,5 +71,5 @@ export async function buildPlanPrompt(
 			`Plan prompt template must include ${PLAN_PROMPT_REQUIREMENT_PLACEHOLDER}: ${templatePath}`,
 		);
 	}
-	return appendRegressionGuard(template.replaceAll(PLAN_PROMPT_REQUIREMENT_PLACEHOLDER, requirement));
+	return appendChildTaskGuards(template.replaceAll(PLAN_PROMPT_REQUIREMENT_PLACEHOLDER, requirement));
 }
