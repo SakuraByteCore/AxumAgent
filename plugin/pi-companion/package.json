@@ -8,6 +8,8 @@
     "index.ts",
     "plan-mode.ts",
     "plan-prompt.md",
+    "rewind.ts",
+    "rewind-store.ts",
     "loop.ts",
     "loop-cron.ts",
     "loop-scheduler.ts",
