@@ -29,8 +29,8 @@ func run() (result error) {
 	}
 	// 构建产物固定在 desktop/dist，仓库及 Node 依赖随目录保留。
 	desktop := filepath.Dir(filepath.Dir(executable))
-	cmd := exec.Command("node", filepath.Join(desktop, "bridge.mjs"))
-	cmd.Dir = filepath.Dir(desktop)
+	args := append([]string{filepath.Join(desktop, "bridge.mjs")}, os.Args[1:]...)
+	cmd := exec.Command("node", args...)
 	cmd.Stderr = os.Stderr
 	input, err := cmd.StdinPipe()
 	if err != nil {
@@ -62,7 +62,7 @@ func run() (result error) {
 		return errors.Join(err, cmd.Wait())
 	}
 	u, err := url.Parse(ready.URL)
-	if err != nil || ready.Type != "ready" || u.Scheme != "http" || u.Hostname() != "127.0.0.1" || u.Port() == "" {
+	if err != nil || ready.Type != "ready" || u.Scheme != "http" || u.Hostname() != "127.0.0.1" || u.Port() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
 		closeInput()
 		return errors.Join(fmt.Errorf("聊天桥接就绪协议无效：%q", ready.URL), cmd.Wait())
 	}
@@ -78,10 +78,15 @@ func run() (result error) {
 	}()
 	stop := func() { closeInput(); <-done }
 	defer func() { stop(); result = errors.Join(result, bridgeErr) }()
-	mygo.App.SetName("Axum Chat")
+	mygo.App.SetName("Axum Desktop")
 	mygo.App.WhenReady(func() {
-		window := mygo.NewWindow(mygo.WindowOptions{Title: "Axum Chat", URL: ready.URL, Width: 1200, Height: 800})
+		window := mygo.NewWindow(mygo.WindowOptions{Title: "Axum Desktop", URL: ready.URL, Width: 1200, Height: 800, MinWidth: 440, MinHeight: 420})
 		window.OnClosed(closeInput)
+		window.Page().OnWillNavigate(func(event *mygo.NavigateEvent) {
+			if event.URL != ready.URL {
+				event.PreventDefault()
+			}
+		})
 	})
 	mygo.App.OnQuit(stop)
 	return mygo.App.Run()

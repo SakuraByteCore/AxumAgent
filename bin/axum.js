@@ -567,7 +567,19 @@ async function runPi(passthrough) {
   archivePendingCrashes(getAgentDir(bundledPiOptions.env));
   const childEnv = buildPiEnv(compileCacheDir);
   childEnv.AXUM_EXPLICIT_THINKING = hasArg(piArgs, "--thinking") ? "1" : "0";
-  const child = spawn(process.execPath, args, { stdio: "inherit", env: childEnv });
+  const desktop = process.connected && process.env.AXUM_DESKTOP_CHILD === "1";
+  if (desktop) delete childEnv.AXUM_DESKTOP_CHILD;
+  const preload = new URL("../src/pi-desktop-loader.js", import.meta.url).href;
+  const child = spawn(process.execPath, desktop ? ["--import", preload, ...args] : args, {
+    stdio: desktop ? ["pipe", "pipe", "inherit", "ipc"] : "inherit", env: childEnv,
+  });
+  if (desktop) {
+    child.stdin.on("error", () => {});
+    child.stdout.pipe(process.stdout);
+    child.on("message", event => { if (process.connected) process.send(event, () => {}); });
+    process.on("message", event => { if (child.connected) child.send(event, () => {}); });
+    process.on("disconnect", () => { if (child.connected) child.disconnect(); });
+  }
   child.on("exit", (code, signal) => {
     if (signal) process.kill(process.pid, signal);
     process.exit(code ?? 1);

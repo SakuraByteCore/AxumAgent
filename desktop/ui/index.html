@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axum Desktop</title><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" aria-hidden="true">✳</span> Axum <span class="edition">Desktop</span></div>
+    <button data-command="/new" class="new">＋ 新会话</button>
+    <button data-command="/resume">◷ 会话历史</button>
+    <button data-command="/model">◈ 切换模型</button>
+    <button data-command="/settings">⚙ Pi 设置</button>
+    <div class="workspace"><span>工作目录</span><strong id="workspace"></strong></div>
+  </aside>
+  <main>
+    <header><div><div id="title">新会话</div><div id="status" role="status">启动 Pi…</div></div><button id="toggle-panel" aria-pressed="false">Pi 面板</button></header>
+    <section id="conversation" aria-label="对话">
+      <div class="conversation-inner">
+        <div id="welcome"><span class="mark" aria-hidden="true">✳</span><h1>今天要做什么？</h1><p>描述一个任务，或输入 <kbd>/</kbd> 使用 Pi 命令。</p></div>
+        <div id="messages"></div>
+      </div>
+    </section>
+    <section id="panel" aria-label="Pi 原生面板" hidden>
+      <pre id="screen" tabindex="0" aria-label="Pi 界面"></pre>
+      <form id="panel-text"><input id="panel-value" maxlength="10000" aria-label="向 Pi 面板输入文字" placeholder="向 Pi 面板输入文字"><button type="submit">插入</button></form>
+      <div id="panel-keys" aria-label="面板按键">
+        <button data-key="Escape">Esc</button><button data-key="Tab">Tab</button><button data-key="ArrowUp" aria-label="上">↑</button><button data-key="ArrowDown" aria-label="下">↓</button><button data-key="ArrowLeft" aria-label="左">←</button><button data-key="ArrowRight" aria-label="右">→</button><button data-key=" ">空格</button><button data-key="Enter">确认</button>
+      </div>
+    </section>
+    <div class="composer-wrap">
+      <div id="notice" role="status" hidden></div>
+      <div id="suggestions" role="listbox" aria-label="Pi 补全" hidden></div>
+      <form id="composer">
+        <textarea id="prompt" rows="2" maxlength="64000" aria-label="消息或 Pi 命令" aria-controls="suggestions" placeholder="输入消息，或输入 / 使用命令" disabled></textarea>
+        <div class="composer-actions">
+          <button type="button" id="slash" title="命令" aria-label="命令" disabled>/</button><span id="model"></span>
+          <button type="button" id="stop" hidden>停止</button><button class="primary" id="send" type="submit" disabled>发送 ↑</button>
+        </div>
+      </form>
+      <div class="hint" id="hint">Enter 发送 · Shift + Enter 换行</div>
+    </div>
+  </main>
+</body>
+</html>
