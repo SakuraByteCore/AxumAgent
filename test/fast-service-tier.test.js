@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import http from "node:http";
 import test from "node:test";
-import { applyFastServiceTier, fastControl, readFastModels, saveFastModels, saveProviderFastTier } from "../src/fast-service-tier.js";
+import { applyFastServiceTier, readModelFastTier, readFastModels, saveFastModels, saveProviderFastTier } from "../src/fast-service-tier.js";
 import { instrumentWebSdk } from "../src/pi-web-fast-loader.js";
 
 function temporary(t) {
@@ -32,22 +32,21 @@ test("Fast defaults off, preserves Axum settings, scopes by model/protocol, and 
   assert.deepEqual(applyFastServiceTier(payload, { ...model, provider: "renamed" }, file), payload);
 });
 
-test("legacy /fast control handles Ultrafast for the active model without changing its siblings", t => {
-  const dir = temporary(t);
-  const previous = process.env.PI_CODING_AGENT_DIR;
-  process.env.PI_CODING_AGENT_DIR = dir;
-  t.after(() => { if (previous === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = previous; });
+test("Fast tier status follows configuration and agrees with request injection for each model", t => {
+  const file = path.join(temporary(t), "axum.json");
   const model = { provider: "local", id: "mock", api: "openai-responses" };
   const sibling = { ...model, id: "sibling" };
   const payload = { input: [] };
-  saveProviderFastTier(model.provider, [model.id, sibling.id], "ultrafast");
-  assert.deepEqual(fastControl.status(model), { enabled: true, supported: true });
-  fastControl.set(model, false);
-  assert.deepEqual(fastControl.status(model), { enabled: false, supported: true });
-  assert.equal(applyFastServiceTier(payload, model), payload);
-  fastControl.set(model, true);
-  assert.equal(applyFastServiceTier(payload, model).service_tier, "fast");
-  assert.equal(applyFastServiceTier(payload, sibling).service_tier, "ultrafast");
+  assert.equal(readModelFastTier(undefined, file), undefined);
+  assert.equal(readModelFastTier(model, file), "off");
+  for (const tier of ["fast", "ultrafast", "off"]) {
+    saveProviderFastTier(model.provider, [model.id], tier, { file });
+    assert.equal(readModelFastTier(model, file), tier);
+    assert.equal(readModelFastTier(sibling, file), "off");
+    assert.equal(readModelFastTier({ ...model, provider: "other" }, file), "off");
+    assert.equal(readModelFastTier({ ...model, api: "anthropic-messages" }, file), undefined);
+    assert.equal(applyFastServiceTier(payload, model, file).service_tier, tier === "off" ? undefined : tier);
+  }
 });
 
 test("SDK instrumentation fails loudly on an incompatible callback", () => {

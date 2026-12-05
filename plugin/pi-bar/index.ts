@@ -61,6 +61,7 @@ const visibleWidth = piTui.visibleWidth ?? displayWidth;
 const truncateToWidth = piTui.truncateToWidth ?? truncateDisplayToWidth;
 const matchesKey = piTui.matchesKey ?? ((_data: string, _keyId: string) => false);
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { unwatchFile, watch, watchFile } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -1313,7 +1314,29 @@ function shrinkWidest(arr: RSeg[], overflow: number): void {
 	s.width = tgt;
 }
 
-function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: number): string[] {
+type FastTier = "off" | "fast" | "ultrafast";
+const FAST_TIER_STYLES = {
+	off: { label: "Off", color: "muted" },
+	fast: { label: "Fast", color: "success" },
+	ultrafast: { label: "Ultrafast", color: "accent" },
+} as const satisfies Record<FastTier, { label: string; color: string }>;
+const FAST_TIER_READER = Symbol.for("axum.fast-service-tier.read");
+const CONFIG_REDRAW_DELAY_MS = 30;
+const CONFIG_POLL_FALLBACK_MS = 250;
+
+function getFastTier(model: ExtensionContext["model"]): FastTier | undefined {
+	if (!model) return undefined;
+	type FastTierReader = (model: NonNullable<ExtensionContext["model"]>) => FastTier | undefined;
+	const readTier = (globalThis as typeof globalThis & Record<symbol, FastTierReader | undefined>)[FAST_TIER_READER];
+	try {
+		return readTier?.(model);
+	} catch {
+		// A broken config must not stop the status bar or display a false Off.
+		return undefined;
+	}
+}
+
+function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: number, fast?: { label: string; styled: string }): string[] {
 	const configured = new Set([...settings.left, ...settings.right]);
 	const priority = ["model", "context-usage", ...configured];
 	const parts: string[] = [];
@@ -1333,10 +1356,8 @@ function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: n
 		const modelWidth = Math.max(0, width - contextWidth - visibleWidth(" · "));
 		if (modelWidth > 0) labels[0] = truncateToWidth(labels[0], modelWidth, "…");
 	}
-	// Codex row 1 is a three-part line: the live t/s readout flush left, the
-	// Sub2API balance centered, and the user-agent label flush right. Both
-	// edges keep a one-column margin. The balance is dropped whole (never
-	// truncated) whenever it would collide with either neighbour.
+	// Keep the balance centered and add Fast to its left only when it fits.
+	// Fast can occupy the center on its own if no balance is available.
 	const margin = width > 2 ? 1 : 0;
 	const contentWidth = Math.max(0, width - margin * 2);
 	const tps = truncateDisplayToWidth(segs.get("tps")?.text || "— t/s", contentWidth, "…");
@@ -1355,21 +1376,32 @@ function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: n
 	const showBalance = balanceWidth > 0
 		&& balanceStart >= tpsEnd + 1
 		&& balanceStart + balanceWidth <= uaStart - 2;
-	const balancePad = showBalance
-		? " ".repeat(Math.max(0, balanceStart - tpsEnd)) + balanceText + " ".repeat(Math.max(0, uaStart - balanceStart - balanceWidth))
-		: " ".repeat(Math.max(0, uaStart - tpsEnd));
+	const separator = fast && showBalance ? " · " : "";
+	const fastWidth = visibleWidth((fast?.label ?? "") + separator);
+	const fastStart = showBalance ? balanceStart - fastWidth : contentStart + Math.floor((contentWidth - fastWidth) / 2);
+	const showFast = fastWidth > 0 && (showBalance || !balanceText)
+		&& fastStart >= tpsEnd + 1 && fastStart + fastWidth <= (showBalance ? balanceStart : uaStart - 2);
+	const middleText = (fast && showFast ? fast.styled + separator : "") + (showBalance ? balanceText : "");
+	const middleWidth = (showFast ? fastWidth : 0) + (showBalance ? balanceWidth : 0);
+	const middleStart = showFast ? fastStart : showBalance ? balanceStart : uaStart;
+	const middle = " ".repeat(middleStart - tpsEnd) + middleText
+		+ " ".repeat(uaStart - middleStart - middleWidth);
 	return [
-		" ".repeat(contentStart) + tps + balancePad + uaText + " ".repeat(margin),
+		" ".repeat(contentStart) + tps + middle + uaText + " ".repeat(margin),
 		truncateToWidth(labels.join(" · "), Math.max(0, width), "…"),
 	];
 }
 
-export function renderBar(segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number): string[] {
+export function renderBar(segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number, model?: ExtensionContext["model"]): string[] {
 	// Single-line layout: every active segment shares one row. The configured
 	// left-side segments cluster left, the configured right-side segments
 	// cluster right, and the gap between the two trains fills with spaces so
 	// the left/right split stays visually clear.
-	if (settings.appearance === "codex") return renderCodexBar(segs, settings, width);
+	if (settings.appearance === "codex") {
+		const tier = getFastTier(model);
+		const style = tier ? FAST_TIER_STYLES[tier] : undefined;
+		return renderCodexBar(segs, settings, width, style && { label: style.label, styled: theme.fg(style.color, style.label) });
+	}
 	const lineLeft = settings.left;
 	const lineRight = settings.right;
 	const singleLine = renderLine(lineLeft, lineRight, segs, settings, theme, width);
@@ -2029,6 +2061,7 @@ export default function (pi: ExtensionAPI): void {
 		},
 		() => {
 			stopBalancePolling();
+			stopConfigWatch?.();
 			currentCtx = undefined;
 		},
 	);
@@ -2160,7 +2193,7 @@ export default function (pi: ExtensionAPI): void {
 				render(width: number): string[] {
 					// Render reads live state; dirty only controls whether the
 					// widget is re-attached. No per-refresh caching needed.
-					return renderBar(segs, settings, theme, width);
+					return renderBar(segs, settings, theme, width, currentCtx?.model);
 				},
 				invalidate(): void {
 					// Stateless renderer; nothing to clear.
@@ -2175,11 +2208,48 @@ export default function (pi: ExtensionAPI): void {
 		if (dirty) refresh();
 	}
 
+	let stopConfigWatch: (() => void) | undefined;
+	function startConfigWatch(): void {
+		stopConfigWatch?.();
+		if (!currentCtx?.hasUI || settings.appearance !== "codex" || !Reflect.has(globalThis, FAST_TIER_READER)) return;
+		let redraw: ReturnType<typeof setTimeout> | undefined;
+		const queueRedraw = () => {
+			clearTimeout(redraw);
+			redraw = setTimeout(() => {
+				dirty = true;
+				flush();
+			}, CONFIG_REDRAW_DELAY_MS);
+			redraw.unref();
+		};
+		let watcher: ReturnType<typeof watch> | undefined;
+		const usePolling = () => {
+			watcher?.close();
+			watchFile(userAgentConfigPath, { persistent: false, interval: CONFIG_POLL_FALLBACK_MS }, queueRedraw);
+		};
+		try {
+			// Watch the directory so replacing axum.json does not orphan the watcher.
+			watcher = watch(dirname(userAgentConfigPath), { persistent: false }, (_event, filename) => {
+				if (!filename || filename === basename(userAgentConfigPath)) queueRedraw();
+			});
+			watcher.once("error", usePolling);
+		} catch {
+			usePolling();
+		}
+		stopConfigWatch = () => {
+			watcher?.off("error", usePolling);
+			watcher?.close();
+			unwatchFile(userAgentConfigPath, queueRedraw);
+			clearTimeout(redraw);
+			stopConfigWatch = undefined;
+		};
+	}
+
 	// --- Lifecycle ---
 
 	pi.on("session_start", async (_event, ctx) => {
 		settings = loadSettings();
 		currentCtx = ctx;
+		startConfigWatch();
 		lastContextSampleAt = Number.NEGATIVE_INFINITY;
 		streamingContextChars = 0;
 		if (promptHistoryError) {
@@ -2207,6 +2277,7 @@ export default function (pi: ExtensionAPI): void {
 	});
 
 	pi.on("session_shutdown", async (_event, ctx) => {
+		stopConfigWatch?.();
 		stopWorkingTimer();
 		stopBalancePolling();
 		if (ctx.hasUI) {
@@ -2310,6 +2381,7 @@ export default function (pi: ExtensionAPI): void {
 			} catch (error) {
 				if (!isStaleRuntimeError(error)) throw error;
 				stopBalancePolling();
+				stopConfigWatch?.();
 				currentCtx = undefined;
 			}
 		});

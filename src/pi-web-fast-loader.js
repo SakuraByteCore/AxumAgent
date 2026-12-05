@@ -1,9 +1,10 @@
 // 由终端与 Web 的 Node preload 加载；仅在内存转换 SDK 回调。
 import { registerHooks } from "node:module";
-import { fastControl } from "./fast-service-tier.js";
+import { readModelFastTier } from "./fast-service-tier.js";
 import { instrumentCodexResponses } from "./codex-responses.js";
 
-globalThis[Symbol.for("axum.fast-service-tier.control")] = fastControl;
+// Bundled extensions run from the Pi cache, outside Axum's source tree.
+globalThis[Symbol.for("axum.fast-service-tier.read")] ??= readModelFastTier;
 
 const helper = new URL("./fast-service-tier.js", import.meta.url).href;
 const inlineStart = "onPayload: async (payload, _model) => {";
@@ -50,9 +51,7 @@ if (!globalThis[hookFlag] || !globalThis[codexHookFlag]) {
         return { ...result, source: instrumentCodexResponses(String(result.source), url.endsWith("/openai-codex-responses.js")) };
       }
       if (decorateSdk && url.includes("/@earendil-works/pi-coding-agent/dist/core/sdk.js") && result.format === "module") {
-        const source = instrumentWebSdk(String(result.source));
-        fastControl.sdkDecorated = true;
-        return { ...result, source };
+        return { ...result, source: instrumentWebSdk(String(result.source)) };
       }
       return result;
     },

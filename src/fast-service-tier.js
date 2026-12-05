@@ -63,29 +63,15 @@ export function saveFastModels(provider, models, enabled, file, originalName) {
   saveProviderFastTier(provider, models, enabled === true ? "fast" : "off", { file, originalName });
 }
 
-// 缓存内 companion 通过 preload 的进程桥复用此控制器。
-export const fastControl = {
-  sdkDecorated: false,
-  status(model) {
-    const supported = supportsFastServiceTier(model.api);
-    const tier = modelFastTier(readFastTierConfig(), model.provider, model.id);
-    return { enabled: tier !== "off", supported };
-  },
-  set(model, enabled) {
-    if (enabled && !supportsFastServiceTier(model.api)) throw new Error("当前协议不支持 Fast 注入");
-    const file = getAxumConfigPath();
-    const config = readConfig(file);
-    const fast = modelIds(config, TIER_KEYS.fast, model.provider).filter(id => id !== model.id);
-    const ultrafast = modelIds(config, TIER_KEYS.ultrafast, model.provider).filter(id => id !== model.id);
-    if (enabled) fast.push(model.id);
-    updateTierModels(config, model.provider, { fast, ultrafast }, { file });
-  },
-};
+export function readModelFastTier(model, file = getAxumConfigPath()) {
+  if (!supportsFastServiceTier(model?.api)) return undefined;
+  return modelFastTier(readFastTierConfig(file), model.provider, model.id);
+}
 
 // Runs after extension payload hooks, on every attempt/continuation.
 export function applyFastServiceTier(payload, model, file = getAxumConfigPath()) {
-  if (!supportsFastServiceTier(model?.api) || !payload || typeof payload !== "object" || Array.isArray(payload)) return payload;
-  const tier = modelFastTier(readFastTierConfig(file), model.provider, model.id);
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return payload;
+  const tier = readModelFastTier(model, file);
   // Off leaves service_tier set by other extensions or adapters untouched.
-  return tier === "off" ? payload : { ...payload, service_tier: tier };
+  return tier && tier !== "off" ? { ...payload, service_tier: tier } : payload;
 }

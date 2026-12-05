@@ -181,6 +181,10 @@ function withBareHome(fn) {
   };
 }
 
+test("companion does not register the retired Fast command", () => {
+  assert.equal(createPi().commands.has("fast"), false);
+});
+
 test("build command reloads the plan template and rejects invalid or unreadable templates", withBareHome(async () => {
   const templatePath = path.join(process.env.HOME, ".pi", "agent", "plan-prompt.md");
   fs.mkdirSync(path.dirname(templatePath), { recursive: true });

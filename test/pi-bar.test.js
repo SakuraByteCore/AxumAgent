@@ -1,6 +1,7 @@
 import vm from "node:vm";
 import { EventEmitter } from "node:events";
 import { stripTypeScriptTypes } from "node:module";
+import { stripVTControlCharacters } from "node:util";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -127,7 +128,7 @@ test("emitGit precedence is svn > git > empty", () => {
 test("renderBar returns a single-line array spreading all segments", () => {
   // The bar switched to a single-line layout: every active segment shares
   // one row, left-side segments cluster left and right-side segments right.
-  assert.match(statuslineSource, /function renderBar\(segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number\): string\[\]/);
+  assert.match(statuslineSource, /function renderBar\(segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number, model\?: ExtensionContext\["model"\]\): string\[\]/);
   const body = statuslineSource.match(/function renderBar\([\s\S]*?\n\}/)?.[0] ?? "";
   assert.match(body, /const lineLeft = settings\.left;/);
   assert.match(body, /const lineRight = settings\.right;/);
@@ -487,6 +488,124 @@ test("Codex row 1 puts t/s left, the Sub2API balance in the middle and the UA ri
 	assert.match(narrow[0], /^ 12 t\/s/);
 	assert.ok(!narrow[0].includes("$12.34"));
 	assert.ok(narrow[0].trim().split(/\s{2,}/).length >= 2);
+});
+
+test("Codex Fast tier tracks the current model and fits left of the unchanged quota", async (t) => {
+	const { renderBar } = await import("../plugin/pi-bar/index.ts");
+	const { readModelFastTier, saveProviderFastTier } = await import("../src/fast-service-tier.js");
+	const { tmpdir } = await import("node:os");
+	const dir = fs.mkdtempSync(path.join(tmpdir(), "axum-pi-bar-fast-"));
+	const file = path.join(dir, "axum.json");
+	const reader = Symbol.for("axum.fast-service-tier.read");
+	const original = globalThis[reader];
+	globalThis[reader] = (model) => readModelFastTier(model, file);
+	t.after(() => {
+		if (original === undefined) delete globalThis[reader]; else globalThis[reader] = original;
+		fs.rmSync(dir, { recursive: true, force: true });
+	});
+	const settings = { appearance: "codex", left: [], right: [] };
+	const model = { api: "openai-responses", provider: "local", id: "mock" };
+	const segs = new Map([
+		["tps", { id: "tps", visible: true, text: "12 t/s" }],
+		["balance", { id: "balance", visible: true, text: "$12.34" }],
+	]);
+	const colors = { muted: "90", success: "32", accent: "36" };
+	const theme = { fg: (color, text) => `\x1b[${colors[color]}m${text}\x1b[39m` };
+	const renderColored = (model, width = 64) => renderBar(segs, settings, theme, width, model)[0];
+	const render = (model, width) => stripVTControlCharacters(renderColored(model, width));
+	const baseline = render(undefined);
+	const quotaAt = baseline.indexOf("$12.34");
+	assert.ok(quotaAt > 0);
+	for (const [tier, label, code] of [["off", "Off", "90"], ["fast", "Fast", "32"], ["ultrafast", "Ultrafast", "36"], ["off", "Off", "90"]]) {
+		saveProviderFastTier(model.provider, [model.id], tier, { file });
+		const colored = renderColored(model);
+		assert.ok(colored.endsWith(`\x1b[${code}m${label}\x1b[39m · ${baseline.slice(quotaAt)}`));
+		const row = stripVTControlCharacters(colored);
+		assert.equal(row.length, baseline.length);
+		assert.ok(row.slice(0, quotaAt).endsWith(`${label} · `));
+		assert.equal(row.slice(quotaAt), baseline.slice(quotaAt));
+		assert.ok(row.startsWith(" 12 t/s"));
+	}
+	saveProviderFastTier(model.provider, [model.id], "ultrafast", { file });
+	assert.match(render({ ...model, id: "other" }), /  Off · \$12\.34/);
+	assert.match(render(model), /Ultrafast · \$12\.34/);
+	assert.equal(render({ ...model, api: "anthropic-messages" }), baseline);
+	// Make the left neighbour longer so only the quota fits in the center.
+	segs.get("tps").text = "1234567890123456789 t/s";
+	assert.match(render(undefined), /\$12\.34/);
+	assert.equal(render(model), render(undefined));
+	segs.get("tps").text = "12 t/s";
+	segs.delete("balance");
+	assert.match(render(model), /Ultrafast/);
+	fs.writeFileSync(file, "{");
+	assert.equal(render(model), render(undefined));
+});
+
+test("idle Codex bar redraws after config writes and stops watching on shutdown", async (t) => {
+	const { readModelFastTier, saveProviderFastTier } = await import("../src/fast-service-tier.js");
+	const { tmpdir } = await import("node:os");
+	const { setTimeout: delay } = await import("node:timers/promises");
+	const root = fs.mkdtempSync(path.join(tmpdir(), "axum-fast-watch-"));
+	const reader = Symbol.for("axum.fast-service-tier.read");
+	const originalReader = globalThis[reader];
+	const originalDir = process.env.PI_CODING_AGENT_DIR;
+	t.after(() => {
+		if (originalReader === undefined) delete globalThis[reader]; else globalThis[reader] = originalReader;
+		if (originalDir === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = originalDir;
+		fs.rmSync(root, { recursive: true, force: true });
+	});
+	for (const mode of ["directory present", "directory missing at startup"]) {
+		await t.test(mode, async () => {
+			const dir = path.join(root, mode);
+			const file = path.join(dir, "axum.json");
+			if (mode === "directory present") fs.mkdirSync(dir);
+			process.env.PI_CODING_AGENT_DIR = dir;
+			globalThis[reader] = (model) => readModelFastTier(model, file);
+			const { default: install } = await import(`../plugin/pi-bar/index.ts?watch=${encodeURIComponent(dir)}`);
+			const handlers = new Map();
+			let row;
+			let redraws = 0;
+			install({ on: (name, fn) => handlers.set(name, fn), events: new EventEmitter(), registerCommand() {}, getCommands: () => [] });
+			const model = { api: "openai-responses", provider: "fixture", id: "mock" };
+			const ctx = {
+				hasUI: true, cwd: root, model,
+				sessionManager: { getEntries: () => [], getBranch: () => [] },
+				getContextUsage: () => ({ tokens: 10, contextWindow: 100 }),
+				ui: { setHeader() {}, setEditorComponent() {}, setFooter() {}, setWorkingMessage() {},
+					setWidget(_id, factory) {
+						if (!factory) return;
+						redraws += 1;
+						row = factory({}, { fg: (_color, text) => text }).render(100)[0];
+					},
+				},
+			};
+			const write = (tier) => saveProviderFastTier(model.provider, [model.id], tier, { file });
+			const hasLabel = (label) => new RegExp(`t/s +${label} +`).test(row);
+			const waitForLabel = async (label) => {
+				const deadline = Date.now() + 3000;
+				while (!hasLabel(label) && Date.now() < deadline) await delay(20);
+				assert.ok(hasLabel(label), `expected ${label} in ${row}`);
+			};
+			await handlers.get("session_start")({}, ctx);
+			try {
+				assert.ok(hasLabel("Off"));
+				write("fast");
+				await waitForLabel("Fast");
+				const replacement = path.join(dir, "next.json");
+				saveProviderFastTier(model.provider, [model.id], "ultrafast", { file: replacement });
+				fs.renameSync(replacement, file);
+				await waitForLabel("Ultrafast");
+				write("off");
+				await waitForLabel("Off");
+			} finally {
+				await handlers.get("session_shutdown")({}, ctx);
+			}
+			const before = redraws;
+			write("fast");
+			await delay(350);
+			assert.equal(redraws, before);
+		});
+	}
 });
 
 test("pi-bar probes any provider but only trusts the Sub2API schema", () => {

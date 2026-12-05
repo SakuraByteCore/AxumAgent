@@ -1,6 +1,10 @@
-# Web Fast service tier
+# Fast service tier
 
 Run `axum web`, open **Provider → Preferences → Fast service tier**, and save the provider. **Off** is the default. **Fast** sends `service_tier: "fast"`; **Ultrafast** sends `service_tier: "ultrafast"`. Only OpenAI Chat and Responses providers can select a tier. The provider must support the exact value; selecting it does not guarantee higher throughput.
+
+## Terminal status
+
+The built-in `/fast` command has been removed. Use the Web settings to change the tier. In the Codex-style terminal status bar, `Off`, `Fast`, or `Ultrafast` appears to the left of the quota. The label follows the active model. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle. If there is no quota to display, the label can appear on its own. Narrow terminals prioritize the existing quota, throughput, and user-agent labels.
 
 ## Implementation
 
@@ -15,5 +19,27 @@ Axum stores the model IDs for each provider in `axum.json`. Existing `fastModels
 The original verification covered the Web form, SDK retries, and the packaged `axum chat` host, but did not cover the `npm run code` entry point. The Web hint incorrectly described the tier as Web-chat-only; the terminal already used the same request hook.
 
 A follow-up test saved each tier through the Web API while one `npm run code` RPC session stayed active. For both Chat and Responses, the first request after each save carried the expected sequence: omitted → `fast` → `ultrafast` → omitted. The test initially mistook an intermediate retry event for turn completion; disabling retries in the fixture isolated the first request after each save. The original 50 targeted tests and Web host integration also passed against local mock upstreams. No real provider was contacted.
+
+### Terminal status change
+
+`20eed08299e2ab0c40aaf702dfdce39104a1f269` introduced the separate `/fast` registration in `pi-companion`. The terminal now uses a read-only bridge from the existing preload, so the status bar and request hook resolve the tier using the same provider/model lookup. Quota queries, the Web API, and the configuration format are unchanged.
+
+On Termux, an isolated interactive `axum code` session showed `/balance` but not `/fast` in the startup command list. A local quota fixture confirmed that Web saves appeared on redraw (`Off` → `Fast` → `Ultrafast` → `Off`) and that switching models away and back restored their respective labels. Initial PTY checks needed to handle project trust, include `originalName` on Web edits, and send Enter after the model command reached the editor. The build and 206 targeted tests passed, including the packaged Web host with local mock upstreams. The full suite and live providers were not tested.
+
+Follow-up: the uncommitted status-bar change prefixed the Off label with `Fast:`. Removing that prefix only changes the label. The 62 status-bar and quota tests passed; an isolated Termux session showed all three labels and kept the quota and user-agent columns fixed. The full suite was not rerun. To undo just this follow-up, restore the previous label in the renderer, test, and documentation.
+
+### Automatic refresh while idle
+
+The uncommitted terminal status implementation only reread the tier during rendering. The earlier check resized the window, so it missed that an idle terminal could stay on the old tier after a successful Web save. The Codex bar now watches `axum.json` in the shared agent directory and queues a redraw. Watching the directory survives atomic replacement; if the watch cannot start, a 250 ms file poll takes over. The session releases the watch on shutdown.
+
+On Termux, the baseline stayed on `Off` for the full 1.2-second observation after a Web save to `Fast`; resizing showed the saved tier. With the fix, the same idle terminal updated after each Web save (`Off` → `Fast` → `Ultrafast` → `Off`) and after file replacement and subsequent writes, without input or resize. The six redraws were observed 33–39 ms after saving, with quota and UA columns unchanged. The 81 targeted checks passed, covering watcher cleanup, fallback when the directory is absent at startup, and SDK tier injection. The full suite and live providers were not tested.
+
+To roll back only automatic refresh, revert the watcher and its lifecycle wiring. The tier will still follow config on the next ordinary redraw; no saved settings change.
+
+### Terminal tier colors
+
+The status bar uses the active Pi theme's `muted`, `success`, and `accent` colors for `Off`, `Fast`, and `Ultrafast`. Only the tier label is colored, and its width is measured without escape codes. The 65 status-bar and quota tests passed. An isolated Termux session with the bundled dark theme confirmed three distinct foreground colors, immediate updates while idle, and unchanged quota and UA columns. Other themes were not checked in a live terminal. To roll back only the colors, remove the tier styling and retain the labels and config watcher.
+
+To roll back only this terminal change, revert the command removal, read-only bridge, and status-bar changes together. No configuration migration is required.
 
 To stop sending Ultrafast, save **Fast** or **Off**. Rolling back the implementation preserves existing `fastModels` preferences; the previous version ignores `ultrafastModels`.
