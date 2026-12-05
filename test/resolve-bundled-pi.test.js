@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { getBundledPiCacheRoot } from "../src/bundled-pi-cache.js";
-import { ensureBundledPi, ensureBundledSkills, npmInstallEnv, pruneStaleCompileCaches, resolveNpmInstallCommand } from "../src/ensure-bundled-pi.js";
+import { ensureBundledPi, ensureBundledSkills, matchingAndroidRuntimeLock, npmInstallEnv, pruneStaleCompileCaches, resolveNpmInstallCommand } from "../src/ensure-bundled-pi.js";
 import { supportedBundledPiPackages, supportedBundledPiSkills } from "../src/bundled-pi-platform.js";
 import { patchPiAgentSessionRateLimitRetry, patchPiAgentSessionConnectionRetry, patchPiHttpIdleTimeoutDefault, patchPiAiRateLimitRetry, patchPiRetryJitter, patchPiAiRetryable422, patchPiAiDeadlineRetryable, patchPiAssistantMessageErrorDedup, patchPiInteractiveErrorDedup, patchPiInteractiveRateLimitDisplay, patchPiGoalAutoResume, patchPiJitiLazyLoader, patchPiTuiStdinBuffer, patchPiVersionNotificationSuppress, patchPiAltScreenScrollOnSubmit, patchUndiciMarkAsUncloneableFallback, buildPiRetryConfigurableDelayPatch, patchPiSettingsRetryFixedDelay, PI_RATE_LIMIT_429_PATTERN_SOURCE, PI_CONNECTION_ERROR_PATTERN_SOURCE, PI_CONNECTION_ERROR_PATTERN_LEGACY_SOURCE } from "../src/bundled-pi-patches.js";
 import { resolvePiCli, resolveBundledExtensions, existingBundledExtensions } from "../src/resolve-bundled-pi.js";
@@ -605,6 +605,40 @@ pkg('pi-remote-control', { 'index.js': '' });
   assert.equal(patchedAgentSession.includes(String.fromCharCode(10) + "AXUM_PI_SYSTEM_PROMPT_REFRESH_V2" + String.fromCharCode(10)), false);
 });
 
+
+test("ships an Android runtime lock matching bundled packages only", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-lock-selection-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const manifest = path.join(root, "packages.json");
+  const env = { AXUM_USER_PACKAGES_FILE: manifest };
+  const recipe = matchingAndroidRuntimeLock({ platform: "android", env });
+  assert.ok(recipe, "refresh the Android lock after changing bundled dependencies");
+  assert.equal(recipe.manifest.private, true);
+  assert.equal(JSON.parse(recipe.lock).lockfileVersion, 3);
+  assert.equal(matchingAndroidRuntimeLock({ platform: "linux", env }), undefined);
+  fs.writeFileSync(manifest, JSON.stringify({ packages: [{ name: "custom-extension@latest", packageName: "custom-extension" }] }));
+  assert.equal(matchingAndroidRuntimeLock({ platform: "android", env }), undefined);
+});
+
+test("bundled Pi retries stale cached npm metadata without prefer-offline", (t) => {
+  const cache = fs.mkdtempSync(path.join(os.tmpdir(), "axum-npm-cache-retry-"));
+  t.after(() => fs.rmSync(cache, { recursive: true, force: true }));
+  const attemptsFile = path.join(cache, "attempts.jsonl");
+  const npm = path.join(cache, "npm.cjs");
+  fs.writeFileSync(npm, `const fs = require("node:fs");
+const args = process.argv.slice(2);
+fs.appendFileSync(${JSON.stringify(attemptsFile)}, JSON.stringify(args) + "\\n");
+process.exit(args.includes("--prefer-offline") ? 42 : 43);`);
+  const options = { platform: "win32", npmCommand: npm,
+    env: { AXUM_BUNDLED_PI_DIR: cache, AXUM_USER_PACKAGES_FILE: NO_USER_PACKAGES } };
+
+  assert.throws(() => ensureBundledPi(options), /npm exited 43/);
+  const attempts = fs.readFileSync(attemptsFile, "utf8").trim().split("\n").map(line => JSON.parse(line));
+  assert.deepEqual(attempts.map(args => args.includes("--prefer-offline")), [true, false, false]);
+  assert.ok(attempts.slice(1).every(args => args.includes("--no-prefer-offline") && args.includes("--prefer-online")));
+  assert.ok(attempts.every(args => args.includes("--maxsockets=32")));
+  assert.equal(fs.existsSync(path.join(cache, ".install.lock")), false);
+});
 
 test("reinstalls bundled Pi when cached runtime dependency is missing", () => {
   const cache = fs.mkdtempSync(path.join(os.tmpdir(), "axum-stale-runtime-"));

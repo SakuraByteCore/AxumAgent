@@ -463,7 +463,7 @@ test("axum update reinstalls from main branch tarball", () => {
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /Updating Axum from main branch/);
   const argv = JSON.parse(fs.readFileSync(argvFile, "utf8"));
-  assert.deepEqual(argv, ["install", "-g", "https://github.com/SakuraByteCore/AxumAgent/archive/refs/heads/main.tar.gz"]);
+  assert.deepEqual(argv, ["install", "-g", "https://codeload.github.com/SakuraByteCore/AxumAgent/tar.gz/refs/heads/main", "--no-fund", "--no-update-notifier", "--maxsockets=32"]);
 });
 
 test("axum update runs explicit npm JavaScript commands on Windows", () => {
@@ -482,7 +482,7 @@ test("axum update runs explicit npm JavaScript commands on Windows", () => {
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /Updating Axum from main branch/);
   const argv = JSON.parse(fs.readFileSync(argvFile, "utf8"));
-  assert.deepEqual(argv, ["install", "-g", "https://github.com/SakuraByteCore/AxumAgent/archive/refs/heads/main.tar.gz"]);
+  assert.deepEqual(argv, ["install", "-g", "https://codeload.github.com/SakuraByteCore/AxumAgent/tar.gz/refs/heads/main", "--no-fund", "--no-update-notifier", "--maxsockets=32"]);
 });
 
 test("axum update <version> pulls the matching git tag tarball", () => {
@@ -507,7 +507,7 @@ test("axum update <version> pulls the matching git tag tarball", () => {
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /Updating Axum from version v0\.5\.3/);
   const argv = JSON.parse(fs.readFileSync(argvFile, "utf8"));
-  assert.deepEqual(argv, ["install", "-g", "https://github.com/SakuraByteCore/AxumAgent/archive/refs/tags/v0.5.3.tar.gz"]);
+  assert.deepEqual(argv, ["install", "-g", "https://codeload.github.com/SakuraByteCore/AxumAgent/tar.gz/refs/tags/v0.5.3", "--no-fund", "--no-update-notifier", "--maxsockets=32"]);
 });
 
 test("axum update accepts a version without v prefix", () => {
@@ -532,7 +532,20 @@ test("axum update accepts a version without v prefix", () => {
   });
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const argv = JSON.parse(fs.readFileSync(argvFile, "utf8"));
-  assert.deepEqual(argv, ["install", "-g", "https://github.com/SakuraByteCore/AxumAgent/archive/refs/tags/v1.0.0.tar.gz"]);
+  assert.deepEqual(argv, ["install", "-g", "https://codeload.github.com/SakuraByteCore/AxumAgent/tar.gz/refs/tags/v1.0.0", "--no-fund", "--no-update-notifier", "--maxsockets=32"]);
+});
+
+test("axum update propagates npm failure", (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-update-failure-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const npm = path.join(dir, "npm.cjs");
+  fs.writeFileSync(npm, '#!/usr/bin/env node\nconsole.error("fixture: npm install failed"); process.exit(37);\n', { mode: 0o755 });
+  const result = spawnSync(process.execPath, ["bin/axum.js", "update"], {
+    encoding: "utf8",
+    env: writeWin32TestEnv(process.env, { AXUM_BUNDLED_PI_NPM: npm }),
+  });
+  assert.equal(result.status, 37, result.error?.message ?? result.stderr);
+  assert.match(result.stderr, /fixture: npm install failed/);
 });
 
 test("axum update rejects an invalid version string", () => {

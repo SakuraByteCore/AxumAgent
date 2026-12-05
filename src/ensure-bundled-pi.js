@@ -4,12 +4,16 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { currentBundledPiPlatform, expectedBundledExtensionCount, localPluginNames, supportedBundledPiPackages, supportedBundledPiSkills } from "./bundled-pi-platform.js";
+import { isDeepStrictEqual } from "node:util";
+import { expectedBundledExtensionCount, isAndroidLike, localPluginNames, supportedBundledPiPackageEntries, supportedBundledPiPackages, supportedBundledPiSkills } from "./bundled-pi-platform.js";
 import { userPackageExtensionEntries, userPackageNames } from "./user-packages.js";
 import { getBundledPiCacheRoot } from "./bundled-pi-cache.js";
 import { applyBundledPiPatches } from "./bundled-pi-patches.js";
 import { compileBundledExtensions } from "./compile-bundled-extensions.js";
+import { resolveNpmInstallCommand, NPM_INSTALL_MAX_SOCKETS } from "./npm-install-command.js";
 import { existingBundledExtensions, resolvePiCli } from "./resolve-bundled-pi.js";
+
+export { resolveNpmInstallCommand };
 
 function stubJavaScriptValue(value) {
   if (typeof value === "function") return "(" + value + ")";
@@ -90,12 +94,18 @@ function getPluginSourceDir(name) {
 const PLUGIN_SOURCE_EXCLUDES = new Set(["node_modules", ".git", "__pycache__"]);
 
 function readPluginFingerprint(root, layoutRoot = root) {
-  if (!fs.existsSync(root)) return "missing";
   const entries = [];
   const stack = [layoutRoot];
   while (stack.length > 0) {
     const dir = stack.pop();
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    let children;
+    try {
+      children = fs.readdirSync(dir, { withFileTypes: true });
+    } catch (error) {
+      if (error.code === "ENOENT") return "missing";
+      throw error;
+    }
+    for (const entry of children) {
       if (PLUGIN_SOURCE_EXCLUDES.has(entry.name)) continue;
       const full = path.join(dir, entry.name);
       const rel = path.relative(layoutRoot, full).replaceAll(path.sep, "/");
@@ -105,8 +115,9 @@ function readPluginFingerprint(root, layoutRoot = root) {
         continue;
       }
       if (entry.isFile()) {
-        const target = path.join(root, rel);
-        if (!fs.existsSync(target) || !fs.statSync(target).isFile()) return "missing";
+        const target = layoutRoot === root ? full : path.join(root, rel);
+        // Dirent already verified the source type; only inspect the copied file.
+        if (target !== full && !fs.statSync(target, { throwIfNoEntry: false })?.isFile()) return "missing";
         const content = fs.readFileSync(target);
         entries.push(`f:${rel}:${content.length}:${crypto.createHash("sha256").update(content).digest("hex")}`);
       }
@@ -158,39 +169,6 @@ export function npmInstallEnv(options) {
     npm_config_prefix: getBundledPiCacheRoot(options),
     npm_config_package_lock: "false",
   };
-}
-
-function resolveNodeBundledNpmCli(nodePath = process.execPath) {
-  const candidate = path.join(path.dirname(nodePath), "node_modules", "npm", "bin", "npm-cli.js");
-  return fs.existsSync(candidate) ? candidate : "";
-}
-
-function needsWindowsShell(command) {
-  return /\.(?:cmd|bat)$/i.test(command);
-}
-
-function isNodeScript(command) {
-  return /\.(?:cjs|js|mjs)$/i.test(command);
-}
-
-export function resolveNpmInstallCommand(options = {}) {
-  const platform = currentBundledPiPlatform(options);
-  const nodePath = options.nodePath || process.execPath;
-  const explicitNpm = options.npmCommand || process.env.AXUM_BUNDLED_PI_NPM;
-  if (explicitNpm) {
-    if (platform === "win32" && isNodeScript(explicitNpm)) {
-      return { command: nodePath, argsPrefix: [explicitNpm], shell: false };
-    }
-    return { command: explicitNpm, argsPrefix: [], shell: platform === "win32" && needsWindowsShell(explicitNpm) };
-  }
-
-  if (platform === "win32") {
-    const npmCli = resolveNodeBundledNpmCli(nodePath);
-    if (npmCli) return { command: nodePath, argsPrefix: [npmCli], shell: false };
-    return { command: "npm.cmd", argsPrefix: [], shell: true };
-  }
-
-  return { command: "npm", argsPrefix: [], shell: false };
 }
 
 const requiredBundledPiRuntimePackages = [
@@ -303,6 +281,57 @@ function acquireInstallLock(cacheRoot) {
   }
 }
 
+const ANDROID_RUNTIME_LOCK = new URL("./bundled-pi-android-lock.json", import.meta.url);
+const LOCAL_INSTALL_FIELDS = ["version", "dependencies", "devDependencies", "optionalDependencies",
+  "peerDependencies", "peerDependenciesMeta", "engines", "os", "cpu", "libc", "bin", "workspaces", "overrides"];
+const LOCAL_INSTALL_SCRIPTS = ["preinstall", "install", "postinstall", "prepare"];
+
+export function matchingAndroidRuntimeLock(options) {
+  if (!isAndroidLike(options) || userPackageNames(options).length > 0) return undefined;
+  try {
+    const lock = fs.readFileSync(ANDROID_RUNTIME_LOCK, "utf8");
+    const { packages } = JSON.parse(lock);
+    const dependencies = Object.fromEntries(supportedBundledPiPackageEntries(options).map(({ name, packageName }) =>
+      [packageName, name.slice(packageName.length + 1)]));
+    if (!isDeepStrictEqual(dependencies, packages[""].dependencies)) return undefined;
+    for (const name of localPluginNames(options)) {
+      const local = JSON.parse(fs.readFileSync(path.join(getPluginSourceDir(name), "package.json"), "utf8"));
+      const locked = packages[`plugin/${name}`];
+      if (!locked || !LOCAL_INSTALL_FIELDS.every(field => isDeepStrictEqual(local[field], locked[field]))) return undefined;
+      if (LOCAL_INSTALL_SCRIPTS.some(script => local.scripts?.[script]) || fs.existsSync(path.join(getPluginSourceDir(name), "binding.gyp"))) return undefined;
+    }
+    return { manifest: { ...packages[""], private: true }, lock };
+  } catch { return undefined; }
+}
+
+function tryLockedRuntimeInstall({ options, npm, cacheRoot }) {
+  if (options?.npmCommand || process.env.AXUM_BUNDLED_PI_NPM) return false;
+  const recipe = matchingAndroidRuntimeLock(options);
+  if (!recipe) return false;
+  const manifestPath = path.join(cacheRoot, "package.json");
+  const lockPath = path.join(cacheRoot, "package-lock.json");
+  const created = [];
+  try {
+    fs.writeFileSync(manifestPath, JSON.stringify(recipe.manifest), { flag: "wx" });
+    created.push(manifestPath);
+    fs.writeFileSync(lockPath, recipe.lock, { flag: "wx" });
+    created.push(lockPath);
+    const result = spawnSync(npm.command, [...npm.argsPrefix, "ci", "--omit=dev", "--no-audit", "--no-fund",
+      "--no-update-notifier", "--prefer-offline", NPM_INSTALL_MAX_SOCKETS], {
+      cwd: cacheRoot, stdio: "inherit", env: { ...npmInstallEnv(options), npm_config_package_lock: "true" }, shell: npm.shell,
+    });
+    if (result.status === 0 && bundledReady(options)) return true;
+    console.error("Locked bundled Pi install did not complete; retrying with npm install...");
+    fs.rmSync(path.join(cacheRoot, "node_modules"), { recursive: true, force: true });
+    return false;
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+    return false;
+  } finally {
+    for (const file of created) fs.rmSync(file, { force: true });
+  }
+}
+
 export function ensureBundledPi(options) {
   const cacheRoot = getBundledPiCacheRoot(options);
   const releaseLock = acquireInstallLock(cacheRoot);
@@ -322,11 +351,18 @@ export function ensureBundledPi(options) {
     fs.mkdirSync(cacheRoot, { recursive: true });
     fs.rmSync(path.join(cacheRoot, "node_modules"), { recursive: true, force: true });
     const npm = resolveNpmInstallCommand(options);
-    const args = ["install", "--prefix", cacheRoot, "--omit=dev", "--no-audit", "--no-fund", "--no-save", "--install-strategy=hoisted", ...supportedBundledPiPackages(options), ...userPackageNames(options)];
+    const userPackages = userPackageNames(options);
+    const args = ["install", "--prefix", cacheRoot, "--omit=dev", "--no-audit", "--no-fund", "--no-save",
+      "--no-update-notifier", "--install-strategy=hoisted", NPM_INSTALL_MAX_SOCKETS,
+      ...supportedBundledPiPackages(options), ...userPackages];
     console.error("Axum first-run setup: installing bundled Pi and extensions...");
     const NPM_INSTALL_MAX_ATTEMPTS = 3;
     const runNpm = (attemptsLeft) => {
-      const result = spawnSync(npm.command, [...npm.argsPrefix, ...args], {
+      // A cached packument may omit newly published transitive versions. Try
+      // cache-first once for bundled packages, then let npm refresh metadata.
+      const npmCacheArgs = userPackages.length > 0 ? []
+        : attemptsLeft === NPM_INSTALL_MAX_ATTEMPTS ? ["--prefer-offline"] : ["--no-prefer-offline", "--prefer-online"];
+      const result = spawnSync(npm.command, [...npm.argsPrefix, ...args, ...npmCacheArgs], {
         cwd: cacheRoot,
         stdio: "inherit",
         env: npmInstallEnv(options),
@@ -348,7 +384,7 @@ export function ensureBundledPi(options) {
       }
       return result;
     };
-    runNpm(NPM_INSTALL_MAX_ATTEMPTS);
+    if (!tryLockedRuntimeInstall({ options, npm, cacheRoot })) runNpm(NPM_INSTALL_MAX_ATTEMPTS);
     if (!bundledReady(options)) throw new Error("bundled Pi installation completed but required files are still missing");
     ensureBundledSkills(cacheRoot, options);
     applyBundledPiPatches(options);

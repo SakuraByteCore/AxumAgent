@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { supportedBundledPiExtensions } from "../src/bundled-pi-platform.js";
 import { getUserAgent } from "../src/provider-config.js";
 import { buildFastLoaderNodeOptions } from "../src/fast-loader-env.js";
@@ -435,16 +436,27 @@ async function runUninstallPackages(specs) {
 }
 
 async function runUpdate(version) {
-  const [{ spawn }, { resolveNpmInstallCommand }, { resolveTarballUrl }] = await Promise.all([
+  const [{ spawn, spawnSync }, { resolveNpmInstallCommand, NPM_INSTALL_MAX_SOCKETS }, { resolveTarballUrl }] = await Promise.all([
     import("node:child_process"),
-    import("../src/ensure-bundled-pi.js"),
+    import("../src/npm-install-command.js"),
     import("../src/version-config.js"),
   ]);
 
+  // Go straight to the archive host npm would otherwise reach via redirect.
+  // Do not prefer offline here: the main branch must be revalidated.
+  const url = resolveTarballUrl(version, { direct: true });
   const label = version ? `version ${version}` : "main branch";
   console.log(`Updating Axum from ${label}...`);
   const npm = resolveNpmInstallCommand();
-  const args = [...npm.argsPrefix, "install", "-g", resolveTarballUrl(version)];
+  if (!version) {
+    const { tryFastNpmUpdate } = await import("../src/fast-npm-update.js");
+    const runNpm = (args, options) => spawnSync(npm.command, [...npm.argsPrefix, ...args], { ...options, shell: npm.shell });
+    if (tryFastNpmUpdate({ npm: runNpm, url, entry: fileURLToPath(import.meta.url) })) {
+      console.log("Axum updated (reused installed dependencies).");
+      return;
+    }
+  }
+  const args = [...npm.argsPrefix, "install", "-g", url, "--no-fund", "--no-update-notifier", NPM_INSTALL_MAX_SOCKETS];
   const child = spawn(npm.command, args, { stdio: "inherit", shell: npm.shell });
   child.on("exit", (code, signal) => {
     if (signal) process.kill(process.pid, signal);

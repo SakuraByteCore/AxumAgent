@@ -5,6 +5,7 @@ import path from "node:path";
 
 const REPO = "SakuraByteCore/AxumAgent";
 const ARCHIVE_BASE = `https://github.com/${REPO}/archive/refs`;
+const DIRECT_ARCHIVE_BASE = `https://codeload.github.com/${REPO}/tar.gz/refs`;
 const GITHUB_API_TIMEOUT_MS = 15000;
 
 let cachedPackageVersion;
@@ -27,15 +28,17 @@ export function getInstalledVersion() {
  * If version is null or undefined, returns the main branch tarball URL
  * to keep the existing default behavior unchanged.
  */
-export function resolveTarballUrl(version) {
-  if (!version) return `${ARCHIVE_BASE}/heads/main.tar.gz`;
+export function resolveTarballUrl(version, { direct = false } = {}) {
+  const base = direct ? DIRECT_ARCHIVE_BASE : ARCHIVE_BASE;
+  const suffix = direct ? "" : ".tar.gz";
+  if (!version) return `${base}/heads/main${suffix}`;
   const clean = version.startsWith("v") ? version.slice(1) : version;
   if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(clean)) {
     throw new Error(
       `invalid version "${version}"; expected semver such as 0.1.0 or v0.1.0`,
     );
   }
-  return `${ARCHIVE_BASE}/tags/v${clean}.tar.gz`;
+  return `${base}/tags/v${clean}${suffix}`;
 }
 
 /**
