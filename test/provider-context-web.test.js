@@ -10,7 +10,7 @@ import { fetchOpenAICompatibleModels } from "../src/provider-config.js";
 import { ModelRuntime } from "@earendil-works/pi-coding-agent";
 
 // Exercise the shipped form handlers against the real HTTP save/config routes.
-test("web model contexts use manual overrides, listing metadata, catalog and presets without resetting /ctx", async t => {
+test("web model contexts use manual overrides, listing metadata, catalog and presets without resetting saved context windows", async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-web-context-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const previous = process.env.PI_CODING_AGENT_DIR;
@@ -107,7 +107,7 @@ test("web model contexts use manual overrides, listing metadata, catalog and pre
   context.addModel("manual");
   await $("save").onclick();
   assert.deepEqual(errors, []);
-  assert.equal(readModels().listed.models[0].contextWindow, 96000, "an unrelated save must preserve a newer /ctx override over listing metadata");
+  assert.equal(readModels().listed.models[0].contextWindow, 96000, "an unrelated save must preserve a newer saved context window over listing metadata");
   assert.equal(readModels().listed.models.find(m => m.id === "unknown").contextWindow, 1000000);
   const outputEdit = await request("/api/providers/max-tokens", { provider: "listed", maxTokens: 4096 });
   assert.equal(outputEdit.status, 200);

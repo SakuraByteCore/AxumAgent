@@ -102,7 +102,7 @@ const CUSTOM_PROMPT_RESERVED_NAMES: ReadonlySet<string> = new Set([
   "claude",
   "ua",
   "ralph",
-  "loop",
+  "loop", // Do not reinterpret legacy loop-prompt.md files as commands.
   "rules",
   "usemodel",
   "fast",
@@ -1687,7 +1687,7 @@ pi.registerCommand("claude", {
 				return;
 			}
 
-			// Switching providers must not reset the session's effective /ctx value.
+			// Switching providers must not reset the session's effective context window.
 			// Clone the target so a failed switch cannot alter the registry defaults.
 			const contextWindow = ctx.model?.contextWindow;
 			const selectedModel = contextWindow === undefined
@@ -1710,89 +1710,6 @@ pi.registerCommand("claude", {
 			}
 			if (entry.reasoningEffort !== undefined) pi.setThinkingLevel(entry.reasoningEffort);
 			ctx.ui.notify(`Model switched to ${entry.provider}/${entry.model} for this session only (not restored on resume).`, "info");
-		},
-	});
-
-	// ── /ctx: show or set the current model's contextWindow in place. ──
-
-	// pi-bar listens for this on the shared event bus and recomputes its
-	// context pills immediately: /ctx writes model.contextWindow in place,
-	// which fires no pi lifecycle event, so the bar would otherwise lag a turn.
-	const CONTEXT_CHANGED_EVENT = "pi-companion:context-changed";
-
-	const parseContextWindowArg = (raw: string): number | null => {
-		if (!/^\d+$/.test(raw)) return null;
-		const value = Number(raw);
-		return Number.isSafeInteger(value) && value > 0 ? value : null;
-	};
-
-	const findPersistedModelEntry = (
-		config: Record<string, unknown>,
-		provider: string,
-		modelId: string,
-	): Record<string, unknown> | null => {
-		const providers = config.providers;
-		if (!isRecord(providers)) return null;
-		const providerBlock = providers[provider];
-		if (!isRecord(providerBlock) || !Array.isArray(providerBlock.models)) return null;
-		const entry = providerBlock.models.find((m) => isRecord(m) && m.id === modelId);
-		return isRecord(entry) ? entry : null;
-	};
-
-	pi.registerCommand("ctx", {
-		description:
-			"Show or set the current model's contextWindow (applies instantly, persisted to models.json): /ctx <positive integer>",
-		getArgumentCompletions: () => null,
-		async handler(args: string, ctx) {
-			const model = ctx.model;
-			if (!model) {
-				ctx.ui.notify("No current model in this session.", "warning");
-				return;
-			}
-			const raw = args.trim();
-			const current = model.contextWindow;
-			if (!raw) {
-				ctx.ui.notify(`${model.provider}/${model.id}: contextWindow = ${current}`, "info");
-				return;
-			}
-			const next = parseContextWindowArg(raw);
-			if (next === null) {
-				ctx.ui.notify(`Invalid contextWindow "${raw}" — expected a positive integer. Usage: /ctx <positive integer>`, "warning");
-				return;
-			}
-			// ctx.model is the very object stored in agent.state.model, so the
-			// in-place write applies instantly to every live reader (context metering,
-			// compaction threshold, overflow checks) without a setModel round-trip.
-			model.contextWindow = next;
-			if (model.provider === KILO_PROVIDER_ID) {
-				const capped = capKiloMaxTokens(next, model.maxTokens);
-				if (capped !== undefined) model.maxTokens = capped;
-			}
-		pi.events.emit(CONTEXT_CHANGED_EVENT);
-			const modelsPath = join(modelSwitchAgentDir(), "models.json");
-			try {
-				const config = await readJsonObject(modelsPath);
-				const entry = findPersistedModelEntry(config, model.provider, model.id);
-				if (!entry) {
-					ctx.ui.notify(
-						`${model.provider}/${model.id}: contextWindow ${current} → ${next} for this session (model not defined in models.json — nothing persisted).`,
-						"info",
-					);
-					return;
-				}
-				entry.contextWindow = next;
-				if (model.provider === KILO_PROVIDER_ID && typeof entry.maxTokens === "number") {
-					const capped = capKiloMaxTokens(next, entry.maxTokens);
-					if (capped !== undefined) entry.maxTokens = capped;
-				}
-				const tmpPath = `${modelsPath}.tmp`;
-				await writeFile(tmpPath, `${JSON.stringify(config, null, 2)}\n`, "utf8");
-				await rename(tmpPath, modelsPath);
-				ctx.ui.notify(`${model.provider}/${model.id}: contextWindow ${current} → ${next} (saved to models.json).`, "info");
-			} catch (error) {
-				const message = error instanceof Error ? error.message : String(error);
-				ctx.ui.notify(`contextWindow ${current} → ${next} applied to this session, but persisting to models.json failed: ${message}`, "warning");
-			}
 		},
 	});
 

@@ -80,6 +80,10 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
   t.after(() => { for (const [key, value] of Object.entries(previous)) if (value === undefined) delete process.env[key]; else process.env[key] = value; });
   const manager = sdk.SessionManager.create(root, sessionDir);
   const session = await open(manager);
+  assert.equal(session.extensionRunner.getCommand("loop"), undefined);
+  assert.equal(session.extensionRunner.getCommand("ctx"), undefined);
+  assert.ok(session.extensionRunner.getCommand("plan"));
+  assert.ok(session.extensionRunner.getCommand("cthreshold"));
   const settle = async session => { await session.waitForIdle(); await new Promise(resolve => setImmediate(resolve)); await session.waitForIdle(); };
   async function command(session, prompt, expectedTurns = 0) {
     const goal = turns + expectedTurns;

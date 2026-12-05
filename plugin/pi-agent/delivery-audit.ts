@@ -15,7 +15,7 @@ export function registerDeliveryAudit(pi: ExtensionAPI): void {
 	let armed = false;
 	let audited = false;
 	pi.on("input", (event, ctx) => {
-		// Extension-owned runs (/loop, /goal, child deliveries, etc.) keep their
+		// Extension-owned runs (scheduled tasks, /goal, child deliveries, etc.) keep their
 		// own stop rules. Input during a run supersedes the current audit.
 		armed = event.source !== "extension" && ctx.isIdle();
 	});

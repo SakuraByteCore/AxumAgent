@@ -2388,17 +2388,9 @@ export default function (pi: ExtensionAPI): void {
 	};
 	pi.events.on("pi-bar:update", flush);
 	pi.events.on("pi-bar:register-segment", flush);
-	// pi-companion's /ctx rewrites model.contextWindow in place — no setModel,
-	// no lifecycle event — so it announces the change on the shared bus; the
-	// bar recomputes its context pills within the same command tick.
 	pi.events.on("pi-companion:thinking-changed", (event: { provider: string; model: string; level: string }) => {
 		if (!currentCtx?.model || event.provider !== currentCtx.model.provider || event.model !== currentCtx.model.id) return;
 		emitThinking(currentCtx, event.level);
-		flushIfDirty();
-	});
-
-	pi.events.on("pi-companion:context-changed", () => {
-		if (currentCtx) emitContext(currentCtx);
 		flushIfDirty();
 	});
 }

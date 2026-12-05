@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { cronFireTime, FIVE_MINUTE_CADENCE, LOOP_TTL, nextCronTime, parseCron, parseLoopArguments } from "../plugin/pi-companion/loop-cron.ts";
+import { cronFireTime, FIVE_MINUTE_CADENCE, LOOP_TTL, nextCronTime, parseCron } from "../plugin/pi-companion/loop-cron.ts";
 import { isLoopSnapshot, LOOP_ENTRY, LoopScheduler } from "../plugin/pi-companion/loop-scheduler.ts";
 import { MAINTENANCE_PROMPT, readLoopPrompt, registerLoop } from "../plugin/pi-companion/loop.ts";
 
@@ -17,12 +17,11 @@ function schedulerFixture() {
 function harness(t, isPlanActive) {
   t.mock.timers.enable({ apis: ["Date", "setInterval"], now: start });
   const commands = new Map(), tools = new Map(), handlers = new Map(), messages = [], notifications = [], entries = [];
-  let keyHandler, serial = 0;
+  let serial = 0;
   const ctx = {
-    cwd: os.tmpdir(), hasUI: true, idle: true, pending: false, editor: "", session: "first",
+    cwd: os.tmpdir(), hasUI: true, idle: true, pending: false, session: "first",
     isIdle() { return this.idle; }, hasPendingMessages() { return this.pending; },
-    ui: { notify(text, level) { notifications.push({ text, level }); }, setStatus() {}, getEditorText() { return ctx.editor; },
-      onTerminalInput(handler) { keyHandler = handler; return () => { keyHandler = undefined; }; } },
+    ui: { notify(text, level) { notifications.push({ text, level }); }, setStatus() {} },
     sessionManager: { getSessionId() { return ctx.session; }, getEntries() { return entries; } },
   };
   const pi = {
@@ -36,21 +35,10 @@ function harness(t, isPlanActive) {
   const emit = async (name, event = {}) => handlers.get(name)?.(event, ctx);
   t.after(() => emit("session_shutdown"));
   const tool = async (name, params = {}) => tools.get(name).execute("call", params, undefined, undefined, ctx);
-  const command = text => commands.get("loop").handler(text, ctx);
+  const create = (cron, prompt) => tool("CronCreate", { cron, prompt });
   const tick = async (duration = 1000) => { t.mock.timers.tick(duration); await Promise.resolve(); await Promise.resolve(); };
-  return { ctx, messages, notifications, entries, tools, commands, emit, tool, command, tick, key: data => keyHandler?.(data) };
+  return { ctx, messages, notifications, entries, tools, commands, emit, tool, create, tick };
 }
-
-test("loop argument routing preserves prompts and rounds cron-incompatible intervals", () => {
-  for (const [input, schedule, minutes] of [["30s 检查", "*/1 * * * *", 1], ["5m /review-pr 123", "*/5 * * * *", 5], ["7m 检查", "*/6 * * * *", 6], ["90m 检查", "0 */2 * * *", 120], ["2h", "0 */2 * * *", 120], ["1d 检查", "0 0 * * *", 1440], ["检查 every 2 hours", "0 */2 * * *", 120]]) {
-    const parsed = parseLoopArguments(input);
-    assert.equal(parsed.schedule, schedule); assert.equal(parsed.actualMinutes, minutes);
-  }
-  assert.equal(parseLoopArguments("5m /review-pr 123").prompt, "/review-pr 123");
-  assert.deepEqual(parseLoopArguments("检查部署"), { prompt: "检查部署" });
-  assert.deepEqual(parseLoopArguments(""), { prompt: "" });
-  for (const invalid of ["0m x", "-2m x", "5w x"]) assert.throws(() => parseLoopArguments(invalid));
-});
 
 test("cron implements local time, ranges, steps, lists, Sunday aliases and Vixie day OR", () => {
   assert.equal(new Date(nextCronTime("3 9 * * *", start)).getHours(), 9);
@@ -88,30 +76,6 @@ test("scheduler coalesces missed intervals and deletes one-shot and final expire
   advance(one.nextRun); s.begin(one.id); assert.equal(s.list().length, 0); s.settle();
 });
 
-test("dynamic loops rearm, report delay, stop and keep falling back until expiry", () => {
-  const { scheduler: s, advance } = schedulerFixture();
-  const task = s.create({ prompt: "watch" }); s.begin(task.id);
-  for (const delaySeconds of [0, 59, 3601, 60.5]) assert.throws(() => s.wakeup({ delaySeconds, reason: "waiting" }));
-  assert.throws(() => s.wakeup({ delaySeconds: 60, reason: " " }));
-  const next = s.wakeup({ delaySeconds: 120, reason: "CI active" });
-  assert.equal(next.createdAt, task.createdAt); assert.equal(next.recurring, false); s.settle();
-  assert.equal(s.list()[0].nextRun, next.nextRun);
-  advance(next.nextRun);
-  for (let round = 0; round < 2; round++) {
-    assert.ok(s.begin(task.id)); s.settle();
-    assert.equal(s.list()[0].nextRun, s.now());
-    advance(s.list()[0].nextRun);
-  }
-  advance(task.createdAt + LOOP_TTL); s.begin(task.id); s.settle();
-  assert.equal(s.list().length, 0, "fallback cannot extend the lifetime");
-  const final = s.create({ prompt: "watch" }); s.begin(final.id);
-  s.wakeup({ delaySeconds: 60, reason: "wait" }); s.settle(); advance(final.createdAt + LOOP_TTL);
-  s.begin(final.id); assert.equal(s.wakeup({ delaySeconds: 60, reason: "wait" }), undefined); s.settle();
-  assert.equal(s.list().length, 0);
-  const stopped = s.create({ prompt: "watch" }); s.begin(stopped.id); s.wakeup({ stop: true }); s.settle();
-  assert.equal(s.list().length, 0);
-});
-
 test("capacity, cancellation during a turn, failed delivery and snapshot boundaries", () => {
   const { scheduler: s, advance } = schedulerFixture();
   for (const schedule of ["", "   "]) assert.throws(() => s.create({ prompt: "invalid", schedule }));
@@ -123,15 +87,15 @@ test("capacity, cancellation during a turn, failed delivery and snapshot boundar
   advance(start + 10 * MINUTE); s.restore(saved, "/project"); assert.equal(s.list().length, 50);
   assert.ok(s.list().every(task => task.nextRun > start + 10 * MINUTE));
   advance(start + LOOP_TTL); s.restore(saved, "/project"); assert.equal(s.list().length, 0);
-  const task = s.create({ prompt: "x" }); s.begin(task.id); s.delete(task.id); s.settle(); assert.equal(s.list().length, 0);
-  const failed = s.create({ prompt: "retry" }); s.begin(failed.id); s.failed(failed.id); assert.equal(s.busy, false);
+  const task = s.create({ prompt: "x", schedule: "* * * * *" }); advance(task.nextRun); s.begin(task.id); s.delete(task.id); s.settle(); assert.equal(s.list().length, 0);
+  const failed = s.create({ prompt: "retry", schedule: "* * * * *", recurring: false }); advance(failed.nextRun); s.begin(failed.id); s.failed(failed.id); assert.equal(s.busy, false);
   assert.equal(s.list()[0].nextRun, s.now() + MINUTE);
   advance(s.list()[0].nextRun); s.begin(failed.id); s.delete(failed.id); s.failed(failed.id); assert.equal(s.list().length, 0, "delivery failure must not revive a cancelled task");
 });
 
 test("resume restores only live fixed tasks and future one-shot reminders", () => {
   const { scheduler: s, advance } = schedulerFixture();
-  s.create({ prompt: "dynamic" }); s.create({ prompt: "fixed", schedule: "*/5 * * * *" });
+  s.create({ prompt: "fixed", schedule: "*/5 * * * *" });
   const reminder = s.create({ prompt: "reminder", schedule: "3 9 * * *", recurring: false });
   const saved = s.snapshot("/project"); assert.equal(saved.tasks.length, 2);
   advance(reminder.nextRun + MINUTE); s.restore(saved, "/project");
@@ -155,10 +119,11 @@ test("default prompt honors project/user precedence, live edits, byte cap and re
   await assert.rejects(readLoopPrompt(cwd, home));
 });
 
-test("registered command defers fixed jobs, honors busy/user queues and never expands slash commands", async t => {
+test("CronCreate defers fixed jobs, honors busy/user queues and never expands slash commands", async t => {
   const h = harness(t); await h.emit("session_start", { reason: "startup" });
-  assert.deepEqual([...h.tools.keys()], ["CronCreate", "CronList", "CronDelete", "ScheduleWakeup"]);
-  await h.command("5m /clear"); assert.equal(h.messages.length, 0);
+  assert.equal(h.commands.has("loop"), false);
+  assert.deepEqual([...h.tools.keys()], ["CronCreate", "CronList", "CronDelete"]);
+  await h.create("*/5 * * * *", "/clear"); assert.equal(h.messages.length, 0);
   h.ctx.idle = false; await h.tick(30 * MINUTE); assert.equal(h.messages.length, 0);
   h.ctx.idle = true; h.ctx.pending = true; await h.tick(); assert.equal(h.messages.length, 0);
   h.ctx.pending = false; await h.tick(); assert.equal(h.messages.length, 1);
@@ -168,41 +133,22 @@ test("registered command defers fixed jobs, honors busy/user queues and never ex
   await h.tool("CronDelete", { id: "00000001" }); await h.tick(60 * MINUTE); assert.equal(h.messages.length, 1);
 });
 
-test("planning defers due fixed and dynamic tasks without dropping their prompts", async t => {
+test("planning defers due fixed tasks without dropping their prompts", async t => {
   let planning = true;
   const h = harness(t, () => planning);
   await h.emit("session_start", { reason: "startup" });
-  await h.command("1m fixed during planning");
-  await h.command("dynamic during planning");
+  await h.create("* * * * *", "fixed during planning");
   await h.tick(2 * MINUTE);
   await h.emit("agent_settled");
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(h.messages, []);
   planning = false;
   await h.tick();
-  assert.match(h.messages[0]?.text, /^dynamic during planning/);
-  await h.tool("ScheduleWakeup", { stop: true });
-  h.ctx.idle = true;
-  await h.emit("agent_settled");
-  await h.tick();
-  assert.equal(h.messages[1]?.text, "fixed during planning");
-});
-
-test("dynamic command starts on idle tick, rearm tools work and Esc cancels only waiting dynamic loops", async t => {
-  const h = harness(t); await h.emit("session_start", { reason: "startup" });
-  await h.command("检查部署"); await h.tick(); assert.equal(h.messages.length, 1);
-  assert.match(h.messages[0].text, /ScheduleWakeup/);
-  await h.tool("ScheduleWakeup", { delaySeconds: 120, reason: "CI active" });
-  h.ctx.idle = true; await h.emit("agent_settled");
-  await h.command("5m fixed");
-  h.ctx.editor = "typing"; assert.equal(h.key("\u001b"), undefined);
-  h.ctx.editor = ""; assert.deepEqual(h.key("\u001b"), { consume: true });
-  const listing = await h.tool("CronList"); assert.match(listing.content[0].text, /fixed/); assert.doesNotMatch(listing.content[0].text, /动态单次/);
-  await h.command("cancel all"); assert.match((await h.tool("CronList")).content[0].text, /没有/);
+  assert.equal(h.messages[0]?.text, "fixed during planning");
 });
 
 test("session switches and shutdown clear timers; resume loads own snapshot and forks do not inherit", async t => {
-  const h = harness(t); await h.emit("session_start", { reason: "startup" }); await h.command("5m fixed");
+  const h = harness(t); await h.emit("session_start", { reason: "startup" }); await h.create("*/5 * * * *", "fixed");
   const snapshot = h.entries.findLast(e => e.customType === LOOP_ENTRY);
   h.ctx.session = "second"; h.entries.length = 0; await h.emit("session_start", { reason: "new" });
   await h.tick(10 * MINUTE); assert.equal(h.messages.length, 0);
@@ -211,11 +157,11 @@ test("session switches and shutdown clear timers; resume loads own snapshot and 
   await h.tick(FIVE_MINUTE_CADENCE); assert.equal(h.messages.length, 1);
   h.ctx.idle = true; h.ctx.session = "fork"; h.entries.push(snapshot); await h.emit("session_start", { reason: "fork" });
   assert.match((await h.tool("CronList")).content[0].text, /没有/);
-  await h.command("pending dynamic"); await h.emit("session_shutdown"); await h.tick(10 * MINUTE); assert.equal(h.messages.length, 1);
+  await h.create("* * * * *", "pending fixed"); await h.emit("session_shutdown"); await h.tick(10 * MINUTE); assert.equal(h.messages.length, 1);
 });
 
 test("disable flags stop dispatch and creation while keeping list/delete available", async t => {
-  const h = harness(t); await h.emit("session_start", { reason: "startup" }); await h.command("5m fixed");
+  const h = harness(t); await h.emit("session_start", { reason: "startup" }); await h.create("*/5 * * * *", "fixed");
   const previous = process.env.AXUM_DISABLE_CRON; process.env.AXUM_DISABLE_CRON = "1";
   t.after(() => { if (previous === undefined) delete process.env.AXUM_DISABLE_CRON; else process.env.AXUM_DISABLE_CRON = previous; });
   await h.tick(10 * MINUTE); assert.equal(h.messages.length, 0);
@@ -232,8 +178,8 @@ test("Cron tools create one-shot reminders and cancel active loops without inter
   await h.tick(MINUTE); assert.equal(h.messages.length, 1);
   assert.match((await h.tool("CronList")).content[0].text, /没有/);
   h.ctx.idle = true; await h.emit("agent_settled");
-  await h.command("dynamic"); await h.tick();
-  const listing = await h.tool("CronList"); assert.match(listing.content[0].text, /本轮执行中/);
+  await h.create("* * * * *", "recurring"); await h.tick(MINUTE);
+  const listing = await h.tool("CronList"); assert.match(listing.content[0].text, /recurring/);
   await h.tool("CronDelete", { id: "00000002" });
   assert.equal(h.ctx.idle, false, "cancellation does not abort the active model turn");
   h.ctx.idle = true; await h.emit("agent_settled"); await h.tick(30 * MINUTE);
@@ -247,20 +193,16 @@ test("prompt read failure backs off instead of firing every idle tick", { timeou
   fs.mkdirSync(path.join(root, ".pi", "loop.md"), { recursive: true }); h.ctx.cwd = root;
   const notify = h.ctx.ui.notify;
   const failed = new Promise(resolve => { h.ctx.ui.notify = (text, level) => { notify(text, level); if (level === "error") resolve(); }; });
-  await h.emit("session_start", { reason: "startup" }); await h.command("");
-  await h.tick(); await failed;
+  h.entries.push({ type: "custom", customType: LOOP_ENTRY, data: { version: 1, cwd: root, tasks: [{
+    id: "00000001", prompt: "", useDefault: true, schedule: "* * * * *", recurring: true,
+    dynamic: false, createdAt: start, nextRun: start + MINUTE, jitter: 0, fallbackUsed: false,
+  }] } });
+  await h.emit("session_start", { reason: "resume" });
+  await h.tick(MINUTE); await failed;
   const errors = () => h.notifications.filter(x => x.level === "error");
   assert.equal(errors().length, 1); await h.tick(30000); assert.equal(errors().length, 1);
-  await h.command("cancel all");
+  await h.tool("CronDelete", { id: "00000001" });
 });
-
-test("dynamic delay stays within the one-minute/one-hour bounds outside expiry", () => {
-  const { scheduler: s, advance } = schedulerFixture();
-  advance(start + 1234); const task = s.create({ prompt: "watch" }); s.begin(task.id);
-  assert.equal(s.wakeup({ delaySeconds: 3600, reason: "wait" }).nextRun - s.now(), 3600000);
-  assert.ok(s.wakeup({ delaySeconds: 60, reason: "wait" }).nextRun - s.now() >= MINUTE);
-});
-
 
 test("sparse recurring schedules still get one final idle fire at seven-day expiry", () => {
   const { scheduler: s, advance } = schedulerFixture();

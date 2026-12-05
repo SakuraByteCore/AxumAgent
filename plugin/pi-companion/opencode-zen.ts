@@ -351,7 +351,7 @@ export function staticZenCatalog(): ZenCatalog {
 	return { models: STATIC_FREE_MODEL_IDS.map((id) => buildZenModelInfo(id)), source: "static" };
 }
 
-/** Per-model contextWindow overrides persisted on disk (e.g. via /ctx); keyed by model id. */
+/** Per-model contextWindow overrides persisted on disk; keyed by model id. */
 function collectContextWindows(block: unknown): Map<string, number> {
 	const windows = new Map<string, number>();
 	if (!isRecord(block) || !Array.isArray(block.models)) return windows;
@@ -494,7 +494,7 @@ export async function mergeZenProvider(modelsJsonPath: string, models: ZenModelI
 	const legacy = isRecord(providers[LEGACY_PROVIDER_ID]) ? providers[LEGACY_PROVIDER_ID] : undefined;
 	const headersSource = current ?? legacy;
 	const headers = repairStoredHeaders(headersSource);
-	// /ctx persists contextWindow into the on-disk opencode block; the catalog
+	// Saved model context windows are user overrides; the catalog
 	// rebuild must never clobber those values (ctx is user-owned, not sync-owned).
 	const userContextWindows = collectContextWindows(current);
 	const mergedModels = models.map((m) => {

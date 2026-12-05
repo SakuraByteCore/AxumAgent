@@ -69,25 +69,3 @@ export function cronFireTime(options: { schedule: string; after: number; recurri
   const gap = nextCronTime(schedule, nominal) - nominal;
   return nominal + Math.floor(jitter * Math.min(gap / 2, 30 * MINUTE));
 }
-
-export type LoopArguments = { prompt: string; schedule?: string; requestedMinutes?: number; actualMinutes?: number };
-const UNIT_MINUTES: Record<string, number> = { s: 1 / 60, m: 1, h: 60, d: 1440 };
-const INTERVALS = [1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, 120, 180, 240, 360, 480, 720, 1440];
-
-export function parseLoopArguments(args: string): LoopArguments {
-  const text = args.trim();
-  const leading = /^(\d+(?:\.\d+)?)\s*([smhd])(?:\s+|$)/i.exec(text);
-  const trailing = /\s+every\s+(\d+(?:\.\d+)?)\s*(seconds?|minutes?|hours?|days?|[smhd])$/i.exec(text);
-  const match = leading ?? trailing;
-  if (!match) {
-    if (/^-?\d+(?:\.\d+)?\s*[a-z]+(?:\s|$)/i.test(text)) throw new Error("间隔必须为正数，单位使用 s、m、h、d。");
-    return { prompt: text };
-  }
-  const requestedMinutes = Math.ceil(Number(match[1]) * UNIT_MINUTES[match[2][0].toLowerCase()]);
-  if (!Number.isSafeInteger(requestedMinutes) || requestedMinutes < 1) throw new Error("间隔必须大于零。");
-  const actualMinutes = INTERVALS.reduce((best, value) => Math.abs(value - requestedMinutes) <= Math.abs(best - requestedMinutes) ? value : best);
-  const schedule = actualMinutes < 60 ? `*/${actualMinutes} * * * *`
-    : actualMinutes < 1440 ? `0 */${actualMinutes / 60} * * *` : "0 0 * * *";
-  const prompt = leading ? text.slice(match[0].length).trim() : text.slice(0, match.index).trim();
-  return { prompt, schedule, requestedMinutes, actualMinutes };
-}

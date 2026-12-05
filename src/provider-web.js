@@ -907,7 +907,7 @@ export async function startProviderWeb(options = {}) {
       if (req.method === "POST" && url.pathname === "/api/save") {
         const body = await readJson(req);
         const rawModels = Array.isArray(body.models) ? body.models : (body.model ? [{ id: body.model, default: true, contextWindow: body.contextWindow }] : []);
-        // Only an explicit edit can override a saved /ctx value; listing metadata cannot.
+        // Only an explicit edit can override a saved context window; listing metadata cannot.
         const catalogContexts = await knownModelContexts();
         const preset = PROVIDER_PRESETS.find(item => item.id === body.preset && item.api === (body.api || DEFAULT_API_FORM));
         const editedName = String(body.originalName || body.name || "").trim();

@@ -348,8 +348,9 @@ test("pi-companion 默认导出移除 /vision 命令但保留原生图片钩子"
 	};
 	activateCompanion(fakePi);
 	assert.equal(registered.commands.has("vision"), false);
-	assert.ok(registered.commands.has("loop"));
-	for (const name of ["CronCreate", "CronList", "CronDelete", "ScheduleWakeup"]) assert.ok(registered.tools.includes(name));
+	assert.equal(registered.commands.has("loop"), false);
+	for (const name of ["CronCreate", "CronList", "CronDelete"]) assert.ok(registered.tools.includes(name));
+	assert.equal(registered.tools.includes("ScheduleWakeup"), false);
 	assert.ok(registered.handlers.has("input"));
 	assert.ok(registered.handlers.has("tool_result"));
 });

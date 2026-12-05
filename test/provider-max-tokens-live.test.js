@@ -177,7 +177,7 @@ test("Kilo uses the live context window cap and SDK context safety remains activ
   const f = fixture(t, makeModel("kilo"));
   f.save({ providers: { kilo: { maxTokens: 90000, models: [{ id: f.model.id, contextWindow: 999999 }] } } });
   await f.agent.prompt("initial context");
-  f.model.contextWindow = 10000; // /ctx updates this same live object; persisted context must not overwrite it.
+  f.model.contextWindow = 10000; // Refreshing output tokens must not overwrite the live context window.
   await f.agent.prompt("after context change");
   assert.equal(f.model.contextWindow, 10000);
   assert.deepEqual(f.requests.map(({ body }) => body.max_tokens), [50000, 5000]);

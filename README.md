@@ -97,7 +97,7 @@ axum --version
 axum doctor
 ```
 
-`/loop <prompt>` runs the same prompt whenever the session is idle and the next round is due. It stops automatically only after the model confirms acceptance. The model can set the next delay (1 minute to 1 hour); otherwise the next round starts as soon as the session is idle. Use `/loop cancel <id|all>` to stop it early. Dynamic loops expire after seven days and do not resume after restart.
+Use `CronCreate`, `CronList`, and `CronDelete` to schedule, list, or cancel session-local prompts and reminders. Recurring tasks expire after seven days; eligible tasks resume with the original session.
 
 ## Bundled Runtime
 
@@ -107,7 +107,7 @@ The distribution ships these packages, all in one install:
 - `pi-bar` (AxumAgent bundled fork, absorbs the former pi-header). The Codex status bar automatically queries Sub2API or New API; `/balance` refreshes it manually. New API shows the current API token’s remaining quota (`∞` for unlimited quota), or the account balance when the site allows `user_quota` queries. No provider-name configuration is needed; unsupported endpoints or denied requests hide the balance.
   - If those endpoints are unsupported, the bar falls back to `/v1/dashboard/billing/subscription` and `/v1/dashboard/billing/usage` (legacy One API billing). It subtracts usage in cents from the USD limit. The unlimited-token sentinel displays `∞`, not an account balance; `/balance` labels it as token quota.
   - Context percentages refresh on every streaming delta; values use an estimate until provider usage arrives. UA labels show only the text before the first `/`; without `/`, they keep the full text unless terminal width requires clipping.
-- `pi-companion` (merged pi-shortcuts + pi-guard: slash shortcuts /plan /clear /ralph /loop /rules /claude /plugin-create-mode, response guard, advisory watcher, bundled claude-driver skill)
+- `pi-companion` (merged pi-shortcuts + pi-guard: slash shortcuts /plan /clear /ralph /rules /claude /plugin-create-mode, response guard, advisory watcher, bundled claude-driver skill)
 - `@narumitw/pi-goal` (all `/goal` prompts—start, goal updates, resume, automatic continuation, and active-goal system prompts—share non-regression rules for code changes: preserve existing functionality, run affected existing tests, never delete or weaken assertions, fix failures before delivery, and report risks, validation, and recovery plans); the same entry points also inject a prompt rule forbidding model calls to `dispatch_agent backend="controlled-pi"`, including calls that omit `backend`. Work stays on the main thread; bypasses through other tools, aliases or external processes are forbidden. This prompt rule does not remove tool registration or change explicit user commands
   - Axum auto-resumes automatic-turn and repeated-output checkpoints by default; these checkpoints are not hard cost limits. Each checkpoint sends only one current continuation. In the agent directory's `pi-goal.json`, set `"autoResumeOnContinuationLimit": false` or `"autoResumeOnNoProgress": false` to pause at the corresponding checkpoint. Settings survive save/reload. Reload the extension or start a new session after changing them; token-budget and provider-usage stops remain unchanged.
 - `pi-web-access` (web search, extraction, and curation tools: /websearch, /curator, /google-account, /search)
@@ -155,7 +155,7 @@ Fields:
 - **Base URL**, e.g. `https://api.moonshot.cn/v1`
 - **API Key**
 - **Model**. Providers without `/models` can be entered manually.
-- **Context window** is separate from the maximum output tokens. Edit it per model in the provider page and save, then start a new `axum code` process to load it. Use `/ctx <tokens>` to update the current session immediately. Without a manual edit, the saved value wins, followed by `/models` metadata, an exact built-in catalog match, the selected preset, and finally 128000 tokens.
+- **Context window** is separate from the maximum output tokens. Edit it per model in the provider page and save, then start a new `axum code` process to load it. Without a manual edit, the saved value wins, followed by `/models` metadata, an exact built-in catalog match, the selected preset, and finally 128000 tokens.
 - **Presets** (optional). One-click templates for Anthropic (`https://api.anthropic.com`, native form) and OpenAI Chat (`https://api.openai.com/v1`) that fill API form, base URL, provider name, token defaults and model candidates. Add your API key and pick a model to save.
 
 Saved to:
@@ -231,7 +231,7 @@ Run `/plan` to enter read-only mode without starting a model turn, then describe
 
 - The terminal opens a review menu when the plan is ready. Use `/plan review` to reopen it. Send feedback to revise the plan; this invalidates the previous approval option.
 - Choose **Approve and implement** or run `/plan approve` to implement the current proposal under normal tool permissions. Run `/plan cancel` to leave without executing it.
-- Planning allows file inspection but blocks edits, most shell commands, and tools outside the read-only allowlist. Scheduled `/loop` runs wait until planning ends. Resuming a session restores its planning state.
+- Planning allows file inspection but blocks edits, most shell commands, and tools outside the read-only allowlist. Scheduled prompts wait until planning ends. Resuming a session restores its planning state.
 
 Plan mode governs model tool calls, not commands you run yourself. `/blueprint` still relays a plan separately; `/build` keeps its own prompt workflow.
 

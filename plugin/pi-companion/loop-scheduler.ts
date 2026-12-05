@@ -3,16 +3,15 @@ import { cronFireTime, LOOP_TTL, parseCron } from "./loop-cron.ts";
 
 export const MAX_LOOP_TASKS = 50;
 const MINUTE = 60_000;
-export const LOOP_RUNNING = Number.MAX_SAFE_INTEGER;
 export const LOOP_ENTRY = "axum-loop-tasks-v1";
 
 export interface LoopTask {
   id: string;
   prompt: string;
   useDefault: boolean;
-  schedule?: string;
+  schedule: string;
   recurring: boolean;
-  dynamic: boolean;
+  dynamic: false;
   createdAt: number;
   nextRun: number;
   jitter: number;
@@ -38,19 +37,17 @@ export class LoopScheduler {
   get active(): LoopTask | undefined { return this.running && { ...this.running }; }
   get busy(): boolean { return this.running !== undefined; }
 
-  create(options: { prompt: string; schedule?: string; recurring?: boolean; useDefault?: boolean }): LoopTask {
+  create(options: { prompt: string; schedule: string; recurring?: boolean }): LoopTask {
     if (this.tasks.size >= MAX_LOOP_TASKS) throw new Error("每个会话最多创建 50 个调度任务。");
-    if (!options.prompt.trim() && !options.useDefault) throw new Error("任务提示词不能为空。");
+    if (!options.prompt.trim()) throw new Error("任务提示词不能为空。");
     const createdAt = this.now();
     const jitter = this.random();
-    const dynamic = options.schedule === undefined;
-    if (options.schedule !== undefined) parseCron(options.schedule);
-    const recurring = dynamic ? false : options.recurring !== false;
-    const nextRun = options.schedule !== undefined ? cronFireTime({ schedule: options.schedule, after: createdAt, recurring, jitter }) : createdAt;
+    const recurring = options.recurring !== false;
+    const nextRun = cronFireTime({ schedule: options.schedule, after: createdAt, recurring, jitter });
     let id = this.makeId();
     while (this.tasks.has(id)) id = this.makeId();
-    const task: LoopTask = { id, prompt: options.prompt, useDefault: options.useDefault === true, schedule: options.schedule,
-      recurring, dynamic, createdAt, nextRun: recurring ? Math.min(nextRun, createdAt + LOOP_TTL) : nextRun, jitter };
+    const task: LoopTask = { id, prompt: options.prompt, useDefault: false, schedule: options.schedule,
+      recurring, dynamic: false, createdAt, nextRun: recurring ? Math.min(nextRun, createdAt + LOOP_TTL) : nextRun, jitter };
     this.tasks.set(id, task);
     return { ...task };
   }
@@ -73,13 +70,8 @@ export class LoopScheduler {
     if (this.running || !task || task.nextRun > this.now()) return undefined;
     this.running = { ...task };
     this.cancelled = false;
-    if (!task.dynamic) {
-      if (!task.recurring || this.now() >= task.createdAt + LOOP_TTL) this.tasks.delete(id);
-      else task.nextRun = Math.min(task.createdAt + LOOP_TTL, cronFireTime({ schedule: task.schedule!, after: this.now(), recurring: true, jitter: task.jitter }));
-    } else {
-      // Keep the same ID and creation time throughout the self-paced loop.
-      task.nextRun = LOOP_RUNNING;
-    }
+    if (!task.recurring || this.now() >= task.createdAt + LOOP_TTL) this.tasks.delete(id);
+    else task.nextRun = Math.min(task.createdAt + LOOP_TTL, cronFireTime({ schedule: task.schedule, after: this.now(), recurring: true, jitter: task.jitter }));
     return { ...this.running };
   }
 
@@ -89,48 +81,11 @@ export class LoopScheduler {
     this.running = undefined;
   }
 
-  wakeup(options: { id?: string; delaySeconds?: number; reason?: string; stop?: boolean }): LoopTask | undefined {
-    const task = options.id ? this.tasks.get(options.id) : this.running && this.tasks.get(this.running.id);
-    if (!task?.dynamic) throw new Error("ScheduleWakeup 只能调度当前动态循环；其他循环须提供 id。");
-    if (options.stop) { this.delete(task.id); return undefined; }
-    const seconds = options.delaySeconds;
-    if (seconds === undefined || !Number.isInteger(seconds) || seconds < 60 || seconds > 3600 || !options.reason?.trim()) {
-      throw new Error("提供 delaySeconds（60 至 3600 的整数）及 reason，或 stop: true。");
-    }
-    if (this.now() >= task.createdAt + LOOP_TTL) {
-      this.tasks.delete(task.id);
-      return undefined;
-    }
-    const nominal = this.now() + seconds * 1000;
-    const minute = new Date(nominal).getMinutes();
-    task.nextRun = Math.min(task.createdAt + LOOP_TTL, Math.max(this.now() + MINUTE, nominal - (minute === 0 || minute === 30 ? task.jitter * 90_000 : 0)));
-    return { ...task };
-  }
-
-  settle(): void {
-    const running = this.running;
-    this.running = undefined;
-    if (!running?.dynamic) return;
-    const task = this.tasks.get(running.id);
-    if (!task) return;
-    if (this.now() >= task.createdAt + LOOP_TTL) {
-      this.tasks.delete(task.id);
-    } else if (task.nextRun === LOOP_RUNNING) {
-      task.nextRun = this.now();
-    }
-  }
-
-  cancelWaitingDynamic(): number {
-    let count = 0;
-    for (const task of this.tasks.values()) {
-      if (task.dynamic && this.running?.id !== task.id) { this.tasks.delete(task.id); count++; }
-    }
-    return count;
-  }
+  settle(): void { this.running = undefined; }
 
   snapshot(cwd: string): LoopSnapshot {
     // Older releases require this field when reading v1 fixed-task snapshots.
-    const tasks = this.list().filter(task => !task.dynamic).map(task => ({ ...task, fallbackUsed: false }));
+    const tasks = this.list().map(task => ({ ...task, fallbackUsed: false }));
     return { version: 1, cwd, tasks };
   }
 
@@ -138,7 +93,7 @@ export class LoopScheduler {
     this.clear();
     if (data.version !== 1 || data.cwd !== cwd) return;
     for (const task of data.tasks.slice(0, MAX_LOOP_TASKS)) {
-      if (task.dynamic || !task.schedule || (task.recurring ? task.createdAt + LOOP_TTL <= this.now() : task.nextRun <= this.now())) continue;
+      if ((task.recurring ? task.createdAt + LOOP_TTL <= this.now() : task.nextRun <= this.now())) continue;
       parseCron(task.schedule);
       const nextRun = task.recurring ? cronFireTime({ schedule: task.schedule, after: this.now(), recurring: true, jitter: task.jitter }) : task.nextRun;
       this.tasks.set(task.id, { ...task, nextRun: task.recurring ? Math.min(nextRun, task.createdAt + LOOP_TTL) : nextRun });

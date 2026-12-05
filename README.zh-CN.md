@@ -46,7 +46,7 @@
 - `pi-bar`（AxumAgent 打包分支，已并入原 pi-header）。Codex 样式状态栏自动查询 Sub2API 或 New API；`/balance` 手动刷新。New API 默认显示当前 API 令牌剩余额度，无限额度显示 `∞`；站点允许返回 `user_quota` 时显示账户余额。无需配置 provider 名称；接口不支持或权限拒绝时隐藏余额。
   - 上述接口不支持时，回退到旧版 One API 计费接口 `/v1/dashboard/billing/subscription` 与 `/v1/dashboard/billing/usage`。按美元额度减去美分用量；无限令牌标记显示 `∞`，不代表账户余额，`/balance` 会标明令牌额度。
   - 上下文百分比随每个流式增量刷新；提供商尚未上报用量时采用估算。UA 标签仅显示首个 `/` 前的内容；不含 `/` 时保留完整内容，终端宽度不足时裁剪。
-- `pi-companion`（合并自 pi-shortcuts + pi-guard：快捷指令 /plan /clear /ralph /loop /rules /claude /plugin-create-mode + 响应守卫 + 建议旁观者 + 内置 claude-driver skill）
+- `pi-companion`（合并自 pi-shortcuts + pi-guard：快捷指令 /plan /clear /ralph /rules /claude /plugin-create-mode + 响应守卫 + 建议旁观者 + 内置 claude-driver skill）
 - `@narumitw/pi-goal`（所有 `/goal` 提示词——启动、目标更新、恢复、自动续跑及活动目标系统提示——共用代码修改的禁止回归条款：保留现有功能，执行受影响的既有测试，禁止删除或弱化断言，失败先修复再交付，报告风险、验证与恢复方案）；同一入口追加禁止模型调用 `dispatch_agent backend="controlled-pi"` 的提示词规则，省略 `backend` 也禁止调用。任务由主线程完成，禁止通过其他工具、别名或外部进程绕过。该规则不移除工具注册，不改变用户显式命令
   - Axum 默认自动恢复轮次阈值与重复输出阈值；阈值不构成费用硬上限。每次阈值触发只发送一条有效续跑提示。在 Agent 目录的 `pi-goal.json` 设置 `"autoResumeOnContinuationLimit": false` 或 `"autoResumeOnNoProgress": false`，可在对应阈值暂停。开关在保存、重载后保留；修改配置后重载扩展或启动新会话。token 预算与提供商额度停止规则不变。
 - `pi-web-access`（Web 搜索、提取与内容整理工具：/websearch、/curator、/google-account、/search）
@@ -59,20 +59,9 @@
 - `pi-remote-control`（显式 `/remote on` 绑定当前会话，配合腾讯 OpenClaw 微信插件远程执行；[配置说明](docs/features/wechat-openclaw-control.md)）
 - `@ff-labs/pi-fff`（仅桌面端：带频率排序的 FFF 文件搜索；Android 与 Windows 不包含）
 
-## 定时循环 `/loop`
+## 会话定时任务
 
-```text
-/loop 5m 检查部署状态
-/loop 检查当前 PR 的 CI 与审查评论
-/loop 15m
-/loop list
-/loop cancel <id>
-/loop cancel all
-```
-
-指定间隔时按 cron 运行；`/loop <提示词>` 在会话空闲时开始反复执行该提示词，确认验收通过后停止。未通过时，模型可指定下轮等待时间（1 分钟至 1 小时）；未指定则本轮结束、会话空闲后立即续跑。省略提示词时读取项目 `.pi/loop.md` 或用户 `~/.pi/agent/loop.md`，兼容 `.claude/loop.md`；没有文件则继续未完成工作、维护当前 PR、检查缺陷。
-
-任务仅在会话运行且空闲时触发，忙时合并错过的周期。固定任务支持恢复原会话，动态循环需重新启动；循环七天后过期。提供 `CronCreate`、`CronList`、`CronDelete`、`ScheduleWakeup` 工具，支持自然语言创建、查看、取消或单次提醒。动态等待时空输入按 `Esc` 或 `Ctrl+C` 可停止，固定任务通过取消命令停止。设置 `AXUM_DISABLE_CRON=1` 关闭调度。实现见[循环调度源码](plugin/pi-companion/loop.ts)。
+用自然语言安排任务：`CronCreate` 创建定时提示词或单次提醒，`CronList` 查看任务，`CronDelete` 取消后续调度。任务在会话空闲时触发，忙时合并错过的周期；循环任务七天后过期。恢复原会话时会载入尚有效的任务。设置 `AXUM_DISABLE_CRON=1` 可关闭调度。
 
 ## 环境要求
 
@@ -173,7 +162,7 @@ axum mcp remove <name>
 - **Base URL**，例如 `https://api.moonshot.cn/v1`
 - **API Key**
 - **Model**，没有 `/models` 端点的 provider 可手动输入。
-- **上下文窗口**与最大输出 token 数独立。在提供商页面逐模型修改后保存，再启动新的 `axum code` 进程加载；要让当前会话立即生效，使用 `/ctx <tokens>`。未手动修改时，按已保存值 > `/models` 元数据 > 内置目录精确匹配 > 所选预设 > 128000 token 取值。
+- **上下文窗口**与最大输出 token 数独立。在提供商页面逐模型修改后保存，再启动新的 `axum code` 进程加载。未手动修改时，按已保存值 > `/models` 元数据 > 内置目录精确匹配 > 所选预设 > 128000 token 取值。
 - **参考预设**（可选）。Anthropic（`https://api.anthropic.com`，原生协议）与 OpenAI Chat（`https://api.openai.com/v1`）一键模板，按厂商默认值填好 API 协议、base URL、提供商名、token 上限与模型候选，补上 API Key 并选择模型即可保存。
 
 保存位置:
@@ -248,7 +237,7 @@ axum code
 
 - 方案就绪后，终端打开审查菜单。可用 `/plan review` 重新打开。直接发送反馈可修订方案，旧方案随即失效。
 - 选择 **Approve and implement** 或执行 `/plan approve` 后，才按当前方案以常规工具权限实施。执行 `/plan cancel` 可退出，不执行方案。
-- 计划中可读取文件，但不能编辑文件、执行大多数 Shell 命令或调用只读名单以外的工具。`/loop` 定时任务等到退出计划模式后再运行。恢复会话会恢复其计划状态。
+- 计划中可读取文件，但不能编辑文件、执行大多数 Shell 命令或调用只读名单以外的工具。定时任务等到退出计划模式后再运行。恢复会话会恢复其计划状态。
 
 只读限制作用于模型工具调用，不限制你手动运行的命令。`/blueprint` 仍单独转交方案，`/build` 保留原提示词流程。
 

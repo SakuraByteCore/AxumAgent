@@ -332,7 +332,7 @@ async function atomicWriteJson(filePath: string, value: unknown): Promise<void> 
 	await rename(tmp, filePath);
 }
 
-/** Per-model contextWindow overrides persisted on disk (e.g. via /ctx); keyed by model id. */
+/** Per-model contextWindow overrides persisted on disk; keyed by model id. */
 function collectContextWindows(block: unknown): Map<string, number> {
 	const windows = new Map<string, number>();
 	if (!isRecord(block) || !Array.isArray(block.models)) return windows;
@@ -369,7 +369,7 @@ export async function mergeKiloProvider(modelsJsonPath: string, models: KiloMode
 	if (current !== undefined && current.baseUrl !== KILO_CHAT_BASE_URL) {
 		throw new Error(`models.json already has a non-Kilo "${KILO_PROVIDER_ID}" provider (baseUrl: ${String(current.baseUrl)}); refusing to overwrite it`);
 	}
-	// /ctx persists contextWindow into the on-disk kilo block; the catalog
+	// Saved model context windows are user overrides; the catalog
 	// rebuild must never clobber those values (ctx is user-owned, not sync-owned).
 	const userContextWindows = collectContextWindows(current);
 	const mergedModels = models.map((m) => {

@@ -1,7 +1,7 @@
 {
   "name": "pi-companion",
   "version": "0.3.3",
-  "description": "Bundled companion plugin for pi-coding-agent — slash shortcuts (/plan /clear /ralph /loop /rules /claude /plugin-create-mode), auto-continue response guard, native image input refresh and command hooks, and advisory watcher, zero native deps",
+  "description": "Bundled companion plugin for pi-coding-agent — slash shortcuts (/plan /clear /ralph /rules /claude /plugin-create-mode), auto-continue response guard, native image input refresh and command hooks, and advisory watcher, zero native deps",
   "type": "module",
   "main": "index.ts",
   "files": [

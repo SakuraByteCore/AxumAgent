@@ -270,7 +270,7 @@ test("provider web edit preserves each model's on-disk contextWindow", async () 
     let modelsJson = JSON.parse(fs.readFileSync(modelsFile, "utf8"));
     assert.equal(modelsJson.providers.keepctx.models[0].contextWindow, 128000);
 
-    // simulate a contextWindow tuned later via /ctx
+    // simulate a contextWindow edited on disk after creation
     modelsJson.providers.keepctx.models[1].contextWindow = 999000;
     modelsJson.providers.keepctx.models[1].input = ["text", "image"];
     fs.writeFileSync(modelsFile, JSON.stringify(modelsJson, null, 2), "utf8");
@@ -790,7 +790,7 @@ test("provider web clones a provider under a fresh name without touching the sou
     });
     assert.equal(saveRes.status, 200);
 
-    // simulate a contextWindow tuned later (e.g. via /ctx), then verify the clone keeps it
+    // simulate a contextWindow edited on disk after creation, then verify the clone keeps it
     const tuned = JSON.parse(fs.readFileSync(modelsFile, "utf8"));
     tuned.providers.alpha.models[0].contextWindow = 1000000;
     fs.writeFileSync(modelsFile, JSON.stringify(tuned, null, 2), "utf8");

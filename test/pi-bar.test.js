@@ -53,12 +53,7 @@ test("context-tokens shows used/window with no 0k placeholder", () => {
   assert.match(contextBlock, /if \(!u\) \{[\s\S]*?id: "context-tokens", text: undefined/);
 });
 
-test("context pills refresh on /ctx changes and model switches without waiting a turn", () => {
-  // pi-companion's /ctx announces the in-place window rewrite on the shared
-  // bus; pi-bar listens and recomputes within the same command tick.
-  assert.match(statuslineSource, /pi\.events\.on\("pi-companion:context-changed", \(\) => \{/);
-  assert.match(statuslineSource, /pi-companion:context-changed"[\s\S]*?if \(currentCtx\) emitContext\(currentCtx\);/);
-  // model_select recomputes the context pills too: the window can differ per model.
+test("context pills refresh on model switches without waiting a turn", () => {
   assert.match(statuslineSource, /pi\.on\("model_select", async \(_event, ctx\) => \{[\s\S]*?emitContext\(ctx\);/);
 });
 
@@ -902,20 +897,21 @@ test("stream bursts bound context work, coalesce widgets and keep boundary updat
   assert.equal(widgets, 3, "final context and throughput share one refresh");
   await handlers.get("message_start")({ message: { role: "assistant" } }, ctx);
   await update(); assert.equal(reads, 4, "a new request samples immediately");
-  await handlers.get("model_select")({}, ctx); assert.equal(reads, 5);
-  const before = widgets;
-  events.emit("pi-companion:context-changed");
-  assert.equal(reads, 6); assert.equal(widgets, before + 1, "/ctx redraws synchronously");
+  const beforeSwitch = widgets;
+  await handlers.get("model_select")({}, ctx);
+  assert.equal(reads, 5);
+  assert.equal(widgets, beforeSwitch + 1, "model switch redraws without a new turn");
+  const beforeStale = widgets;
   ctx.ui.setWidget = () => { throw new Error("This extension ctx is stale after session replacement or reload."); };
   events.emit("pi-bar:update", { id: "stale-test", text: "changed" });
   await Promise.resolve();
   ctx.ui.setWidget = () => widgets++;
   events.emit("pi-bar:update", { id: "stale-test", text: "retired" });
   await Promise.resolve();
-  assert.equal(widgets, before + 1, "a stale queued refresh retires the captured runtime");
+  assert.equal(widgets, beforeStale, "a stale queued refresh retires the captured runtime");
   ctx.hasUI = false;
   await handlers.get("session_shutdown")({}, ctx);
-  assert.equal(widgets, before + 1, "pending flush cannot redraw a closed session");
+  assert.equal(widgets, beforeStale, "pending flush cannot redraw a closed session");
 });
 
 
