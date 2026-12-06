@@ -1,5 +1,14 @@
 # /agent 与主 Agent 工具能力对齐
 
+> 当前版本：手动输入 `/agent`（含 `resume`）仅显示禁用提示，不启动任务。下文记录禁用前的历史行为；`dispatch_agent` 的 `fullTools` 权限契约保持不变。
+
+### 禁用手动 `/agent` 派发
+
+- **影响**：旧命令仍可识别，但不发送模型请求、不创建子任务、不重试。其它显式派发入口与管理工具不变。
+- **原因**：用户反馈派发返回 `Error: Task aborted`。`d37d54c4c18a6de975321378eb88b445e88721e8`（首个包含版本 `v0.1.28`）让 `/agent <task>` 经主会话发送派发请求；这是旧派发链的引入点，不是 `Task aborted` 的根因定位。
+- **验证**：真实 SDK 离线集成确认 `/agent <task>`、`/agent resume` 和无参 `/agent` 均不触发模型、工具或子任务。同一测试的 `/dispatch` 与 `dispatch_agent` 权限检查通过。
+- **回退**：恢复 `/agent` 原处理器及配套提示，再启动源码对应版本；不用修改历史或会话。
+
 ### 问题
 
 `/agent` 已通过 `fullTools:true` 复用主线程的模型、Provider、认证、项目设置、重试策略、工作目录和父工具审批桥，但子任务工具上限仍复用一个过宽的委派黑名单。黑名单同时排除了 `dispatch_agent`、`manage_agent`、`orchestrate`、`quick` 和 `agent`，导致 `/agent` 实际能力并未达到“除不能在 `/agent` 内再次分发 `/agent` 外，其余父能力均相同”的目标。

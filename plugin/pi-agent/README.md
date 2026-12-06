@@ -17,12 +17,12 @@ The parent collects results, reviews edits and evidence, remediates omissions or
 ## Commands and tools
 
 ```text
-/spawn fix the login bug        # /agent -s: one-shot task, automatic result delivery
-/scout explain parser behavior  # /agent -i: independent research
-/blueprint add dark mode        # /agent -P -s: one-shot planning
+/spawn fix the login bug        # one-shot task, automatic result delivery
+/scout explain parser behavior  # independent research
+/blueprint add dark mode        # one-shot planning
 ```
 
-`/agent [options] <task>` 请求主线程调用一次 `dispatch_agent`，通过 `fullTools:true` 继承全部已启用的父工具，仅排除 `dispatch_agent`；原始参数经 `agentArgs` 保留。仍采用一次性任务生命周期。 Presets do not inherit conversation history. `/dispatch` asks the parent to split worthwhile independent work and use `dispatch_agent`, the sole model-callable child creation entrypoint. `/quick <goal>` requests concise process prose without an implicit deadline or disabling parallelism; an explicit budget remains an explicit budget.
+`/agent` is disabled: entering it shows a notice without starting a task. The presets above do not inherit conversation history. `/dispatch` asks the parent to split worthwhile independent work and use `dispatch_agent`, the sole model-callable child creation entrypoint. `/quick <goal>` requests concise process prose without an implicit deadline or disabling parallelism; an explicit budget remains an explicit budget.
 
 `-P` / `--plan` wraps the task in the plan template from `~/.pi/agent/plan-prompt.md`, or the built-in template if absent. A present template must be non-empty and contain `{{requirement}}`. `/blueprint` returns its finished plan verbatim. A subsequent implementation is a new task with the plan and required context supplied explicitly.
 
@@ -36,7 +36,7 @@ The parent collects results, reviews edits and evidence, remediates omissions or
 - `close`: stop/dispose the selected task or batch.
 - `history`: 查询当前工作区跨重启保存的任务、结果和结构化校验，可按 `sessionId`、`agentId`、`batchId` 筛选，`limit` 默认 50、上限 100。
 
-There is no `send`, `resume` or `rebase`, no interactive steering or second turn on an old child, and no automatic replay of historical tasks. New requirements or remediation require a new incremental task after checking existing file effects. `/agent` 和 `dispatch_agent` 不设执行超时，工具不再提供 timeoutMs 参数。旧调用携带的 timeoutMs 不会安装终止定时器。manage_agent.wait 的 timeoutMs 仅结束观察；终止任务使用 interrupt/close 或关闭会话。取消后的部分结果不等于成功。 Cancelling a parent wait does not itself cancel accepted work. The parent owns collection, outstanding-lane cleanup and final synthesis.
+There is no `send`, `resume` or `rebase`, no interactive steering or second turn on an old child, and no automatic replay of historical tasks. New requirements or remediation require a new incremental task after checking existing file effects. `dispatch_agent` does not impose an execution timeout. A `manage_agent.wait` timeout only ends observation. Use `interrupt`, `close`, or session shutdown to stop work. Partial results after cancellation are not a successful delivery.
 
 ### 传输错误与重试
 
@@ -56,7 +56,7 @@ The card label `已回传主线程，待汇总` records message receipt only; it
 
 Workers have no shell by default. `testCommands` authorizes exact command strings via parent hooks and requires a workspace-wide exclusive child lock. Approved repository code executes with host permissions: this is **not a filesystem or shell sandbox**. Read tools are not restricted to cwd; path guards do not defend against hostile concurrent filesystem mutation or hardlinks. Do not delegate untrusted execution on this basis.
 
-`/agent` 通过主线程工具回合取得执行桥；`fullTools:true` 支持主线程已启用的自定义工具、网页、MCP、文件修改和任意命令，仍经过父审批。完整模式持有工作区独占子任务锁，仅排除 `dispatch_agent`；`manage_agent` 等其余父工具保持可用。未启用的父工具不会自动开启；此桥不是文件系统沙箱。其他旧命令上下文没有执行桥时仍仅支持读取。子任务不会独立加载自定义扩展。
+显式 `fullTools:true` 支持主线程已启用的自定义工具、网页、MCP、文件修改和任意命令，仍经过父审批。完整模式持有工作区独占子任务锁，仅排除 `dispatch_agent`；`manage_agent` 等其余父工具保持可用。未启用的父工具不会自动开启；此桥不是文件系统沙箱。命令上下文没有执行桥时仍仅支持读取。子任务不会独立加载自定义扩展。
 
 ## 结构化结果与历史
 

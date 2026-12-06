@@ -113,8 +113,8 @@ The distribution ships these packages, all in one install:
 - `pi-web-access` (web search, extraction, and curation tools: /websearch, /curator, /google-account, /search)
 - `pi-hashline-edit-pro`
 - `@gamaraan/todos-tool` (structured todo tracking: the `todo` tool maintains a plan checklist rendered as a live HUD above the editor, plus the `/todo` and `/todos-configure` commands)
-- `pi-agent` (vendored from @giladbarnea/pi-user-agents: proactive, goal-driven background delegation with a live progress widget; small tasks stay inline without requiring a special command, `-P/--plan` for plan-mode background dispatch, one-keystroke `/spawn` `/scout` `/blueprint` presets, plus `/dispatch` and the `dispatch_agent` tool for agent-driven batch fan-out)
-- `/agent` now inherits all active tools through parent approval; `outputSchema` validates child results, `history` queries persisted tasks, and `lsp` provides diagnostics and navigation. Batch dispatch and role presets reduce repeated setup; child execution has no timeout. AST query/preview/edit and Node Inspector debugging are included. See [pi-agent](plugin/pi-agent/README.md).
+- `pi-agent` (vendored from @giladbarnea/pi-user-agents): background tasks with live progress, `/spawn`, `/scout`, and `/blueprint` presets, plus `/dispatch` and `dispatch_agent` for batch dispatch.
+- `/agent` is disabled. Explicit `dispatch_agent` full-tools mode still uses parent approval. For `outputSchema`, history, LSP, AST, and Node Inspector debugging, see [pi-agent](plugin/pi-agent/README.md).
 - `pi-agent`: `dispatch_agent` is the only model-callable child dispatch entrypoint; `manage_agent` retains lifecycle management. Legacy `pi-subagents` loading and supervisor tools are disabled.
 - `pi-memory` (persistent cross-session memory in a single JSON file: /memory save|list|find|remove|recall|clear; zero native deps)
 - `pi-remote-control`（显式 `/remote on` 绑定当前会话，配合腾讯 OpenClaw 微信插件远程执行；[配置说明](docs/features/wechat-openclaw-control.md)）
@@ -272,19 +272,19 @@ Talk the technical solution through and finalize it: make the details clear, mak
 
 For two or more worthwhile independent file, module or validation lanes, the parent should dispatch early with explicit context, exclusive file ownership, interfaces and acceptance checks, while doing the critical path itself. The parent collects results, remediates omissions or conflicts and performs unified verification. Simple or tightly coupled work stays inline; shared files have one owner and dependent lanes wait for prerequisite evidence. This is model policy, not a deterministic scheduler. New requirements need a new incremental task after inspecting existing effects, not continuation of an old child.
 
-Three preset commands bake in the common `/agent` flag combinations, so dispatching a background agent takes zero flag decisions:
+Three presets are available for background tasks:
 
 ```text
-/spawn fix the login bug        # = /agent -s fix the login bug
-/scout why does the build fail  # = /agent -i why does the build fail
-/blueprint add dark mode        # = /agent -P -s add dark mode
+/spawn fix the login bug
+/scout why does the build fail
+/blueprint add dark mode
 ```
 
 - `/spawn <task>` — dispatches an independent one-shot task and delivers the result back automatically; provide necessary context explicitly.
 - `/scout <task>` — starts independent research without conversation history.
 - `/blueprint <task>` — runs in plan mode in the background and delivers the finished plan back verbatim.
 
-Extra flags still compose: `/spawn -m gpt-5 …` works, because each preset is just a prefix over the shared `/agent` parser, widget, and lifecycle. `/agent [options] <task>` follows the same one-shot contract.
+Presets still accept extra flags, for example `/spawn -m gpt-5 …`. `/agent` shows a disabled notice without dispatching a task.
 
 ## Switch Models with `/usemodel`
 

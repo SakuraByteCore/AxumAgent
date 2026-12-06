@@ -49,8 +49,8 @@
 - `pi-web-access`（Web 検索・抽出・キュレーションツール: /websearch, /curator, /google-account, /search）
 - `pi-hashline-edit-pro`
 - `@gamaraan/todos-tool`（構造化 todo トラッキング: todo ツールがエディタ上部に計画チェックリストをライブ HUD 表示、/todo と /todos-configure コマンド付き）
-- `pi-agent`（@giladbarnea/pi-user-agents からの同梱フォーク: 目標に応じた自発的な並列委譲 + ライブ進捗ウィジェット（小さなタスクは直接実行、専用コマンド不要）。`/agent -P/--plan` によるプランモードのバックグラウンド実行、ワンキー起動プリセット `/spawn` `/scout` `/blueprint` に対応。さらに `/dispatch` コマンドと `dispatch_agent` ツールによるエージェント主導のバッチ分散に対応)
-- `/agent` は親の承認経路で有効な全ツールを継承。`outputSchema` による結果検証、再起動後の `history` 照会、`lsp` 診断・定義・参照・ホバーに対応。一括並列起動・役割プリセット、実行時間制限の撤廃、AST 編集、Node Inspector デバッグも対応。詳細は [pi-agent](plugin/pi-agent/README.md)。
+- `pi-agent`（@giladbarnea/pi-user-agents からの同梱フォーク）：進捗を表示するバックグラウンド処理、`/spawn`・`/scout`・`/blueprint` のプリセット、`/dispatch` と `dispatch_agent` による一括起動。
+- `/agent` は無効です。`dispatch_agent` の明示的な `fullTools` モードは引き続き親の承認経路を使用します。結果検証、履歴、LSP、AST、Node Inspector の詳細は [pi-agent](plugin/pi-agent/README.md) を参照してください。
 - 子エージェント生成のモデル用入口は `dispatch_agent` のみ。`manage_agent` による待機・中断・継続管理は維持し、旧 `pi-subagents` と supervisor ツールは無効化。
 - `pi-memory`（単一 JSON ファイルに永続化されるセッション横断メモリ: /memory save|list|find|remove|recall|clear、ネイティブ依存ゼロ）
 - `pi-remote-control`（显式 `/remote on` 绑定当前会话，配合腾讯 OpenClaw 微信插件远程执行；[配置说明](docs/features/wechat-openclaw-control.md)）
@@ -224,19 +224,19 @@ axum code
 
 ## ワンキー・バックグラウンドエージェント
 
-3 つのプリセットコマンドが `/agent` のよく使うフラグ組み合わせを内蔵しており、バックグラウンド起動時のフラグ判断は不要です:
+バックグラウンドタスクには 3 つのプリセットがあります。
 
 ```text
-/spawn fix the login bug        # = /agent -s fix the login bug
-/scout why does the build fail  # = /agent -i why does the build fail
-/blueprint add dark mode        # = /agent -P -s add dark mode
+/spawn fix the login bug
+/scout why does the build fail
+/blueprint add dark mode
 ```
 
 - `/spawn <タスク>` —— 現在の会話コンテキストを継承し、完了時に結果を自動でこの会話へ返します。
 - `/scout <タスク>` —— 空白コンテキストで隔離起動し、セッションを継承しません。
 - `/blueprint <タスク>` —— バックグラウンドでプランモードを実行し、完成したプランをそのまま（要約せず）返します。
 
-追加フラグも併用可能です（例: `/spawn -m gpt-5 …`）。プリセットは共通の `/agent` パーサ・ウィジェット・ライフサイクルへの接頭辞にすぎず、従来の `/agent [options] <タスク>` の挙動は変わりません。
+プリセットは `/spawn -m gpt-5 …` のように追加フラグを指定できます。`/agent` は無効であることを表示するだけで、タスクを起動しません。
 
 ## `/usemodel` でモデルを切り替える
 

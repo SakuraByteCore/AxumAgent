@@ -56,9 +56,9 @@ never automatically repeat side effects. Default controlled-pi uses the existing
 main model and authentication: no Docker, external CLI, or new API key is required.
 Scoped writes and exact testCommands go through the live parent executeTool
 approval bridge; without that bridge command contexts are read-only. This is not
-an OS sandbox. User /agent requests use dispatch_agent fullTools mode to inherit
-active parent tools, including custom tools and commands, through the same live
-approval bridge with an exclusive workspace lane. Scoped dispatch retains
+an OS sandbox. The /agent slash command is disabled. Explicit dispatch_agent
+fullTools mode inherits active parent tools through that bridge with an exclusive
+workspace lane. Scoped dispatch retains
 writeScope and exact testCommands limits. The parent collects every lane, remediates incomplete or failed
 work within authorized scope and runs unified verification before delivery.
 This is model guidance, not a deterministic host scheduler.

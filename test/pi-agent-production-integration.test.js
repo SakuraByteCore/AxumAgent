@@ -13,7 +13,7 @@ const modules=process.env.AXUM_INTEGRATION_NODE_MODULES || (existsSync(fixtureMo
 const available=existsSync(join(modules,'@earendil-works/pi-coding-agent/package.json'));
 // Scripted offline model decisions, not evidence of real model intelligence.
 // The SDK, production index extension, runner and tools are real; no backend override, CLI or network key.
-test('production SDK: ordinary and /dispatch batches, /agent, scoped approvals and cleanup', {skip:!available,timeout:30000},async()=>{
+test('production SDK: ordinary and /dispatch batches, disabled /agent, scoped approvals and cleanup', {skip:!available,timeout:30000},async()=>{
  const root=mkdtempSync(join(tmpdir(),'axum-production-sdk-'));
  const saved=Object.fromEntries(['PI_CODING_AGENT_DIR','PI_OFFLINE','AXUM_DESKTOP_PET','PI_COMPANION_ZEN_SYNC_DISABLE','PI_COMPANION_KILO_SYNC_DISABLE'].map(k=>[k,process.env[k]]));
  Object.assign(process.env,{PI_CODING_AGENT_DIR:join(root,'agent'),PI_OFFLINE:'1',AXUM_DESKTOP_PET:'0',PI_COMPANION_ZEN_SYNC_DISABLE:'1',PI_COMPANION_KILO_SYNC_DISABLE:'1'});
@@ -199,7 +199,7 @@ test('production SDK: ordinary and /dispatch batches, /agent, scoped approvals a
   assert.equal(history.isError,false,JSON.stringify(history));assert.ok(history.result.details.records.some(r=>r.structuredResult?.valid===false));
 
   await parent.waitForIdle();
-  parent.agent.streamFunction=async(m,c)=>{
+  const dispatchStream=async(m,c)=>{
    const last=c.messages.findLastIndex(x=>x.role==='user');
    const text=c.messages[last]?.content;const body=typeof text==='string'?text:text?.find(x=>x.type==='text')?.text;
    if(c.messages.slice(last+1).some(x=>x.role==='assistant'))return response(m,[]);
@@ -207,12 +207,9 @@ test('production SDK: ordinary and /dispatch batches, /agent, scoped approvals a
     capturedPrompts.set('/dispatch',c.messages.find(message=>message.role==='system')?.content);
     return response(m,[call('dispatch_agent',{batchId:'cli-batch',tasks:[batchTask('Implement CLI first','cli-first.mjs'),batchTask('Implement CLI second','cli-second.mjs')]},'cli-dispatch')]);
    }
-   if(body?.startsWith('[Agent command request]')){
-    capturedPrompts.set('/agent',c.messages.find(message=>message.role==='system')?.content);
-    return response(m,[call('dispatch_agent',JSON.parse(body.split('\n').at(-1)),'agent-dispatch')]);
-   }
    return response(m,[]);
   };
+  parent.agent.streamFunction = dispatchStream;
   async function dispatchCommand(input){
    const dispatched=new Promise(resolve=>{
     const unsubscribe=parent.subscribe(event=>{if(event.type==='message_end'&&event.message.role==='toolResult'&&event.message.toolName==='dispatch_agent'){unsubscribe();resolve(event.message);}});
@@ -234,12 +231,16 @@ test('production SDK: ordinary and /dispatch batches, /agent, scoped approvals a
   }
   for(const file of ['cli-first.mjs','cli-second.mjs'])assert.equal((await import(pathToFileURL(join(root,file)).href)).result,file);
 
-  const commandDispatch=await dispatchCommand('/agent -s FULLTOOLS VALIDRESULT');
-  checkParentPrompt('/agent');
-  assert.ok(commandDispatch.details.agentId,JSON.stringify(commandDispatch));
-  const commandWait=await captured.executeTool('manage_agent',{action:'wait',agentId:commandDispatch.details.agentId,timeoutMs:10000});
-  assert.equal(commandWait.result.details.records[0].state,'completed');
+  const beforeDisabled = { children: childContexts.length, tools: events.length, messages: parent.agent.state.messages.length };
+  let disabledModelCalls = 0;
+  parent.agent.streamFunction = async (m) => { disabledModelCalls++; return response(m, []); };
+  for (const input of ['/agent -s FULLTOOLS VALIDRESULT', '/agent resume', '/agent']) await parent.prompt(input);
   await parent.waitForIdle();
+  assert.equal(disabledModelCalls, 0, '/agent must not trigger the parent model');
+  assert.equal(childContexts.length, beforeDisabled.children, '/agent must not start a child');
+  assert.equal(events.length, beforeDisabled.tools, '/agent must not call tools');
+  assert.equal(parent.agent.state.messages.length, beforeDisabled.messages, '/agent must not enter the transcript as a prompt');
+  parent.agent.streamFunction = dispatchStream;
   const contextsBeforePlan=childContexts.length;
   await parent.prompt('/plan');
   const planDispatch=await dispatchCommand('/dispatch Must not start workers while planning.');

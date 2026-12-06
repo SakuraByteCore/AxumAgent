@@ -6,15 +6,14 @@ import { registerAgentManagement } from "./manage.js";
 import { registerDesktopPet } from "./desktop-pet.js";
 import { registerClear } from "./clear.js";
 import { registerLanguageTools } from "./lsp.ts";
-import { buildAgentCommandRequest, registerDispatch } from "./dispatch.js";
+import { registerDispatch } from "./dispatch.js";
 import { registerOrchestrate, registerQuick } from "./orchestrate.js";
 import { registerPresets } from "./presets.js";
 import { registerSessionLifecycle } from "./session-lifecycle.js";
 import type {
-	MessageEndEvent,
-	MessageEndEventResult,
+    MessageEndEvent,
+    MessageEndEventResult,
 } from "@earendil-works/pi-coding-agent";
-import { registerAgentAutocomplete } from "./autocomplete.js";
 import { createRebaseDelivery, handleAgentCommand, startUserAgent, registryFor } from "./runner.js";
 import type {
 	AgentCommandDetails,
@@ -49,31 +48,13 @@ export default function userAgent(pi: ExtensionAPI): void {
 	let nextAgentNumber = 0;
 
 	registerUserAgentRenderer(pi);
-	registerAgentAutocomplete(pi);
 
 	pi.on("message_end", (event) => confirmMainContextSquash(event, widget));
 
 	pi.registerCommand("agent", {
-		description:
-			"Run an independent task with all active parent tools except dispatch_agent through the live approval bridge. Preserves /agent flags; recursive dispatch stays in the parent.",
-		handler: async (args, ctx) => {
-			mainSessionContext = ctx;
-			if(args.trim() && !/^resume(?:\s|$)/.test(args.trim())){
-				await pi.sendUserMessage(buildAgentCommandRequest(args), {deliverAs:"followUp"});
-				return;
-			}
-			await handleAgentCommand(
-				pi,
-				runningAgents,
-				widget,
-				disabledCommands,
-				() => shuttingDown,
-				() => ++nextAgentNumber,
-				"agent",
-				args,
-				`/agent ${args}`.trim(),
-				ctx,
-			);
+		description: "Disabled: does not dispatch a background agent",
+		handler: async (_args, ctx) => {
+			ctx.ui.notify("/agent 已禁用，未派发任务。", "warning");
 		},
 	});
 

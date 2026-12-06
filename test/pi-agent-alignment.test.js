@@ -8,7 +8,7 @@ import {compileOutputSchema,outputSchemaInstruction} from '../plugin/pi-agent/st
 import {TaskHistory} from '../plugin/pi-agent/history.ts';
 import {AgentRegistry} from '../plugin/pi-agent/registry.ts';
 import {bridgedChildTools,inheritedToolCeiling} from '../plugin/pi-agent/permissions.ts';
-import {buildAgentCommandRequest,buildDispatchArgs,registerDispatch} from '../plugin/pi-agent/dispatch.ts';
+import {buildDispatchArgs,registerDispatch} from '../plugin/pi-agent/dispatch.ts';
 
 test('output contract checks nested evidence, preserves false/null and rejects invalid JSON',()=>{
  const schema={type:'object',required:['conclusion','evidence','unresolved'],additionalProperties:false,properties:{conclusion:{type:'string'},evidence:{type:'array',items:{type:'string'}},unresolved:{type:'array',items:{type:'string'}}}};
@@ -40,12 +40,9 @@ test('full tools bridge forwards custom MCP/web/write/bash and honors live paren
  assert.deepEqual(inheritedToolCeiling(['mcp','bash'],undefined,[],false,false,true),[]);
 });
 
-test('/agent requests exactly one bridged dispatch preserving literal flags and task',()=>{
+test('explicit dispatch preserves literal child flags and task',()=>{
  const args='-m provider/model --tools read,bash -P inspect "a b"';
- const request=buildAgentCommandRequest(args),params=JSON.parse(request.split('\n').at(-1));
- assert.equal(params.fullTools,true);assert.equal(params.agentArgs,args);
- assert.match(request,/except dispatch_agent/);
- assert.equal(buildDispatchArgs(params),args);
+ assert.equal(buildDispatchArgs({task:'fallback',agentArgs:args,fullTools:true}),args);
 });
 
 test('dispatch rejects unsupported schema before executing child effects',async()=>{
