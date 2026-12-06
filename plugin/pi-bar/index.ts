@@ -60,7 +60,6 @@ const piTui = await import("@earendil-works/pi-tui").catch(() => ({})) as {
 const visibleWidth = piTui.visibleWidth ?? displayWidth;
 const truncateToWidth = piTui.truncateToWidth ?? truncateDisplayToWidth;
 const matchesKey = piTui.matchesKey ?? ((_data: string, _keyId: string) => false);
-import { wrapTextWithAnsi } from "@earendil-works/pi-tui";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { watch } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
@@ -1353,36 +1352,26 @@ function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: n
 		const label = text?.replace(/\s+/g, " ").trim();
 		if (!label) continue;
 		labels.push(label);
-		if (id === "thinking" && fastLabel) labels.push(fastLabel);
 	}
 
-	const separator = "·";
-	const line = labels.join(` ${separator} `);
-	const lineWidth = visibleWidth(line);
-	const inset = lineWidth + 2 <= width;
-	let rows: string[];
-	if (inset) rows = [` ${line} `];
-	else if (lineWidth <= width) rows = [line];
-	else {
-		const compact = labels.join(separator);
-		rows = visibleWidth(compact) <= width ? [compact] : wrapTextWithAnsi(line, width);
-	}
+	const line = labels.join(" · ");
+	const status = visibleWidth(line) + 2 <= width ? ` ${line} ` : truncateToWidth(line, width, "…");
 
 	const ua = uaShortLabel(getUserAgent()).replace(/\s+/g, " ").trim();
-	if (!ua) return rows;
-	return rows.concat(inset && visibleWidth(ua) + 2 <= width ? [` ${ua} `] : wrapTextWithAnsi(ua, width));
+	if (fastLabel) {
+		const gap = width - visibleWidth(ua) - visibleWidth(fastLabel);
+		if (gap >= (ua ? 1 : 0)) return [status, ua + " ".repeat(gap) + fastLabel];
+	}
+	return ua ? [status, truncateToWidth(ua, width, "…")] : [status];
 }
 
 export function renderBar(segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number, model?: ExtensionContext["model"]): string[] {
-	// Single-line layout: every active segment shares one row. The configured
-	// left-side segments cluster left, the configured right-side segments
-	// cluster right, and the gap between the two trains fills with spaces so
-	// the left/right split stays visually clear.
 	if (settings.appearance === "codex") {
 		const tier = getFastTier(model);
 		const style = tier ? FAST_TIER_STYLES[tier] : undefined;
 		return renderCodexBar(segs, settings, width, style && theme.fg(style.color, style.label));
 	}
+	// Classic clusters the configured segments on either side of one row.
 	const lineLeft = settings.left;
 	const lineRight = settings.right;
 	const singleLine = renderLine(lineLeft, lineRight, segs, settings, theme, width);

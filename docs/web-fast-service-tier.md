@@ -4,7 +4,7 @@ Run `axum web`, open **Provider → Preferences → Fast service tier**, and sav
 
 ## Terminal status
 
-The built-in `/fast` command has been removed. Use the Web settings to change the tier. In the Codex-style terminal status bar, `Off`, `Fast`, or `Ultrafast` appears immediately to the right of the thinking level, for example `high · Fast`. The label follows the active model. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle. If the thinking level is hidden or the tier does not fit, the tier is omitted rather than displacing other labels. Throughput, quota, and user agent stay on the first row.
+The built-in `/fast` command has been removed. Use the Web settings to change the tier. The second row of the Codex-style terminal status bar shows the User-Agent on the left and `Off`, `Fast`, or `Ultrafast` on the right. The label follows the active model, even if the thinking level is hidden. If the tier does not fit beside the full User-Agent, the bar hides the tier. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle.
 
 ## Implementation
 
@@ -40,7 +40,7 @@ To roll back only automatic refresh, revert the watcher and its lifecycle wiring
 
 The status bar uses the active Pi theme's `muted`, `success`, and `accent` colors for `Off`, `Fast`, and `Ultrafast`. Only the tier label is colored, and its width is measured without escape codes. The 65 status-bar and quota tests passed. An isolated Termux session with the bundled dark theme confirmed three distinct foreground colors, immediate updates while idle, and unchanged quota and UA columns. Other themes were not checked in a live terminal. To roll back only the colors, remove the tier styling and retain the labels and config watcher.
 
-### Tier placement beside thinking
+### Previous tier placement beside thinking
 
 The Codex renderer adds the tier only after the existing status labels have been fitted. The tier goes beside the thinking level without changing the metrics row or the saved settings.
 
