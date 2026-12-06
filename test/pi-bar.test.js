@@ -485,8 +485,9 @@ test("Codex row 1 puts t/s left, the Sub2API balance in the middle and the UA ri
 	assert.ok(narrow[0].trim().split(/\s{2,}/).length >= 2);
 });
 
-test("Codex Fast tier tracks the current model and fits left of the unchanged quota", async (t) => {
+test("Codex Fast tier tracks the current model and follows thinking without moving the quota", async (t) => {
 	const { renderBar } = await import("../plugin/pi-bar/index.ts");
+	const { visibleWidth } = await import("@earendil-works/pi-tui");
 	const { readModelFastTier, saveProviderFastTier } = await import("../src/fast-service-tier.js");
 	const { tmpdir } = await import("node:os");
 	const dir = fs.mkdtempSync(path.join(tmpdir(), "axum-pi-bar-fast-"));
@@ -498,42 +499,52 @@ test("Codex Fast tier tracks the current model and fits left of the unchanged qu
 		if (original === undefined) delete globalThis[reader]; else globalThis[reader] = original;
 		fs.rmSync(dir, { recursive: true, force: true });
 	});
-	const settings = { appearance: "codex", left: [], right: [] };
+	const settings = { appearance: "codex", left: ["thinking", "git-branch", "context-usage"], right: ["model"] };
 	const model = { api: "openai-responses", provider: "local", id: "mock" };
 	const segs = new Map([
+		["model", { id: "model", visible: true, text: "模型-mock" }],
+		["context-usage", { id: "context-usage", visible: true, bar: 28 }],
+		["thinking", { id: "thinking", visible: true, text: "high" }],
+		["git-branch", { id: "git-branch", visible: true, text: "main" }],
 		["tps", { id: "tps", visible: true, text: "12 t/s" }],
 		["balance", { id: "balance", visible: true, text: "$12.34" }],
 	]);
 	const colors = { muted: "90", success: "32", accent: "36" };
 	const theme = { fg: (color, text) => `\x1b[${colors[color]}m${text}\x1b[39m` };
-	const renderColored = (model, width = 64) => renderBar(segs, settings, theme, width, model)[0];
-	const render = (model, width) => stripVTControlCharacters(renderColored(model, width));
+	const renderColored = (model, width = 64) => renderBar(segs, settings, theme, width, model);
+	const render = (model, width) => renderColored(model, width).map(stripVTControlCharacters);
 	const baseline = render(undefined);
-	const quotaAt = baseline.indexOf("$12.34");
-	assert.ok(quotaAt > 0);
+	assert.match(baseline[0], /^ 12 t\/s +\$12\.34 {2,}\S/);
+	assert.equal(baseline[1], "模型-mock · 72% context left · high · main");
 	for (const [tier, label, code] of [["off", "Off", "90"], ["fast", "Fast", "32"], ["ultrafast", "Ultrafast", "36"], ["off", "Off", "90"]]) {
 		saveProviderFastTier(model.provider, [model.id], tier, { file });
-		const colored = renderColored(model);
-		assert.ok(colored.endsWith(`\x1b[${code}m${label}\x1b[39m · ${baseline.slice(quotaAt)}`));
-		const row = stripVTControlCharacters(colored);
-		assert.equal(row.length, baseline.length);
-		assert.ok(row.slice(0, quotaAt).endsWith(`${label} · `));
-		assert.equal(row.slice(quotaAt), baseline.slice(quotaAt));
-		assert.ok(row.startsWith(" 12 t/s"));
+		const [metrics, status] = renderColored(model);
+		assert.equal(metrics, baseline[0]);
+		assert.equal(status, baseline[1].replace("high", `high · \x1b[${code}m${label}\x1b[39m`));
+		assert.ok(visibleWidth(status) <= 64);
 	}
 	saveProviderFastTier(model.provider, [model.id], "ultrafast", { file });
-	assert.match(render({ ...model, id: "other" }), /  Off · \$12\.34/);
-	assert.match(render(model), /Ultrafast · \$12\.34/);
-	assert.equal(render({ ...model, api: "anthropic-messages" }), baseline);
-	// Make the left neighbour longer so only the quota fits in the center.
+	assert.match(render({ ...model, id: "other" })[1], /high · Off · main/);
+	assert.match(render(model)[1], /high · Ultrafast · main/);
+	assert.deepEqual(render({ ...model, api: "anthropic-messages" }), baseline);
+	// Fast yields to existing labels, whether thinking survives or is dropped.
+	const exactWidth = visibleWidth(baseline[1] + " · Ultrafast");
+	assert.match(render(model, exactWidth)[1], /high · Ultrafast · main/);
+	for (const width of [exactWidth - 1, 30]) {
+		assert.deepEqual(render(model, width), render(undefined, width));
+	}
 	segs.get("tps").text = "1234567890123456789 t/s";
-	assert.match(render(undefined), /\$12\.34/);
-	assert.equal(render(model), render(undefined));
+	assert.match(render(model)[0], /\$12\.34/);
+	assert.equal(render(model)[0], render(undefined)[0]);
 	segs.get("tps").text = "12 t/s";
 	segs.delete("balance");
-	assert.match(render(model), /Ultrafast/);
+	assert.equal(render(model)[0], render(undefined)[0]);
+	assert.match(render(model)[1], /high · Ultrafast · main/);
+	segs.get("thinking").visible = false;
+	assert.deepEqual(render(model), render(undefined));
+	segs.get("thinking").visible = true;
 	fs.writeFileSync(file, "{");
-	assert.equal(render(model), render(undefined));
+	assert.deepEqual(render(model), render(undefined));
 });
 
 test("idle Codex bar redraws after config writes and stops watching on shutdown", async (t) => {
@@ -563,19 +574,19 @@ test("idle Codex bar redraws after config writes and stops watching on shutdown"
 			install({ on: (name, fn) => handlers.set(name, fn), events: new EventEmitter(), registerCommand() {}, getCommands: () => [] });
 			const model = { api: "openai-responses", provider: "fixture", id: "mock" };
 			const ctx = {
-				hasUI: true, cwd: root, model,
+				hasUI: true, cwd: root, model, thinkingLevel: "high",
 				sessionManager: { getEntries: () => [], getBranch: () => [] },
 				getContextUsage: () => ({ tokens: 10, contextWindow: 100 }),
 				ui: { setHeader() {}, setEditorComponent() {}, setFooter() {}, setWorkingMessage() {},
 					setWidget(_id, factory) {
 						if (!factory) return;
 						redraws += 1;
-						row = factory({}, { fg: (_color, text) => text }).render(100)[0];
+						row = factory({}, { fg: (_color, text) => text }).render(100)[1];
 					},
 				},
 			};
 			const write = (tier) => saveProviderFastTier(model.provider, [model.id], tier, { file });
-			const hasLabel = (label) => new RegExp(`t/s +${label} +`).test(row);
+			const hasLabel = (label) => new RegExp(` · high · ${label}(?: · |$)`).test(row);
 			const waitForLabel = async (label) => {
 				const deadline = Date.now() + 3000;
 				while (!hasLabel(label) && Date.now() < deadline) await delay(20);

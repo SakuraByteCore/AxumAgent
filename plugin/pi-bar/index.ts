@@ -1339,7 +1339,9 @@ function getFastTier(model: ExtensionContext["model"]): FastTier | undefined {
 function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: number, fast?: { label: string; styled: string }): string[] {
 	const configured = new Set([...settings.left, ...settings.right]);
 	const priority = ["model", "context-usage", ...configured];
-	const parts: string[] = [];
+	const separator = " · ";
+	const labels: string[] = [];
+	let thinkingIndex = -1;
 	for (const id of new Set(priority)) {
 		if (id === "tps" || id === "balance" || !configured.has(id)) continue;
 		const segment = segs.get(id);
@@ -1347,17 +1349,21 @@ function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: n
 		const text = id === "context-usage"
 			? segment.bar === undefined ? "context unknown" : `${Math.max(0, 100 - segment.bar)}% context left`
 			: [segment.text, segment.suffix].filter(Boolean).join(" ");
-		if (text) parts.push(text);
+		if (!text) continue;
+		if (id === "thinking") thinkingIndex = labels.length;
+		labels.push(text);
 	}
-	const labels = parts.filter(Boolean);
-	while (labels.length > 2 && visibleWidth(labels.join(" · ")) > width) labels.pop();
-	if (labels.length === 2 && visibleWidth(labels.join(" · ")) > width) {
+	while (labels.length > 2 && visibleWidth(labels.join(separator)) > width) labels.pop();
+	if (labels.length === 2 && visibleWidth(labels.join(separator)) > width) {
 		const contextWidth = visibleWidth(labels[1]);
-		const modelWidth = Math.max(0, width - contextWidth - visibleWidth(" · "));
+		const modelWidth = Math.max(0, width - contextWidth - visibleWidth(separator));
 		if (modelWidth > 0) labels[0] = truncateToWidth(labels[0], modelWidth, "…");
 	}
-	// Keep the balance centered and add Fast to its left only when it fits.
-	// Fast can occupy the center on its own if no balance is available.
+	const plainLabels = labels.join(separator);
+	const showFast = fast && thinkingIndex >= 0 && thinkingIndex < labels.length
+		&& visibleWidth(plainLabels + separator + fast.label) <= width;
+	if (showFast) labels.splice(thinkingIndex + 1, 0, fast.styled);
+
 	const margin = width > 2 ? 1 : 0;
 	const contentWidth = Math.max(0, width - margin * 2);
 	const tps = truncateDisplayToWidth(segs.get("tps")?.text || "— t/s", contentWidth, "…");
@@ -1376,19 +1382,12 @@ function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: n
 	const showBalance = balanceWidth > 0
 		&& balanceStart >= tpsEnd + 1
 		&& balanceStart + balanceWidth <= uaStart - 2;
-	const separator = fast && showBalance ? " · " : "";
-	const fastWidth = visibleWidth((fast?.label ?? "") + separator);
-	const fastStart = showBalance ? balanceStart - fastWidth : contentStart + Math.floor((contentWidth - fastWidth) / 2);
-	const showFast = fastWidth > 0 && (showBalance || !balanceText)
-		&& fastStart >= tpsEnd + 1 && fastStart + fastWidth <= (showBalance ? balanceStart : uaStart - 2);
-	const middleText = (fast && showFast ? fast.styled + separator : "") + (showBalance ? balanceText : "");
-	const middleWidth = (showFast ? fastWidth : 0) + (showBalance ? balanceWidth : 0);
-	const middleStart = showFast ? fastStart : showBalance ? balanceStart : uaStart;
-	const middle = " ".repeat(middleStart - tpsEnd) + middleText
-		+ " ".repeat(uaStart - middleStart - middleWidth);
+	const middle = showBalance
+		? " ".repeat(balanceStart - tpsEnd) + balanceText + " ".repeat(uaStart - balanceStart - balanceWidth)
+		: " ".repeat(uaStart - tpsEnd);
 	return [
 		" ".repeat(contentStart) + tps + middle + uaText + " ".repeat(margin),
-		truncateToWidth(labels.join(" · "), Math.max(0, width), "…"),
+		showFast ? labels.join(separator) : truncateToWidth(plainLabels, Math.max(0, width), "…"),
 	];
 }
 

@@ -4,7 +4,7 @@ Run `axum web`, open **Provider → Preferences → Fast service tier**, and sav
 
 ## Terminal status
 
-The built-in `/fast` command has been removed. Use the Web settings to change the tier. In the Codex-style terminal status bar, `Off`, `Fast`, or `Ultrafast` appears to the left of the quota. The label follows the active model. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle. If there is no quota to display, the label can appear on its own. Narrow terminals prioritize the existing quota, throughput, and user-agent labels.
+The built-in `/fast` command has been removed. Use the Web settings to change the tier. In the Codex-style terminal status bar, `Off`, `Fast`, or `Ultrafast` appears immediately to the right of the thinking level, for example `high · Fast`. The label follows the active model. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle. If the thinking level is hidden or the tier does not fit, the tier is omitted rather than displacing other labels. Throughput, quota, and user agent stay on the first row.
 
 ## Implementation
 
@@ -39,6 +39,12 @@ To roll back only automatic refresh, revert the watcher and its lifecycle wiring
 ### Terminal tier colors
 
 The status bar uses the active Pi theme's `muted`, `success`, and `accent` colors for `Off`, `Fast`, and `Ultrafast`. Only the tier label is colored, and its width is measured without escape codes. The 65 status-bar and quota tests passed. An isolated Termux session with the bundled dark theme confirmed three distinct foreground colors, immediate updates while idle, and unchanged quota and UA columns. Other themes were not checked in a live terminal. To roll back only the colors, remove the tier styling and retain the labels and config watcher.
+
+### Tier placement beside thinking
+
+The Codex renderer adds the tier only after the existing status labels have been fitted. The tier goes beside the thinking level without changing the metrics row or the saved settings.
+
+On Termux, an isolated `axum code` session with a local quota fixture showed `high · Off`, `high · Fast`, and `high · Ultrafast` after config changes while idle. At 30 columns it kept the model and context labels; restoring 100 columns restored the tier. All 89 targeted status-bar, quota, history, and Fast tier tests passed. No live provider or other platform was tested. To roll back the placement, revert the Codex renderer and its layout assertions; no configuration migration is needed.
 
 To roll back only this terminal change, revert the command removal, read-only bridge, and status-bar changes together. No configuration migration is required.
 
