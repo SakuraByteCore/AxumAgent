@@ -15,8 +15,8 @@
  *    embeds t/s into the input box's top-left border and the UA label into its
  *    bottom-right border, while Codex mode renders a borderless editor.
  *
- * In Codex mode the widget is placed below the editor and renders the live
- * t/s readout on its own first row, followed by the model/context/UA status row.
+ * In Codex mode, live metrics and session status share the first row when
+ * they fit. The User-Agent is shown separately below the status.
  * Status bar stylistic notes:
  *  - "coralline" barStyle renders each segment as a rounded pill: a dark
  *    role-color background block sealed by rounded caps (U+E0B6 /
@@ -60,6 +60,7 @@ const piTui = await import("@earendil-works/pi-tui").catch(() => ({})) as {
 const visibleWidth = piTui.visibleWidth ?? displayWidth;
 const truncateToWidth = piTui.truncateToWidth ?? truncateDisplayToWidth;
 const matchesKey = piTui.matchesKey ?? ((_data: string, _keyId: string) => false);
+import { wrapTextWithAnsi } from "@earendil-works/pi-tui";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { watch } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
@@ -1061,9 +1062,7 @@ function loadSettings(): Settings {
 	const place = (v: string | undefined): "aboveEditor" | "belowEditor" =>
 		v === "aboveEditor" ? "aboveEditor" : "belowEditor";
 	return {
-		// tps is rendered on its own row in Codex mode and the balance is
-		// pinned to the right edge of that row, so both are removed from the
-		// user-configured lists to prevent duplicate status labels.
+		// Codex inserts t/s and balance itself; the lists must not duplicate them.
 		left: split(s["left"], DEFAULTS.left.join(",")).filter((x) => x !== "tps" && x !== "balance"),
 		right: split(s["right"], DEFAULTS.right.join(",")).filter((x) => x !== "tps" && x !== "balance"),
 		placement: place(s["placement"]),
@@ -1336,59 +1335,42 @@ function getFastTier(model: ExtensionContext["model"]): FastTier | undefined {
 	}
 }
 
-function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: number, fast?: { label: string; styled: string }): string[] {
+function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: number, fastLabel?: string): string[] {
+	if (width < 2) return []; // A terminal needs two columns to display a wide grapheme.
 	const configured = new Set([...settings.left, ...settings.right]);
-	const priority = ["model", "context-usage", ...configured];
-	const separator = " · ";
+	const order = new Set(["tps", "balance", "model", "context-usage", ...configured]);
 	const labels: string[] = [];
-	let thinkingIndex = -1;
-	for (const id of new Set(priority)) {
-		if (id === "tps" || id === "balance" || !configured.has(id)) continue;
+	for (const id of order) {
+		if (id === "context-tokens" || id === "user-agent") continue;
 		const segment = segs.get(id);
-		if (!segment?.visible) continue;
-		const text = id === "context-usage"
-			? segment.bar === undefined ? "context unknown" : `${Math.max(0, 100 - segment.bar)}% context left`
-			: [segment.text, segment.suffix].filter(Boolean).join(" ");
-		if (!text) continue;
-		if (id === "thinking") thinkingIndex = labels.length;
-		labels.push(text);
+		let text: string | undefined;
+		if (id === "tps") text = segment?.text || "— t/s";
+		else if (segment?.visible && (id === "balance" || configured.has(id))) {
+			if (id === "context-usage") {
+				text = segment.bar === undefined ? "context unknown" : `${Math.max(0, 100 - segment.bar)}%`;
+			} else text = [segment.text, segment.suffix].filter(Boolean).join(" ");
+		}
+		const label = text?.replace(/\s+/g, " ").trim();
+		if (!label) continue;
+		labels.push(label);
+		if (id === "thinking" && fastLabel) labels.push(fastLabel);
 	}
-	while (labels.length > 2 && visibleWidth(labels.join(separator)) > width) labels.pop();
-	if (labels.length === 2 && visibleWidth(labels.join(separator)) > width) {
-		const contextWidth = visibleWidth(labels[1]);
-		const modelWidth = Math.max(0, width - contextWidth - visibleWidth(separator));
-		if (modelWidth > 0) labels[0] = truncateToWidth(labels[0], modelWidth, "…");
-	}
-	const plainLabels = labels.join(separator);
-	const showFast = fast && thinkingIndex >= 0 && thinkingIndex < labels.length
-		&& visibleWidth(plainLabels + separator + fast.label) <= width;
-	if (showFast) labels.splice(thinkingIndex + 1, 0, fast.styled);
 
-	const margin = width > 2 ? 1 : 0;
-	const contentWidth = Math.max(0, width - margin * 2);
-	const tps = truncateDisplayToWidth(segs.get("tps")?.text || "— t/s", contentWidth, "…");
-	const tpsWidth = visibleWidth(tps);
-	const uaRoom = Math.max(0, contentWidth - tpsWidth - 2);
-	const ua = uaShortLabel(getUserAgent());
-	const uaText = uaRoom > 0 ? truncateDisplayToWidth(ua, uaRoom, "…") : "";
-	const uaWidth = visibleWidth(uaText);
-	const balanceSegment = segs.get("balance");
-	const balanceText = balanceSegment?.visible ? balanceSegment.text ?? "" : "";
-	const balanceWidth = visibleWidth(balanceText);
-	const contentStart = margin;
-	const tpsEnd = contentStart + tpsWidth;
-	const uaStart = contentStart + contentWidth - uaWidth;
-	const balanceStart = contentStart + Math.floor((contentWidth - balanceWidth) / 2);
-	const showBalance = balanceWidth > 0
-		&& balanceStart >= tpsEnd + 1
-		&& balanceStart + balanceWidth <= uaStart - 2;
-	const middle = showBalance
-		? " ".repeat(balanceStart - tpsEnd) + balanceText + " ".repeat(uaStart - balanceStart - balanceWidth)
-		: " ".repeat(uaStart - tpsEnd);
-	return [
-		" ".repeat(contentStart) + tps + middle + uaText + " ".repeat(margin),
-		showFast ? labels.join(separator) : truncateToWidth(plainLabels, Math.max(0, width), "…"),
-	];
+	const separator = "·";
+	const line = labels.join(` ${separator} `);
+	const lineWidth = visibleWidth(line);
+	const inset = lineWidth + 2 <= width;
+	let rows: string[];
+	if (inset) rows = [` ${line} `];
+	else if (lineWidth <= width) rows = [line];
+	else {
+		const compact = labels.join(separator);
+		rows = visibleWidth(compact) <= width ? [compact] : wrapTextWithAnsi(line, width);
+	}
+
+	const ua = uaShortLabel(getUserAgent()).replace(/\s+/g, " ").trim();
+	if (!ua) return rows;
+	return rows.concat(inset && visibleWidth(ua) + 2 <= width ? [` ${ua} `] : wrapTextWithAnsi(ua, width));
 }
 
 export function renderBar(segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number, model?: ExtensionContext["model"]): string[] {
@@ -1399,7 +1381,7 @@ export function renderBar(segs: Map<string, Segment>, settings: Settings, theme:
 	if (settings.appearance === "codex") {
 		const tier = getFastTier(model);
 		const style = tier ? FAST_TIER_STYLES[tier] : undefined;
-		return renderCodexBar(segs, settings, width, style && { label: style.label, styled: theme.fg(style.color, style.label) });
+		return renderCodexBar(segs, settings, width, style && theme.fg(style.color, style.label));
 	}
 	const lineLeft = settings.left;
 	const lineRight = settings.right;
@@ -2065,7 +2047,7 @@ export default function (pi: ExtensionAPI): void {
 		},
 	);
 
-	// --- Provider balance (Codex row 1, center) ---
+	// --- Provider balance (Codex status bar) ---
 	// Probe Sub2API, New API token usage, then legacy One API billing.
 	// Trust only recognized schemas; provider IDs need no special configuration.
 	const balanceCache = new BalanceCache();
