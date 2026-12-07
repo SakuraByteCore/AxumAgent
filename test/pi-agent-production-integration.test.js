@@ -15,8 +15,8 @@ const available=existsSync(join(modules,'@earendil-works/pi-coding-agent/package
 // The SDK, production index extension, runner and tools are real; no backend override, CLI or network key.
 test('production SDK: ordinary and /dispatch batches, disabled /agent, scoped approvals and cleanup', {skip:!available,timeout:30000},async()=>{
  const root=mkdtempSync(join(tmpdir(),'axum-production-sdk-'));
- const saved=Object.fromEntries(['PI_CODING_AGENT_DIR','PI_OFFLINE','AXUM_DESKTOP_PET','PI_COMPANION_ZEN_SYNC_DISABLE','PI_COMPANION_KILO_SYNC_DISABLE'].map(k=>[k,process.env[k]]));
- Object.assign(process.env,{PI_CODING_AGENT_DIR:join(root,'agent'),PI_OFFLINE:'1',AXUM_DESKTOP_PET:'0',PI_COMPANION_ZEN_SYNC_DISABLE:'1',PI_COMPANION_KILO_SYNC_DISABLE:'1'});
+ const saved=Object.fromEntries(['PI_CODING_AGENT_DIR','PI_OFFLINE','AXUM_DESKTOP_PET','PI_COMPANION_ZEN_SYNC_DISABLE','PI_COMPANION_KILO_SYNC_DISABLE','AXUM_SUBAGENT_DISPATCH'].map(k=>[k,process.env[k]]));
+ Object.assign(process.env,{PI_CODING_AGENT_DIR:join(root,'agent'),PI_OFFLINE:'1',AXUM_DESKTOP_PET:'0',PI_COMPANION_ZEN_SYNC_DISABLE:'1',PI_COMPANION_KILO_SYNC_DISABLE:'1',AXUM_SUBAGENT_DISPATCH:'1'});
  let parent,api,captured,releaseBatches;
  try{
   symlinkSync(modules,join(root,'node_modules'),'junction');
@@ -108,6 +108,7 @@ test('production SDK: ordinary and /dispatch batches, disabled /agent, scoped ap
   const loader=new sdk.DefaultResourceLoader({cwd:root,agentDir:join(root,'agent'),settingsManager:settings,noExtensions:true,noSkills:true,noPromptTemplates:true,noThemes:true,additionalExtensionPaths:[join(modules,'pi-hashline-edit-pro/index.js')],extensionFactories:[companion,extension]});await loader.reload();
   ({session:parent}=await sdk.createAgentSession({cwd:root,agentDir:join(root,'agent'),modelRuntime:runtime,model,settingsManager:settings,sessionManager:sdk.SessionManager.inMemory(root),resourceLoader:loader}));
   await parent.bindExtensions({mode:'print'});
+  assert.ok(api.getActiveTools().includes('dispatch_agent'), 'explicit opt-in exposes dispatch');
   let turn=0;
   parent.agent.streamFunction=async(m,c)=>{
    if(turn++!==0)return response(m,[]);

@@ -31,7 +31,8 @@ test('before_agent_start injects default goal delivery and follows live tool ava
  active = ['read'];
  const restricted = await start(event, {});
  assert.ok(restricted.systemPrompt.includes(REGRESSION_GUARD_CLAUSE));
- assert.ok(!restricted.systemPrompt.includes(DISPATCH_AGENT_GUARD_CLAUSE));
+ assert.equal(restricted.systemPrompt.split(DISPATCH_AGENT_GUARD_CLAUSE).length - 1, 1);
+ assert.doesNotMatch(restricted.systemPrompt, /authorize exact testCommands|Default workers use controlled-pi/);
  assert.match(restricted.systemPrompt, /not currently available: perform the work inline/);
  assert.doesNotMatch(restricted.systemPrompt, /currently available: actively use it/);
  assert.match(restricted.systemPrompt, /host does not automatically schedule/);

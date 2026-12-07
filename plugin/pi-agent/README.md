@@ -16,6 +16,8 @@ The parent collects results, reviews edits and evidence, remediates omissions or
 
 ## Commands and tools
 
+Dispatch is off by default. Set `AXUM_SUBAGENT_DISPATCH=1` before starting Pi to enable `dispatch_agent` and its dispatch commands. Without it, `/quick` runs inline and `manage_agent` remains available.
+
 ```text
 /spawn fix the login bug        # one-shot task, automatic result delivery
 /scout explain parser behavior  # independent research

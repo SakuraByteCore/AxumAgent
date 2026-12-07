@@ -15,7 +15,7 @@
 
 - **1 コマンドでフルセット** —— Pi 本体と 12 の同梱拡張（ショートカット・バックグラウンドエージェント・永続メモリ・todo・Web ツール）を一緒にインストール・起動。自己完結ランタイムはユーザーキャッシュに保存され、再インストールでも first-run setup は繰り返しません。
 - **スマホでも動く** —— Android/Termux を第一級サポート：同じ 1 行で Termux がコーディングエージェントに。
-- **ワンキーでバックグラウンドエージェント** —— `/spawn`（セッション継承）・`/scout`（空コンテキスト）・`/blueprint`（プランモード）のワンキー起動で、ライブ進捗ウィジェット付きのバックグラウンドエージェントが走り、結果は自動で返却。
+- **ワンキーでバックグラウンドエージェント** —— 有効化すると、`/spawn`（独立タスク）・`/scout`（独立調査）・`/blueprint`（プランモード）で進捗を表示し、完了後に結果を自動で返します。
 - **セッション横断の永続メモリ** —— `pi-memory` が単一 JSON ファイルにメモリを永続化、ネイティブ依存ゼロ（/memory save|find|recall|clear）。
 - **MCP 同梱** —— `axum mcp add` で追加するだけ；設定形式は Cursor・Claude Code・Codex と共通。
 - **Web 設定 + セーフモード** —— provider・リトライ・システムプロンプトの設定はローカル Web UI で完結；壊れた拡張はスキップし、Pi 本体だけを起動可能。
@@ -49,7 +49,7 @@
 - `pi-web-access`（Web 検索・抽出・キュレーションツール: /websearch, /curator, /google-account, /search）
 - `pi-hashline-edit-pro`
 - `@gamaraan/todos-tool`（構造化 todo トラッキング: todo ツールがエディタ上部に計画チェックリストをライブ HUD 表示、/todo と /todos-configure コマンド付き）
-- `pi-agent`（@giladbarnea/pi-user-agents からの同梱フォーク）：進捗を表示するバックグラウンド処理、`/spawn`・`/scout`・`/blueprint` のプリセット、`/dispatch` と `dispatch_agent` による一括起動。
+- `pi-agent`（@giladbarnea/pi-user-agents からの同梱フォーク）：明示的な有効化で、進捗を表示するバックグラウンド処理、`/spawn`・`/scout`・`/blueprint` のプリセット、`/dispatch` と `dispatch_agent` による一括起動を利用できます。
 - `/agent` は無効です。`dispatch_agent` の明示的な `fullTools` モードは引き続き親の承認経路を使用します。結果検証、履歴、LSP、AST、Node Inspector の詳細は [pi-agent](plugin/pi-agent/README.md) を参照してください。
 - 子エージェント生成のモデル用入口は `dispatch_agent` のみ。`manage_agent` による待機・中断・継続管理は維持し、旧 `pi-subagents` と supervisor ツールは無効化。
 - `pi-memory`（単一 JSON ファイルに永続化されるセッション横断メモリ: /memory save|list|find|remove|recall|clear、ネイティブ依存ゼロ）
@@ -224,6 +224,8 @@ axum code
 
 ## ワンキー・バックグラウンドエージェント
 
+子エージェントの起動は既定で無効です。通常の作業と `/quick` は既定では親エージェントだけで実行し、`manage_agent` での照会は引き続き使えます。以下の起動コマンドを使うには、Pi の起動前に環境変数 `AXUM_SUBAGENT_DISPATCH=1` を設定してください。
+
 バックグラウンドタスクには 3 つのプリセットがあります。
 
 ```text
@@ -232,8 +234,8 @@ axum code
 /blueprint add dark mode
 ```
 
-- `/spawn <タスク>` —— 現在の会話コンテキストを継承し、完了時に結果を自動でこの会話へ返します。
-- `/scout <タスク>` —— 空白コンテキストで隔離起動し、セッションを継承しません。
+- `/spawn <タスク>` —— 独立した一回限りのタスクを起動し、完了時に結果を自動でこの会話へ返します。必要な情報はタスクに明記してください。
+- `/scout <タスク>` —— 会話履歴を引き継がずに独立した調査を行います。
 - `/blueprint <タスク>` —— バックグラウンドでプランモードを実行し、完成したプランをそのまま（要約せず）返します。
 
 プリセットは `/spawn -m gpt-5 …` のように追加フラグを指定できます。`/agent` は無効であることを表示するだけで、タスクを起動しません。

@@ -69,12 +69,13 @@ export function buildOrchestrationPrompt(request: OrchestrationRequest, now: num
 	].join("\n");
 }
 
-export function registerOrchestrate(pi: ExtensionAPI): void {
+export function registerOrchestrate(pi: ExtensionAPI, canDispatch?: (ctx: import("./shared.js").ExtensionCommandContext) => boolean): void {
 	pi.registerCommand("orchestrate", {
 		description:
 			"Latency-first orchestration under a wall-clock budget: /orchestrate [duration] <task> (duration like 90s, 10m, 1h30m; default 10m)",
 		getArgumentCompletions: () => null,
 		async handler(args: string, ctx) {
+			if (canDispatch && !canDispatch(ctx)) return;
 			const request = parseOrchestrationArgs(args);
 			if (!request) {
 				ctx.ui.notify("Please provide a task: /orchestrate [duration] <task> (duration like 90s, 10m, 1h30m; default 10m)", "warning");
@@ -124,10 +125,9 @@ export function buildQuickSplitPrompt(request: QuickRequest, now: number = Date.
 	].join("\n");
 }
 
-export function registerQuick(pi: ExtensionAPI): void {
+export function registerQuick(pi: ExtensionAPI, isDispatchEnabled = () => true): void {
 	pi.registerCommand("quick", {
-		description:
-			"Concise delivery: /quick [duration] <requirement> — parallelize when useful; no deadline unless duration is supplied",
+		description: "Concise delivery: /quick [duration] <requirement> — no deadline unless duration is supplied",
 		getArgumentCompletions: () => null,
 		async handler(args: string, ctx) {
 			const request = parseQuickArgs(args);
@@ -136,7 +136,13 @@ export function registerQuick(pi: ExtensionAPI): void {
 				return;
 			}
 			ctx.ui.notify(request.budgetMs === undefined ? "Quick request sent without an implicit deadline." : "Quick request sent with an explicit wall-clock budget.", "info");
-			await pi.sendUserMessage(buildQuickSplitPrompt(request), { deliverAs: "steer" });
+			const prompt = isDispatchEnabled() ? buildQuickSplitPrompt(request) : [
+				"[Quick Request]",
+				request.task,
+				request.budgetMs === undefined ? "No implicit wall-clock deadline." : `Wall-clock budget: ${request.budgetMs / 1000}s.`,
+				"Work inline without subagents. Keep prose concise; preserve implementation and verification.",
+			].join("\n");
+			await pi.sendUserMessage(prompt, { deliverAs: "steer" });
 		},
 	});
 }

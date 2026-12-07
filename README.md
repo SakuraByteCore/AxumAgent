@@ -113,7 +113,7 @@ The distribution ships these packages, all in one install:
 - `pi-web-access` (web search, extraction, and curation tools: /websearch, /curator, /google-account, /search)
 - `pi-hashline-edit-pro`
 - `@gamaraan/todos-tool` (structured todo tracking: the `todo` tool maintains a plan checklist rendered as a live HUD above the editor, plus the `/todo` and `/todos-configure` commands)
-- `pi-agent` (vendored from @giladbarnea/pi-user-agents): background tasks with live progress, `/spawn`, `/scout`, and `/blueprint` presets, plus `/dispatch` and `dispatch_agent` for batch dispatch.
+- `pi-agent` (vendored from @giladbarnea/pi-user-agents): background dispatch is off by default. Opt in to use `/spawn`, `/scout`, `/blueprint`, `/dispatch`, and the `dispatch_agent` batch tool with live progress.
 - `/agent` is disabled. Explicit `dispatch_agent` full-tools mode still uses parent approval. For `outputSchema`, history, LSP, AST, and Node Inspector debugging, see [pi-agent](plugin/pi-agent/README.md).
 - `pi-agent`: `dispatch_agent` is the only model-callable child dispatch entrypoint; `manage_agent` retains lifecycle management. Legacy `pi-subagents` loading and supervisor tools are disabled.
 - `pi-memory` (persistent cross-session memory in a single JSON file: /memory save|list|find|remove|recall|clear; zero native deps)
@@ -270,7 +270,7 @@ Talk the technical solution through and finalize it: make the details clear, mak
 
 ## One-Keystroke Background Agents
 
-For two or more worthwhile independent file, module or validation lanes, the parent should dispatch early with explicit context, exclusive file ownership, interfaces and acceptance checks, while doing the critical path itself. The parent collects results, remediates omissions or conflicts and performs unified verification. Simple or tightly coupled work stays inline; shared files have one owner and dependent lanes wait for prerequisite evidence. This is model policy, not a deterministic scheduler. New requirements need a new incremental task after inspecting existing effects, not continuation of an old child.
+Subagent dispatch is off by default. Normal work and `/quick` run inline; `manage_agent` remains available for inspection. To opt in, set `AXUM_SUBAGENT_DISPATCH=1` in the launcher environment before starting Pi. The commands below require that opt-in.
 
 Three presets are available for background tasks:
 

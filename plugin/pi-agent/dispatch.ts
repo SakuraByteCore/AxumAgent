@@ -81,6 +81,8 @@ export function buildDispatchPrompt(batch: string): string {
 
 export type DispatchDeps = {
 	isShuttingDown: () => boolean;
+	canDispatch?: (ctx: ExtensionCommandContext) => boolean;
+	registerTool?: boolean;
 	startAgent: (args: string, invocation: string, ctx: ExtensionCommandContext, deadline?: { timeoutMs: number; deadlineAt: number }, batchId?: string, permissions?: ChildPermissions) => Promise<RunningAgent>;
 };
 
@@ -128,7 +130,7 @@ export function registerDispatch(pi: ExtensionAPI, deps: DispatchDeps): void {
 			}
 		};
 
-	pi.registerTool({
+	if (deps.registerTool !== false) pi.registerTool({
 		name: "dispatch_agent",
 		label: "Dispatch Agent",
 		description:
@@ -172,6 +174,7 @@ export function registerDispatch(pi: ExtensionAPI, deps: DispatchDeps): void {
 			"Hand a batch of tasks to the agent, which intelligently fans them out to background agents: /dispatch <tasks, one per line or freely described>",
 		getArgumentCompletions: () => null,
 		async handler(args: string, ctx) {
+			if (deps.canDispatch && !deps.canDispatch(ctx)) return;
 			const batch = args.trim();
 			if (!batch) {
 				ctx.ui.notify("Please provide a task batch: /dispatch <tasks, one per line or freely described>", "warning");

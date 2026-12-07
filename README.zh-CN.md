@@ -52,7 +52,7 @@
 - `pi-web-access`（Web 搜索、提取与内容整理工具：/websearch、/curator、/google-account、/search）
 - `pi-hashline-edit-pro`
 - `@gamaraan/todos-tool`（结构化 todo 追踪：todo 工具维护计划清单并以实时 HUD 显示在编辑器上方，另含 /todo 与 /todos-configure 命令）
-- `pi-agent`（本地打包自 @giladbarnea/pi-user-agents）：提供带实时进度的后台任务预设 `/spawn`、`/scout`、`/blueprint`，以及 `/dispatch` 和 `dispatch_agent` 批量派发。
+- `pi-agent`（本地打包自 @giladbarnea/pi-user-agents）：后台派发默认关闭。启用后可使用 `/spawn`、`/scout`、`/blueprint`、`/dispatch` 和 `dispatch_agent` 批量派发，并查看实时进度。
 - `/agent` 已禁用。`dispatch_agent` 的显式 `fullTools` 模式仍经父审批桥使用已启用工具。另支持 `outputSchema` 结果校验、`lsp`、AST 和 Node 断点调试。详情见 [pi-agent](plugin/pi-agent/README.md)。
 - 派发入口统一为 `dispatch_agent`；`manage_agent` 仅保留 `status`、`wait`、`interrupt`、`close` 生命周期及批次管理，新增跨重启 `history` 查询。旧 `pi-subagents` 加载及 supervisor 工具已禁用。
 - `pi-memory`（单 JSON 文件持久化跨会话记忆：/memory save|list|find|remove|recall|clear；零原生依赖）
@@ -276,7 +276,7 @@ axum code
 
 ## 一键后台 Agent
 
-目标有两个或更多值得并行的独立文件、模块或验证通道时，主 Agent 应尽早派发，提供上下文、独占文件范围、接口与验收条件，并自行推进关键路径。主 Agent 收集结果、修复遗漏或冲突并统一验证；简单或紧耦合任务内联完成。共享文件归单一负责人，依赖通道等待前置证据。这是模型策略，不是确定性调度器。新需求应先检查已有副作用，再另派增量任务，不续跑旧任务。
+默认禁止派发子代理。普通任务和 `/quick` 由主线程执行；`manage_agent` 仍可查询。需要启用时，在启动 Pi 前设置环境变量 `AXUM_SUBAGENT_DISPATCH=1`。下列派发命令需要先启用。
 
 后台任务有三条预设命令：
 

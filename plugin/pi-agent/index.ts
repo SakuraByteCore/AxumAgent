@@ -31,6 +31,14 @@ export default function userAgent(pi: ExtensionAPI): void {
  registerDebuggerTools(pi);
  registerLanguageTools(pi);
 	registerDesktopPet(pi);
+	// Pi can restore a recorded tool loadout, so inactive-by-default alone is insufficient.
+	const dispatchOptIn = process.env.AXUM_SUBAGENT_DISPATCH === "1";
+	const isDispatchEnabled = () => dispatchOptIn && pi.getActiveTools().includes("dispatch_agent");
+	const canDispatch = (ctx: ExtensionCommandContext) => {
+		if (isDispatchEnabled()) return true;
+		ctx.ui.notify("Subagent dispatch is disabled. No task was started.", "warning");
+		return false;
+	};
 	registerAutonomousPolicy(pi);
 	registerDeliveryAudit(pi);
 	const runningAgents = new Set<RunningAgent>();
@@ -58,61 +66,27 @@ export default function userAgent(pi: ExtensionAPI): void {
 		},
 	});
 
-	// ── /spawn, /scout, /blueprint: one-keystroke flag presets over /agent ────
-
 	registerPresets(pi, {
 		disabledCommands,
-		run: (presetArgs, invocation, ctx) => {
+		run: async (args, invocation, ctx) => {
+			if (!canDispatch(ctx)) return;
 			mainSessionContext = ctx;
-			return handleAgentCommand(
-				pi,
-				runningAgents,
-				widget,
-				disabledCommands,
-				() => shuttingDown,
-				() => ++nextAgentNumber,
-				"agent",
-				presetArgs,
-				invocation,
-				ctx,
-			);
+			await handleAgentCommand(pi, runningAgents, widget, disabledCommands, () => shuttingDown,
+				() => ++nextAgentNumber, "agent", args, invocation, ctx);
 		},
 	});
 
-	// ── /aclear: one-keystroke cleanup of every /agent task ───────────────
-
-	registerClear(pi, {
-		clearAll: () => widget.clearAll(),
-	});
-
-	// ── /dispatch + dispatch_agent: main-agent-driven batch fan-out ─────────────
-
 	registerDispatch(pi, {
+		canDispatch,
+		registerTool: dispatchOptIn,
 		isShuttingDown: () => shuttingDown,
-		startAgent: (dispatchArgs, invocation, ctx, deadline, batchId, permissions) =>
-			startUserAgent(
-				pi,
-				runningAgents,
-				widget,
-				disabledCommands,
-				() => shuttingDown,
-				() => ++nextAgentNumber,
-				"agent",
-				dispatchArgs,
-				invocation,
-				ctx,
-				deadline,
-				batchId,
-				permissions,
-			),
+		startAgent: (args, invocation, ctx, deadline, batchId, permissions) =>
+			startUserAgent(pi, runningAgents, widget, disabledCommands, () => shuttingDown,
+				() => ++nextAgentNumber, "agent", args, invocation, ctx, deadline, batchId, permissions),
 	});
-
-	// ── /orchestrate: latency-first orchestration under a wall-clock budget ──
-
-	registerOrchestrate(pi);
-
-	// ── /quick: concise delivery with optional explicit budget ────────────────
-	registerQuick(pi);
+	registerOrchestrate(pi, canDispatch);
+	registerQuick(pi, isDispatchEnabled);
+	registerClear(pi, { clearAll: () => widget.clearAll() });
 
 	registerSessionLifecycle(pi, {
 		runningAgents,

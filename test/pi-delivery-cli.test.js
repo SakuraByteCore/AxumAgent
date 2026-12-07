@@ -45,13 +45,13 @@ test('bundled Pi finalizes changed work with a bounded delivery audit', { timeou
       assert.equal(req.url, '/v1/chat/completions');
       let raw = '';
       for await (const chunk of req) raw += chunk;
-      const { messages, model } = JSON.parse(raw);
+      const { messages, model, tools } = JSON.parse(raw);
       assert.equal(model, 'fixture');
       const content = m => typeof m.content === 'string' ? m.content : m.content?.map(p => p.text ?? '').join('') ?? '';
       const auditCount = messages.filter(m => content(m).startsWith(audit)).length;
-      const index = active.requests.push({ auditCount, messages }) - 1;
+      const index = active.requests.push({ auditCount, messages, tools }) - 1;
       let reply = active.replies[index] ?? 'unexpected provider request';
-      if (typeof reply === 'function') reply = await reply({ auditCount, messages });
+      if (typeof reply === 'function') reply = await reply({ auditCount, messages, tools });
       if (reply === null) return; // Hold the request open for the real RPC abort.
       if (reply === false) { res.writeHead(400).end('fixture provider error'); return; }
       const delta = typeof reply === 'string' ? { content: reply } : { tool_calls: [{ index: 0, id: `call_${index}`, type: 'function', function: { name: reply.name, arguments: JSON.stringify(reply.args) } }] };
@@ -92,6 +92,45 @@ test('bundled Pi finalizes changed work with a bounded delivery audit', { timeou
     assert.ok(active.requests[0]?.messages.some(m => JSON.stringify(m).includes('[Autonomous delivery policy]')), 'loaded compiled pi-agent in actual CLI');
     return { stdout: stdout.trim(), counts: active.requests.map(r => r.auditCount), cwd };
   }
+
+  await t.test('default launch refuses a stale dispatch call and keeps management available', async () => {
+    const cwd = path.join(root, 'default-dispatch');
+    fs.mkdirSync(cwd);
+    const dispatchAgentDir = path.join(root, 'dispatch-agent-settings');
+    fs.mkdirSync(dispatchAgentDir);
+    for (const name of ['models.json', 'settings.json']) fs.copyFileSync(path.join(agentDir, name), path.join(dispatchAgentDir, name));
+    fs.writeFileSync(path.join(dispatchAgentDir, 'APPEND_SYSTEM.md'), 'Keep my custom instruction.\n<!-- axum:subagent-delegation-policy v7 -->\nStale proactive instruction.\n<!-- /axum:subagent-delegation-policy -->\n');
+    active = { requests: [], replies: [
+      ({ messages, tools }) => {
+        assert.ok(tools.some(t => t.function.name === 'manage_agent'));
+        assert.ok(!tools.some(t => t.function.name === 'dispatch_agent'));
+        const prompt = messages.filter(m => m.role === 'system').map(m => JSON.stringify(m.content)).join(' ');
+        assert.match(prompt, /Keep my custom instruction/);
+        assert.equal(prompt.split('【禁止委派】').length - 1, 1);
+        assert.match(prompt, /任务由主线程直接完成/);
+        assert.doesNotMatch(prompt, /Stale proactive instruction|currently available: actively use it/);
+        return tool('dispatch_agent', { tasks: [{ task: 'Must not start' }] });
+      },
+      ({ messages }) => {
+        assert.match(JSON.stringify(messages.findLast(m => m.role === 'tool')), /not found|unknown|not available/i);
+        return tool('manage_agent', { action: 'status' });
+      },
+      ({ messages }) => {
+        assert.equal(messages.findLast(m => m.role === 'tool').content, '[]');
+        return 'No subagents started.';
+      },
+    ] };
+    const env = { ...process.env, PI_CODING_AGENT_DIR: dispatchAgentDir };
+    delete env.AXUM_SUBAGENT_DISPATCH;
+    const child = spawn(process.execPath, [cli, '-ne', '-e', path.join(extension, 'index.js'), '--provider', 'deliveryfixture', '--model', 'fixture', '--thinking', 'off', '--no-session', '-p', 'Fix the current project.'], { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '', stderr = '';
+    child.stdout.on('data', chunk => stdout += chunk);
+    child.stderr.on('data', chunk => stderr += chunk);
+    assert.deepEqual(await track(child), [0, null], stderr);
+    assert.ifError(active.error);
+    assert.equal(stdout.trim(), 'No subagents started.');
+    assert.equal(active.requests.length, 3);
+  });
 
   await t.test('unfinished write continues, reads back and returns the verified result', async () => {
     const result = await run('recovery', [write, 'I wrote the file but can only go this far.', read, ({ messages }) => {
