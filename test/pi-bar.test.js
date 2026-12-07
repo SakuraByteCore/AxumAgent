@@ -408,7 +408,7 @@ test("header renders context/skills/extensions from the kernel loaded-resources 
   assert.doesNotMatch(statuslineSource, /renderHeader\(width, skillsCache/);
 });
 
-test("Codex status keeps live t/s and model status together above the UA", async () => {
+test("Codex status fits the complete UA without changing live t/s or model status", async () => {
   const { renderBar } = await import("../plugin/pi-bar/index.ts");
   const { visibleWidth } = await import("@earendil-works/pi-tui");
   const segs = new Map([
@@ -418,21 +418,26 @@ test("Codex status keeps live t/s and model status together above the UA", async
     ["tps", { id: "tps", visible: true, text: "12 t/s" }],
   ]);
   const settings = { appearance: "codex", left: ["thinking", "context-usage"], right: ["model"] };
-  const rows = renderBar(segs, settings, {}, 160);
-  assert.equal(rows.length, 2);
-  assert.equal(rows[0].indexOf("12 t/s"), 1);
-  assert.ok(rows[0].endsWith(" "));
-  assert.match(rows[0], /^ 12 t\/s · 模型-long-name · 72% · high $/);
-  assert.doesNotMatch(rows.join("\n"), /pi\/|[\uE0B0\uE0B4\uE0B6]|\x1b\[48/);
+  const [row, ...extra] = renderBar(segs, settings, {}, 160);
+  assert.deepEqual(extra, []);
+  assert.equal(row.indexOf("12 t/s"), 1);
+  assert.ok(row.endsWith(" "));
+  const prefix = "12 t/s · 模型-long-name · 72% · high";
+  assert.ok(row.startsWith(` ${prefix} · `));
+  const ua = row.slice(prefix.length + 4).trim();
+  assert.ok(ua);
+  assert.doesNotMatch(row, /pi\/|[\uE0B0\uE0B4\uE0B6]|\x1b\[48/);
   assert.deepEqual(renderBar(segs, settings, {}, 0), []);
   assert.deepEqual(renderBar(segs, settings, {}, 1), []);
   segs.get("model").text = "模型👩‍💻e\u0301-very-long";
   const full = "12 t/s · 模型👩‍💻e\u0301-very-long · 72% · high";
+  const combined = `${full} · ${ua}`;
   for (let width = 2; width <= 160; width++) {
     const rows = renderBar(segs, settings, {}, width);
-    assert.equal(rows.length, 2, `width ${width} keeps the status and UA on separate single rows`);
+    assert.equal(rows.length, width >= visibleWidth(combined) ? 1 : 2, `width ${width}`);
     const status = stripVTControlCharacters(rows[0]).trim();
-    if (visibleWidth(full) <= width) assert.equal(status, full);
+    if (visibleWidth(combined) <= width) assert.equal(status, combined);
+    else if (visibleWidth(full) <= width) assert.equal(status, full);
     else {
       assert.ok(status.endsWith("…"));
       assert.ok(full.startsWith(status.slice(0, -1)));
@@ -498,16 +503,21 @@ test("Codex status drops the token count and preserves separator spacing when cl
 	for (const width of [full.length - 1, 54, 30]) {
 		assert.deepEqual(render(width), [full.slice(0, width - 1) + "…", secondRow(width)]);
 	}
-	assert.deepEqual(render(full.length + 2), [` ${full} `, secondRow(full.length + 2)]);
+	const combined = `${full} · codex_cli_rs · Off`;
+	assert.deepEqual(render(combined.length - 1), [` ${full} `, secondRow(combined.length - 1)]);
+	assert.deepEqual(render(combined.length), [combined]);
+	assert.deepEqual(render(combined.length + 1), [combined]);
+	assert.deepEqual(render(combined.length + 2), [` ${combined} `]);
 	segs.get("context-tokens").text = "12k/300k";
 	assert.deepEqual(render(54), [full.slice(0, 53) + "…", secondRow(54)], "changing token usage cannot affect either row");
+	assert.deepEqual(render(combined.length), [combined]);
 	segs.get("balance").visible = false;
 	assert.deepEqual(render(full.length + 2), [` ${full.replace("$104.53 · ", "")} `, secondRow(full.length + 2)]);
 	const classic = renderBar(segs, { appearance: "classic", left: ["context-tokens"], right: [], barStyle: "coralline" }, { getFgAnsi: () => "" }, 64);
 	assert.match(classic[0], /12k\/300k/);
 });
 
-test("Codex widget keeps two uncompressed rows through live status updates", async (t) => {
+test("Codex widget wraps and rejoins the UA through live status updates", async (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-pi-bar-widget-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.writeFileSync(path.join(root, "axum.json"), JSON.stringify({ userAgent: "codex_cli_rs/fixture" }));
@@ -539,7 +549,7 @@ test("Codex widget keeps two uncompressed rows through live status updates", asy
     }
     const status = "12 t/s · $104.53 · gpt-6.2-sol · 100% · main · high · #0";
     const ua = "codex_cli_rs";
-    assert.deepEqual(render(80), [` ${status} `, ua]);
+    assert.deepEqual(render(80), [` ${status} · ${ua} `]);
     const width = 54;
     const idle = render(width);
     assert.deepEqual(idle, [status.slice(0, width - 1) + "…", ua]);
@@ -548,9 +558,12 @@ test("Codex widget keeps two uncompressed rows through live status updates", asy
     const rows = render(width);
     assert.deepEqual(rows, [longer.slice(0, width - 1) + "…", ua]);
     assert.ok(rows.every(row => visibleWidth(row) <= width));
+    const boundary = visibleWidth(`${status} · ${ua}`);
+    assert.deepEqual(render(boundary), [` ${longer} `, ua]);
     events.emit("pi-bar:update", { id: "tps", text: "12 t/s" });
     assert.deepEqual(render(width), idle);
-    assert.deepEqual(render(80), [` ${status} `, ua]);
+    assert.deepEqual(render(boundary), [`${status} · ${ua}`]);
+    assert.deepEqual(render(80), [` ${status} · ${ua} `]);
   } finally {
     await handlers.get("session_shutdown")({}, ctx);
   }
@@ -591,21 +604,25 @@ test("Codex Fast tier tracks the current model at the right edge of the UA row",
 	const theme = { fg: (color, text) => `\x1b[${colors[color]}m${text}\x1b[39m` };
 	const renderColored = (model, width = 160) => renderBar(segs, settings, theme, width, model);
 	const render = (model, width) => renderColored(model, width).map(stripVTControlCharacters);
+	const ua = "codex_cli_rs";
+	const full = "12 t/s · $12.34 · 模型-mock · 72% · high · main";
 	const baseline = render(undefined);
-	assert.equal(baseline.length, 2);
-	assert.match(baseline[0], /^ 12 t\/s · \$12\.34 · 模型-mock · 72% · high · main $/);
-	const uaRow = baseline[1];
+	assert.deepEqual(baseline, [` ${full} · ${ua} `]);
 	for (const [tier, label, code] of [["off", "Off", "90"], ["fast", "Fast", "32"], ["ultrafast", "Ultrafast", "36"], ["off", "Off", "90"]]) {
 		saveProviderFastTier(model.provider, [model.id], tier, { file });
-		const expected = uaRow.padEnd(160 - label.length) + `\x1b[${code}m${label}\x1b[39m`;
-		assert.deepEqual(renderColored(model), [baseline[0], expected]);
-		assert.equal(visibleWidth(expected), 160);
+		const styled = `\x1b[${code}m${label}\x1b[39m`;
+		const combined = `${full} · ${ua} · ${styled}`;
+		const boundary = visibleWidth(combined);
+		assert.deepEqual(renderColored(model), [` ${combined} `]);
+		assert.deepEqual(renderColored(model, boundary), [combined]);
+		const fallback = ua.padEnd(boundary - 1 - label.length) + styled;
+		assert.deepEqual(renderColored(model, boundary - 1), [` ${full} `, fallback]);
+		assert.equal(visibleWidth(fallback), boundary - 1);
 	}
 	saveProviderFastTier(model.provider, [model.id], "ultrafast", { file });
-	assert.deepEqual(render({ ...model, id: "other" }), [baseline[0], uaRow.padEnd(157) + "Off"]);
-	assert.deepEqual(render(model), [baseline[0], uaRow.padEnd(151) + "Ultrafast"]);
+	assert.deepEqual(render({ ...model, id: "other" }), [` ${full} · ${ua} · Off `]);
+	assert.deepEqual(render(model), [` ${full} · ${ua} · Ultrafast `]);
 	assert.deepEqual(render({ ...model, api: "anthropic-messages" }), baseline);
-	const full = baseline[0].trim();
 	const exactWidth = visibleWidth(full);
 	assert.equal(visibleWidth(render(model, exactWidth)[0]), exactWidth);
 	const belowExact = render(model, exactWidth - 1);
@@ -622,9 +639,9 @@ test("Codex Fast tier tracks the current model at the right edge of the UA row",
 	segs.get("tps").text = "12 t/s";
 	segs.delete("balance");
 	assert.doesNotMatch(render(model)[0], /\$12\.34/);
-	assert.equal(render(model)[1], uaRow.padEnd(151) + "Ultrafast");
+	assert.match(render(model)[0], / · codex_cli_rs · Ultrafast $/);
 	segs.get("thinking").visible = false;
-	assert.deepEqual(render(model), [render(undefined)[0], uaRow.padEnd(151) + "Ultrafast"]);
+	assert.deepEqual(render(model), [`${render(undefined)[0].trimEnd()} · Ultrafast `]);
 	segs.get("thinking").visible = true;
 	fs.writeFileSync(file, "{");
 	assert.deepEqual(render(model), render(undefined));
@@ -664,12 +681,12 @@ test("idle Codex bar redraws after config writes and stops watching on shutdown"
 					setWidget(_id, factory) {
 						if (!factory) return;
 						redraws += 1;
-						row = factory({}, { fg: (_color, text) => text }).render(100)[1];
+						row = factory({}, { fg: (_color, text) => text }).render(100)[0];
 					},
 				},
 			};
 			const write = (tier) => saveProviderFastTier(model.provider, [model.id], tier, { file });
-			const hasLabel = (label) => row?.endsWith(` ${label}`) && row.length === 100;
+			const hasLabel = (label) => row?.startsWith(" — t/s · ") && row.endsWith(` · ${label} `);
 			const waitForLabel = async (label) => {
 				const deadline = Date.now() + 3000;
 				while (!hasLabel(label) && Date.now() < deadline) await delay(20);
@@ -1037,7 +1054,7 @@ test("context percentage follows every streaming delta without rescanning histor
 });
 
 
-test("UA labels stop at the first slash and stay on one row", async () => {
+test("UA labels stop at the first slash and keep complete graphemes at both layout boundaries", async () => {
   const { visibleWidth, truncateToWidth } = await import("@earendil-works/pi-tui");
   const shortSource = statuslineSource.match(/function uaShortLabel[\s\S]*?\n}/)?.[0];
   const renderSource = statuslineSource.match(/function renderCodexBar[\s\S]*?\n}/)?.[0];
@@ -1047,26 +1064,26 @@ test("UA labels stop at the first slash and stay on one row", async () => {
   const render = vm.runInNewContext(stripTypeScriptTypes(`${shortSource}\n${renderSource}\nrenderCodexBar;`), sandbox);
   for (const [value, label] of [["codex_cli_rs/0.125.0 (Linux)", "codex_cli_rs"], ["agent/v1/extra", "agent"], ["custom-client-with-long-name (Linux x64)", "custom-client-with-long-name (Linux x64)"], ["模型🚀", "模型🚀"], ["", ""]]) {
     ua = value;
+    const combined = label ? `— t/s · ${label}` : "— t/s";
     const rows = render(new Map(), { left: [], right: [] }, 100);
-    assert.deepEqual(Array.from(rows), label ? [" — t/s ", label] : [" — t/s "]);
+    assert.deepEqual(Array.from(rows), [` ${combined} `]);
     assert.ok(!rows.join("\n").includes("/0.125.0"));
     const narrow = render(new Map(), { left: [], right: [] }, 20);
-    assert.equal(narrow[0], " — t/s ");
-    assert.equal(narrow.length, label ? 2 : 1);
+    assert.deepEqual(Array.from(narrow, stripVTControlCharacters), visibleWidth(combined) + 2 <= 20 ? [` ${combined} `] : visibleWidth(combined) <= 20 ? [combined] : [" — t/s ", stripVTControlCharacters(truncateToWidth(label, 20, "…"))]);
     assert.ok(narrow.every((row) => visibleWidth(row) <= 20));
-    if (label) assert.equal(stripVTControlCharacters(narrow[1]), stripVTControlCharacters(truncateToWidth(label, 20, "…")));
   }
 
   const settings = { left: [], right: [] };
   const tier = "\x1b[36mUltrafast\x1b[39m";
   ua = "codex_cli_rs/fixture";
   assert.equal(render(new Map(), settings, 22, tier)[1], "codex_cli_rs " + tier);
-  assert.deepEqual(render(new Map(), settings, 21, tier), render(new Map(), settings, 21));
+  assert.deepEqual(Array.from(render(new Map(), settings, 21, tier)), [" — t/s ", "codex_cli_rs"]);
   assert.deepEqual(render(new Map(), settings, 8, tier), render(new Map(), settings, 8));
   ua = "模型🚀";
   assert.equal(render(new Map(), settings, 16, tier)[1], "模型🚀 " + tier);
   ua = "";
   assert.deepEqual(Array.from(render(new Map(), settings, 10, tier)), [" — t/s ", " " + tier]);
+  assert.deepEqual(Array.from(render(new Map(), settings, 17, tier)), ["— t/s · " + tier]);
 });
 
 test("wide Codex status aligns metric columns and keeps balance distinct from cost", async () => {

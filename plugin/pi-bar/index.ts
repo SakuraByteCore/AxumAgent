@@ -16,7 +16,7 @@
  *    bottom-right border, while Codex mode renders a borderless editor.
  *
  * In Codex mode, wide terminals align metric values below their headings.
- * The compact layout keeps the User-Agent on the second row.
+ * The compact layout moves UA and Fast to a second row only when needed.
  * Status bar stylistic notes:
  *  - "coralline" barStyle renders each segment as a rounded pill: a dark
  *    role-color background block sealed by rounded caps (U+E0B6 /
@@ -1415,12 +1415,21 @@ function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: n
 		labels.push(label);
 	}
 
-	const line = labels.join(" · ");
-	const status = visibleWidth(line) + 2 <= width ? ` ${line} ` : truncateToWidth(line, width, "…");
-
+	const separator = " · ";
+	const line = labels.join(separator);
+	const lineWidth = visibleWidth(line);
 	const ua = uaShortLabel(getUserAgent()).replace(/\s+/g, " ").trim();
+	const uaWidth = visibleWidth(ua);
+	const fastWidth = fastLabel ? visibleWidth(fastLabel) : 0;
+	const combinedWidth = lineWidth + (ua ? separator.length + uaWidth : 0) + (fastLabel ? separator.length + fastWidth : 0);
+	if (combinedWidth <= width) {
+		const combined = line + (ua ? separator + ua : "") + (fastLabel ? separator + fastLabel : "");
+		return [combinedWidth + 2 <= width ? ` ${combined} ` : combined];
+	}
+
+	const status = lineWidth + 2 <= width ? ` ${line} ` : truncateToWidth(line, width, "…");
 	if (fastLabel) {
-		const gap = width - visibleWidth(ua) - visibleWidth(fastLabel);
+		const gap = width - uaWidth - fastWidth;
 		if (gap >= (ua ? 1 : 0)) return [status, ua + " ".repeat(gap) + fastLabel];
 	}
 	return ua ? [status, truncateToWidth(ua, width, "…")] : [status];
