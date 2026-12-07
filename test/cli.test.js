@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
@@ -384,7 +385,8 @@ test("axum code prefers compiled extension JS over TS sources", () => {
     "index.ts": "",
     "index.js": "export default () => {};\n",
   });
-  fs.writeFileSync(path.join(cache, "node_modules", "pi-bar", ".axum-compile.json"), JSON.stringify({ version: 2, files: { "index.ts": "hash" } }));
+  const sourceHash = createHash("sha256").update("").digest("hex");
+  fs.writeFileSync(path.join(cache, "node_modules", "pi-bar", ".axum-compile.json"), JSON.stringify({ version: 2, files: { "index.ts": sourceHash } }));
   writePackage(cache, "@narumitw/pi-goal", { "src/index.ts": "" });
   writePackage(cache, "pi-companion", { "index.ts": "" });
   writePackage(cache, "pi-hashline-edit-pro", { "index.ts": "" });

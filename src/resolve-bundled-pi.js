@@ -1,5 +1,6 @@
 import path from "node:path";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { getBundledPiNodeModules, packageDirName } from "./bundled-pi-cache.js";
 import { readCompileManifest } from "./compile-bundled-extensions.js";
 import { supportedBundledPiExtensions, getAllPluginExtensions } from "./bundled-pi-platform.js";
@@ -23,7 +24,11 @@ function compiledExtensionPath(extensionEntryPath, packageRoot) {
   const manifest = readCompileManifest(packageRoot);
   if (!manifest) return undefined;
   const rel = path.relative(packageRoot, extensionEntryPath).replaceAll(path.sep, "/");
-  return manifest.files[rel] ? jsPath : undefined;
+  const compiledSourceHash = manifest.files[rel];
+  if (!compiledSourceHash) return undefined;
+  // Startup can continue after a failed compile. Do not load JS from older source.
+  const currentSourceHash = createHash("sha256").update(fs.readFileSync(extensionEntryPath)).digest("hex");
+  return currentSourceHash === compiledSourceHash ? jsPath : undefined;
 }
 
 export function resolveBundledExtensions(options) {

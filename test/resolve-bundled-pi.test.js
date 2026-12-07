@@ -7,7 +7,8 @@ import os from "node:os";
 import path from "node:path";
 import { getBundledPiCacheRoot } from "../src/bundled-pi-cache.js";
 import { ensureBundledPi, ensureBundledSkills, matchingAndroidRuntimeLock, npmInstallEnv, pruneStaleCompileCaches, resolveNpmInstallCommand } from "../src/ensure-bundled-pi.js";
-import { supportedBundledPiPackages, supportedBundledPiSkills } from "../src/bundled-pi-platform.js";
+import { supportedBundledPiExtensions, supportedBundledPiPackages, supportedBundledPiSkills } from "../src/bundled-pi-platform.js";
+import { compileExtensionPackage } from "../src/compile-bundled-extensions.js";
 import { patchPiAgentSessionRateLimitRetry, patchPiAgentSessionConnectionRetry, patchPiHttpIdleTimeoutDefault, patchPiAiRateLimitRetry, patchPiRetryJitter, patchPiAiRetryable422, patchPiAiDeadlineRetryable, patchPiAssistantMessageErrorDedup, patchPiInteractiveErrorDedup, patchPiInteractiveRateLimitDisplay, patchPiGoalAutoResume, patchPiJitiLazyLoader, patchPiTuiStdinBuffer, patchPiVersionNotificationSuppress, patchPiAltScreenScrollOnSubmit, patchUndiciMarkAsUncloneableFallback, buildPiRetryConfigurableDelayPatch, patchPiSettingsRetryFixedDelay, PI_RATE_LIMIT_429_PATTERN_SOURCE, PI_CONNECTION_ERROR_PATTERN_SOURCE, PI_CONNECTION_ERROR_PATTERN_LEGACY_SOURCE } from "../src/bundled-pi-patches.js";
 import { resolvePiCli, resolveBundledExtensions, existingBundledExtensions } from "../src/resolve-bundled-pi.js";
 
@@ -89,6 +90,25 @@ const PI_AGENT_SESSION_REFRESH_FIXTURE = [
   '    }',
   '}',
 ].join(String.fromCharCode(10));
+
+test("both extension resolvers reject stale compiled pi-bar after a source update", (t) => {
+  const cache = fs.mkdtempSync(path.join(os.tmpdir(), "axum-stale-pi-bar-"));
+  t.after(() => fs.rmSync(cache, { recursive: true, force: true }));
+  const options = { platform: "win32", cwd: cache, env: { AXUM_BUNDLED_PI_DIR: cache, AXUM_USER_PACKAGES_FILE: NO_USER_PACKAGES } };
+  for (const { packageName } of supportedBundledPiExtensions(options)) writePackage(cache, packageName);
+  const root = path.join(cache, "node_modules", "pi-bar");
+  const source = path.join(root, "index.ts");
+  const compiled = path.join(root, "index.js");
+  fs.writeFileSync(source, 'export default function bar() { return "previous layout"; }\n');
+  assert.deepEqual(compileExtensionPackage({ packageRoot: root }).compiled, ["index.ts"]);
+  const barPath = (resolve) => resolve(options).find((entry) => path.dirname(entry) === root);
+  for (const resolve of [resolveBundledExtensions, existingBundledExtensions]) assert.equal(barPath(resolve), compiled);
+  fs.writeFileSync(source, 'export default function bar() { return "updated layout"; }\n');
+  for (const resolve of [resolveBundledExtensions, existingBundledExtensions]) assert.equal(barPath(resolve), source);
+  assert.deepEqual(compileExtensionPackage({ packageRoot: root }).compiled, ["index.ts"]);
+  for (const resolve of [resolveBundledExtensions, existingBundledExtensions]) assert.equal(barPath(resolve), compiled);
+  assert.match(fs.readFileSync(compiled, "utf8"), /updated layout/);
+});
 
 test("resolves bundled Pi from Axum cache directory", () => {
   const cache = fs.mkdtempSync(path.join(os.tmpdir(), "axum-bundled-cache-"));
