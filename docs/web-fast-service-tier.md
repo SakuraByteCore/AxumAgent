@@ -4,7 +4,7 @@ Run `axum web`, open **Provider → Preferences → Fast service tier**, and sav
 
 ## Terminal status
 
-The built-in `/fast` command has been removed. Use the Web settings to change the tier. The second row of the Codex-style terminal status bar shows the User-Agent on the left and `Off`, `Fast`, or `Ultrafast` on the right. The label follows the active model, even if the thinking level is hidden. If the tier does not fit beside the full User-Agent, the bar hides the tier. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle.
+The built-in `/fast` command has been removed. Use the Web settings to change the tier. In the wide Codex status layout, the active model's `Off`, `Fast`, or `Ultrafast` label appears under `SPEED`. In the compact layout, the second row keeps the User-Agent on the left and the tier on the right; the tier is hidden if it cannot fit beside the full User-Agent. The label follows the active model even if the thinking level is hidden. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle.
 
 ## Implementation
 

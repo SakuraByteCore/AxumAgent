@@ -1068,3 +1068,35 @@ test("UA labels stop at the first slash and stay on one row", async () => {
   ua = "";
   assert.deepEqual(Array.from(render(new Map(), settings, 10, tier)), [" — t/s ", " " + tier]);
 });
+
+test("wide Codex status aligns metric columns and keeps balance distinct from cost", async () => {
+  const { renderBar } = await import("../plugin/pi-bar/index.ts");
+  const { visibleWidth } = await import("@earendil-works/pi-tui");
+  const segs = new Map(Object.entries({
+    model: { text: "模型-long-name" }, thinking: { text: "high" }, messages: { text: "#1" },
+    "git-branch": { text: "main" }, "context-usage": { bar: 28 },
+    "context-tokens": { text: "56k/200k" }, tps: { text: "12 t/s" },
+    balance: { text: "$71.71" }, "session-cost": { text: "$0.05" },
+  }).map(([id, segment]) => [id, { id, visible: true, ...segment }]));
+  const settings = { appearance: "codex", left: ["git-branch", "thinking", "context-usage", "context-tokens"], right: ["messages", "model"] };
+  const draw = width => renderBar(segs, settings, {}, width);
+  const rows = draw(200);
+  assert.equal(rows.length, 2);
+  const [header, values] = rows.map(stripVTControlCharacters);
+  assert.match(header, /^ PROJECT: .*  BRANCH: main  TURN: #1  MODEL: 模型-long-name  PRIORITY: high  SPEED: — +METRICS:/);
+  assert.match(rows[0], /\x1b\[38;2;[0-9;]+mMODEL:\x1b\[39m/);
+  assert.match(values, /^ BALANCE: \$71\.71 /);
+  assert.doesNotMatch(rows.join("\n"), /56k\/200k/);
+  for (const [label, value] of [["TOKEN RATE:", "12 t/s"], ["TOTAL COST:", "$0.05"], ["CONTEXT LEFT:", "72%"]]) {
+    const start = visibleWidth(header.slice(0, header.indexOf(label)));
+    assert.equal(values.indexOf(value), start + Math.floor((label.length - value.length) / 2));
+  }
+  const expectedPanelAt = 161;
+  assert.match(draw(expectedPanelAt)[0], /METRICS:/);
+  assert.doesNotMatch(draw(expectedPanelAt - 1)[0], /METRICS:/);
+  segs.get("model").text = "模型".repeat(90);
+  const fallback = draw(200);
+  assert.equal(fallback.length, 2);
+  assert.doesNotMatch(fallback[0], /METRICS:/);
+  assert.ok(fallback.every(row => visibleWidth(row) <= 200));
+});

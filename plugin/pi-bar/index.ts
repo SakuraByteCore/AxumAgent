@@ -15,8 +15,8 @@
  *    embeds t/s into the input box's top-left border and the UA label into its
  *    bottom-right border, while Codex mode renders a borderless editor.
  *
- * In Codex mode, live metrics and session status share the first row when
- * they fit. The User-Agent is shown separately below the status.
+ * In Codex mode, wide terminals align metric values below their headings.
+ * The compact layout keeps the User-Agent on the second row.
  * Status bar stylistic notes:
  *  - "coralline" barStyle renders each segment as a rounded pill: a dark
  *    role-color background block sealed by rounded caps (U+E0B6 /
@@ -1334,13 +1334,74 @@ function getFastTier(model: ExtensionContext["model"]): FastTier | undefined {
 	}
 }
 
+interface StatusField {
+	label: string;
+	value: string;
+	color?: Rgb;
+}
+
+// Keep the compact two-row contract on standard terminal widths.
+const CODEX_PANEL_MIN_COLUMNS = 161;
+
+function renderCodexPanel(segs: Map<string, Segment>, settings: Settings, width: number, fastLabel?: string): string[] | undefined {
+	if (width < CODEX_PANEL_MIN_COLUMNS) return;
+	const configured = new Set([...settings.left, ...settings.right]);
+	const part = (id: string) => {
+		const segment = segs.get(id);
+		return segment?.visible ? [segment.text, segment.suffix].filter(Boolean).join(" ").replace(/\s+/g, " ").trim() : "";
+	};
+	const fields: (StatusField & { id?: string })[] = [
+		{ label: "PROJECT", value: uaShortLabel(getUserAgent()).replace(/\s+/g, " ").trim() || "—", color: [124, 174, 121] },
+		{ id: "git-branch", label: "BRANCH", value: part("git-branch") || "—", color: [93, 161, 224] },
+		{ id: "messages", label: "TURN", value: part("messages") || "#0", color: [93, 161, 224] },
+		{ id: "model", label: "MODEL", value: part("model") || "—", color: [220, 180, 66] },
+		{ id: "thinking", label: "PRIORITY", value: part("thinking") || "—", color: [185, 125, 216] },
+		{ label: "SPEED", value: fastLabel ?? "—", color: [53, 214, 217] },
+	];
+	const usage = segs.get("context-usage")?.bar;
+	const metrics: StatusField[] = [
+		{ label: "TOKEN RATE", value: part("tps") || "— t/s" },
+		{ label: "TOTAL COST", value: part("session-cost") || "—" },
+	];
+	if (configured.delete("context-usage")) metrics.push({ label: "CONTEXT LEFT", value: usage === undefined ? "—" : `${Math.max(0, 100 - usage)}%` });
+	configured.delete("context-tokens");
+	for (const id of ["tps", "balance", "session-cost", "user-agent"]) configured.delete(id);
+	const configuredFields = fields.filter(field => !field.id || configured.delete(field.id));
+	const balance = part("balance");
+	const details = [balance && `BALANCE: ${balance}`, ...Array.from(configured, part)].filter(Boolean);
+	const gutter = 1;
+	const budget = width - 2 * gutter;
+	const gap = "  ";
+	const fieldText = ({ label, value, color }: StatusField) => `${color ? `${rgbFg(color)}${label}:${RESET_FG}` : `${label}:`} ${value}`;
+	const labels = configuredFields.map(fieldText);
+	const left = labels.join(gap);
+	const center = (value: string, columns: number) => {
+		const pad = columns - visibleWidth(value);
+		const before = Math.floor(pad / 2);
+		return " ".repeat(before) + value + " ".repeat(pad - before);
+	};
+	const metricWidths = metrics.map(({ label, value }) => Math.max(label.length + 1, visibleWidth(value)));
+	const metricText = (labels: boolean) => metrics.map(({ label, value }, index) => center(labels ? `${label}:` : value, metricWidths[index]!)).join(gap);
+	const metricTitle = "METRICS:";
+	const metricHeader = metricText(true);
+	const row = (line: string) => " ".repeat(gutter) + line.trimEnd();
+	const detail = details.join(gap);
+	const valueStart = budget - visibleWidth(metricHeader);
+	const statusGap = valueStart - visibleWidth(left) - metricTitle.length - gap.length;
+	if (statusGap >= gap.length && visibleWidth(detail) + gap.length <= valueStart) {
+		const spacing = " ".repeat(statusGap);
+		const padding = " ".repeat(valueStart - visibleWidth(detail));
+		return [row(`${left}${spacing}${metricTitle}${gap}${metricHeader}`), row(`${detail}${padding}${metricText(false)}`)];
+	}
+}
+
 function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: number, fastLabel?: string): string[] {
 	if (width < 2) return []; // A terminal needs two columns to display a wide grapheme.
 	const configured = new Set([...settings.left, ...settings.right]);
 	const order = new Set(["tps", "balance", "model", "context-usage", ...configured]);
 	const labels: string[] = [];
 	for (const id of order) {
-		if (id === "context-tokens" || id === "user-agent") continue;
+		if (id === "context-tokens" || id === "user-agent" || id === "session-cost") continue;
 		const segment = segs.get(id);
 		let text: string | undefined;
 		if (id === "tps") text = segment?.text || "— t/s";
@@ -1369,7 +1430,8 @@ export function renderBar(segs: Map<string, Segment>, settings: Settings, theme:
 	if (settings.appearance === "codex") {
 		const tier = getFastTier(model);
 		const style = tier ? FAST_TIER_STYLES[tier] : undefined;
-		return renderCodexBar(segs, settings, width, style && theme.fg(style.color, style.label));
+		const fastLabel = style && theme.fg(style.color, style.label);
+		return renderCodexPanel(segs, settings, width, fastLabel) ?? renderCodexBar(segs, settings, width, fastLabel);
 	}
 	// Classic clusters the configured segments on either side of one row.
 	const lineLeft = settings.left;
@@ -1871,12 +1933,12 @@ export default function (pi: ExtensionAPI): void {
 	}
 
 
-	// Token accumulator cache: getEntries() returns a shallow copy of an
+	// Session totals cache: getEntries() returns a shallow copy of an
 	// append-only array (entries cannot be modified or deleted — see
 	// SessionManager contract), so the running totals survive across calls.
 	// Each emitTokens call resumes from the cached index instead of rescanning
 	// the whole history, turning the per-turn cost from O(history) → O(new).
-	let tokenCache: { idx: number; to: number; msgCount: number } | undefined;
+	let tokenCache: { idx: number; cost: number; msgCount: number } | undefined;
 
 	// Reasoning strength: emit the model's current thinking level as a small
 	// pill that always shows the current setting ("high" / "off" / "xhigh" /
@@ -1902,7 +1964,7 @@ export default function (pi: ExtensionAPI): void {
 	}
 
 	function emitTokens(ctx: ExtensionContext): void {
-		let to = 0;
+		let cost = 0;
 		let msgCount = 0;
 		const entries = ctx.sessionManager.getEntries();
 		const start = tokenCache?.idx ?? 0;
@@ -1915,19 +1977,25 @@ export default function (pi: ExtensionAPI): void {
 		}
 		const from = tokenCache?.idx ?? 0;
 		if (tokenCache) {
-			to = tokenCache.to;
+			cost = tokenCache.cost;
 			msgCount = tokenCache.msgCount;
 		}
 		for (let i = from; i < entries.length; i++) {
 			const e = entries[i]!;
+			if (e.type === "usage" || e.type === "compaction" || e.type === "branch_summary") {
+				const entryCost = e.usage?.cost?.total;
+				if (entryCost !== undefined && Number.isFinite(entryCost)) cost += entryCost;
+			}
 			if (e.type !== "message") continue;
-			const m = (e as { message: { role?: string; usage?: { output: number } } }).message;
+			const m = e.message;
 			if (m.role === "user") msgCount += 1;
-			if (m.role !== "assistant" || !m.usage) continue;
-			to += m.usage.output;
+			if (m.role !== "assistant" && m.role !== "toolResult") continue;
+			const messageCost = m.usage?.cost?.total;
+			if (messageCost !== undefined && Number.isFinite(messageCost)) cost += messageCost;
 		}
-		tokenCache = { idx: entries.length, to, msgCount };
+		tokenCache = { idx: entries.length, cost, msgCount };
 		emitBarUpdate({ id: "messages", text: `#${msgCount}`, color: "thinkingMedium" });
+		if (settings.appearance === "codex") emitBarUpdate({ id: "session-cost", text: `$${cost.toFixed(2)}` });
 	}
 
 	// Only provider output tokens are labelled t/s; streaming characters are not tokens.
@@ -2340,6 +2408,12 @@ export default function (pi: ExtensionAPI): void {
 		emitContext(ctx);
 		emitModel(ctx);
 	});
+
+	for (const event of ["session_compact", "session_tree"] as const) {
+		pi.on(event, async (_event, ctx) => {
+			if (settings.appearance === "codex") emitTokens(ctx);
+		});
+	}
 
 	pi.on("turn_end", async (_event, ctx) => {
 		emitTokens(ctx);
