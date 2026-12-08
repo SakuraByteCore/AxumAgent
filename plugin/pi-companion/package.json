@@ -8,7 +8,7 @@
     "index.ts",
     "plan-mode.ts",
     "plan-prompt.md",
-    "rewind.ts",
+    "rewind-recovery.ts",
     "rewind-store.ts",
     "loop.ts",
     "loop-cron.ts",

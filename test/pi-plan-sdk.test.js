@@ -78,10 +78,15 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
   const previous = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
   Object.assign(process.env, env);
   t.after(() => { for (const [key, value] of Object.entries(previous)) if (value === undefined) delete process.env[key]; else process.env[key] = value; });
+  const promptDir = path.join(root, ".pi", "agent");
+  fs.mkdirSync(promptDir, { recursive: true });
+  fs.writeFileSync(path.join(promptDir, "rewind-prompt.md"), "Legacy template must not recreate the removed command.");
   const manager = sdk.SessionManager.create(root, sessionDir);
   const session = await open(manager);
   assert.equal(session.extensionRunner.getCommand("loop"), undefined);
   assert.equal(session.extensionRunner.getCommand("ctx"), undefined);
+  assert.equal(session.extensionRunner.getCommand("rewind"), undefined);
+  assert.ok(!session.extensionRunner.getRegisteredCommands().some(command => command.invocationName === "rewind"));
   assert.ok(session.extensionRunner.getCommand("plan"));
   assert.ok(session.extensionRunner.getCommand("cthreshold"));
   const settle = async session => { await session.waitForIdle(); await new Promise(resolve => setImmediate(resolve)); await session.waitForIdle(); };
@@ -128,6 +133,7 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
   assert.match(requests.at(-2).prompt, /需求：inspect fixture/);
   assert.ok(requests.at(-2).prompt.includes(templateMarker));
   assert.equal(fs.readFileSync(target, "utf8"), "approved original");
+  assert.equal(fs.existsSync(path.join(root, "rewind-v1")), false, "normal writes do not create rewind snapshots");
   await t.test("keeps a submitted plan reviewable after the model errors", async () => {
     choice = undefined;
     const interrupted = await open(sdk.SessionManager.create(root, sessionDir));

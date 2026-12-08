@@ -15,7 +15,7 @@ import { appendRegressionGuard } from "./regression-guard.ts";
 import { registerProviderOutputTokens } from "./provider-output-tokens.ts";
 import { registerLiveModelThinking } from "./model-thinking-live.ts";
 import { registerLoop } from "./loop.ts";
-import { registerRewind } from "./rewind.ts";
+import { registerLegacyRewindRecovery } from "./rewind-recovery.ts";
 import { registerPlanMode } from "./plan-mode.ts";
 
 // ── Templates ──────────────────────────────────────────────────────────────
@@ -104,7 +104,7 @@ const CUSTOM_PROMPT_RESERVED_NAMES: ReadonlySet<string> = new Set([
   "ua",
   "ralph",
   "loop", // Do not reinterpret legacy loop-prompt.md files as commands.
-  "rewind",
+  "rewind", // Do not recreate the removed command from a legacy prompt file.
   "rules",
   "usemodel",
   "fast",
@@ -1248,7 +1248,7 @@ export default function (pi: ExtensionAPI): void {
 	registerLiveModelThinking(pi);
 	const planMode = registerPlanMode(pi, buildPlanPrompt);
 	registerLoop(pi, {}, planMode.isActive);
-	registerRewind(pi, planMode.isActive);
+	registerLegacyRewindRecovery(pi);
 	pi.on("before_agent_start", (event) => ({
 		systemPrompt: planMode.augmentSystemPrompt(appendRegressionGuard(event.systemPrompt)),
 	}));

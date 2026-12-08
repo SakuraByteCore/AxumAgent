@@ -7,6 +7,8 @@ import test from "node:test";
 import { pathToFileURL } from "node:url";
 import { getBundledPiNodeModules } from "../src/bundled-pi-cache.js";
 import { compileExtensionPackage } from "../src/compile-bundled-extensions.js";
+import { registerRewind } from "./fixtures/legacy-rewind.ts";
+import { planRestore, RewindStore } from "../plugin/pi-companion/rewind-store.ts";
 
 const FILES = "Restore tracked files only";
 const CHAT = "Rewind conversation only";
@@ -47,13 +49,16 @@ test("compiled companion rewinds real Pi turns and tracks core and Hashline edit
       usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } } };
     const output = new ai.AssistantMessageEventStream(); output.push({ type: "done", reason: msg.stopReason, message: msg }); output.end(msg); return output;
   };
-  async function open(manager, hashline = false) {
+  async function open(manager, { hashline = false, legacy = true } = {}) {
+    let planStatus;
     const loader = new sdk.DefaultResourceLoader({ cwd, agentDir, settingsManager: settings, noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true,
-      additionalExtensionPaths: [path.join(packageRoot, "index.js"), ...(hashline ? [path.join(modules, "pi-hashline-edit-pro", "index.js")] : [])] });
+      additionalExtensionPaths: [path.join(packageRoot, "index.js"), ...(hashline ? [path.join(modules, "pi-hashline-edit-pro", "index.js")] : [])],
+      extensionFactories: legacy ? [pi => registerRewind(pi, () => planStatus !== undefined)] : [] });
     await loader.reload();
     const { session } = await sdk.createAgentSession({ cwd, agentDir, resourceLoader: loader, modelRuntime: runtime, model: runtime.getModel("fixture", "fixed"), settingsManager: settings, sessionManager: manager });
     t.after(() => session.dispose());
-    await session.bindExtensions({ mode: "tui", uiContext: { notify: text => notices.push(text), select: (title, options) => { panels.push({ title, options }); return Promise.resolve(select(title, options)); } },
+    await session.bindExtensions({ mode: "tui", uiContext: { notify: text => notices.push(text), select: (title, options) => { panels.push({ title, options }); return Promise.resolve(select(title, options)); },
+      setStatus: (key, value) => { if (key === "axum-plan") planStatus = value; } },
       commandContextActions: { navigateTree: (id, options) => session.navigateTree(id, options) }, onError: error => errors.push(error) });
     session.agent.streamFunction = stream;
     return session;
@@ -134,7 +139,7 @@ test("compiled companion rewinds real Pi turns and tracks core and Hashline edit
   assert.deepEqual(users(empty), []);
   assert.deepEqual(isolated.options, [CHAT, "Cancel"]);
 
-  const hashlineSession = await open(sdk.SessionManager.create(cwd, sessionDir), true);
+  const hashlineSession = await open(sdk.SessionManager.create(cwd, sessionDir), { hashline: true });
   write("hash.txt", "seed\n");
   const anchor = result => result.content.map(part => part.text ?? "").join("\n").match(/([a-z0-9]{3})│(?:seed|altered)/i)?.[1];
   const replace = result => ["replace", { path: "hash.txt", remove_from: anchor(result), remove_to: anchor(result), replacement_lines: ["altered"] }]; replace.toolName = "replace";
@@ -177,5 +182,36 @@ test("compiled companion rewinds real Pi turns and tracks core and Hashline edit
   assert.deepEqual(users(conflictSession), ["conflict and exclusions"]);
   const snapshots = fs.readdirSync(path.join(agentDir, "rewind-v1")).filter(file => file.endsWith(".json"));
   for (const file of snapshots) assert.ok(!fs.readFileSync(path.join(agentDir, "rewind-v1", file), "utf8").includes(Buffer.from("placeholder-only").toString("base64")));
+  await t.test("upgraded sessions recover interrupted restores without re-registering rewind", async () => {
+    for (const committed of [false, true]) {
+      const oldSession = await open(sdk.SessionManager.create(cwd, sessionDir));
+      const file = `upgrade-${committed}.txt`;
+      write(file, "original\n");
+      await run(oldSession, "legacy tracked edit", [tool("write", { path: file, content: "changed\n" })]);
+      const sessionFile = oldSession.sessionManager.getSessionFile();
+      const store = new RewindStore(cwd, sessionFile, agentDir);
+      const journal = store.load();
+      const plan = planRestore(store, journal, journal.turns.map(turn => turn.id));
+      assert.equal(plan.files.length, 1);
+      const id = `interrupted-${committed}`;
+      store.save({ ...journal, transaction: { id, files: plan.files, turns: plan.turns, next: 1 } });
+      for (const file of plan.files) store.replace(file.path, file.from, file.to);
+      if (committed) oldSession.sessionManager.appendCustomEntry("axum-rewind-commit-v1", id);
+      assert.equal(read(file), "original\n");
+      oldSession.dispose();
+
+      const recovered = await open(sdk.SessionManager.open(sessionFile, sessionDir), { legacy: false, hashline: true });
+      assert.equal(recovered.extensionRunner.getCommand("rewind"), undefined);
+      assert.ok(!recovered.extensionRunner.getRegisteredCommands().some(command => command.invocationName === "rewind"));
+      assert.equal(read(file), committed ? "original\n" : "changed\n");
+      assert.ok(notices.at(-1)?.includes("Recovered an interrupted rewind transaction."));
+      assert.equal(store.load().transaction, undefined);
+      assert.deepEqual(users(recovered), ["legacy tracked edit"]);
+      const finishedJournal = fs.readFileSync(store.journalFile);
+      await run(recovered, "normal write after upgrade", [tool("write", { path: file, content: "new\n" })]);
+      assert.equal(read(file), "new\n");
+      assert.deepEqual(fs.readFileSync(store.journalFile), finishedJournal);
+    }
+  });
   assert.deepEqual(errors, []);
 });

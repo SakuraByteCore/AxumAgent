@@ -1,8 +1,9 @@
+// Frozen pre-removal implementation for exercising legacy session upgrades.
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { isAbsolute, relative, resolve } from "node:path";
-import { exclude, fingerprint, getTurn, matches, MAX_TURN_FILES, planRestore, recoverRestore, restoreFiles, RewindStore, type Fingerprint } from "./rewind-store.ts";
+import { exclude, fingerprint, getTurn, matches, MAX_TURN_FILES, planRestore, recoverRestore, restoreFiles, RewindStore, type Fingerprint } from "../../plugin/pi-companion/rewind-store.ts";
 
 const COMMIT = "axum-rewind-commit-v1";
 const FILE_TOOLS = new Set(["write", "edit", "replace", "insert", "undo_last_change"]);
