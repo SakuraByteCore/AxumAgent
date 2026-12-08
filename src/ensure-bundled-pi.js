@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
-import { expectedBundledExtensionCount, isAndroidLike, localPluginNames, supportedBundledPiPackageEntries, supportedBundledPiPackages, supportedBundledPiSkills } from "./bundled-pi-platform.js";
+import { currentBundledPiPlatform, expectedBundledExtensionCount, isAndroidLike, localPluginNames, supportedBundledPiPackageEntries, supportedBundledPiPackages, supportedBundledPiSkills } from "./bundled-pi-platform.js";
 import { userPackageExtensionEntries, userPackageNames } from "./user-packages.js";
 import { getBundledPiCacheRoot } from "./bundled-pi-cache.js";
 import { applyBundledPiPatches } from "./bundled-pi-patches.js";
@@ -281,15 +281,22 @@ function acquireInstallLock(cacheRoot) {
   }
 }
 
-const ANDROID_RUNTIME_LOCK = new URL("./bundled-pi-android-lock.json", import.meta.url);
+const RUNTIME_LOCKS = {
+  android: new URL("./bundled-pi-android-lock.json", import.meta.url),
+  desktop: new URL("./bundled-pi-desktop-lock.json", import.meta.url),
+  win32: new URL("./bundled-pi-windows-lock.json", import.meta.url),
+};
 const LOCAL_INSTALL_FIELDS = ["version", "dependencies", "devDependencies", "optionalDependencies",
   "peerDependencies", "peerDependenciesMeta", "engines", "os", "cpu", "libc", "bin", "workspaces", "overrides"];
 const LOCAL_INSTALL_SCRIPTS = ["preinstall", "install", "postinstall", "prepare"];
 
-export function matchingAndroidRuntimeLock(options) {
-  if (!isAndroidLike(options) || userPackageNames(options).length > 0) return undefined;
+export function matchingBundledRuntimeLock(options) {
+  const platform = currentBundledPiPlatform(options);
+  const profile = isAndroidLike(options) ? "android" : ["darwin", "linux"].includes(platform) ? "desktop" : platform;
+  const lockURL = Object.hasOwn(RUNTIME_LOCKS, profile) ? RUNTIME_LOCKS[profile] : undefined;
+  if (!lockURL || userPackageNames(options).length > 0) return undefined;
   try {
-    const lock = fs.readFileSync(ANDROID_RUNTIME_LOCK, "utf8");
+    const lock = fs.readFileSync(lockURL, "utf8");
     const { packages } = JSON.parse(lock);
     const dependencies = Object.fromEntries(supportedBundledPiPackageEntries(options).map(({ name, packageName }) =>
       [packageName, name.slice(packageName.length + 1)]));
@@ -306,7 +313,7 @@ export function matchingAndroidRuntimeLock(options) {
 
 function tryLockedRuntimeInstall({ options, npm, cacheRoot }) {
   if (options?.npmCommand || process.env.AXUM_BUNDLED_PI_NPM) return false;
-  const recipe = matchingAndroidRuntimeLock(options);
+  const recipe = matchingBundledRuntimeLock(options);
   if (!recipe) return false;
   const manifestPath = path.join(cacheRoot, "package.json");
   const lockPath = path.join(cacheRoot, "package-lock.json");

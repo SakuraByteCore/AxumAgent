@@ -448,9 +448,9 @@ async function runUpdate(version) {
   const label = version ? `version ${version}` : "main branch";
   console.log(`Updating Axum from ${label}...`);
   const npm = resolveNpmInstallCommand();
-  if (!version) {
+  if (!version && !npm.shell && !process.env.AXUM_BUNDLED_PI_NPM) {
     const { tryFastNpmUpdate } = await import("../src/fast-npm-update.js");
-    const runNpm = (args, options) => spawnSync(npm.command, [...npm.argsPrefix, ...args], { ...options, shell: npm.shell });
+    const runNpm = (args, options) => spawnSync(npm.command, [...npm.argsPrefix, ...args], options);
     if (tryFastNpmUpdate({ npm: runNpm, url, entry: fileURLToPath(import.meta.url) })) {
       console.log("Axum updated (reused installed dependencies).");
       return;

@@ -37,24 +37,30 @@ function compatiblePackage(installed, incoming) {
 }
 
 function extractMainArchive(archive, destination) {
-  const env = { ...process.env, LC_ALL: "C" };
+  const env = { ...process.env, LC_ALL: "C", QUOTING_STYLE: "escape" };
   delete env.TAR_OPTIONS;
-  const tar = args => spawnSync("tar", [...args, "--quoting-style=escape"], { env, encoding: "utf8", timeout: 10000 });
+  const tar = args => spawnSync("tar", args, { env, encoding: "utf8", timeout: 10000 });
   const listing = tar(["-tvzf", archive]);
-  if (listing.status !== 0) return false;
-  for (const line of listing.stdout.trimEnd().split("\n")) {
-    // Only regular files and directories. Reject path escapes, links, special
-    // files and a bundled dependency tree before writing any archive entries.
-    const match = /^[d-][^\s]*\s+\S+\s+\d+\s+\S+\s+\S+\s+(\S.*)$/.exec(line);
+  if (listing.status !== 0 || !isSafeMainArchiveListing(listing.stdout)) return false;
+  return tar(["-xzf", archive, "--strip-components=1", "--no-same-owner", "--no-same-permissions", "-C", destination]).status === 0;
+}
+
+export function isSafeMainArchiveListing(listing) {
+  const seen = new Set();
+  for (const line of listing.replace(/\r?\n$/, "").split(/\r?\n/)) {
+    // GNU tar and BSD tar (including Windows tar.exe) use different owner
+    // and date columns. Only accept regular files and directories in either.
+    const match = /^[d-]\S*\s+(?:\S+\/\S+\s+\d+\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}|\d+\s+\S+\s+\S+\s+\d+\s+[A-Za-z]{3}\s+\d{1,2}\s+(?:\d{2}:\d{2}|\d{4})) (\S.*)$/.exec(line);
     if (!match) return false;
     const name = match[1];
-    if (name === `${ARCHIVE_ROOT}/`) continue;
-    if (!name.startsWith(`${ARCHIVE_ROOT}/`) || /[^a-zA-Z0-9._/ @+()\[\]-]/.test(name)) return false;
-    const parts = name.slice(ARCHIVE_ROOT.length + 1).replace(/\/$/, "").split("/");
-    if (parts.some(part => !part || part === "." || part === ".." || part === "node_modules")) return false;
+    if (name === `${ARCHIVE_ROOT}/` && line[0] === "d") continue;
+    if (!name.startsWith(`${ARCHIVE_ROOT}/`) || name.includes(" link to ") || /[^a-zA-Z0-9._/ @+()\[\]-]/.test(name)) return false;
+    const relative = name.slice(ARCHIVE_ROOT.length + 1).replace(/\/$/, "").toLowerCase();
+    if (seen.has(relative) || relative.split("/").some(part => !part || /[. ]$/.test(part) || part === "node_modules"
+      || /^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/.test(part))) return false;
+    seen.add(relative);
   }
-  const result = tar(["-xzf", archive, "--strip-components=1", "--no-same-owner", "--no-same-permissions", "-C", destination]);
-  return result.status === 0;
+  return true;
 }
 
 function activateUpdate({ installed, incoming, rollback, npm }) {
@@ -79,13 +85,16 @@ function activateUpdate({ installed, incoming, rollback, npm }) {
 }
 
 export function tryFastNpmUpdate({ npm, url, entry }) {
-  if (!["android", "linux"].includes(process.platform) || process.env.AXUM_BUNDLED_PI_NPM) return false;
   const packageRoot = path.resolve(path.dirname(entry), "..");
   if (path.basename(packageRoot) !== "axum" || path.basename(path.dirname(packageRoot)) !== "node_modules") return false;
   const npmConfig = npm(["config", "get", "dry-run", "package-lock-only", "force", "--global"], { encoding: "utf8" });
-  if (npmConfig.status !== 0 || npmConfig.stdout.trim().split("\n").map(line => line.trim()).join("\n") !== "dry-run=false\npackage-lock-only=false\nforce=false") return false;
+  if (npmConfig.status !== 0 || npmConfig.stdout.trim().split(/\r?\n/).map(line => line.trim()).sort().join("\n") !== "dry-run=false\nforce=false\npackage-lock-only=false") return false;
   const globalRoot = npm(["root", "-g"], { encoding: "utf8" });
-  if (globalRoot.status !== 0 || path.resolve(globalRoot.stdout.trim(), "axum") !== packageRoot) return false;
+  if (globalRoot.status !== 0) return false;
+  try {
+    if (!fs.lstatSync(packageRoot).isDirectory() ||
+        fs.realpathSync(path.dirname(packageRoot)) !== fs.realpathSync(globalRoot.stdout.trim())) return false;
+  } catch { return false; }
 
   const staging = path.join(path.dirname(packageRoot), ".axum-update");
   let ownsStaging = false;
@@ -101,7 +110,7 @@ export function tryFastNpmUpdate({ npm, url, entry }) {
       }
       return false;
     }
-    if (fs.realpathSync(packageRoot) !== packageRoot || !fs.lstatSync(path.join(packageRoot, "node_modules")).isDirectory()) return false;
+    if (!fs.lstatSync(path.join(packageRoot, "node_modules")).isDirectory()) return false;
     const packed = npm(["pack", url, "--json", "--prefer-online", "--pack-destination", staging], { encoding: "utf8", timeout: 15000 });
     if (packed.status !== 0) return false;
     const [{ name, filename }] = JSON.parse(packed.stdout);

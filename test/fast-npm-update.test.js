@@ -4,13 +4,22 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { tryFastNpmUpdate } from "../src/fast-npm-update.js";
+import { isSafeMainArchiveListing, tryFastNpmUpdate } from "../src/fast-npm-update.js";
 
-const skip = !["linux", "android"].includes(process.platform) || Boolean(process.env.AXUM_BUNDLED_PI_NPM)
-  || !spawnSync("tar", ["--version"], { encoding: "utf8" }).stdout?.includes("GNU tar");
+const skip = spawnSync("tar", ["--version"]).status !== 0;
+
+test("accepts BSD tar listings with CRLF and rejects ambiguous archive paths", () => {
+  const bsdDir = "drwxr-xr-x  0 root   root        0 Dec  5 18:11 AxumAgent-main/";
+  const file = name => `-rwxr-xr-x  0 root   root      567 Dec  5  2026 AxumAgent-main/${name}`;
+  assert.equal(isSafeMainArchiveListing([bsdDir, file("bin/axum.js"), file("bin/code.js"), ""].join("\r\n")), true);
+  for (const name of ["../outside", "node_modules/private.js", "AUX.txt", "trailing ", "link link to AxumAgent-main/bin/code.js"]) {
+    assert.equal(isSafeMainArchiveListing(`${bsdDir}\r\n${file(name)}\r\n`), false, name);
+  }
+  assert.equal(isSafeMainArchiveListing(`${bsdDir}\n${file("bin/code.js")}\n${file("bin/CODE.js")}\n`), false);
+});
 
 function fixture(t, { changeDependencies, rebuildStatus = 0, unsafeArchive, npmListStatus = 0 } = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-fast-update-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum fast update-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const modules = path.join(root, "node_modules");
   const installed = path.join(modules, "axum");
@@ -26,14 +35,19 @@ function fixture(t, { changeDependencies, rebuildStatus = 0, unsafeArchive, npmL
   fs.mkdirSync(dependency, { recursive: true });
   fs.writeFileSync(path.join(dependency, "package.json"), '{"version":"1.0.0"}');
   fs.writeFileSync(path.join(installed, "obsolete"), "old");
-  if (unsafeArchive) fs.symlinkSync(path.join(installed, "obsolete"), path.join(incoming, "link"));
+  if (unsafeArchive) {
+    const target = path.join(incoming, "bin", "code.js");
+    const link = path.join(incoming, "bin", "link.js");
+    if (process.platform === "win32") fs.linkSync(target, link);
+    else fs.symlinkSync(target, link);
+  }
   const archive = path.join(root, "axum-1.2.4.tgz");
   const packed = spawnSync("tar", ["-czf", archive, "-C", root, "AxumAgent-main"], { encoding: "utf8" });
   assert.equal(packed.status, 0, packed.stderr);
   const entry = path.join(installed, "bin", "axum.js");
   const rebuilds = [];
   const npm = args => {
-    if (args[0] === "config") return { status: 0, stdout: "dry-run=false\npackage-lock-only=false\nforce=false\n" };
+    if (args[0] === "config") return { status: 0, stdout: "force=false\r\ndry-run=false\r\npackage-lock-only=false\r\n" };
     if (args[0] === "root") return { status: 0, stdout: modules };
     if (args[0] === "pack") {
       const filename = path.basename(archive);

@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { getBundledPiCacheRoot } from "../src/bundled-pi-cache.js";
-import { ensureBundledPi, ensureBundledSkills, matchingAndroidRuntimeLock, npmInstallEnv, pruneStaleCompileCaches, resolveNpmInstallCommand } from "../src/ensure-bundled-pi.js";
+import { ensureBundledPi, ensureBundledSkills, matchingBundledRuntimeLock, npmInstallEnv, pruneStaleCompileCaches, resolveNpmInstallCommand } from "../src/ensure-bundled-pi.js";
 import { supportedBundledPiExtensions, supportedBundledPiPackages, supportedBundledPiSkills } from "../src/bundled-pi-platform.js";
 import { compileExtensionPackage } from "../src/compile-bundled-extensions.js";
 import { patchPiAgentSessionRateLimitRetry, patchPiAgentSessionConnectionRetry, patchPiHttpIdleTimeoutDefault, patchPiAiRateLimitRetry, patchPiRetryJitter, patchPiAiRetryable422, patchPiAiDeadlineRetryable, patchPiAssistantMessageErrorDedup, patchPiInteractiveErrorDedup, patchPiInteractiveRateLimitDisplay, patchPiGoalAutoResume, patchPiJitiLazyLoader, patchPiTuiStdinBuffer, patchPiVersionNotificationSuppress, patchPiAltScreenScrollOnSubmit, patchUndiciMarkAsUncloneableFallback, buildPiRetryConfigurableDelayPatch, patchPiSettingsRetryFixedDelay, PI_RATE_LIMIT_429_PATTERN_SOURCE, PI_CONNECTION_ERROR_PATTERN_SOURCE, PI_CONNECTION_ERROR_PATTERN_LEGACY_SOURCE } from "../src/bundled-pi-patches.js";
@@ -626,18 +626,24 @@ pkg('pi-remote-control', { 'index.js': '' });
 });
 
 
-test("ships an Android runtime lock matching bundled packages only", (t) => {
+test("ships platform runtime locks matching bundled packages only", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-lock-selection-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const manifest = path.join(root, "packages.json");
   const env = { AXUM_USER_PACKAGES_FILE: manifest };
-  const recipe = matchingAndroidRuntimeLock({ platform: "android", env });
-  assert.ok(recipe, "refresh the Android lock after changing bundled dependencies");
-  assert.equal(recipe.manifest.private, true);
-  assert.equal(JSON.parse(recipe.lock).lockfileVersion, 3);
-  assert.equal(matchingAndroidRuntimeLock({ platform: "linux", env }), undefined);
+  const platforms = ["android", "win32", "linux", "darwin"];
+  for (const platform of platforms) {
+    const recipe = matchingBundledRuntimeLock({ platform, env });
+    assert.ok(recipe, `refresh the ${platform} lock after changing bundled dependencies`);
+    assert.equal(recipe.manifest.private, true);
+    assert.equal(JSON.parse(recipe.lock).lockfileVersion, 3);
+    const deps = recipe.manifest.dependencies;
+    assert.equal(Object.hasOwn(deps, "pi-web-access"), platform !== "win32");
+    assert.equal(Object.hasOwn(deps, "@ff-labs/pi-fff"), ["linux", "darwin"].includes(platform));
+  }
+  assert.equal(matchingBundledRuntimeLock({ platform: "freebsd", env }), undefined);
   fs.writeFileSync(manifest, JSON.stringify({ packages: [{ name: "custom-extension@latest", packageName: "custom-extension" }] }));
-  assert.equal(matchingAndroidRuntimeLock({ platform: "android", env }), undefined);
+  for (const platform of platforms) assert.equal(matchingBundledRuntimeLock({ platform, env }), undefined);
 });
 
 test("bundled Pi retries stale cached npm metadata without prefer-offline", (t) => {
