@@ -25,17 +25,21 @@ async function findRipgrep(binDir) {
   }
 }
 
-// A raw, case-sensitive literal is a necessary byte match even after Hashline
-// normalizes newlines and strips a BOM. Keep other patterns on the JS matcher.
-function nativeLiteral({ pattern, ignoreCase, literal }) {
-  if (ignoreCase || /[^\x20-\x7e]/.test(pattern)) return undefined;
+// Stay below both native command-line and JS RegExp compilation limits.
+const MAX_NATIVE_LITERAL_CHARS = 8192;
+
+// A printable ASCII literal survives BOM stripping and newline normalization.
+// Unicode simple folding in rg also covers JS /iu matches for ASCII letters
+// (including Kelvin sign and long s). JS still verifies candidate contents.
+function nativeLiteral({ pattern, literal }) {
+  if (/[^\x20-\x7e]/.test(pattern)) return undefined;
   if (literal || !/[.*+?^${}()|[\]\\]/.test(pattern)) return pattern;
 }
 
-function matchLines(lines, regex, maxMatches) {
+function matchLines(lines, matcher, maxMatches) {
   const matches = [];
   for (let i = 0; i < lines.length; i++) {
-    if (!regex.test(lines[i])) continue;
+    if (!matcher.test(lines[i])) continue;
     matches.push(i);
     if (matches.length > maxMatches) break;
   }
@@ -53,8 +57,17 @@ if (workerData?.kind === REGEX_WORKER) {
 
 function createMatcher(options, signal) {
   const { request, regex, glob } = options;
+  const literal = options.literal;
+  // Long ASCII literals need no RegExp. Fold only characters equivalent to
+  // ASCII under /iu; toLowerCase() on arbitrary Unicode also folds differently.
+  const foldAscii = text => text.replace(/[A-ZſK]+/g, run => run.replaceAll("ſ", "s").toLowerCase());
+  const longLiteral = literal?.length > MAX_NATIVE_LITERAL_CHARS;
+  const needle = longLiteral && request.ignoreCase ? literal.toLowerCase() : literal;
+  const lineMatcher = longLiteral ? {
+    test: line => line.length >= needle.length && (request.ignoreCase ? foldAscii(line) : line).includes(needle),
+  } : regex;
   // Keep linear searches inline, but allow the deadline to interrupt backtracking.
-  const workerPattern = regex && !request.literal && /[\\*+?{]/.test(regex.source);
+  const workerPattern = !longLiteral && regex && !request.literal && /[\\*+?{]/.test(regex.source);
   const workerGlob = glob && (glob.source.match(/\.\*/g)?.length ?? 0) > 2;
   const serialize = re => ({ source: re.source, flags: re.flags });
   let worker;
@@ -80,7 +93,7 @@ function createMatcher(options, signal) {
     });
   }
   return {
-    match: (lines, maxMatches) => workerPattern ? evaluate({ lines, maxMatches }) : matchLines(lines, regex, maxMatches),
+    match: (lines, maxMatches) => workerPattern ? evaluate({ lines, maxMatches }) : matchLines(lines, lineMatcher, maxMatches),
     includesPath: workerGlob ? path => evaluate({ path }) : path => glob.test(path),
     async close() { if (worker) await worker.terminate(); },
   };
@@ -88,14 +101,20 @@ function createMatcher(options, signal) {
 
 class NativeSearchError extends Error {}
 
-async function* nativeCandidates(executable, { root, literal, suffix, signal, maxFileBytes, state }) {
+async function* nativeCandidates(executable, { root, literal, ignoreCase, suffix, signal, maxFileBytes, state }) {
   const threads = Math.min(availableParallelism(), process.platform === "android" ? 2 : 4);
   const args = ["--no-config", "--hidden", "--no-ignore", "--encoding", "none", "--fixed-strings",
     "--files-with-matches", "--line-buffered", "--null", "--max-filesize", String(maxFileBytes), "--threads", String(threads)];
+  if (ignoreCase) args.push("--ignore-case");
   if (suffix) args.push("--glob", `**/*${suffix}`);
   for (const dir of SKIP_DIRS) args.push("--glob", `!**/${dir}/**`);
   args.push("-e", literal, "--", ".");
-  const child = spawn(executable, args, { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
+  let child;
+  try {
+    child = spawn(executable, args, { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
+  } catch (error) {
+    throw new NativeSearchError("ripgrep could not start", { cause: error });
+  }
   let spawnError;
   child.on("error", error => { spawnError = error; });
   const closed = new Promise(resolve => child.once("close", resolve));
@@ -216,7 +235,8 @@ export async function searchHashline(options) {
   const started = performance.now();
   const timeout = AbortSignal.timeout(options.timeoutMs ?? TIME_LIMIT_MS);
   const scanSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
-  const matcher = createMatcher(options, scanSignal);
+  const literal = nativeLiteral(request);
+  const matcher = createMatcher({ ...options, literal }, scanSignal);
   const scanOptions = { ...options, signal: scanSignal, match: matcher.match, includesPath: matcher.includesPath };
   const state = emptyScan();
   let backend = isFile ? "direct" : "walk";
@@ -224,13 +244,12 @@ export async function searchHashline(options) {
     scanSignal.throwIfAborted();
     if (isFile) await collect([root], scanOptions, state);
     else {
-      const literal = nativeLiteral(request);
-      const executable = literal && await findRipgrep(binDir);
+      const executable = literal && literal.length <= MAX_NATIVE_LITERAL_CHARS && await findRipgrep(binDir);
       if (executable) {
         backend = "rg";
         const suffix = /^(?:\*\*\/)?\*(\.[a-zA-Z0-9_-]+)$/.exec(request.glob ?? "")?.[1];
         let nativeFailed = false;
-        const candidates = nativeCandidates(executable, { root, literal, suffix, signal: scanSignal, maxFileBytes, state });
+        const candidates = nativeCandidates(executable, { root, literal, ignoreCase: request.ignoreCase, suffix, signal: scanSignal, maxFileBytes, state });
         // Only a candidate source failure should trigger the fallback, never a Hashline error.
         async function* guardedCandidates() {
           try { yield* candidates; }

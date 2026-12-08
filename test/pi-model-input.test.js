@@ -42,18 +42,27 @@ test("native read retains original image bytes and provider payload after live r
   const f = fixture(t);
   const readFile = path.join(sdkRoot, "@earendil-works/pi-coding-agent/dist/core/tools/read.js");
   const { createReadToolDefinition } = await import(pathToFileURL(readFile).href);
-  const aiFile = path.join(sdkRoot, "@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/compat.js");
+  const aiEntry = "@earendil-works/pi-ai/dist/compat.js";
+  const nestedAi = path.join(sdkRoot, "@earendil-works/pi-coding-agent/node_modules", aiEntry);
+  const aiFile = fs.existsSync(nestedAi) ? nestedAi : path.join(sdkRoot, aiEntry);
   const { streamSimple } = await import(pathToFileURL(aiFile).href);
   const imageFile = path.join(f.root, "probe.png");
   fs.writeFileSync(imageFile, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6K1sAAAAASUVORK5CYII=", "base64"));
   const read = createReadToolDefinition(process.cwd(), { autoResizeImages: false });
   const before = await read.execute("before", { path: imageFile }, undefined, undefined, f.ctx);
-  assert.ok(before.content.some(part => part.type === "text" && part.text.includes("does not support images")));
+  const legacyUnsupportedNote = (result) => result.content.some(part => part.type === "text" && part.text.includes("does not support images"));
+  // Pi 1.7 reports unsupported images in details instead of the tool text.
+  if (before.details?.imageUnsupportedByModel !== undefined) {
+    assert.equal(before.details.imageUnsupportedByModel, f.ctx.model.id);
+  } else {
+    assert.ok(legacyUnsupportedNote(before));
+  }
   f.save(["text", "image"]); await refreshModelInput(f.ctx, f.file);
   const after = await read.execute("after", { path: imageFile }, undefined, undefined, f.ctx);
   const image = after.content.find(part => part.type === "image");
   assert.ok(image); assert.equal(image.data, fs.readFileSync(imageFile).toString("base64"));
-  assert.ok(!after.content.some(part => part.type === "text" && part.text.includes("does not support images")));
+  assert.ok(!legacyUnsupportedNote(after));
+  assert.equal(after.details?.imageUnsupportedByModel, undefined);
   let payload;
   const model = { ...f.ctx.model, name: "test", baseUrl: "http://127.0.0.1:1", reasoning: false, contextWindow: 128000, maxTokens: 4096, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } };
   const stream = streamSimple(model, { messages: [{ role: "user", content: [{ type: "text", text: "Describe" }, image], timestamp: Date.now() }] }, { apiKey: "test-only", maxTokens: 32, onPayload: value => { payload = value; throw new Error("Captured payload without network"); } });

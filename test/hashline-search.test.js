@@ -51,7 +51,7 @@ async function seed(root, count, bytes = 0) {
 for (const mode of ["native", "walk"]) {
   test(`hashline ${mode}: hidden/ignored text, exact limit and byte cap`, { skip: mode === "native" && !hasRg }, async t => {
     const root = await sandbox(t);
-    const request = { pattern: "needle", ignoreCase: mode === "walk", glob: "*.ts" };
+    const request = { pattern: mode === "walk" ? "needl[e]" : "needle", glob: "*.ts" };
     await mkdir(join(root, ".hidden"));
     await mkdir(join(root, "node_modules"));
     await writeFile(join(root, ".gitignore"), ".hidden/\n");
@@ -79,6 +79,22 @@ for (const mode of ["native", "walk"]) {
     assert.equal(capped.records[0].hashes.length, 1);
   });
 }
+
+test("synchronous native launch failure falls back for ignore-case searches", { skip: !hasRg || !["android", "linux"].includes(process.platform) }, async t => {
+  const root = await sandbox(t);
+  await writeFile(join(root, "a.txt"), "needle\n");
+  // Linux rejects a single environment entry larger than 32 pages at exec.
+  const key = "AXUM_HASHLINE_TEST_OVERSIZED_ENV";
+  const previous = process.env[key];
+  t.after(() => { if (previous === undefined) delete process.env[key]; else process.env[key] = previous; });
+  process.env[key] = "x".repeat(2 * 1024 * 1024);
+  const probe = spawnSync("rg", ["--version"]);
+  assert.equal(probe.error?.code, "E2BIG");
+  const result = await scan(root, { request: { pattern: "needle", ignoreCase: true } }).result;
+  assert.equal(metrics(result).backend, "walk");
+  assert.equal(metrics(result).matches, 1);
+  assert.match(text(result), /h01│needle/);
+});
 
 test("missing or unlaunchable rg takes offline walk; timeout is not a zero-hit result", async t => {
   const root = await sandbox(t);
@@ -154,8 +170,8 @@ test("undecodable POSIX filenames cannot alias valid Unicode paths", { skip: pro
   const root = await sandbox(t);
   await writeFile(Buffer.concat([Buffer.from(root + "/bad-"), Buffer.from([255]), Buffer.from(".ts")]), "needle\n");
   await writeFile(join(root, "bad-\uFFFD.ts"), "needle\n");
-  for (const ignoreCase of [false, true]) {
-    const query = scan(root, { request: { pattern: "needle", ignoreCase } });
+  for (const pattern of ["needle", "needl[e]"]) {
+    const query = scan(root, { request: { pattern } });
     const result = await query.result;
     assert.deepEqual(query.visited, ["bad-\uFFFD.ts"]);
     assert.equal(metrics(result).matches, 1);
@@ -243,6 +259,61 @@ test("bundled Pi binds patched grep, finds matches past 4000 files and edits wit
   assert.equal(text(regex), text(reference));
   assert.equal(metrics(regex).backend, "walk");
   assert.equal(text(await grep.execute("miss", { ...query, pattern: "unique_absent_needle" })), "No matches found.");
+  const foldedPath = "fixture/child/fold.txt";
+  await writeFile(join(root, foldedPath), "Skip\nſKip\nskıp\n");
+  for (const literal of [false, true]) {
+    const args = { pattern: "SKIP", ignoreCase: true, literal, glob: "*.txt" };
+    const direct = await grep.execute("fold-direct", { ...args, path: foldedPath });
+    assert.equal(metrics(direct).matches, 2);
+    assert.match(text(direct), /│Skip\n.*│ſKip/);
+    assert.doesNotMatch(text(direct), /skıp/);
+    const folded = await grep.execute("fold-dir", { ...args, path: "fixture" });
+    assert.equal(text(folded), text(direct));
+    assert.equal(metrics(folded).truncated, false);
+    if (hasRg) assert.equal(metrics(folded).backend, "rg");
+  }
+  await t.test("case-folded-only candidates serve editable anchors and preserve undo bytes", async () => {
+    const path = "fixture/child/fold-only.txt";
+    const target = join(root, path);
+    const original = "\uFEFFbefore\r\nſKip\r\nafter\r\n";
+    await writeFile(target, original);
+    const args = { pattern: "SKIP", ignoreCase: true, glob: "**/fold-only.txt", context: 1 };
+    const direct = await grep.execute("fold-only-direct", { ...args, path });
+    const directory = await grep.execute("fold-only-directory", { ...args, path: "fixture" });
+    assert.equal(metrics(directory).backend, hasRg ? "rg" : "walk");
+    assert.equal(metrics(directory).matches, 1);
+    assert.equal(text(directory), text(direct));
+    assert.match(text(directory), /│before\n.*│ſKip\n.*│after$/);
+    const anchor = text(directory).match(/^(.{3})│ſKip$/m)?.[1];
+    assert.ok(anchor);
+    const edit = { path, remove_from: anchor, remove_to: anchor, replacement_lines: ["edited"] };
+    assert.match(text(await replace.execute("fold-only-edit", edit)), /Successfully replaced/);
+    assert.equal(await readFile(target, "utf8"), "\uFEFFbefore\r\nedited\r\nafter\r\n");
+    assert.equal(text(await grep.execute("fold-only-edited", { ...args, path: "fixture" })), "No matches found.");
+    const undo = session.agent.state.tools.find(tool => tool.name === "undo_last_change");
+    assert.match(text(await undo.execute("fold-only-undo", { path })), /Undone last change/);
+    assert.equal(await readFile(target, "utf8"), original);
+    assert.equal(text(await grep.execute("fold-only-restored", { ...args, path: "fixture" })), text(directory));
+    assert.equal(text(await grep.execute("fold-only-case-sensitive", { ...args, path: "fixture", ignoreCase: false })), "No matches found.");
+  });
+  await t.test("oversized native arguments fall back without losing literal matches", async () => {
+    const path = "fixture/child/long-query.txt";
+    const pattern = "X".repeat(140_000) + "[SKIP]";
+    const prefix = "x".repeat(140_000);
+    await writeFile(join(root, path), `${prefix}[skıp]\n${prefix}[ſKip]`);
+    const args = { pattern, ignoreCase: true, literal: true, glob: "**/long-query.txt" };
+    const direct = await grep.execute("long-query-direct", { ...args, path });
+    assert.equal(metrics(direct).matches, 1);
+    const directory = await grep.execute("long-query-directory", { ...args, path: "fixture" });
+    assert.equal(metrics(directory).backend, "walk");
+    assert.deepEqual(directory.content, direct.content);
+    const sensitive = await grep.execute("long-query-sensitive", { ...args, path: "fixture", ignoreCase: false });
+    assert.equal(text(sensitive), "No matches found.");
+    await writeFile(join(root, path), pattern);
+    const exact = await grep.execute("long-query-exact", { ...args, path: "fixture", ignoreCase: false });
+    assert.equal(metrics(exact).matches, 1);
+    assert.match(text(exact), /long line shown as a preview/);
+  });
   const anchor = text(result).match(/^(.{3})│needle$/m)?.[1];
   assert.ok(anchor);
   const edit = { path, remove_from: anchor, remove_to: anchor, replacement_lines: ["edited"] };
@@ -295,6 +366,21 @@ test("bundled Pi binds patched grep, finds matches past 4000 files and edits wit
   assert.equal(metrics(unicodeHit).matches, 1);
   assert.match(text(unicodeHit), /Unicode café/);
   assert.equal(text(absent), "No matches found.");
+
+  await t.test("case-insensitive limits preserve exact counts and context", async () => {
+    const path = "fixture/edge/limits.txt";
+    await writeFile(join(root, path), "\uFEFFbefore\rSKIP\rſKip\rafter");
+    const args = { pattern: "skip", ignoreCase: true, glob: "*.txt", context: 1 };
+    for (const limit of [1, 2, 3]) {
+      const direct = await grep.execute("limits-direct", { ...args, limit, path });
+      const directory = await grep.execute("limits-directory", { ...args, limit, path: "fixture/edge" });
+      assert.deepEqual(directory.content, direct.content);
+      assert.equal(metrics(directory).matches, Math.min(limit, 2));
+      assert.equal(metrics(directory).truncated, limit === 1);
+      if (limit === 1) assert.match(text(directory), /match limit reached/);
+      else assert.match(text(directory), /│before\n.*│SKIP\n.*│ſKip\n.*│after$/);
+    }
+  });
 
   const benchmark = process.env.AXUM_HASHLINE_BENCH;
   if (benchmark) {
