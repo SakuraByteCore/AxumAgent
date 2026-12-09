@@ -162,6 +162,7 @@ axum mcp remove <name>
 - **Base URL**，例如 `https://api.moonshot.cn/v1`
 - **API Key**
 - **Model**，没有 `/models` 端点的 provider 可手动输入。
+- **请求传输方式**。Responses 提供商可在「提供商 → 偏好设置」选择 **Stream**（HTTP SSE，默认）或 **WebSocket**。保存后从下一次请求生效，已运行此版本的会话无需重启。选择 WebSocket 前请确认端点支持。
 - **上下文窗口**与最大输出 token 数独立。在提供商页面逐模型修改后保存，再启动新的 `axum code` 进程加载。未手动修改时，按已保存值 > `/models` 元数据 > 内置目录精确匹配 > 所选预设 > 128000 token 取值。
 - **参考预设**（可选）。Anthropic（`https://api.anthropic.com`，原生协议）与 OpenAI Chat（`https://api.openai.com/v1`）一键模板，按厂商默认值填好 API 协议、base URL、提供商名、token 上限与模型候选，补上 API Key 并选择模型即可保存。
 

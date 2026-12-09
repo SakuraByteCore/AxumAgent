@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
-import { getAxumConfigPath } from "./provider-config.js";
+import { getAxumConfigPath, readProviderTransport } from "./provider-config.js";
 
 const RESPONSES_APIS = new Set(["openai-responses", "openai-codex-responses"]);
 const CODEX_VERSION = "0.125.0";
@@ -33,6 +33,7 @@ export function prepareCodexResponsesOptions(model, options = {}, file = getAxum
   const configuredKey = cacheKey(config.prompt_cache_key, "prompt_cache_key");
   const sessionId = cacheKey(options.sessionId, "sessionId") ?? randomUUID();
   const key = configuredKey ?? sessionId;
+  const transport = readProviderTransport(model);
   const headers = new Headers({
     "User-Agent": process.env.AXUM_USER_AGENT || config.userAgent || defaultUserAgent(),
     originator: "codex_cli_rs",
@@ -49,6 +50,7 @@ export function prepareCodexResponsesOptions(model, options = {}, file = getAxum
   }
   return {
     ...options,
+    ...(transport === undefined ? {} : { transport }),
     sessionId,
     headers: Object.fromEntries(headers),
     onPayload: async (payload, requestModel) => {
@@ -82,6 +84,22 @@ export function finalizeCodexResponsesHeaders(headers, options, transport) {
 
 // Covers both installed provider generations and every nested pi-ai copy.
 // Fail on changed anchors instead of silently losing the protocol guarantee.
+function instrumentResponsesWebSocket(source) {
+  const httpRequest = /            const \{ data: openaiStream, response \} = await retryProviderRequest\([\s\S]+?\n            await options\?\.onResponse\?\.\(\{ status: response.status, headers: headersToRecord\(response.headers\) \}, model\);/g;
+  if ([...source.matchAll(httpRequest)].length !== 1) throw new Error("Axum: unsupported Responses HTTP stream entry");
+  const helper = new URL("./responses-websocket.js", import.meta.url).href;
+  return `import { streamResponsesWebSocket as streamAxumResponsesWebSocket } from ${JSON.stringify(helper)};\n`
+    + source.replace(httpRequest, request => [
+      "            let openaiStream;",
+      '            if (options.transport === "websocket") {',
+      "                openaiStream = streamAxumResponsesWebSocket({ model, apiKey, options, params });",
+      "            } else {",
+      ...request.replace("const { data: openaiStream, response }", "const { data: httpStream, response }").split("\n").map(line => `    ${line}`),
+      "                openaiStream = httpStream;",
+      "            }",
+    ].join("\n"));
+}
+
 export function instrumentCodexResponses(source, codex = false) {
   if (source.includes(MARKER)) return source;
   const entry = "export const stream = (model, context, options) => {";
@@ -94,6 +112,7 @@ export function instrumentCodexResponses(source, codex = false) {
       patched = patched.replace(pattern, `$1\n            finalizeAxumCodexResponsesHeaders(${variable}, options, "${transport}");`);
     }
   }
+  if (!codex) patched = instrumentResponsesWebSocket(patched);
   const helper = new URL("./codex-responses.js", import.meta.url).href;
   return `// ${MARKER}\nimport { prepareCodexResponsesOptions as prepareAxumCodexResponsesOptions, finalizeCodexResponsesHeaders as finalizeAxumCodexResponsesHeaders } from ${JSON.stringify(helper)};\n${patched}`;
 }

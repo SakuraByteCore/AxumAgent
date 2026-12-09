@@ -232,6 +232,17 @@ function providerTokenLimit(value) {
   return limit;
 }
 
+export function supportsProviderTransport(api) {
+  return api === "openai-responses" || api === "openai-codex-responses";
+}
+
+export function readProviderTransport(model, file = getModelsPath()) {
+  const { providers } = loadModelsConfig(file);
+  const provider = Object.hasOwn(providers, model.provider) && providers[model.provider];
+  if (!provider || provider.api !== model.api) return undefined;
+  return provider.transport === "websocket" ? "websocket" : "sse";
+}
+
 export function buildProvider(options) {
   const api = normalizeApiForm(options.api);
   const providerReasoningEffort = normalizeThinkingLevel(options.reasoningEffort ?? options.thinkingLevel);
@@ -241,6 +252,13 @@ export function buildProvider(options) {
     api,
     models: modelConfigs,
   };
+  if (options.transport !== undefined && !["sse", "websocket"].includes(options.transport)) {
+    throw new Error("Invalid provider transport");
+  }
+  if (options.transport === "websocket" && !supportsProviderTransport(api)) {
+    throw new Error("WebSocket is only available for Responses providers");
+  }
+  if (options.transport === "websocket") provider.transport = options.transport;
 
   if (options.providerMaxTokens !== undefined) {
     provider.maxTokens = providerTokenLimit(options.providerMaxTokens);
@@ -271,6 +289,8 @@ export function upsertProvider(options, file = getModelsPath()) {
   const config = loadModelsConfig(file);
   const originalName = String(options.originalName || "").trim();
   const previousModels = config.providers[originalName || name]?.models ?? [];
+  if (options.transport === undefined && supportsProviderTransport(provider.api)
+      && config.providers[originalName || name]?.transport === "websocket") provider.transport = "websocket";
   const renaming = Boolean(originalName) && originalName !== name;
   if (renaming) {
     if (config.providers[name] !== undefined) throw new Error(`Provider "${name}" already exists`);
@@ -363,6 +383,7 @@ export function listProviders(file = getModelsPath(), options = {}) {
       id,
       api: provider.api || "",
       baseUrl: provider.baseUrl || "",
+      ...(supportsProviderTransport(provider.api) ? { transport: provider.transport === "websocket" ? "websocket" : "sse" } : {}),
       ...(provider.maxTokens !== undefined ? { maxTokens: provider.maxTokens } : {}),
       models: models.map((model) => model.id),
       modelConfigs: models.map((model) => ({

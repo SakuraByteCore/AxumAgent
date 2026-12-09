@@ -35,3 +35,12 @@ AxumAgent 的 pi 引擎原生支持 `openai-responses`（`pi-ai/dist/api/openai-
 - 运行状态：Provider 页可选 OpenAI Responses 协议与预设；保存后 `api` 原值写入 models.json；Fetch/测试按钮对 Responses 形态可用。
 - 构建命令：`npm test`（node --test test/*.test.js）。
 - 清理记录：无中间产物产生。
+
+### 按提供商切换 Stream / WebSocket
+
+`axum web` 的提供商偏好新增请求传输方式。Responses 提供商默认用 HTTP SSE（Stream）；保存 WebSocket 后，共用同一 `PI_CODING_AGENT_DIR` 且已加载此版本的 Code 和 Web Chat 从下一次请求开始切换，已经发出的请求不变。OpenAI Chat 和 Anthropic 不显示此选项；模型列表和原有可用性探针不改变。
+
+- 两个实际使用的 Pi AI 版本都只为标准 Responses 提供 HTTP 请求入口。Axum 在已有 preload 的请求边界选路：标准 Responses 使用 WebSocket 发送同一份 Responses 请求并交还原 SDK 的事件解析器；自定义 Codex Responses 使用 SDK 自有传输。标准 Responses 的 WebSocket 连接失败不转发成 HTTP 请求。Web Chat 启动时移除继承的旧 Axum preload，避免旧 hook 抢先注册。
+- 契约为兼容新增：`GET /api/config` 对 Responses 提供商增加 `transport`，`POST /api/save` 接受可选 `sse` / `websocket`，拒绝非法值及不支持协议的 WebSocket 选择。省略沿用原值，新建默认为 Stream。只有非默认值写入 `models.json`，随提供商复制、改名、备份和恢复；旧备份仍可读。
+- Windows / Node 22.20.0：Chrome 打开真实 `axum web`，验证默认值、保存刷新、另一提供商隔离、切回 Stream 及 Fast 保留。实际 `axum code --safe --mode rpc` 和 `axum chat` 各在同一会话走完 SSE → WebSocket → SSE，并读回完整回答。回环服务验证了 `response.create`、缓存键、Fast 档位和出错不重放；旧版在相同请求入口只发 HTTP。补跑新传输回归、已有 Responses / Fast 和提供商设置用例。首次并行运行触发超时；旧 Codex 长连接计时器用 SDK 清理，按相关分组复测。
+- 使用本地上游和假凭据，未验证外部提供商、中间代理、其他系统或 MyGo 原生窗口。不新增依赖，不更改全局安装。回退时从网页选回 Stream 即可恢复 SSE；代码回退只撤销本次传输功能改动。

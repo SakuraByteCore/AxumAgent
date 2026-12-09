@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
+import { stripFastLoaderNodeOptions } from "./fast-loader-env.js";
 
 export function resolvePiWebBin(options = {}) {
   const env = options.env ?? process.env;
@@ -28,7 +29,7 @@ export function createPiWebEnvironment(bin, env = process.env) {
   return {
     ...env,
     AXUM_PI_WEB_THEME_ROOT: path.resolve(path.dirname(bin), ".."),
-    NODE_OPTIONS: [env.NODE_OPTIONS, `--import=${fastPreload}`, `--import=${themePreload}`].filter(Boolean).join(" "),
+    NODE_OPTIONS: [stripFastLoaderNodeOptions(env.NODE_OPTIONS), `--import=${fastPreload}`, `--import=${themePreload}`].filter(Boolean).join(" "),
   };
 }
 

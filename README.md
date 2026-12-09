@@ -155,6 +155,7 @@ Fields:
 - **Base URL**, e.g. `https://api.moonshot.cn/v1`
 - **API Key**
 - **Model**. Providers without `/models` can be entered manually.
+- **Request transport**. For Responses providers, select **Stream** (HTTP SSE, default) or **WebSocket** in **Provider → Preferences**. Save to apply to the next request without restarting a session running this version. The endpoint must support WebSocket.
 - **Context window** is separate from the maximum output tokens. Edit it per model in the provider page and save, then start a new `axum code` process to load it. Without a manual edit, the saved value wins, followed by `/models` metadata, an exact built-in catalog match, the selected preset, and finally 128000 tokens.
 - **Presets** (optional). One-click templates for Anthropic (`https://api.anthropic.com`, native form) and OpenAI Chat (`https://api.openai.com/v1`) that fill API form, base URL, provider name, token defaults and model candidates. Add your API key and pick a model to save.
 

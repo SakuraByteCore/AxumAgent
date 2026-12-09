@@ -35,6 +35,8 @@ test("preserves existing options and Fast preload while deriving theme root from
   const theme = new URL("../src/pi-web-theme-loader.js", import.meta.url).href;
   assert.equal(env.NODE_OPTIONS, `--trace-warnings --import=${fast} --import=${theme}`);
   assert.equal(createPiWebEnvironment(bin, {}).NODE_OPTIONS, `--import=${fast} --import=${theme}`);
+  assert.equal(createPiWebEnvironment(bin, { NODE_OPTIONS: '--import="file:///old/src/pi-web-fast-loader.js" --trace-warnings' }).NODE_OPTIONS,
+    `--trace-warnings --import=${fast} --import=${theme}`);
 });
 
 test("loads Fast and theme in CJS processes and inherited Next-style descendants", { timeout: 10000 }, (t) => {
