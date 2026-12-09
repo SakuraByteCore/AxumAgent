@@ -14,8 +14,11 @@ const bridge = new URL('../desktop/bridge.mjs', import.meta.url);
 
 test('desktop composer reaches Pi interactive commands, dialogs and streaming output', async t => {
   const root = await mkdtemp(join(tmpdir(), 'axum-desktop-test-'));
-  const agent = join(root, 'agent');
-  await mkdir(agent);
+  const agent = join(root, '.pi', 'agent');
+  const workspace = join(root, 'workspace');
+  await mkdir(agent, { recursive: true });
+  await mkdir(workspace);
+  await writeFile(join(agent, 'desktopspec-prompt.md'), 'Desktop template body: {{requirement}}');
   const prompts = [];
   const upstream = createServer(async (request, response) => {
     const chunks = [];
@@ -46,8 +49,8 @@ test('desktop composer reaches Pi interactive commands, dialogs and streaming ou
       ctx.ui.notify(result, 'info');
     },
   });`);
-  const child = spawn(process.execPath, [fileURLToPath(bridge), '--no-mcp', '-e', extension], {
-    cwd: root, env: { ...process.env, PI_CODING_AGENT_DIR: agent, PI_OFFLINE: '1', AXUM_DESKTOP_PET: '0' },
+  const child = spawn(process.execPath, [fileURLToPath(bridge), '--approve', '--no-mcp', '-e', extension], {
+    cwd: workspace, env: { ...process.env, HOME: root, USERPROFILE: root, PI_CODING_AGENT_DIR: agent, PI_OFFLINE: '1', AXUM_DESKTOP_PET: '0' },
   });
   const closed = once(child, 'close');
   const streamController = new AbortController();
@@ -99,7 +102,7 @@ test('desktop composer reaches Pi interactive commands, dialogs and streaming ou
   const panel = event => event.type === 'state' && event.ready && event.mode === 'panel';
   const screen = (event, text) => event.type === 'screen' && JSON.stringify(event.lines).includes(text);
   const initial = await waitFor(chat, 'interactive startup');
-  assert.equal(initial.cwd, root);
+  assert.equal(initial.cwd, workspace);
   await send({ type: 'complete', id: 'slash', text: '/pla', cursor: 4 });
   const resultPlan = await waitFor(event => event.type === 'suggestions' && event.id === 'slash', 'Pi completion');
   assert.ok(resultPlan.items.some(item => item.text === '/plan '));
@@ -125,6 +128,23 @@ test('desktop composer reaches Pi interactive commands, dialogs and streaming ou
   await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'final stream');
   assert.equal(prompts.length, 1);
   assert.match(JSON.stringify(prompts[0]), /测试多行.*第二行/);
+  await submit('/desktopspec initial');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/desktopspec'), 'prompt command label');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'prompt command final response');
+  assert.deepEqual(prompts[1], [{ type: 'text', text: 'Desktop template body: initial' }]);
+  assert.ok(!events.some(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && /Desktop template body/.test(item.text))));
+  await writeFile(join(agent, 'desktopnew-prompt.md'), 'New desktop template: {{requirement}}');
+  await submit('/reload');
+  await waitFor(event => event.type === 'notice' && /Reloaded keybindings/.test(event.text), 'desktop reload completion');
+  await submit('/desktopnew added');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/desktopnew'), 'new prompt command label');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'new prompt command final response');
+  assert.deepEqual(prompts[2], [{ type: 'text', text: 'New desktop template: added' }]);
+  await submit('/build desktop request');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/build'), 'build command label');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'build command final response');
+  assert.match(JSON.stringify(prompts[3]), /需求确认后实施.*desktop request/);
+  assert.ok(!events.some(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && /需求确认后实施/.test(item.text))));
   await submit('!!printf desktop-shell-fixture');
   await waitFor(event => screen(event, 'desktop-shell-fixture'), 'native shell command');
   await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'toolResult' && item.text === 'desktop-shell-fixture'), 'shell result in conversation');

@@ -197,7 +197,7 @@ test("build command reloads the plan template and rejects invalid or unreadable 
     if (template?.includes("{{requirement}}")) {
       assert.deepEqual(pi.messages, [{ message: `${expected}
 
-${REGRESSION_GUARD_CLAUSE}`, options: { deliverAs: "followUp" } }]);
+${REGRESSION_GUARD_CLAUSE}`, options: { deliverAs: "followUp", commandLabel: "/build", commandInput: "/build 需求" } }]);
       assert.equal(notifications.length, 0);
     } else {
       assert.equal(pi.messages.length, 0);
@@ -225,6 +225,8 @@ test("build command requests derived outcomes and a real confirmation before imp
   assert.match(pi.messages[0].message, /前置条件、输入数据、逐步操作、预期结果、实际失败表现及修复状态/);
   assert.match(pi.messages[0].message, /未执行或环境阻断不得写成通过/);
   assert.equal(pi.messages[0].options.deliverAs, "followUp");
+  assert.equal(pi.messages[0].options.commandLabel, "/build");
+  assert.equal(pi.messages[0].options.commandInput, "/build 添加订单导出");
   assert.equal(pi.messages[0].options.streamingBehavior, undefined);
 }));
 
@@ -257,7 +259,7 @@ test("plan command still sends the plan-first prompt", withBareHome(async () => 
   await pi.commands.get("plan").handler("add login", ctx);
 
   assert.equal(pi.messages.length, 1);
-  assert.ok(pi.messages[0].message.includes("【总则】\n需求：add login"), "should splice requirement");
+  assert.ok(pi.messages[0].message.replaceAll("\r\n", "\n").includes("【总则】\n需求：add login"), "should splice requirement");
   assert.match(pi.messages[0].message, /角色：首席规划官/);
   assert.match(pi.messages[0].message, /【模式铁律】/);
   assert.match(pi.messages[0].message, /我的语气、催促或祈使句不解除规划态/);
@@ -266,8 +268,9 @@ test("plan command still sends the plan-first prompt", withBareHome(async () => 
   assert.ok(pi.messages[0].message.includes(REGRESSION_GUARD_CLAUSE));
   assert.ok(!pi.messages[0].message.includes(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE));
   assert.match(pi.messages[0].message, /代码修改类方案禁止写“无”/);
-  // pi's extension API only understands deliverAs; the plan is queued as a follow-up.
   assert.equal(pi.messages[0].options.deliverAs, "followUp");
+  assert.equal(pi.messages[0].options.commandLabel, "/plan");
+  assert.equal(pi.messages[0].options.commandInput, "/plan add login");
 }));
 
 test("plan command uses the user template when ~/.pi/agent/plan-prompt.md exists", async () => {
@@ -359,7 +362,7 @@ test("plan command applies the same no-code rules for CJK input", withBareHome(a
 
   // CJK input gets the identical built-in template:
   // research/discuss only, no code, and an expected outcome in plain language.
-  assert.ok(pi.messages[0].message.includes("【总则】\n需求：实现登录功能"), "should splice requirement");
+  assert.ok(pi.messages[0].message.replaceAll("\r\n", "\n").includes("【总则】\n需求：实现登录功能"), "should splice requirement");
   assert.match(pi.messages[0].message, /角色：首席规划官/);
   assert.match(pi.messages[0].message, /【模式铁律】/);
   assert.match(pi.messages[0].message, /全程处于规划态，直到用户在审查菜单批准或执行 \/plan approve 才可实施/);
@@ -2416,6 +2419,10 @@ test("registerCustomPromptCommands registers /<name> for each template and sends
     await pi.commands.get("spec").handler("   ", ctx);
     assert.equal(pi.messages.length, 2);
     assert.equal(pi.messages[1].message, "spec: \n");
+    assert.equal(pi.messages[0].options.commandLabel, "/spec");
+    assert.equal(pi.messages[0].options.commandInput, "/spec add login");
+    assert.equal(pi.messages[1].options.commandLabel, "/spec");
+    assert.equal(pi.messages[1].options.commandInput, "/spec");
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -2465,6 +2472,12 @@ test("registerCustomPromptCommands skips names colliding with built-ins", () => 
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("custom template cannot shadow Pi reload", () => {
+  const pi = createPi();
+  registerCustomPromptCommands(pi, [{ name: "reload", file: "reload-prompt.md", path: "unused" }]);
+  assert.equal(pi.commands.has("reload"), false);
 });
 
 test("custom command notifies on empty template instead of sending", async () => {

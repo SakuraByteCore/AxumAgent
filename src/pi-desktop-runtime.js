@@ -32,7 +32,7 @@ function viewMessage(message) {
   if (role === 'bashExecution') return { role: 'toolResult', label: command, text: preview(output), error: Boolean(exitCode) };
   if (!['user', 'assistant', 'toolResult', 'custom', 'branchSummary', 'compactionSummary'].includes(role)) return null;
   return {
-    role, label: toolName ?? message.customType, text: preview(textBlocks(content) || message.summary),
+    role, label: toolName ?? message.customType, text: preview((role === 'user' && message.commandLabel) || textBlocks(content) || message.summary),
     ...(role === 'assistant' && Array.isArray(content) ? {
       thinking: preview(content.filter(block => block.type === 'thinking').map(block => block.thinking).join('\n'), 8000),
       tools: content.filter(block => block.type === 'toolCall').map(block => ({ name: block.name, args: preview(JSON.stringify(block.arguments), 2000) })),

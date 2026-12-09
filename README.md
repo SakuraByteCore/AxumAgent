@@ -251,23 +251,7 @@ Rules:
 - The file must include the placeholder `{{requirement}}` so Axum knows where to inject the user requirement.
 - If the file exists but is empty, or does not contain `{{requirement}}`, `/plan` stops with an error instead of sending a broken prompt.
 
-You can also edit this file from the axum web setup page: open **Settings → System Prompt** and switch the mode dropdown to `plan-prompt.md (/plan template)`. The web editor enforces the same `{{requirement}}` rule, and a **Restore built-in template** button deletes the file so `/plan` falls back to the built-in prompt.
-
-Example:
-
-```md
-[Requirement]
-{{requirement}}
-
-[Objective]
-Talk the technical solution through and finalize it: make the details clear, make the implementation clear, and put together a concrete plan we can actually follow, with a one-sentence plain-English explanation of what to expect.
-
-[Rules]
-
-1. Do read-only research only; do not modify files, write code, or provide code snippets.
-2. Only when I explicitly say "generate" should you carry out the implementation; otherwise, stay in research and discussion mode.
-3. Please say clearly, in plain and simple language, what result you are trying to achieve right now.
-```
+Edit the local file to customize `/plan`. Remove the override file to restore the built-in template.
 
 ## One-Keystroke Background Agents
 

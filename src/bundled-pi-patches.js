@@ -98,6 +98,58 @@ ${installAxumSystemPromptRefresh.toString()}
 `;
 }
 
+// Pi has no display-only label for user messages. Keep the expanded prompt in
+// the existing user-message path (including auth checks and follow-up delivery).
+export function patchPiPromptCommandLabel(content) {
+  const marker = "AXUM_PI_PROMPT_COMMAND_LABEL";
+  if (content.includes(marker)) return content;
+  const replacements = [
+    ['            source: "extension",\n        });', '            source: "extension",\n            commandLabel: options?.commandLabel,\n            commandInput: options?.commandInput,\n        });'],
+    ['prompt: expandedText, images: currentImages };', 'prompt: expandedText, images: currentImages, commandLabel: options?.commandLabel, commandInput: options?.commandInput };'],
+    ['await this._queueFollowUp(expandedText, currentImages);', 'await this._queueFollowUp(expandedText, currentImages, options);'],
+    ['content: [{ type: "text", text }, ...normalized.images],', 'content: [{ type: "text", text }, ...normalized.images],\n                ...(trigger.commandLabel ? { commandLabel: trigger.commandLabel, commandInput: trigger.commandInput } : {}),'],
+    ['async _queueFollowUp(text, images) {\n        this._followUpMessages.push(text);', 'async _queueFollowUp(text, images, options) {\n        const label = options?.commandLabel;\n        const queued = label ? { label, input: options.commandInput ?? label } : text;\n        this._followUpMessages.push(queued);'],
+    ['        this.agent.followUp(message);', '        if (label) Object.assign(message, { commandLabel: label, commandInput: queued.input });\n        this.agent.followUp(message);'],
+    ['const followUpIndex = this._followUpMessages.indexOf(messageText);', 'const followUpIndex = this._followUpMessages.findIndex(queued => event.message.commandLabel ? queued.label === event.message.commandLabel : queued === messageText);'],
+    ['const steeringIndex = this._steeringMessages.indexOf(messageText);', 'const steeringIndex = event.message.commandLabel ? -1 : this._steeringMessages.indexOf(messageText);'],
+    ['followUp: [...this._followUpMessages],', 'followUp: this.getFollowUpMessages(),'],
+    ['const followUp = [...this._followUpMessages];', 'const followUp = this._followUpMessages.map(queued => queued.input ?? queued);'],
+    ['return this._followUpMessages;', 'return this._followUpMessages.map(queued => queued.label ?? queued);'],
+    ['const text = contentText(entry.message.content, "");', 'const text = entry.message.commandLabel ?? contentText(entry.message.content, "");'],
+  ];
+  if (replacements.some(([needle]) => !content.includes(needle))) return content;
+  return replacements.reduce((patched, [needle, value]) => patched.replace(needle, value), content) + `\n// ${marker}\n`;
+}
+
+function patchPiPromptCommandDisplay(content) {
+  return content.replace('if (message.role !== "user")\n            return "";\n        const textBlocks',
+    'if (message.role !== "user")\n            return "";\n        if (message.commandLabel) return message.commandLabel;\n        const textBlocks');
+}
+
+function patchPiPromptCommandSessionPreview(content) {
+  return content.replace('const textContent = extractTextContent(message);',
+    'const textContent = (message.role === "user" && message.commandLabel) || extractTextContent(message);');
+}
+
+function patchPiPromptCommandTree(content) {
+  return content
+    .replace('const content = normalize(this.extractContent(msgWithContent.content));',
+      'const content = msg.commandLabel ?? normalize(this.extractContent(msgWithContent.content));')
+    .replace('parts.push(this.extractContent(msg.content));',
+      'parts.push((msg.role === "user" && msg.commandLabel) || this.extractContent(msg.content));')
+    .replace('text = this.extractFullContent(entry.message.content);',
+      'text = (entry.message.role === "user" && entry.message.commandLabel) || this.extractFullContent(entry.message.content);');
+}
+
+function patchPiPromptCommandExport(content) {
+  return content.replace('JSON.stringify(sessionData)', `JSON.stringify({
+        ...sessionData,
+        entries: sessionData.entries.map(entry => entry.type === "message" && entry.message.role === "user" && entry.message.commandLabel
+            ? { ...entry, message: { role: "user", timestamp: entry.message.timestamp, content: [{ type: "text", text: entry.message.commandLabel }] } }
+            : entry),
+    })`);
+}
+
 export function patchPiBackgroundCompaction(content) {
   const marker = "// AXUM_BACKGROUND_COMPACTION_V1";
   if (content.includes(marker)) return content;
@@ -2498,8 +2550,15 @@ export function applyBundledPiPatches(options) {
 
   const agentSessionPath = path.join(piRoot, "dist", "core", "agent-session.js");
   results.push(fs.existsSync(agentSessionPath)
-    ? patchFileInPlace(agentSessionPath, patchPiRetryJitter, patchPiAgentSessionConnectionRetry, patchPiAgentSessionAllErrorsRetry, buildPiRetryConfigurableDelayPatch("settings.fixedDelayMs"), patchPiBackgroundCompaction, patchPiSystemPromptRefresh, patchPiTemporaryModelSession)
+    ? patchFileInPlace(agentSessionPath, patchPiRetryJitter, patchPiAgentSessionConnectionRetry, patchPiAgentSessionAllErrorsRetry, buildPiRetryConfigurableDelayPatch("settings.fixedDelayMs"), patchPiBackgroundCompaction, patchPiSystemPromptRefresh, patchPiTemporaryModelSession, patchPiPromptCommandLabel)
     : { patched: false, file: agentSessionPath });
+
+  const sessionRuntimePath = path.join(piRoot, "dist", "core", "agent-session-runtime.js");
+  if (fs.existsSync(sessionRuntimePath)) {
+    results.push(patchFileInPlace(sessionRuntimePath, content => content.replace(
+      'selectedText = extractUserMessageText(selectedEntry.message.content);',
+      'selectedText = selectedEntry.message.commandInput ?? extractUserMessageText(selectedEntry.message.content);')));
+  }
 
   const sdkPath = path.join(piRoot, "dist", "core", "sdk.js");
   if (fs.existsSync(sdkPath)) results.push(patchFileInPlace(sdkPath, patchPiTemporaryModelRestore));
@@ -2518,8 +2577,12 @@ export function applyBundledPiPatches(options) {
   // Soft-guarded: upstream layout drift skips the patch instead of failing.
   const sessionManagerPath = path.join(piRoot, "dist", "core", "session-manager.js");
   if (fs.existsSync(sessionManagerPath)) {
-    results.push(patchFileInPlace(sessionManagerPath, patchPiSessionLastUserMessage, patchPiSessionReadStreamCleanup));
+    results.push(patchFileInPlace(sessionManagerPath, patchPiSessionLastUserMessage, patchPiSessionReadStreamCleanup, patchPiPromptCommandSessionPreview));
   }
+  const exportPath = path.join(piRoot, "dist", "core", "export-html", "index.js");
+  if (fs.existsSync(exportPath)) results.push(patchFileInPlace(exportPath, patchPiPromptCommandExport));
+  const treeSelectorPath = path.join(piRoot, "dist", "modes", "interactive", "components", "tree-selector.js");
+  if (fs.existsSync(treeSelectorPath)) results.push(patchFileInPlace(treeSelectorPath, patchPiPromptCommandTree));
   const sessionSelectorPath = path.join(piRoot, "dist", "modes", "interactive", "components", "session-selector.js");
   if (fs.existsSync(sessionSelectorPath)) {
     results.push(patchFileInPlace(sessionSelectorPath, patchPiSessionSelectorLastUserPreview));
@@ -2527,7 +2590,7 @@ export function applyBundledPiPatches(options) {
 
   const interactiveModePath = path.join(piRoot, "dist", "modes", "interactive", "interactive-mode.js");
   if (fs.existsSync(interactiveModePath)) {
-    results.push(patchFileInPlace(interactiveModePath, patchPiInteractiveRateLimitDisplay, patchPiInteractiveErrorDedup, patchPiInteractiveConnectionDisplay, patchPiInteractiveSelectorPreselect));
+    results.push(patchFileInPlace(interactiveModePath, patchPiInteractiveRateLimitDisplay, patchPiInteractiveErrorDedup, patchPiInteractiveConnectionDisplay, patchPiInteractiveSelectorPreselect, patchPiPromptCommandDisplay));
     const assistantMessagePath = path.join(piRoot, "dist", "modes", "interactive", "components", "assistant-message.js");
     if (fs.existsSync(assistantMessagePath)) {
       results.push(patchFileInPlace(assistantMessagePath, patchPiAssistantMessageErrorDedup, patchPiAssistantMessageConnectionDisplay));

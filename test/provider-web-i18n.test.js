@@ -78,11 +78,12 @@ test("saveLanguagePreference('zh') persists and reads back", () => {
   cleanup();
 });
 
-test("page i18n dictionaries cover the plan template keys in every language", () => {
+test("page translates system prompt controls and leaves out command template controls", () => {
   const src = fs.readFileSync(new URL("../src/provider-web.js", import.meta.url), "utf8");
-  const keys = ["modePlan", "editPlan", "planHint", "planReset", "planResetConfirm", "planResetDone", "planResetFailed"];
+  const keys = ["modeAppend", "modeSystem", "editAppend", "editSystem", "promptHint"];
   for (const key of keys) {
     const count = src.split(`"${key}":`).length - 1;
     assert.equal(count, 3, `i18n key "${key}" must exist in en/ja/zh`);
   }
+  assert.doesNotMatch(src, /data-i18n="modePlan"|id="planReset"|"editPlan":|"planHint":|"planResetConfirm":|"planResetDone":|"planResetFailed":/);
 });

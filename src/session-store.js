@@ -69,8 +69,8 @@ async function scanSession(filePath, size, maxSummaryChars, signal) {
     messageCount++;
     if (summary !== undefined || entry.message?.role !== "user") return;
     const { content } = entry.message;
-    const text = typeof content === "string" ? content : Array.isArray(content)
-      ? content.find(part => part?.type === "text" && part.text)?.text : undefined;
+    const text = entry.message.commandLabel ?? (typeof content === "string" ? content : Array.isArray(content)
+      ? content.find(part => part?.type === "text" && part.text)?.text : undefined);
     if (typeof text === "string") summary = text.slice(0, maxSummaryChars);
   };
   for await (const chunk of sessionChunks(filePath, size, signal)) {
@@ -217,7 +217,9 @@ export function readSession({ file, env = process.env, skip = 0, maxMessages = 5
           let toolUse = null;
           let toolInput = "";
           let toolResult = false;
-          if (typeof msg.content === "string") {
+          if (role === "user" && typeof msg.commandLabel === "string") {
+            text = msg.commandLabel;
+          } else if (typeof msg.content === "string") {
             text = msg.content;
           } else if (Array.isArray(msg.content)) {
             for (const part of msg.content) {

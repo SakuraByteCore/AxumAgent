@@ -17,6 +17,7 @@ import { registerLiveModelThinking } from "./model-thinking-live.ts";
 import { registerLoop } from "./loop.ts";
 import { registerLegacyRewindRecovery } from "./rewind-recovery.ts";
 import { registerPlanMode } from "./plan-mode.ts";
+import { sendPromptCommand } from "./prompt-command.ts";
 
 // ── Templates ──────────────────────────────────────────────────────────────
 
@@ -98,6 +99,7 @@ export async function buildCustomPrompt(templatePath: string, requirement: strin
 // stem collides with one of these is skipped rather than overriding it.
 const CUSTOM_PROMPT_RESERVED_NAMES: ReadonlySet<string> = new Set([
   "clear",
+  "reload", // Pi owns this entry point; it rebuilds the extension's command list.
   "plan",
   "build",
   "claude",
@@ -124,9 +126,8 @@ export function registerCustomPromptCommands(
     taken.add(template.name);
     const commandName = template.name;
     const templatePath = template.path;
-    const templateFile = template.file;
     pi.registerCommand(commandName, {
-      description: `Custom prompt from ~/.pi/agent/${templateFile}: /${commandName} [requirement]`,
+      description: "Run a custom prompt",
       getArgumentCompletions: () => null,
       async handler(args: string, ctx) {
         const requirement = args.trim();
@@ -138,8 +139,7 @@ export function registerCustomPromptCommands(
           ctx.ui.notify(`Failed to build /${commandName} prompt: ${message}`, "error");
           return;
         }
-        ctx.ui.notify(`${commandName} sent, waiting for Agent…`, "info");
-        await pi.sendUserMessage(prompt, { deliverAs: "followUp" });
+        await sendPromptCommand(pi, commandName, requirement, prompt);
       },
     });
   }
@@ -1340,7 +1340,7 @@ export default function (pi: ExtensionAPI): void {
 // ── /build: user plan template, or built-in confirmation workflow ────────
 
 pi.registerCommand("build", {
-  description: "优先使用 plan-prompt.md；缺失时先确认预期再实施、自动测试：/build <需求>",
+  description: "确认需求后实施并测试：/build <需求>",
   getArgumentCompletions: () => null,
   async handler(args: string, ctx) {
     const requirement = args.trim();
@@ -1380,12 +1380,14 @@ UAT 必须对应用户可观察的行为，不能只粘贴测试命令。对纯�
       ctx.ui.notify(`Failed to build /build prompt: ${message}`, "error");
       return;
     }
-    await pi.sendUserMessage(prompt, { deliverAs: "followUp" });
+    await sendPromptCommand(pi, "build", requirement, prompt);
   },
 });
 
 // ── Custom *-prompt.md commands: registered only while their file exists ──
 
+// Pi calls the extension factory again on /reload; discover from disk here
+// rather than caching a template list at module scope.
 registerCustomPromptCommands(pi);
 
 	// ── 独立视觉提供商回退（当前模型不支持图片时）─────────────────────────────

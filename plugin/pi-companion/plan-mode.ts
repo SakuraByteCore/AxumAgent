@@ -1,5 +1,6 @@
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
+import { sendPromptCommand } from "./prompt-command.ts";
 
 export const PLAN_MODE_ENTRY = "axum-plan-mode";
 const READ_TOOLS = new Set(["read", "grep", "find", "ls", "ExitPlanMode"]);
@@ -124,7 +125,7 @@ export function registerPlanMode(pi: ExtensionAPI, buildPrompt: (requirement: st
       submitted = undefined;
       update(ctx, { active: true });
       ctx.ui.notify("Plan sent, waiting for Agent…", "info");
-      await pi.sendUserMessage(prompt, { deliverAs: "followUp" });
+      await sendPromptCommand(pi, "plan", requirement, prompt);
     },
   });
 
