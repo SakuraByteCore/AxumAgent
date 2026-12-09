@@ -16,6 +16,10 @@ test("accepts BSD tar listings with CRLF and rejects ambiguous archive paths", (
     assert.equal(isSafeMainArchiveListing(`${bsdDir}\r\n${file(name)}\r\n`), false, name);
   }
   assert.equal(isSafeMainArchiveListing(`${bsdDir}\n${file("bin/code.js")}\n${file("bin/CODE.js")}\n`), false);
+  for (const month of ["12月", "12\uFFFD\uFFFD"]) {
+    assert.equal(isSafeMainArchiveListing(`${bsdDir}\n${file("bin/code.js").replace("Dec", month)}\n`), true, month);
+    assert.equal(isSafeMainArchiveListing(`${bsdDir}\n${file("../outside").replace("Dec", month)}\n`), false, month);
+  }
 });
 
 function fixture(t, { changeDependencies, rebuildStatus = 0, unsafeArchive, npmListStatus = 0 } = {}) {

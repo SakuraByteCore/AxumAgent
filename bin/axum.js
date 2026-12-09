@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { supportedBundledPiExtensions } from "../src/bundled-pi-platform.js";
 import { getUserAgent } from "../src/provider-config.js";
-import { buildFastLoaderNodeOptions } from "../src/fast-loader-env.js";
+import { buildFastLoaderNodeOptions, stripFastLoaderNodeOptions } from "../src/fast-loader-env.js";
 
 function usage() {
   return `Axum Agent
@@ -448,16 +448,23 @@ async function runUpdate(version) {
   const label = version ? `version ${version}` : "main branch";
   console.log(`Updating Axum from ${label}...`);
   const npm = resolveNpmInstallCommand();
+  // npm may replace the files referenced by an older Code session's preload.
+  const env = { ...process.env };
+  if (env.NODE_OPTIONS) {
+    const nodeOptions = stripFastLoaderNodeOptions(env.NODE_OPTIONS);
+    if (nodeOptions) env.NODE_OPTIONS = nodeOptions;
+    else delete env.NODE_OPTIONS;
+  }
   if (!version && !npm.shell && !process.env.AXUM_BUNDLED_PI_NPM) {
     const { tryFastNpmUpdate } = await import("../src/fast-npm-update.js");
-    const runNpm = (args, options) => spawnSync(npm.command, [...npm.argsPrefix, ...args], options);
+    const runNpm = (args, options) => spawnSync(npm.command, [...npm.argsPrefix, ...args], { ...options, env });
     if (tryFastNpmUpdate({ npm: runNpm, url, entry: fileURLToPath(import.meta.url) })) {
       console.log("Axum updated (reused installed dependencies).");
       return;
     }
   }
   const args = [...npm.argsPrefix, "install", "-g", url, "--no-fund", "--no-update-notifier", NPM_INSTALL_MAX_SOCKETS];
-  const child = spawn(npm.command, args, { stdio: "inherit", shell: npm.shell });
+  const child = spawn(npm.command, args, { stdio: "inherit", env, shell: npm.shell });
   child.on("exit", (code, signal) => {
     if (signal) process.kill(process.pid, signal);
     process.exit(code ?? 1);

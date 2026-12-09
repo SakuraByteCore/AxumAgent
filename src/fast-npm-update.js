@@ -49,8 +49,8 @@ export function isSafeMainArchiveListing(listing) {
   const seen = new Set();
   for (const line of listing.replace(/\r?\n$/, "").split(/\r?\n/)) {
     // GNU tar and BSD tar (including Windows tar.exe) use different owner
-    // and date columns. Only accept regular files and directories in either.
-    const match = /^[d-]\S*\s+(?:\S+\/\S+\s+\d+\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}|\d+\s+\S+\s+\S+\s+\d+\s+[A-Za-z]{3}\s+\d{1,2}\s+(?:\d{2}:\d{2}|\d{4})) (\S.*)$/.exec(line);
+    // and date columns. Windows can localize the month even with LC_ALL=C.
+    const match = /^[d-]\S*\s+(?:\S+\/\S+\s+\d+\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}|\d+\s+\S+\s+\S+\s+\d+\s+[\p{L}\p{M}\d.\uFFFD]+\s+\d{1,2}\s+(?:\d{2}:\d{2}|\d{4})) (\S.*)$/u.exec(line);
     if (!match) return false;
     const name = match[1];
     if (name === `${ARCHIVE_ROOT}/` && line[0] === "d") continue;

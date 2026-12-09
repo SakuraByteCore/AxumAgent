@@ -34,3 +34,9 @@ test("applying the builder twice keeps a single fast loader preload", () => {
   assert.equal(twice, once);
   assert.equal(twice.match(/pi-web-fast-loader\.js/g).length, 1);
 });
+
+test("separate preload arguments and quoted paths survive nested Code correctly", () => {
+  const inherited = '--import "C:/Old Code/src/pi-web-fast-loader.js" --require="C:/User Tools/preload.cjs"';
+  assert.equal(buildFastLoaderNodeOptions(inherited, LOADER),
+    `--require="C:/User Tools/preload.cjs" --import=${JSON.stringify(LOADER)}`);
+});

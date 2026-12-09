@@ -537,6 +537,29 @@ test("axum update accepts a version without v prefix", () => {
   assert.deepEqual(argv, ["install", "-g", "https://codeload.github.com/SakuraByteCore/AxumAgent/tar.gz/refs/tags/v1.0.0", "--no-fund", "--no-update-notifier", "--maxsockets=32"]);
 });
 
+for (const args of [["update"], ["update", "1.2.4"]]) {
+  test(`axum ${args.join(" ")} does not pass the old Code preload to npm`, t => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-update-preload-"));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const npm = path.join(dir, "npm.cjs");
+    const loader = new URL("../src/pi-web-fast-loader.js", import.meta.url).href;
+    const userPreload = path.join(dir, "user preload.cjs");
+    fs.writeFileSync(userPreload, "module.exports = {};\n");
+    const userOption = `--require ${JSON.stringify(userPreload.replaceAll("\\", "/"))}`;
+    fs.writeFileSync(npm, '#!/usr/bin/env node\nconsole.log(process.env.NODE_OPTIONS);\n', { mode: 0o755 });
+    const result = spawnSync(process.execPath, ["bin/axum.js", ...args], {
+      encoding: "utf8",
+      timeout: 10000,
+      env: writeWin32TestEnv(process.env, {
+        AXUM_BUNDLED_PI_NPM: npm,
+        NODE_OPTIONS: `--no-warnings --import=${JSON.stringify(loader)} ${userOption}`,
+      }),
+    });
+    assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+    assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), `--no-warnings ${userOption}`);
+  });
+}
+
 test("axum update propagates npm failure", (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-update-failure-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));

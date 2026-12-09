@@ -1,14 +1,20 @@
-/**
- * Build the NODE_OPTIONS value used to preload the Axum Fast loader.
- *
- * The loader rewrites the Pi SDK provider callback in memory. Preloading it
- * twice (for example when an inherited NODE_OPTIONS already carries the same
- * preload) makes the second pass see an already patched SDK and abort the
- * child process, so the inherited copy is dropped before ours is appended.
- */
+export function stripFastLoaderNodeOptions(options) {
+  const tokens = String(options ?? "").match(/(?:[^\s"]|"(?:\\.|[^"\\])*")+/g) ?? [];
+  const isFastLoader = value => /(?:^|[\\/])pi-web-fast-loader\.js$/i.test(value.replaceAll('"', ""));
+  const kept = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (token.startsWith("--import=") && isFastLoader(token.slice("--import=".length))) continue;
+    if (token === "--import" && i + 1 < tokens.length && isFastLoader(tokens[i + 1])) {
+      i++;
+      continue;
+    }
+    kept.push(token);
+  }
+  return kept.join(" ");
+}
+
 export function buildFastLoaderNodeOptions(existingOptions, loaderUrl) {
-  const inherited = String(existingOptions ?? "")
-    .split(/\s+/)
-    .filter((token) => token && !token.includes("pi-web-fast-loader.js"));
-  return [...inherited, `--import=${JSON.stringify(loaderUrl)}`].join(" ");
+  // Nested Code invocations must load only their own copy of the SDK hook.
+  return [stripFastLoaderNodeOptions(existingOptions), `--import=${JSON.stringify(loaderUrl)}`].filter(Boolean).join(" ");
 }
