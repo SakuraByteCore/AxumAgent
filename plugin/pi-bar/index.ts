@@ -1319,6 +1319,9 @@ const FAST_TIER_STYLES = {
 	ultrafast: { label: "Ultrafast", color: "accent" },
 } as const satisfies Record<FastTier, { label: string; color: string }>;
 const FAST_TIER_READER = Symbol.for("axum.fast-service-tier.read");
+const PROVIDER_TRANSPORT_READER = Symbol.for("axum.provider-transport.read");
+const modelsConfigPath = join(agentDir, "models.json");
+const TRANSPORT_LABELS = { sse: "Stream", websocket: "WebSocket" } as const;
 const CONFIG_REDRAW_DELAY_MS = 30;
 const CONFIG_POLL_FALLBACK_MS = 250;
 
@@ -1334,6 +1337,24 @@ function getFastTier(model: ExtensionContext["model"]): FastTier | undefined {
 	}
 }
 
+function getTransportLabel(model: ExtensionContext["model"]): string | undefined {
+	if (!model) return undefined;
+	type TransportReader = (model: NonNullable<ExtensionContext["model"]>) => keyof typeof TRANSPORT_LABELS | undefined;
+	const readTransport = (globalThis as typeof globalThis & Record<symbol, TransportReader | undefined>)[PROVIDER_TRANSPORT_READER];
+	try {
+		const transport = readTransport?.(model);
+		return transport && TRANSPORT_LABELS[transport];
+	} catch {
+		// Do not advertise a saved transport when its config cannot be read.
+		return undefined;
+	}
+}
+
+interface CodexStatusLabels {
+	fast?: string;
+	transport?: string;
+}
+
 interface StatusField {
 	label: string;
 	value: string;
@@ -1343,7 +1364,8 @@ interface StatusField {
 // Keep the compact two-row contract on standard terminal widths.
 const CODEX_PANEL_MIN_COLUMNS = 161;
 
-function renderCodexPanel(segs: Map<string, Segment>, settings: Settings, width: number, fastLabel?: string): string[] | undefined {
+function renderCodexPanel(segs: Map<string, Segment>, settings: Settings, width: number, status: CodexStatusLabels): string[] | undefined {
+	const { fast: fastLabel, transport: transportLabel } = status;
 	if (width < CODEX_PANEL_MIN_COLUMNS) return;
 	const configured = new Set([...settings.left, ...settings.right]);
 	const part = (id: string) => {
@@ -1374,7 +1396,6 @@ function renderCodexPanel(segs: Map<string, Segment>, settings: Settings, width:
 	const gap = "  ";
 	const fieldText = ({ label, value, color }: StatusField) => `${color ? `${rgbFg(color)}${label}:${RESET_FG}` : `${label}:`} ${value}`;
 	const labels = configuredFields.map(fieldText);
-	const left = labels.join(gap);
 	const center = (value: string, columns: number) => {
 		const pad = columns - visibleWidth(value);
 		const before = Math.floor(pad / 2);
@@ -1385,17 +1406,23 @@ function renderCodexPanel(segs: Map<string, Segment>, settings: Settings, width:
 	const metricTitle = "METRICS:";
 	const metricHeader = metricText(true);
 	const row = (line: string) => " ".repeat(gutter) + line.trimEnd();
-	const detail = details.join(gap);
 	const valueStart = budget - visibleWidth(metricHeader);
-	const statusGap = valueStart - visibleWidth(left) - metricTitle.length - gap.length;
-	if (statusGap >= gap.length && visibleWidth(detail) + gap.length <= valueStart) {
-		const spacing = " ".repeat(statusGap);
-		const padding = " ".repeat(valueStart - visibleWidth(detail));
-		return [row(`${left}${spacing}${metricTitle}${gap}${metricHeader}`), row(`${detail}${padding}${metricText(false)}`)];
-	}
+	const maxStatusWidth = valueStart - metricTitle.length - 2 * gap.length;
+	const baseStatus = labels.join(gap);
+	const statusWithTransport = transportLabel ? `${baseStatus}${gap}${transportLabel}` : baseStatus;
+	const transportFits = visibleWidth(statusWithTransport) <= maxStatusWidth;
+	const left = transportFits ? statusWithTransport : baseStatus;
+	const baseDetail = details.join(gap);
+	const detailWithTransport = details.concat(transportLabel ?? []).join(gap);
+	const detail = !transportFits && visibleWidth(detailWithTransport) + gap.length <= valueStart ? detailWithTransport : baseDetail;
+	if (visibleWidth(left) > maxStatusWidth || visibleWidth(detail) + gap.length > valueStart) return;
+	const spacing = " ".repeat(valueStart - visibleWidth(left) - metricTitle.length - gap.length);
+	const padding = " ".repeat(valueStart - visibleWidth(detail));
+	return [row(`${left}${spacing}${metricTitle}${gap}${metricHeader}`), row(`${detail}${padding}${metricText(false)}`)];
 }
 
-function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: number, fastLabel?: string): string[] {
+function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: number, statusLabels: CodexStatusLabels): string[] {
+	const { fast: fastLabel, transport: transportLabel } = statusLabels;
 	if (width < 2) return []; // A terminal needs two columns to display a wide grapheme.
 	const configured = new Set([...settings.left, ...settings.right]);
 	const order = new Set(["tps", "balance", "model", "context-usage", ...configured]);
@@ -1420,32 +1447,33 @@ function renderCodexBar(segs: Map<string, Segment>, settings: Settings, width: n
 	const lineWidth = visibleWidth(line);
 	const ua = uaShortLabel(getUserAgent()).replace(/\s+/g, " ").trim();
 	const uaWidth = visibleWidth(ua);
-	const fastWidth = fastLabel ? visibleWidth(fastLabel) : 0;
-	const combinedWidth = lineWidth + (ua ? separator.length + uaWidth : 0) + (fastLabel ? separator.length + fastWidth : 0);
+	const badges = [fastLabel, transportLabel].filter(Boolean).join(separator);
+	const combined = [line, ua, badges].filter(Boolean).join(separator);
+	const combinedWidth = visibleWidth(combined);
 	if (combinedWidth <= width) {
-		const combined = line + (ua ? separator + ua : "") + (fastLabel ? separator + fastLabel : "");
 		return [combinedWidth + 2 <= width ? ` ${combined} ` : combined];
 	}
 
 	const status = lineWidth + 2 <= width ? ` ${line} ` : truncateToWidth(line, width, "…");
-	if (fastLabel) {
-		const gap = width - uaWidth - fastWidth;
-		if (gap >= (ua ? 1 : 0)) return [status, ua + " ".repeat(gap) + fastLabel];
+	for (const suffix of [badges, fastLabel]) {
+		if (!suffix) continue;
+		const gap = width - uaWidth - visibleWidth(suffix);
+		if (gap >= (ua ? 1 : 0)) return [status, ua + " ".repeat(gap) + suffix];
 	}
 	return ua ? [status, truncateToWidth(ua, width, "…")] : [status];
 }
 
 export function renderBar(segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number, model?: ExtensionContext["model"]): string[] {
+	const transport = getTransportLabel(model);
 	if (settings.appearance === "codex") {
 		const tier = getFastTier(model);
 		const style = tier ? FAST_TIER_STYLES[tier] : undefined;
-		const fastLabel = style && theme.fg(style.color, style.label);
-		return renderCodexPanel(segs, settings, width, fastLabel) ?? renderCodexBar(segs, settings, width, fastLabel);
+		const labels = { fast: style && theme.fg(style.color, style.label), transport };
+		return renderCodexPanel(segs, settings, width, labels) ?? renderCodexBar(segs, settings, width, labels);
 	}
-	// Classic clusters the configured segments on either side of one row.
 	const lineLeft = settings.left;
 	const lineRight = settings.right;
-	const singleLine = renderLine(lineLeft, lineRight, segs, settings, theme, width);
+	const singleLine = renderLine(lineLeft, lineRight, segs, settings, theme, width, transport);
 	return [singleLine];
 }
 
@@ -1458,7 +1486,7 @@ export function renderBar(segs: Map<string, Segment>, settings: Settings, theme:
 // (U+E0B6 / U+E0B4) and meet the elastic segment via the powerline separator
 // (U+E0B0) so all bg blocks flow into one continuous shape. Non-pill style
 // falls back to plain space-separated segments with the elastic gap as spaces.
-function renderLine(lineLeft: string[], lineRight: string[], segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number): string {
+function renderLine(lineLeft: string[], lineRight: string[], segs: Map<string, Segment>, settings: Settings, theme: Theme, width: number, transport?: string): string {
 	const pill = settings.barStyle === "coralline";
 	// Split the elastic context-usage segment out of the left train; it is rendered
 	// separately as the expanding middle block. The token count and messages
@@ -1487,6 +1515,13 @@ function renderLine(lineLeft: string[], lineRight: string[], segs: Map<string, S
 			: (Math.max(0, l.length - 1) + Math.max(0, r.length - 1)) * 1;
 		const s = hasElastic ? (l.length > 0 ? 1 : 0) + (r.length > 0 ? 1 : 0) : 0;
 		return tw + c + j + s + ellMin + minGap;
+	}
+
+	if (transport) {
+		const segment: Segment = { id: "provider-transport", text: transport, visible: true };
+		const text = theme.fg("text", transport);
+		const withTransport = [...right, { text, width: visibleWidth(text), seg: segment }];
+		if (trainNeed(left, withTransport) <= width) right = withTransport;
 	}
 
 	let pruneNeed = trainNeed(left, right);
@@ -2258,7 +2293,12 @@ export default function (pi: ExtensionAPI): void {
 	let stopConfigWatch: (() => void) | undefined;
 	function startConfigWatch(): void {
 		stopConfigWatch?.();
-		if (!currentCtx?.hasUI || settings.appearance !== "codex" || !Reflect.has(globalThis, FAST_TIER_READER)) return;
+		if (!currentCtx?.hasUI) return;
+		const paths = [];
+		if (settings.appearance === "codex" && Reflect.has(globalThis, FAST_TIER_READER)) paths.push(userAgentConfigPath);
+		if (Reflect.has(globalThis, PROVIDER_TRANSPORT_READER)) paths.push(modelsConfigPath);
+		if (!paths.length) return;
+		const filenames = new Set(paths.map(file => basename(file)));
 		let redraw: ReturnType<typeof setTimeout> | undefined;
 		const queueRedraw = () => {
 			clearTimeout(redraw);
@@ -2272,13 +2312,13 @@ export default function (pi: ExtensionAPI): void {
 		let pollTimer: ReturnType<typeof setInterval> | undefined;
 		const usePolling = () => {
 			watcher?.close();
-			// Capture the missing-file state synchronously. watchFile can take its first sample after the save.
-			const revision = () => {
+			// Sample missing files before the first interval, so their creation also redraws the bar.
+			const revision = () => paths.map(file => {
 				try {
-					const stat = statSync(userAgentConfigPath, { throwIfNoEntry: false });
+					const stat = statSync(file, { throwIfNoEntry: false });
 					return stat && `${stat.ino}:${stat.size}:${stat.mtimeMs}:${stat.ctimeMs}`;
 				} catch { return undefined; }
-			};
+			}).join("|");
 			let previous = revision();
 			queueRedraw();
 			pollTimer = setInterval(() => {
@@ -2290,9 +2330,9 @@ export default function (pi: ExtensionAPI): void {
 			pollTimer.unref();
 		};
 		try {
-			// Watch the directory so replacing axum.json does not orphan the watcher.
-			watcher = watch(dirname(userAgentConfigPath), { persistent: false }, (_event, filename) => {
-				if (!filename || filename === basename(userAgentConfigPath)) queueRedraw();
+			// Directory watching survives atomic replacement of either config file.
+			watcher = watch(agentDir, { persistent: false }, (_event, filename) => {
+				if (!filename || filenames.has(filename)) queueRedraw();
 			});
 			watcher.once("error", usePolling);
 		} catch {
@@ -2358,6 +2398,10 @@ export default function (pi: ExtensionAPI): void {
 	});
 
 	pi.on("model_select", async (_event, ctx) => {
+		currentCtx = ctx;
+		// Two providers can share a model ID but have different transport settings.
+		dirty = true;
+		flush();
 		streamingContextChars = 0;
 		lastContextSampleAt = Number.NEGATIVE_INFINITY;
 		emitModel(ctx);

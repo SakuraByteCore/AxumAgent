@@ -44,3 +44,17 @@ AxumAgent 的 pi 引擎原生支持 `openai-responses`（`pi-ai/dist/api/openai-
 - 契约为兼容新增：`GET /api/config` 对 Responses 提供商增加 `transport`，`POST /api/save` 接受可选 `sse` / `websocket`，拒绝非法值及不支持协议的 WebSocket 选择。省略沿用原值，新建默认为 Stream。只有非默认值写入 `models.json`，随提供商复制、改名、备份和恢复；旧备份仍可读。
 - Windows / Node 22.20.0：Chrome 打开真实 `axum web`，验证默认值、保存刷新、另一提供商隔离、切回 Stream 及 Fast 保留。实际 `axum code --safe --mode rpc` 和 `axum chat` 各在同一会话走完 SSE → WebSocket → SSE，并读回完整回答。回环服务验证了 `response.create`、缓存键、Fast 档位和出错不重放；旧版在相同请求入口只发 HTTP。补跑新传输回归、已有 Responses / Fast 和提供商设置用例。首次并行运行触发超时；旧 Codex 长连接计时器用 SDK 清理，按相关分组复测。
 - 使用本地上游和假凭据，未验证外部提供商、中间代理、其他系统或 MyGo 原生窗口。不新增依赖，不更改全局安装。回退时从网页选回 Stream 即可恢复 SSE；代码回退只撤销本次传输功能改动。
+
+### 终端状态栏：传输方式
+
+> 改前验收契约：从 `axum code` 的真实终端观察内置 `pi-bar`。当前 Responses 提供商未设值时显示 `Stream`；同一终端空闲时从 `axum web` 保存 `WebSocket` 再保存 `Stream`，状态栏不需输入、缩放或重启即可更新。切换到未设置的另一 Responses 提供商显示其 `Stream`，切到 Chat/Anthropic 不显示传输标签。各布局只显示类型值，不加前缀，不截出半个标签；保留已有模型、Fast、UA 和宽屏指标。经典布局按其现有单行样式验证。
+
+> 隔离验收重建：在工作区 `.tmp` 运行 `py .tmp/transport-bar-e2e.py baseline` 或 `final`。脚本以本机已有的 Pi 1.7.0 隔离缓存为依赖，创建独占配置目录和 Windows ConPTY，仅使用回环端口与假凭据，不修改全局安装或用户配置。
+
+`pi-bar` 复用实际请求使用的提供商传输配置：状态栏显示的是保存后的选择，不是当前连接的握手状态。监听 `models.json` 和已有的 `axum.json`，保留目录监听、轮询回退和会话退出清理。空间不足时优先保留已有字段，整个传输标签移到次行或隐藏，不显示半截。
+
+- 改前 `15544f8` 已实现请求切换，但没有向 `pi-bar` 暴露传输状态；Windows ConPTY 实测保存成功、终端无标签。改后在 Node 22.20.0 / Pi 1.7.0 的隔离会话中，用原生 `axum code` 默认扩展验证空闲保存 `Stream → WebSocket → Stream`，以及相同模型 ID 在不同提供商间切换。实测覆盖 52、118、161、172 列的 Codex 布局及 118 列的经典布局；`Fast`、UA、模型和原宽屏指标仍显示。
+- 初次使用的旧测试缓存不能启动，切换到已验证的隔离 Pi 缓存后完成基线。经典布局曾触发新标签的颜色渲染错误，改为直接使用主题文字色后真实入口复测通过。
+- 最终版通过 105 项定向检查，覆盖状态栏布局、文件替换和轮询回退、Fast 与请求传输回归；Chrome 隔离会话复测了网页保存、刷新与提供商隔离。
+
+回退时只撤销状态栏新增标签、配置监听扩展和读取桥，保留 `15544f8` 的网页配置与请求传输。不改已运行的用户会话或全局安装；未验收 MyGo 原生窗口、其他操作系统或外部提供商。

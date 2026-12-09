@@ -2,9 +2,12 @@
 import { registerHooks } from "node:module";
 import { readModelFastTier } from "./fast-service-tier.js";
 import { instrumentCodexResponses } from "./codex-responses.js";
+import { readProviderTransport, supportsProviderTransport } from "./provider-config.js";
 
 // Bundled extensions run from the Pi cache, outside Axum's source tree.
 globalThis[Symbol.for("axum.fast-service-tier.read")] ??= readModelFastTier;
+globalThis[Symbol.for("axum.provider-transport.read")] ??= model =>
+  supportsProviderTransport(model.api) ? readProviderTransport(model) : undefined;
 
 const helper = new URL("./fast-service-tier.js", import.meta.url).href;
 const inlineStart = "onPayload: async (payload, _model) => {";

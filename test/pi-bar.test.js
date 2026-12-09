@@ -703,6 +703,24 @@ test("idle Codex bar redraws after config writes and stops watching on shutdown"
 				await waitForLabel("Ultrafast");
 				write("off");
 				await waitForLabel("Off");
+				const transportReader = Symbol.for("axum.provider-transport.read");
+				const previousTransportReader = globalThis[transportReader];
+				const modelsFile = path.join(dir, "models.json");
+				const { readProviderTransport } = await import("../src/provider-config.js");
+				globalThis[transportReader] = active => readProviderTransport(active, modelsFile);
+				try {
+					await handlers.get("session_start")({}, ctx);
+					const models = { providers: { fixture: { api: model.api } } };
+					fs.writeFileSync(modelsFile, JSON.stringify(models));
+					await waitForLabel("Stream");
+					models.providers.fixture.transport = "websocket";
+					fs.writeFileSync(replacement, JSON.stringify(models));
+					fs.renameSync(replacement, modelsFile);
+					await waitForLabel("WebSocket");
+				} finally {
+					if (previousTransportReader === undefined) delete globalThis[transportReader];
+					else globalThis[transportReader] = previousTransportReader;
+				}
 			} finally {
 				await handlers.get("session_shutdown")({}, ctx);
 			}
@@ -712,6 +730,34 @@ test("idle Codex bar redraws after config writes and stops watching on shutdown"
 			assert.equal(redraws, before);
 		});
 	}
+});
+
+test("transport labels are complete, unprefixed and leave unsupported providers unchanged", async t => {
+  const reader = Symbol.for("axum.provider-transport.read");
+  const previous = globalThis[reader];
+  t.after(() => { if (previous === undefined) delete globalThis[reader]; else globalThis[reader] = previous; });
+  globalThis[reader] = model => model.api === "openai-responses" ? model.transport : undefined;
+  const { renderBar } = await import("../plugin/pi-bar/index.ts");
+  const { visibleWidth } = await import("@earendil-works/pi-tui");
+  const model = { api: "openai-responses", transport: "websocket" };
+  const theme = { fg: (_color, text) => text, getFgAnsi: () => "" };
+  const settings = { appearance: "codex", left: ["context-usage"], right: ["model"], barStyle: "coralline" };
+  const segments = new Map([["model", { id: "model", visible: true, text: "fixture-model" }]]);
+  for (const appearance of ["codex", "classic"]) {
+    const draw = (width, active = model) => renderBar(segments, { ...settings, appearance }, theme, width, active).map(stripVTControlCharacters);
+    for (const width of [52, 118, 172]) {
+      const rows = draw(width);
+      assert.ok(rows.every(row => visibleWidth(row) <= width));
+      assert.equal(rows.join("\n").match(/\bWebSocket\b/g)?.length, 1);
+      assert.doesNotMatch(rows.join("\n"), /(?:transport|protocol|mode):/i);
+      assert.match(rows.join("\n"), /fixture-model/);
+      assert.match(draw(width, { ...model, transport: "sse" }).join("\n"), /\bStream\b/);
+      assert.doesNotMatch(draw(width, { ...model, api: "anthropic-messages" }).join("\n"), /WebSocket|Stream/);
+      if (appearance === "classic") assert.equal(rows.length, 1);
+      if (appearance === "codex" && width === 172) assert.match(rows[0], /METRICS:/);
+    }
+    assert.doesNotMatch(draw(4).join("\n"), /WebS|cket/);
+  }
 });
 
 test("pi-bar probes any provider but only trusts the Sub2API schema", () => {
@@ -1061,7 +1107,7 @@ test("UA labels stop at the first slash and keep complete graphemes at both layo
   assert.ok(shortSource && renderSource);
   let ua = "";
   const sandbox = { getUserAgent: () => ua, visibleWidth, truncateToWidth };
-  const render = vm.runInNewContext(stripTypeScriptTypes(`${shortSource}\n${renderSource}\nrenderCodexBar;`), sandbox);
+  const render = vm.runInNewContext(stripTypeScriptTypes(`${shortSource}\n${renderSource}\n(segs, settings, width, fast) => renderCodexBar(segs, settings, width, { fast });`), sandbox);
   for (const [value, label] of [["codex_cli_rs/0.125.0 (Linux)", "codex_cli_rs"], ["agent/v1/extra", "agent"], ["custom-client-with-long-name (Linux x64)", "custom-client-with-long-name (Linux x64)"], ["模型🚀", "模型🚀"], ["", ""]]) {
     ua = value;
     const combined = label ? `— t/s · ${label}` : "— t/s";
