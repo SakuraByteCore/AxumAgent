@@ -6,7 +6,7 @@ import {basename,join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {getBundledPiNodeModules} from '../src/bundled-pi-cache.js';
 import {compileExtensionPackage} from '../src/compile-bundled-extensions.js';
-import {PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE,PI_GOAL_REGRESSION_GUARD_CLAUSE} from '../src/bundled-pi-patches.js';
+import {PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE} from '../src/bundled-pi-patches.js';
 
 const fixtureModules=resolve('../../refs/axum-validation/pi-cache/node_modules');
 const modules=process.env.AXUM_INTEGRATION_NODE_MODULES || (existsSync(fixtureModules)?fixtureModules:getBundledPiNodeModules());
@@ -47,7 +47,7 @@ test('production SDK: ordinary and /dispatch batches, disabled /agent, scoped ap
   function checkParentPrompt(entry){
    const prompt=capturedPrompts.get(entry);
    assert.ok(prompt?.includes('currently available: actively use it'),`${entry}: missing live delegation policy`);
-   assert.equal(prompt.split(PI_GOAL_REGRESSION_GUARD_CLAUSE).length-1,1);
+   assert.doesNotMatch(prompt, /【禁止回归】|\*\*核心底线\*\*：不破坏任何现有功能（零回归）/);
    assert.ok(!prompt.includes(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE),`${entry}: still forbidden from dispatching`);
   }
   async function releaseConcurrent(batch){
@@ -131,6 +131,7 @@ test('production SDK: ordinary and /dispatch batches, disabled /agent, scoped ap
   assert.deepEqual(all.result.details.records.map(record=>record.state),['completed','completed']);
   assert.equal(readFileSync(join(root,'second.mjs'),'utf8'),'export const second = 2;\n');
   assert.ok(childContexts.some(c=>JSON.stringify(c.messages).includes('[Role: fixer]')));
+  assert.doesNotMatch(JSON.stringify(childContexts), /【禁止回归】|零回归/);
   assert.ok(childModels.length>=2);assert.ok(childModels.every(([provider,id])=>provider==='production-fixture'&&id==='fixed'),'children use only the configured parent provider/model');
   assert.equal(childContexts.some(c=>JSON.stringify(c).includes('Add two independent modules and integrate their exports, then verify the result.')),false,'no inherited parent transcript');
   const integrated=await captured.executeTool('write',{path:'index.mjs',content:'export { value } from \'./module.mjs\'; export { second } from \'./second.mjs\';\n'});assert.equal(integrated.isError,false);

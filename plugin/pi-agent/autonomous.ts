@@ -1,5 +1,5 @@
 import type { ExtensionAPI } from "./shared.js";
-import { appendChildTaskGuards, appendRegressionGuard, DISPATCH_AGENT_GUARD_CLAUSE } from "./regression-guard.ts";
+import { appendDispatchAgentGuard, DISPATCH_AGENT_GUARD_CLAUSE } from "./dispatch-guard.ts";
 
 /** Policy is advice to the model, not a host-side scheduler or permission grant. */
 export function buildAutonomousPolicy(dispatchAvailable: boolean): string {
@@ -28,9 +28,9 @@ export function registerAutonomousPolicy(pi: ExtensionAPI): void {
 	pi.on("before_agent_start", (event) => {
 		const prompt = event.systemPrompt.replace(/<!-- axum:subagent-delegation-policy v[1-7] -->[\s\S]*?<!-- \/axum:subagent-delegation-policy -->/g, "");
 		// The Goal extension adds its single-thread rule before this hook in the bundle.
-		if (prompt.includes(DISPATCH_AGENT_GUARD_CLAUSE)) return { systemPrompt: appendRegressionGuard(prompt) };
+		if (prompt.includes(DISPATCH_AGENT_GUARD_CLAUSE)) return { systemPrompt: prompt };
 		const dispatchAvailable = pi.getActiveTools().includes("dispatch_agent");
 		const deliveryPrompt = `${prompt}\n\n${buildAutonomousPolicy(dispatchAvailable)}`;
-		return { systemPrompt: dispatchAvailable ? appendRegressionGuard(deliveryPrompt) : appendChildTaskGuards(deliveryPrompt) };
+		return { systemPrompt: dispatchAvailable ? deliveryPrompt : appendDispatchAgentGuard(deliveryPrompt) };
 	});
 }

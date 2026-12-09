@@ -11,7 +11,6 @@ import { registerAgentUi } from "./agentui.ts";
 import { enrichModelThinkingLevels } from "./thinking-levels.ts";
 import { registerCommandHooks } from "./hooks.ts";
 import { registerModelInputRefresh } from "./model-input.ts";
-import { appendRegressionGuard } from "./regression-guard.ts";
 import { registerProviderOutputTokens } from "./provider-output-tokens.ts";
 import { registerLiveModelThinking } from "./model-thinking-live.ts";
 import { registerLoop } from "./loop.ts";
@@ -1204,7 +1203,7 @@ async function buildPlanPrompt(
 ): Promise<string> {
 	const userTemplatePath = join(homedir(), ...PLAN_PROMPT_TEMPLATE_RELATIVE_PATH);
 	const hasUserTemplate = existsSync(userTemplatePath);
-	if (!hasUserTemplate && fallback !== undefined) return appendRegressionGuard(fallback);
+	if (!hasUserTemplate && fallback !== undefined) return fallback;
 
 	const templatePath = hasUserTemplate ? userTemplatePath : BUILTIN_PLAN_PROMPT_PATH;
 	const content = await readFile(templatePath, "utf8");
@@ -1215,7 +1214,7 @@ async function buildPlanPrompt(
 	if (!template.includes(PLAN_PROMPT_REQUIREMENT_PLACEHOLDER)) {
 		throw new Error(`Plan prompt template must include ${PLAN_PROMPT_REQUIREMENT_PLACEHOLDER}: ${templatePath}`);
 	}
-	return appendRegressionGuard(template.replaceAll(PLAN_PROMPT_REQUIREMENT_PLACEHOLDER, () => requirement));
+	return template.replaceAll(PLAN_PROMPT_REQUIREMENT_PLACEHOLDER, () => requirement);
 }
 
 const CLAUDE_DRIVER_SKILL_RELATIVE_PATH = ["skills", "claude-driver", "SKILL.md"];
@@ -1250,7 +1249,7 @@ export default function (pi: ExtensionAPI): void {
 	registerLoop(pi, {}, planMode.isActive);
 	registerLegacyRewindRecovery(pi);
 	pi.on("before_agent_start", (event) => ({
-		systemPrompt: planMode.augmentSystemPrompt(appendRegressionGuard(event.systemPrompt)),
+		systemPrompt: planMode.augmentSystemPrompt(event.systemPrompt),
 	}));
 	// The Zen free lane gates on the OpenCode v2 client fingerprint (v2 UA,
 	// four session headers, official read/shell tool definitions verbatim, no

@@ -269,16 +269,21 @@ function patchTermuxAutoInstall(content) {
   return content.replace(needle, replacement);
 }
 
-export const PI_GOAL_REGRESSION_GUARD_CLAUSE = "【禁止回归】若本次任务涉及代码修改：不得破坏已有功能；必须执行受影响范围既有测试；禁止删除或弱化原有断言；失败先修复再交付；并给出风险点、验证方法与恢复方案。";
 export const PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE = "【禁止委派】禁止调用 dispatch_agent 的 backend=\"controlled-pi\"；省略 backend 也视为 controlled-pi，禁止调用。任务由主线程直接完成，不得改用其他工具、别名或外部进程绕过。";
 
-export function patchPiGoalRegressionGuard(content) {
-  const clauses = [PI_GOAL_REGRESSION_GUARD_CLAUSE, PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE]
-    .map((clause) => JSON.stringify(clause))
-    .filter((clause) => !content.includes(clause));
-  if (clauses.length === 0) return content;
+const RETIRED_PI_GOAL_REGRESSION_LINES = new Set([
+  "【禁止回归】若本次任务涉及代码修改：不得破坏已有功能；必须执行受影响范围既有测试；禁止删除或弱化原有断言；失败先修复再交付；并给出风险点、验证方法与恢复方案。",
+  "**核心底线**：不破坏任何现有功能（零回归）",
+].map((clause) => `${JSON.stringify(clause)},`));
+
+export function patchPiGoalPromptGuards(content) {
+  // Old bundled caches contain the retired clause as a standalone array entry.
+  const updated = content.replace(/^[\t ]*"[^"\r\n]+",[\t ]*\r?\n/gm, (line) =>
+    RETIRED_PI_GOAL_REGRESSION_LINES.has(line.trim()) ? "" : line);
+  const dispatchClause = JSON.stringify(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE);
+  if (updated.includes(dispatchClause)) return updated;
   const anchor = '"Goal-mode rules:",';
-  return content.replace(anchor, `${anchor}\n${clauses.map((clause) => `        ${clause},`).join("\n")}`);
+  return updated.replace(anchor, `${anchor}\n        ${dispatchClause},`);
 }
 
 export function patchPiGoalAutoResumeSettings(content) {
@@ -2621,11 +2626,11 @@ export function applyBundledPiPatches(options) {
       ? patchFileInPlace(settingsPath, patchPiGoalLinkSyncFallback, patchPiGoalAutoResumeSettings)
       : { patched: false, file: settingsPath });
   }
-  // Patch sources and compiled caches so existing installations receive the rule.
+  // Clean retired prompt entries from both source and compiled caches.
   for (const extension of ["ts", "js"]) {
     const promptsPath = path.join(piGoalRoot, "src", `prompts.${extension}`);
     results.push(fs.existsSync(promptsPath)
-      ? patchFileInPlace(promptsPath, patchPiGoalRegressionGuard)
+      ? patchFileInPlace(promptsPath, patchPiGoalPromptGuards)
       : { patched: false, file: promptsPath });
   }
   for (const extension of ["ts", "js"]) {

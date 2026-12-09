@@ -47,7 +47,6 @@ import {
 } from "../plugin/pi-companion/kilo-free.ts";
 import { applyFingerprintToChatPayload, describeZenQuotaError } from "../plugin/pi-companion/zen-v2-wire.ts";
 import { enrichModelThinkingLevels, isAxumBaselineLevelMap } from "../plugin/pi-companion/thinking-levels.ts";
-import { REGRESSION_GUARD_CLAUSE } from "../plugin/pi-companion/regression-guard.ts";
 import { PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE } from "../src/bundled-pi-patches.js";
 
 // Hermetic tests: provider syncs are disabled file-wide;
@@ -195,9 +194,7 @@ test("build command reloads the plan template and rejects invalid or unreadable 
     notifications.length = 0;
     await pi.commands.get("build").handler("  需求  ", ctx);
     if (template?.includes("{{requirement}}")) {
-      assert.deepEqual(pi.messages, [{ message: `${expected}
-
-${REGRESSION_GUARD_CLAUSE}`, options: { deliverAs: "followUp", commandLabel: "/build", commandInput: "/build 需求" } }]);
+      assert.deepEqual(pi.messages, [{ message: expected, options: { deliverAs: "followUp", commandLabel: "/build", commandInput: "/build 需求" } }]);
       assert.equal(notifications.length, 0);
     } else {
       assert.equal(pi.messages.length, 0);
@@ -219,7 +216,7 @@ test("build command requests derived outcomes and a real confirmation before imp
   assert.match(pi.messages[0].message, /立即按已确认范围/);
   assert.match(pi.messages[0].message, /实施完成后自动执行项目已有的相关代码测试/);
   assert.match(pi.messages[0].message, /禁止删除、跳过或弱化原有断言/);
-  assert.ok(pi.messages[0].message.includes(REGRESSION_GUARD_CLAUSE));
+  assert.doesNotMatch(pi.messages[0].message, /【禁止回归】|零回归/);
   assert.ok(!pi.messages[0].message.includes(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE));
   assert.match(pi.messages[0].message, /每个测试失败项都提供对应用户 UAT/);
   assert.match(pi.messages[0].message, /前置条件、输入数据、逐步操作、预期结果、实际失败表现及修复状态/);
@@ -241,14 +238,12 @@ test("build command rejects empty requirements and cannot be shadowed by templat
   assert.match(notifications[0].message, /请输入需求/);
 }));
 
-test("before_agent_start appends the regression guard without changing the original prompt", async () => {
+test("before_agent_start leaves the ordinary system prompt intact", async () => {
   const pi = createPi();
   const original = "original system prompt";
   const event = { systemPrompt: original, systemPromptOptions: { appendSystemPrompt: "" } };
   const result = await emit(pi, "before_agent_start", event, {});
-  assert.ok(result.systemPrompt.startsWith(original));
-  assert.ok(result.systemPrompt.includes(REGRESSION_GUARD_CLAUSE));
-  assert.equal(result.systemPrompt, `${original}\n\n${REGRESSION_GUARD_CLAUSE}`);
+  assert.equal(result.systemPrompt, original);
   assert.equal(event.systemPrompt, original);
 });
 
@@ -265,7 +260,7 @@ test("plan command still sends the plan-first prompt", withBareHome(async () => 
   assert.match(pi.messages[0].message, /我的语气、催促或祈使句不解除规划态/);
   assert.match(pi.messages[0].message, /【终稿契约】/);
   assert.match(pi.messages[0].message, /<proposed_plan>/);
-  assert.ok(pi.messages[0].message.includes(REGRESSION_GUARD_CLAUSE));
+  assert.doesNotMatch(pi.messages[0].message, /【禁止回归】|零回归/);
   assert.ok(!pi.messages[0].message.includes(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE));
   assert.match(pi.messages[0].message, /代码修改类方案禁止写“无”/);
   assert.equal(pi.messages[0].options.deliverAs, "followUp");
@@ -288,8 +283,7 @@ test("plan command uses the user template when ~/.pi/agent/plan-prompt.md exists
   try {
     await pi.commands.get("plan").handler("add login", ctx);
 
-    assert.ok(pi.messages[0].message.startsWith("before add login after\n"));
-    assert.ok(pi.messages[0].message.includes(REGRESSION_GUARD_CLAUSE));
+    assert.equal(pi.messages[0].message, "before add login after\n");
     assert.ok(!pi.messages[0].message.includes(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE));
     assert.equal(pi.messages.length, 1);
     assert.equal(pi.messages[0].options.deliverAs, "followUp");

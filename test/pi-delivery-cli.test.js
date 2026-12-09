@@ -90,6 +90,7 @@ test('bundled Pi finalizes changed work with a bounded delivery audit', { timeou
     assert.deepEqual([code, signal], [0, null], stderr);
     assert.doesNotMatch(stderr, /Extension error|failed to load extension/i);
     assert.ok(active.requests[0]?.messages.some(m => JSON.stringify(m).includes('[Autonomous delivery policy]')), 'loaded compiled pi-agent in actual CLI');
+    assert.doesNotMatch(JSON.stringify(active.requests[0].messages), /【禁止回归】|零回归/);
     return { stdout: stdout.trim(), counts: active.requests.map(r => r.auditCount), cwd };
   }
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { DISPATCH_AGENT_GUARD_CLAUSE, REGRESSION_GUARD_CLAUSE } from '../plugin/pi-agent/regression-guard.ts';
+import { DISPATCH_AGENT_GUARD_CLAUSE } from '../plugin/pi-agent/dispatch-guard.ts';
 import { registerAutonomousPolicy } from '../plugin/pi-agent/autonomous.ts';
 import { parseQuickArgs, registerQuick, buildOrchestrationPrompt } from '../plugin/pi-agent/orchestrate.ts';
 
@@ -12,7 +12,7 @@ test('before_agent_start injects default goal delivery and follows live tool ava
  const event = { prompt: 'implement login and billing', systemPrompt: 'original system instructions' };
  const result = await start(event, {});
  assert.ok(result.systemPrompt.startsWith(event.systemPrompt));
- assert.ok(result.systemPrompt.includes(REGRESSION_GUARD_CLAUSE));
+ assert.doesNotMatch(result.systemPrompt, /【禁止回归】|零回归/);
  assert.ok(!result.systemPrompt.includes(DISPATCH_AGENT_GUARD_CLAUSE));
  assert.match(result.systemPrompt, /currently available: actively use it/);
  assert.match(result.systemPrompt, /trivial or indivisible task stays inline/);
@@ -30,7 +30,7 @@ test('before_agent_start injects default goal delivery and follows live tool ava
  assert.match(result.systemPrompt, /critical dependency path.*Integrate each completed lane promptly/s);
  active = ['read'];
  const restricted = await start(event, {});
- assert.ok(restricted.systemPrompt.includes(REGRESSION_GUARD_CLAUSE));
+ assert.doesNotMatch(restricted.systemPrompt, /【禁止回归】|零回归/);
  assert.equal(restricted.systemPrompt.split(DISPATCH_AGENT_GUARD_CLAUSE).length - 1, 1);
  assert.doesNotMatch(restricted.systemPrompt, /authorize exact testCommands|Default workers use controlled-pi/);
  assert.match(restricted.systemPrompt, /not currently available: perform the work inline/);
@@ -40,7 +40,7 @@ test('before_agent_start injects default goal delivery and follows live tool ava
  active = ['dispatch_agent'];
  const goalPrompt = `${event.systemPrompt}\n\n${DISPATCH_AGENT_GUARD_CLAUSE}`;
  const goal = await start({ ...event, systemPrompt: goalPrompt }, {});
- assert.equal(goal.systemPrompt, `${goalPrompt}\n\n${REGRESSION_GUARD_CLAUSE}`);
+ assert.equal(goal.systemPrompt, goalPrompt);
 });
 
 test('quick command has concise default without deadline, retains explicit real deadline', async () => {
