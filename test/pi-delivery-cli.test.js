@@ -22,7 +22,7 @@ const read = tool('read', { path: 'result.txt' });
 
 // Real bundled Pi CLI and extension loader, real tools and workspaces. Only the
 // provider is replaced, so this asserts runtime behavior, not model quality.
-test('bundled Pi finalizes changed work with a bounded delivery audit', { timeout: 60000, skip: !fs.existsSync(cli) }, async t => {
+test('bundled Pi finalizes changed work without automatic delivery audit', { timeout: 60000, skip: !fs.existsSync(cli) }, async t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'axum-delivery-'));
   const agentDir = path.join(root, 'agent');
   const extension = path.join(root, 'pi-agent');
@@ -75,12 +75,12 @@ test('bundled Pi finalizes changed work with a bounded delivery audit', { timeou
   } } }));
   fs.writeFileSync(path.join(agentDir, 'settings.json'), JSON.stringify({ compaction: { enabled: false }, retry: { enabled: false } }));
 
-  async function run(name, replies, { prompt = 'Deliver result.txt and verify its contents.', enabled = true } = {}) {
+  async function run(name, replies, { prompt = 'Deliver result.txt and verify its contents.', enabled } = {}) {
     const cwd = path.join(root, name);
     fs.mkdirSync(cwd);
     active = { replies, requests: [] };
     const child = spawn(process.execPath, [cli, '-ne', '-e', path.join(extension, 'index.js'), '--provider', 'deliveryfixture', '--model', 'fixture', '--thinking', 'off', '--tools', 'read,write', '--no-session', '-p', prompt], {
-      cwd, env: { ...process.env, PI_CODING_AGENT_DIR: agentDir, AXUM_DELIVERY_AUDIT: enabled ? '1' : '0' }, stdio: ['ignore', 'pipe', 'pipe'],
+      cwd, env: { ...process.env, PI_CODING_AGENT_DIR: agentDir, AXUM_DELIVERY_AUDIT: enabled === undefined ? undefined : enabled ? '1' : '0' }, stdio: ['ignore', 'pipe', 'pipe'],
     });
     let stdout = '', stderr = '';
     child.stdout.on('data', c => stdout += c);
@@ -133,32 +133,31 @@ test('bundled Pi finalizes changed work with a bounded delivery audit', { timeou
     assert.equal(active.requests.length, 3);
   });
 
-  await t.test('unfinished write continues, reads back and returns the verified result', async () => {
-    const result = await run('recovery', [write, 'I wrote the file but can only go this far.', read, ({ messages }) => {
-      assert.ok(messages.some(m => m.role === 'tool' && JSON.stringify(m.content).includes('delivered')));
-      return 'Verified result.txt: delivered';
-    }]);
+  await t.test('changed work stops without an injected read-back or extra model request', async () => {
+    const result = await run('no-audit', [write, 'Delivered result.txt.'], { prompt: 'Write result.txt and finish.' });
     assert.equal(fs.readFileSync(path.join(result.cwd, 'result.txt'), 'utf8'), 'delivered\n');
-    assert.equal(result.stdout, 'Verified result.txt: delivered');
-    assert.deepEqual(result.counts, [0, 0, 1, 1], 'audit stays until the first tool action consumes it');
+    assert.equal(result.stdout, 'Delivered result.txt.');
+    assert.deepEqual(result.counts, [0, 0], 'only the write and final response may request the model');
   });
-  await t.test('existing read-back, plain answers, decisions and opt-out keep their stop', async () => {
+  await t.test('explicit read-back, plain answers, decisions and legacy flags keep their stop', async () => {
     const checked = await run('checked', [write, read, 'Already verified.']);
     assert.deepEqual([checked.stdout, checked.counts], ['Already verified.', [0, 0, 0]]);
     const answer = await run('answer', ['Four.'], { prompt: 'What is two plus two?' });
     assert.deepEqual([answer.stdout, answer.counts], ['Four.', [0]]);
     const waiting = await run('waiting', [write, '请选择下一步使用哪种格式？']);
     assert.deepEqual([waiting.stdout, waiting.counts], ['请选择下一步使用哪种格式？', [0, 0]]);
-    const optedOut = await run('disabled', [write, 'Stopped without an audit.'], { enabled: false });
-    assert.deepEqual([optedOut.stdout, optedOut.counts], ['Stopped without an audit.', [0, 0]]);
+    for (const enabled of [false, true]) {
+      const legacy = await run(`legacy-${enabled}`, [write, 'Stopped without an audit.'], { enabled });
+      assert.deepEqual([legacy.stdout, legacy.counts], ['Stopped without an audit.', [0, 0]]);
+    }
   });
-  await t.test('second premature stop does not cause an infinite retry', async () => {
-    const result = await run('limit', [write, 'Still incomplete.', 'No verification was performed.']);
-    assert.equal(result.stdout, 'No verification was performed.');
-    assert.deepEqual(result.counts, [0, 0, 1]);
+  await t.test('premature final answers are not retried automatically', async () => {
+    const result = await run('limit', [write, 'Still incomplete.']);
+    assert.equal(result.stdout, 'Still incomplete.');
+    assert.deepEqual(result.counts, [0, 0]);
   });
 
-  await t.test('RPC settles after auditing, does not replay the audit, and honors abort and errors', async () => {
+  await t.test('RPC settles without auditing and preserves session recovery, aborts and errors', async () => {
     const cwd = path.join(root, 'rpc'); fs.mkdirSync(cwd);
     const goal = path.join(getBundledPiNodeModules(), '@narumitw', 'pi-goal', 'src', 'index.js');
     const child = spawn(process.execPath, [cli, '-ne', '-e', goal, '-e', path.join(extension, 'index.js'), '--provider', 'deliveryfixture', '--model', 'fixture', '--thinking', 'off', '--tools', 'read,write,goal_complete,goal_blocked', '--session-dir', path.join(cwd, 'sessions'), '--mode', 'rpc'], {
@@ -190,14 +189,14 @@ test('bundled Pi finalizes changed work with a bounded delivery audit', { timeou
     };
     const counts = () => active.requests.map(r => r.auditCount);
     const lastAssistant = async () => (await rpc('get_messages')).messages.findLast(m => m.role === 'assistant');
-    await (await start('Deliver and verify result.txt', [write, 'Incomplete.', read, 'Verified via RPC.']))();
-    assert.deepEqual(counts(), [0, 0, 1, 1]);
-    assert.equal((await lastAssistant()).content.at(-1).text, 'Verified via RPC.');
+    await (await start('Write result.txt and finish.', [write, 'Delivered via RPC.']))();
+    assert.deepEqual(counts(), [0, 0]);
+    assert.equal((await lastAssistant()).content.at(-1).text, 'Delivered via RPC.');
     const { sessionFile } = await rpc('get_state');
-    assert.ok(fs.readFileSync(sessionFile, 'utf8').includes('axum-delivery-audit'));
+    assert.ok(!fs.readFileSync(sessionFile, 'utf8').includes('axum-delivery-audit'));
     assert.equal((await rpc('new_session')).cancelled, false);
     assert.equal((await rpc('switch_session', { sessionPath: sessionFile })).cancelled, false);
-    assert.equal((await lastAssistant()).content.at(-1).text, 'Verified via RPC.');
+    assert.equal((await lastAssistant()).content.at(-1).text, 'Delivered via RPC.');
     await (await start('What is six times seven?', ['42']))();
     assert.deepEqual(counts(), [0]);
     assert.equal((await lastAssistant()).content.at(-1).text, '42');

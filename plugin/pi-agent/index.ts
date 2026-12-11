@@ -1,7 +1,6 @@
 import { registerAstTools } from "./ast.ts";
 import { registerDebuggerTools } from "./debugger.ts";
 import { registerAutonomousPolicy } from "./autonomous.js";
-import { registerDeliveryAudit } from "./delivery-audit.js";
 import { registerAgentManagement } from "./manage.js";
 import { registerDesktopPet } from "./desktop-pet.js";
 import { registerClear } from "./clear.js";
@@ -40,7 +39,6 @@ export default function userAgent(pi: ExtensionAPI): void {
 		return false;
 	};
 	registerAutonomousPolicy(pi);
-	registerDeliveryAudit(pi);
 	const runningAgents = new Set<RunningAgent>();
 	registerAgentManagement(pi,registryFor(runningAgents),runningAgents);
 	const disabledCommands = new Set<string>();
