@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createInterface } from 'node:readline';
 import { tmpdir } from 'node:os';
@@ -9,6 +9,8 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { getBundledPiCacheRoot } from '../src/bundled-pi-cache.js';
+import { promptHistoryPath } from '../plugin/pi-bar/prompt-history.ts';
 
 const bridge = new URL('../desktop/bridge.mjs', import.meta.url);
 
@@ -50,7 +52,7 @@ test('desktop composer reaches Pi interactive commands, dialogs and streaming ou
     },
   });`);
   const child = spawn(process.execPath, [fileURLToPath(bridge), '--approve', '--no-mcp', '-e', extension], {
-    cwd: workspace, env: { ...process.env, HOME: root, USERPROFILE: root, PI_CODING_AGENT_DIR: agent, PI_OFFLINE: '1', AXUM_DESKTOP_PET: '0' },
+    cwd: workspace, env: { ...process.env, HOME: root, USERPROFILE: root, PI_CODING_AGENT_DIR: agent, AXUM_BUNDLED_PI_DIR: getBundledPiCacheRoot(), PI_OFFLINE: '1', AXUM_DESKTOP_PET: '0' },
   });
   const closed = once(child, 'close');
   const streamController = new AbortController();
@@ -129,25 +131,42 @@ test('desktop composer reaches Pi interactive commands, dialogs and streaming ou
   assert.equal(prompts.length, 1);
   assert.match(JSON.stringify(prompts[0]), /测试多行.*第二行/);
   await submit('/desktopspec initial');
-  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/desktopspec'), 'prompt command label');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/desktopspec initial'), 'prompt command and requirement');
   await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'prompt command final response');
   assert.deepEqual(prompts[1], [{ type: 'text', text: 'Desktop template body: initial' }]);
+  assert.ok(events.some(event => screen(event, '/desktopspec initial')), 'terminal shows command and requirement');
   assert.ok(!events.some(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && /Desktop template body/.test(item.text))));
   await writeFile(join(agent, 'desktopnew-prompt.md'), 'New desktop template: {{requirement}}');
   await submit('/reload');
   await waitFor(event => event.type === 'notice' && /Reloaded keybindings/.test(event.text), 'desktop reload completion');
   await submit('/desktopnew added');
-  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/desktopnew'), 'new prompt command label');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/desktopnew added'), 'new prompt command and requirement');
   await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'new prompt command final response');
   assert.deepEqual(prompts[2], [{ type: 'text', text: 'New desktop template: added' }]);
   await submit('/build desktop request');
-  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/build'), 'build command label');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/build desktop request'), 'build command and requirement');
   await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'build command final response');
   assert.match(JSON.stringify(prompts[3]), /需求确认后实施.*desktop request/);
   assert.ok(!events.some(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && /需求确认后实施/.test(item.text))));
+  await submit('/plan add login');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'user' && item.text === '/plan add login'), 'plan command and requirement');
+  await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'plan command final response');
+  assert.ok(events.some(event => screen(event, '/plan add login')), 'terminal shows plan requirement');
+  assert.match(JSON.stringify(prompts[4]), /add login/);
+  await submit('/plan cancel');
+  await waitFor(event => event.type === 'notice' && /No plan was executed/i.test(event.text), 'cancel plan after command response');
+  const historyFile = promptHistoryPath(workspace, agent);
+  const promptHistory = () => readFile(historyFile, 'utf8').then(text => text.trim().split('\n').map(line => JSON.parse(line)));
+  const savedHistory = await promptHistory();
+  assert.ok(savedHistory.includes('/desktopspec initial'));
+  assert.ok(savedHistory.includes('/desktopnew added'));
+  assert.ok(savedHistory.includes('/build desktop request'));
+  assert.ok(!savedHistory.some(text => /Desktop template body|New desktop template|需求确认后实施/.test(text)));
+  assert.ok(!savedHistory.includes('/desktopspec'), 'rendering must not insert a short label');
   await submit('!!printf desktop-shell-fixture');
   await waitFor(event => screen(event, 'desktop-shell-fixture'), 'native shell command');
   await waitFor(event => event.type === 'messages' && event.items.some(item => item.role === 'toolResult' && item.text === 'desktop-shell-fixture'), 'shell result in conversation');
+  const beforeResume = await promptHistory();
   await submit('/new');
   await waitFor(event => event.type === 'messages' && event.reset && event.items.length === 0, '/new clears conversation');
   await waitFor(event => chat(event) && event.sessionId !== initial.sessionId, '/new changes session');
@@ -157,6 +176,8 @@ test('desktop composer reaches Pi interactive commands, dialogs and streaming ou
   await send({ type: 'input', text: '\r' });
   await waitFor(event => event.type === 'messages' && event.reset && event.items.some(item => item.role === 'assistant' && item.text === '第一段；第二段'), 'resumed transcript');
   await waitFor(event => chat(event) && event.sessionId === initial.sessionId, 'original session restored');
+  assert.deepEqual(await promptHistory(), beforeResume, 'session replay must not write generated prompts to history');
+  assert.ok(events.some(event => event.type === 'messages' && event.reset && event.items.some(item => item.role === 'user' && item.text === '/desktopspec initial')), 'resumed command keeps its requirement');
   await submit('/quit');
   assert.equal((await waitFor(event => event.type === 'exit', '/quit exits Pi')).code, 0);
   child.stdin.end();

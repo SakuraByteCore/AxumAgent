@@ -102,6 +102,12 @@ ${installAxumSystemPromptRefresh.toString()}
 // the existing user-message path (including auth checks and follow-up delivery).
 export function patchPiPromptCommandLabel(content) {
   const marker = "AXUM_PI_PROMPT_COMMAND_LABEL";
+  // Upgrade cached V1 patches as well as fresh upstream files.
+  content = content
+    .replace('return this._followUpMessages.map(queued => queued.label ?? queued);',
+      'return this._followUpMessages.map(queued => queued.input ?? queued.label ?? queued);')
+    .replace('const text = entry.message.commandLabel ?? contentText(entry.message.content, "");',
+      'const text = entry.message.commandInput ?? entry.message.commandLabel ?? contentText(entry.message.content, "");');
   if (content.includes(marker)) return content;
   const replacements = [
     ['            source: "extension",\n        });', '            source: "extension",\n            commandLabel: options?.commandLabel,\n            commandInput: options?.commandInput,\n        });'],
@@ -114,38 +120,53 @@ export function patchPiPromptCommandLabel(content) {
     ['const steeringIndex = this._steeringMessages.indexOf(messageText);', 'const steeringIndex = event.message.commandLabel ? -1 : this._steeringMessages.indexOf(messageText);'],
     ['followUp: [...this._followUpMessages],', 'followUp: this.getFollowUpMessages(),'],
     ['const followUp = [...this._followUpMessages];', 'const followUp = this._followUpMessages.map(queued => queued.input ?? queued);'],
-    ['return this._followUpMessages;', 'return this._followUpMessages.map(queued => queued.label ?? queued);'],
-    ['const text = contentText(entry.message.content, "");', 'const text = entry.message.commandLabel ?? contentText(entry.message.content, "");'],
+    ['return this._followUpMessages;', 'return this._followUpMessages.map(queued => queued.input ?? queued.label ?? queued);'],
+    ['const text = contentText(entry.message.content, "");', 'const text = entry.message.commandInput ?? entry.message.commandLabel ?? contentText(entry.message.content, "");'],
   ];
   if (replacements.some(([needle]) => !content.includes(needle))) return content;
   return replacements.reduce((patched, [needle, value]) => patched.replace(needle, value), content) + `\n// ${marker}\n`;
 }
 
 function patchPiPromptCommandDisplay(content) {
-  return content.replace('if (message.role !== "user")\n            return "";\n        const textBlocks',
-    'if (message.role !== "user")\n            return "";\n        if (message.commandLabel) return message.commandLabel;\n        const textBlocks');
+  return content
+    .replace('if (message.commandLabel) return message.commandLabel;',
+      'if (message.commandLabel) return message.commandInput ?? message.commandLabel;')
+    // Session replay renders messages, but must not record generated templates.
+    .replace('if (options?.populateHistory) {', 'if (options?.populateHistory && !message.commandLabel) {')
+    .replace('if (message.role !== "user")\n            return "";\n        const textBlocks',
+      'if (message.role !== "user")\n            return "";\n        if (message.commandLabel) return message.commandInput ?? message.commandLabel;\n        const textBlocks');
 }
 
 function patchPiPromptCommandSessionPreview(content) {
-  return content.replace('const textContent = extractTextContent(message);',
-    'const textContent = (message.role === "user" && message.commandLabel) || extractTextContent(message);');
+  return content
+    .replace('const textContent = (message.role === "user" && message.commandLabel) || extractTextContent(message);',
+      'const textContent = (message.role === "user" && (message.commandInput ?? message.commandLabel)) || extractTextContent(message);')
+    .replace('const textContent = extractTextContent(message);',
+      'const textContent = (message.role === "user" && (message.commandInput ?? message.commandLabel)) || extractTextContent(message);');
 }
 
 function patchPiPromptCommandTree(content) {
   return content
+    .replace('const content = msg.commandLabel ?? normalize(this.extractContent(msgWithContent.content));',
+      'const content = msg.commandInput ?? msg.commandLabel ?? normalize(this.extractContent(msgWithContent.content));')
     .replace('const content = normalize(this.extractContent(msgWithContent.content));',
-      'const content = msg.commandLabel ?? normalize(this.extractContent(msgWithContent.content));')
+      'const content = msg.commandInput ?? msg.commandLabel ?? normalize(this.extractContent(msgWithContent.content));')
+    .replace('parts.push((msg.role === "user" && msg.commandLabel) || this.extractContent(msg.content));',
+      'parts.push((msg.role === "user" && (msg.commandInput ?? msg.commandLabel)) || this.extractContent(msg.content));')
     .replace('parts.push(this.extractContent(msg.content));',
-      'parts.push((msg.role === "user" && msg.commandLabel) || this.extractContent(msg.content));')
+      'parts.push((msg.role === "user" && (msg.commandInput ?? msg.commandLabel)) || this.extractContent(msg.content));')
+    .replace('text = (entry.message.role === "user" && entry.message.commandLabel) || this.extractFullContent(entry.message.content);',
+      'text = (entry.message.role === "user" && (entry.message.commandInput ?? entry.message.commandLabel)) || this.extractFullContent(entry.message.content);')
     .replace('text = this.extractFullContent(entry.message.content);',
-      'text = (entry.message.role === "user" && entry.message.commandLabel) || this.extractFullContent(entry.message.content);');
+      'text = (entry.message.role === "user" && (entry.message.commandInput ?? entry.message.commandLabel)) || this.extractFullContent(entry.message.content);');
 }
 
 function patchPiPromptCommandExport(content) {
-  return content.replace('JSON.stringify(sessionData)', `JSON.stringify({
+  return content.replace('text: entry.message.commandLabel }', 'text: entry.message.commandInput ?? entry.message.commandLabel }')
+    .replace('JSON.stringify(sessionData)', `JSON.stringify({
         ...sessionData,
         entries: sessionData.entries.map(entry => entry.type === "message" && entry.message.role === "user" && entry.message.commandLabel
-            ? { ...entry, message: { role: "user", timestamp: entry.message.timestamp, content: [{ type: "text", text: entry.message.commandLabel }] } }
+            ? { ...entry, message: { role: "user", timestamp: entry.message.timestamp, content: [{ type: "text", text: entry.message.commandInput ?? entry.message.commandLabel }] } }
             : entry),
     })`);
 }

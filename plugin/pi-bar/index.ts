@@ -743,9 +743,20 @@ export class DashedBorderEditor extends RuntimeCustomEditor {
     return true;
   }
 
+  override submitValue(): void {
+    // Desktop submits through the native editor method rather than a keypress.
+    const wasHandlingInput = this.handlingEditorInput;
+    this.handlingEditorInput = true;
+    try {
+      super.submitValue();
+    } finally {
+      this.handlingEditorInput = wasHandlingInput;
+    }
+  }
+
   override addToHistory(text: string): void {
     // Pi also calls addToHistory while rendering an old session. Only the
-    // synchronous call from Enter or a follow-up key represents a new use.
+    // synchronous call from a keypress or native submission represents a new use.
     if (!this.handlingEditorInput) return;
     const entry = text.trim();
     if (!entry) return;

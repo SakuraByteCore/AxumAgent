@@ -220,6 +220,31 @@ test("live editor history refresh preserves navigation, drafts and external writ
 		assert.equal(key("\x1b[A"), "keep");
 		assert.equal(key("\x1b[A"), "keep", "global reuse appears only once in the merged editor history");
 	});
+	await t.test("prompt commands keep only submitted input, never generated templates or replay labels", async () => {
+		write(["keep"], ["global"]);
+		editor.onSubmit = text => {
+			editor.addToHistory(text);
+			queueMicrotask(() => editor.addToHistory("Private generated plan template\nadd login"));
+		};
+		editor.setText("/plan add login"); key("\r");
+		await Promise.resolve();
+		assert.deepEqual(readEntries(project), ["keep", "/plan add login"]);
+		editor.addToHistory("/plan");
+		editor.addToHistory("Private generated plan template\nadd login");
+		assert.deepEqual(readEntries(project), ["keep", "/plan add login"]);
+		assert.deepEqual(readEntries(global), ["global"]);
+		const reopened = new mod.DashedBorderEditor({ terminal: { rows: 24 }, requestRender() {} }, theme, bindings);
+		reopened.handleInput("\x1b[A");
+		assert.equal(reopened.getText(), "/plan add login");
+	});
+	await t.test("native desktop submission persists original input without accepting generated replay", () => {
+		write(["keep"], ["global"]);
+		editor.onSubmit = text => editor.addToHistory(text);
+		editor.setText("/plan desktop task"); editor.submitValue();
+		assert.deepEqual(readEntries(project), ["keep", "/plan desktop task"]);
+		editor.addToHistory("Private generated plan template");
+		assert.deepEqual(readEntries(project), ["keep", "/plan desktop task"]);
+	});
 	await t.test("browsing is read-only; Enter moves the 13th entry to the front without duplicates", () => {
 		const entries = Array.from({ length: 15 }, (_, i) => `prompt-${i + 1}`);
 		const reused = entries.at(-13);

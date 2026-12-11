@@ -230,6 +230,8 @@ Saved rules are picked up automatically by the next user message in the same ses
 
 Run `/plan` to enter read-only mode without starting a model turn, then describe the task. Use `/plan <requirement>` to enter and send the task in one step with your plan template.
 
+Prompt commands such as `/plan <requirement>` and `/build <requirement>` display the command and your requirement, not the expanded template. Prompt history keeps only your original input; generated templates are not added.
+
 - The terminal opens a review menu when the plan is ready. Use `/plan review` to reopen it. Send feedback to revise the plan; this invalidates the previous approval option.
 - Choose **Approve and implement** or run `/plan approve` to implement the current proposal under normal tool permissions. Run `/plan cancel` to leave without executing it.
 - Planning allows file inspection but blocks edits, most shell commands, and tools outside the read-only allowlist. Scheduled prompts wait until planning ends. Resuming a session restores its planning state.

@@ -69,7 +69,7 @@ async function scanSession(filePath, size, maxSummaryChars, signal) {
     messageCount++;
     if (summary !== undefined || entry.message?.role !== "user") return;
     const { content } = entry.message;
-    const text = entry.message.commandLabel ?? (typeof content === "string" ? content : Array.isArray(content)
+    const text = entry.message.commandInput ?? entry.message.commandLabel ?? (typeof content === "string" ? content : Array.isArray(content)
       ? content.find(part => part?.type === "text" && part.text)?.text : undefined);
     if (typeof text === "string") summary = text.slice(0, maxSummaryChars);
   };
@@ -218,7 +218,7 @@ export function readSession({ file, env = process.env, skip = 0, maxMessages = 5
           let toolInput = "";
           let toolResult = false;
           if (role === "user" && typeof msg.commandLabel === "string") {
-            text = msg.commandLabel;
+            text = msg.commandInput ?? msg.commandLabel;
           } else if (typeof msg.content === "string") {
             text = msg.content;
           } else if (Array.isArray(msg.content)) {
