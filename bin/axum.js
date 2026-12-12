@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { enableCompileCache, flushCompileCache } from "node:module";
 import { supportedBundledPiExtensions } from "../src/bundled-pi-platform.js";
 import { getUserAgent } from "../src/provider-config.js";
 import { buildFastLoaderNodeOptions, stripFastLoaderNodeOptions } from "../src/fast-loader-env.js";
@@ -530,9 +531,11 @@ function buildPiEnv(compileCacheDir) {
 
 
 async function runPi(passthrough) {
-  const [{ ensureBundledPi }, { getBundledPiCacheRoot }, { resolvePiCli, resolveBundledExtensions }, { getDefaultProviderSelection, ensureDefaultProviderReasoningSupport, DEFAULT_THINKING_LEVEL, ensureTuiModeDefault, ensureWebSearchWorkflowDefault, ensureSubagentForegroundDefaults, getAgentDir }, { supportedBundledPiPackages }, { ensureTodoProgressPolicy, ensureParallelToolBatchingPolicy, ensureFocusExecutionPolicy, ensureSubagentDelegationPolicy }, { archivePendingCrashes }, { ensurePiCommandShim }, { spawn }] = await Promise.all([
+  const { getBundledPiCacheRoot } = await import("../src/bundled-pi-cache.js");
+  const compileCacheDir = path.join(getBundledPiCacheRoot({ env: process.env }), `v8-compile-cache-${process.version}`);
+  enableCompileCache(process.env.NODE_COMPILE_CACHE || compileCacheDir);
+  const [{ ensureBundledPi }, { resolvePiCli, resolveBundledExtensions }, { getDefaultProviderSelection, ensureDefaultProviderReasoningSupport, DEFAULT_THINKING_LEVEL, ensureTuiModeDefault, ensureWebSearchWorkflowDefault, ensureSubagentForegroundDefaults, getAgentDir }, { supportedBundledPiPackages }, { ensureTodoProgressPolicy, ensureParallelToolBatchingPolicy, ensureFocusExecutionPolicy, ensureSubagentDelegationPolicy }, { archivePendingCrashes }, { ensurePiCommandShim }, { spawn }] = await Promise.all([
     import("../src/ensure-bundled-pi.js"),
-    import("../src/bundled-pi-cache.js"),
     import("../src/resolve-bundled-pi.js"),
     import("../src/provider-config.js"),
     import("../src/bundled-pi-platform.js"),
@@ -580,13 +583,22 @@ async function runPi(passthrough) {
   // Axum's bundled extension set. In safe mode, keep -ne but intentionally skip
   // every bundled -e entry so a broken extension cannot block startup.
   const args = [piCli, "-ne", ...extensionArgs, ...defaultArgs, ...piArgs];
-  const compileCacheDir = path.join(getBundledPiCacheRoot(bundledPiOptions), `v8-compile-cache-${process.version}`);
   // pi 在启动界面会对未通知的崩溃记录弹出 "pi crashed on ..." 告警；启动前
   // 先把它们归档到 axum-crashes.json 并标记为已通知，用户不再看到该告警。
   archivePendingCrashes(getAgentDir(bundledPiOptions.env));
   const childEnv = buildPiEnv(compileCacheDir);
   childEnv.AXUM_EXPLICIT_THINKING = hasArg(piArgs, "--thinking") ? "1" : "0";
   const desktop = process.connected && process.env.AXUM_DESKTOP_CHILD === "1";
+  const inheritedLoader = stripFastLoaderNodeOptions(process.env.NODE_OPTIONS) !== String(process.env.NODE_OPTIONS ?? "").trim();
+  if (!desktop && !inheritedLoader) {
+    // Terminal/RPC needs no wrapper; desktop IPC and inherited hooks keep process isolation.
+    Object.assign(process.env, childEnv);
+    process.argv = [process.execPath, ...args];
+    await import("../src/pi-web-fast-loader.js");
+    await import(pathToFileURL(piCli).href);
+    return;
+  }
+  flushCompileCache();
   if (desktop) delete childEnv.AXUM_DESKTOP_CHILD;
   const preload = new URL("../src/pi-desktop-loader.js", import.meta.url).href;
   const child = spawn(process.execPath, desktop ? ["--import", preload, ...args] : args, {

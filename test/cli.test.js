@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { spawn, spawnSync } from "node:child_process";
 import test from "node:test";
 import { getInstalledVersion } from "../src/version-config.js";
@@ -367,6 +368,29 @@ test("axum code preserves a pre-existing NODE_COMPILE_CACHE", () => {
   assert.equal(result.status, 0, result.stderr);
   const probe = JSON.parse(fs.readFileSync(envFile, "utf8"));
   assert.equal(probe.compileCache, "/custom/compile-cache");
+});
+
+test("terminal Code reuses its process while inherited loaders stay isolated", t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "axum-cli-process-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const cache = path.join(dir, "cache");
+  const agentDir = path.join(dir, "agent");
+  const probeFile = path.join(dir, "probe.json");
+  writePiEnvProbeCache(cache, probeFile);
+  writeAgentSettings(agentDir);
+  fs.writeFileSync(path.join(cache, "node_modules/@earendil-works/pi-coding-agent/dist/cli.js"),
+    `import fs from "node:fs"; import { getCompileCacheDir } from "node:module"; fs.writeFileSync(${JSON.stringify(probeFile)}, JSON.stringify({ pid: process.pid, inherited: globalThis.oldLoader ?? false, compileCache: getCompileCacheDir() }));`);
+  const loader = path.join(dir, "pi-web-fast-loader.js");
+  fs.writeFileSync(loader, "globalThis.oldLoader = true;");
+  for (const inherited of [false, true]) {
+    const env = writeWin32TestEnv(process.env, { HOME: path.join(dir, "home"), AXUM_BUNDLED_PI_DIR: cache, PI_CODING_AGENT_DIR: agentDir, NODE_OPTIONS: inherited ? `--import=${JSON.stringify(pathToFileURL(loader).href)}` : "" });
+    const result = spawnSync(process.execPath, ["bin/axum.js", "code", "--help"], { env, encoding: "utf8", timeout: 30000 });
+    assert.equal(result.status, 0, result.stderr);
+    const probe = JSON.parse(fs.readFileSync(probeFile, "utf8"));
+    assert.equal(probe.pid === result.pid, !inherited);
+    assert.equal(probe.inherited, false);
+    assert.ok(probe.compileCache?.startsWith(path.join(cache, `v8-compile-cache-${process.version}`)));
+  }
 });
 
 test("axum code prefers compiled extension JS over TS sources", () => {

@@ -497,12 +497,30 @@ export function patchPiDispatchOnlyLoader(content) {
 function patchPiJitiLazyLoader(content) {
   if (content.includes(PI_JITI_LAZY_LOADER_MARKER)) return content;
 
+  const modernNeedle = "    const createJitiImpl = await getCreateJiti();";
+  if (content.split(modernNeedle).length === 2) {
+    // Pi 1.7 already defers jiti itself, but still routes compiled JS through it.
+    const nativeFastPath = [
+      "    // " + PI_JITI_LAZY_LOADER_MARKER + ": preserve embedded aliases and TS fallback.",
+      '    if (!usesEmbeddedModules && !isTypeScriptSourceRuntime && /\\.(?:[cm]?js)$/.test(extensionPath)) {',
+      "        try {",
+      '            const { pathToFileURL } = await import("node:url");',
+      "            const nativeModule = await import(pathToFileURL(extensionPath).href);",
+      "            const nativeFactory = nativeModule?.default;",
+      '            if (typeof nativeFactory !== "function") return undefined;',
+      "            if (isCurrentCacheToken(cacheToken)) extensionCache.set(extensionPath, nativeFactory);",
+      "            return nativeFactory;",
+      "        } catch (error) {",
+      '            if (!["ERR_MODULE_NOT_FOUND", "MODULE_NOT_FOUND", "ERR_UNKNOWN_FILE_EXTENSION", "ERR_UNSUPPORTED_DIR_IMPORT", "ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING"].includes(error.code)) throw error;',
+      "        }",
+      "    }",
+    ].join("\n");
+    return content.replace(modernNeedle, nativeFastPath + "\n" + modernNeedle);
+  }
+
   const staticImportNeedle = 'import { createJiti } from "jiti/static";\n';
-  if (!content.includes(staticImportNeedle)) return content;
-
   const createJitiNeedle = "    const jiti = createJiti(import.meta.url, {\n";
-  if (!content.includes(createJitiNeedle)) return content;
-
+  if (!content.includes(staticImportNeedle) || !content.includes(createJitiNeedle)) return content;
   const nativeFastPath = [
     "    // " + PI_JITI_LAZY_LOADER_MARKER + ": plain-JS entries skip jiti entirely; defer jiti/babel until a TS entry needs it.",
     "    if (!extensionPath.endsWith(\".ts\")) {",

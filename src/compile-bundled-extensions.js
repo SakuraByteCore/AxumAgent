@@ -218,6 +218,11 @@ export function compileExtensionPackage({ packageRoot, transform, log = () => {}
       skipped.push(rel);
       continue;
     }
+    // Type-only modules have no JS output; do not reload the TS transformer for them.
+    if (manifest.empty?.[rel] === sourceHash && !jsExists) {
+      collisions.push(rel);
+      continue;
+    }
     if (jsExists && manifest.files[rel] === undefined && !staleManifest) {
       collisions.push(rel);
       continue;
@@ -238,10 +243,18 @@ export function compileExtensionPackage({ packageRoot, transform, log = () => {}
       collisions.push(rel);
       continue;
     }
-    if (typeof output !== "string" || output.length === 0 || output.includes("exports.")) {
+    if (output === "") {
+      manifest.empty ??= {};
+      manifest.empty[rel] = sourceHash;
+      collisions.push(rel);
+      dirty = true;
+      continue;
+    }
+    if (typeof output !== "string" || output.includes("exports.")) {
       collisions.push(rel);
       continue;
     }
+    if (manifest.empty) delete manifest.empty[rel];
     fs.writeFileSync(jsPath, output);
     manifest.files[rel] = sourceHash;
     compiled.push(rel);

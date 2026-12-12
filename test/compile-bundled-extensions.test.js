@@ -169,3 +169,20 @@ test("compilation reads each source once and repairs missing output", () => {
     assert.deepEqual(compileExtensionPackage({ packageRoot: root, transform: fakeTransform }).compiled, ["index.ts"]);
   } finally { fs.readFileSync = read; }
 });
+
+test("type-only sources do not initialize the transformer again on warm startup", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-compile-empty-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  makePackage(root, { "types.ts": "export interface Request { name: string }\n" });
+  let calls = 0;
+  const options = { packageRoot: root, transform: () => { calls++; return ""; } };
+  assert.deepEqual(compileExtensionPackage(options).collisions, ["types.ts"]);
+  assert.deepEqual(compileExtensionPackage(options).collisions, ["types.ts"]);
+  assert.equal(calls, 1);
+  assert.equal(fs.existsSync(path.join(root, "types.js")), false);
+  const manifest = readCompileManifest(root);
+  assert.equal(manifest.files["types.ts"], undefined);
+  fs.writeFileSync(path.join(root, "types.ts"), "export const value = 1;\n");
+  assert.deepEqual(compileExtensionPackage({ packageRoot: root }).compiled, ["types.ts"]);
+  assert.match(fs.readFileSync(path.join(root, "types.js"), "utf8"), /value = 1/);
+});
