@@ -58,3 +58,32 @@ AxumAgent 的 pi 引擎原生支持 `openai-responses`（`pi-ai/dist/api/openai-
 - 最终版通过 105 项定向检查，覆盖状态栏布局、文件替换和轮询回退、Fast 与请求传输回归；Chrome 隔离会话复测了网页保存、刷新与提供商隔离。
 
 回退时只撤销状态栏新增标签、配置监听扩展和读取桥，保留 `15544f8` 的网页配置与请求传输。不改已运行的用户会话或全局安装；未验收 MyGo 原生窗口、其他操作系统或外部提供商。
+
+### 第二轮：标准 Responses 的空闲连接复用
+
+基线：`0.1.31` / `527e187` 的 `src/responses-websocket.js` 每轮完成即关闭连接；真实回环服务连续 3 次请求建立 3 条连接。历史入口由 `15544f8` 引入，这是未做复用的性能空间，不是功能回归。
+现有原生 Codex Responses 已有自己的连接机制，本次不重复实现。标准 Responses 在现有 preload 选路内租用同会话、同端点、同模型和同请求头身份的空闲连接，不改变 API 请求或自动合成 `previous_response_id`。
+
+改前范围与保留断言：SSE→WebSocket→SSE 及其反向切换从下一次请求生效；在途请求不改道；Fast、身份头、完整 input 与调用方 continuation 原值不变；失败不重放为 HTTP。
+新增状态断言：并发请求不共享在途连接；匿名请求和 `cacheRetention: none` 不复用；身份或会话变化隔离，A→B→A 只复用自己的空闲连接；取消、解析错误、失败、超时和服务器关闭后新请求能重建。
+缓存只存空闲连接，最多 32 条，30 秒后回收；淘汰不影响活跃请求。缓存键使用身份摘要，不写入凭据、日志或配置。SDK 的现有 `registerSessionResourceCleanup` 负责按会话关闭连接，两个已安装 SDK 的实际清理入口均已验证。
+
+| 测量 | 不复用 / 新连接 | 复用 | 条件 |
+| --- | ---: | ---: | --- |
+| 独立 helper p50 / p95 | 38.29 / 48.93ms | 1.30 / 1.72ms | 回环服务显式加入 30ms 握手延迟，各 12 次交替测量 |
+| 已安装 SDK p50 / p95 | 7.94 / 16.44ms | 7.73 / 12.82ms | 无注入延迟，完整 SDK 解析，各 12 次 |
+| bundled SDK p50 / p95 | 7.62 / 18.79ms | 7.51 / 16.95ms | 无注入延迟，完整 SDK 解析，各 12 次 |
+
+复用后的 helper 26 次请求只建立 14 条连接（13 次独立请求及一条共享连接）；同会话连续 3 次请求只建立 1 条。受控握手场景显著改善，但无延迟回环的完整 SDK 中位收益很小；不能据此承诺外部提供商或完整代理任务有相同加速。
+
+真实回归覆盖上述状态与原有 UI 保存选路：连接测试 19/19、提供商传输 3/3、协议身份 3/3；最终连同 Fast、补丁、编译邻接测试共 69/69 通过，无跳过。另外直接验证 API key、模型、提供商、端点变化及切回原身份不串用连接。
+首次扩展基准时一个测试失败：测完第一个 SDK 后夹具未恢复 Stream，第二个 SDK 的首个 SSE 断言实际得到 WebSocket。修复夹具的前置恢复，没有改业务断言或放宽传输契约；随后两个 SDK 从原入口复测通过。
+仅将回环服务的 `once(message)` 改为 `on(message)` 以支持标准协议同连接多轮请求，其余原断言保留。没有业务回滚。
+
+```bash
+AXUM_RESPONSES_WS_BENCH=1 node --test --test-timeout=30000 test/responses-websocket.test.js
+AXUM_RESPONSES_WS_BENCH=1 node --test --test-timeout=30000 test/provider-transport.test.js
+```
+
+不改变用户使用方式，无需更新仍准确的 README。没有更新当前对话实例或全局安装；仅隔离会话加载最终实现。未测试外部提供商、TLS/代理实网、Windows/macOS 或实际 token 成本。
+回退时撤销 `src/responses-websocket.js` 的连接租用及 `src/codex-responses.js` 的清理注册，保留原传输选择功能。网页选择 Stream 仍可在下一次请求恢复 SSE，不清空会话或配置。

@@ -88,7 +88,8 @@ function instrumentResponsesWebSocket(source) {
   const httpRequest = /            const \{ data: openaiStream, response \} = await retryProviderRequest\([\s\S]+?\n            await options\?\.onResponse\?\.\(\{ status: response.status, headers: headersToRecord\(response.headers\) \}, model\);/g;
   if ([...source.matchAll(httpRequest)].length !== 1) throw new Error("Axum: unsupported Responses HTTP stream entry");
   const helper = new URL("./responses-websocket.js", import.meta.url).href;
-  return `import { streamResponsesWebSocket as streamAxumResponsesWebSocket } from ${JSON.stringify(helper)};\n`
+  return `import { streamResponsesWebSocket as streamAxumResponsesWebSocket, closeResponsesWebSocketSessions } from ${JSON.stringify(helper)};\n`
+    + 'import { registerSessionResourceCleanup } from "../session-resources.js";\nregisterSessionResourceCleanup(closeResponsesWebSocketSessions);\n'
     + source.replace(httpRequest, request => [
       "            let openaiStream;",
       '            if (options.transport === "websocket") {',

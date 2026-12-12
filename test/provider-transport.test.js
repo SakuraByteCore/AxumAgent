@@ -41,7 +41,7 @@ async function fixture(t) {
   });
   const sockets = new WebSocketServer({ server: service });
   let onFrame;
-  sockets.on("connection", (socket, req) => socket.once("message", raw => {
+  sockets.on("connection", (socket, req) => socket.on("message", raw => {
     requests.push({ transport: "websocket", path: req.url, headers: req.headers, body: JSON.parse(String(raw)) });
     const send = () => { for (const event of responseEvents(requests.length)) socket.send(JSON.stringify(event)); };
     if (onFrame) onFrame(socket, send); else send();
@@ -62,7 +62,7 @@ async function fixture(t) {
   });
   const baseUrl = `http://127.0.0.1:${service.address().port}/v1`;
   const save = (name, fields = {}) => api("/api/save", { name, baseUrl, apiKey: "sk-local-fixture", api: "openai-responses", model: modelId, reasoningEffort: "off", ...fields });
-  return { dir, baseUrl, api, save, requests, setFrameHandler: handler => { onFrame = handler; } };
+  return { dir, baseUrl, api, save, requests, sockets, setFrameHandler: handler => { onFrame = handler; } };
 }
 
 test("Responses provider transport changes on the next real request without restarting", async t => {
@@ -73,11 +73,12 @@ test("Responses provider transport changes on the next real request without rest
     const entry = path.join(root, "@earendil-works/pi-ai/dist/api/openai-responses.js");
     if (!fs.existsSync(entry) && root !== roots[0]) continue;
     const { stream } = await import(pathToFileURL(entry));
-    function prompt(provider) {
+    function prompt(provider, options = {}) {
       const model = { api: "openai-responses", id: modelId, provider, baseUrl: f.baseUrl, input: ["text"], cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } };
       return stream(model, { messages: [{ role: "user", content: "fixture", timestamp: Date.now() }] }, {
         apiKey: "sk-local-fixture", sessionId: "same-session", maxRetries: 0, signal: AbortSignal.timeout(5000),
         onPayload: payload => ({ ...payload, service_tier: "fast" }),
+        ...options,
       }).result();
     }
     async function check(provider, transport) {
@@ -121,6 +122,30 @@ test("Responses provider transport changes on the next real request without rest
     f.setFrameHandler(undefined);
     assert.equal((await f.save("first", { originalName: "first", transport: "sse" })).status, 200);
     await check("first", "sse");
+    assert.equal((await f.save("first", { originalName: "first", transport: "websocket" })).status, 200);
+    await check("first", "websocket");
+    const closed = Promise.all([...f.sockets.clients].map(socket => once(socket, "close")));
+    const { cleanupSessionResources } = await import(pathToFileURL(path.join(root, "@earendil-works/pi-ai/dist/session-resources.js")));
+    cleanupSessionResources("same-session");
+    await closed;
+    assert.equal(f.sockets.clients.size, 0, "SDK session cleanup retires the standard Responses socket");
+    if (process.env.AXUM_RESPONSES_WS_BENCH) {
+      const samples = { reused: [], fresh: [] };
+      for (let i = 0; i < 13; i++) {
+        for (const label of i % 2 ? ["fresh", "reused"] : ["reused", "fresh"]) {
+          const started = performance.now();
+          const result = await prompt("first", label === "fresh" ? { cacheRetention: "none" } : {});
+          assert.equal(result.content.find(part => part.type === "text")?.text, answer);
+          if (i) samples[label].push(performance.now() - started);
+        }
+      }
+      for (const [label, times] of Object.entries(samples)) {
+        times.sort((a, b) => a - b);
+        t.diagnostic(`${root === roots[0] ? "installed" : "bundled"} SDK ${label}: p50=${times[5].toFixed(2)}ms p95=${times[11].toFixed(2)}ms (12 samples, no injected delay)`);
+      }
+      cleanupSessionResources("same-session");
+    }
+    assert.equal((await f.save("first", { originalName: "first", transport: "sse" })).status, 200);
   }
 });
 

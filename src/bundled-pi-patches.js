@@ -2517,6 +2517,30 @@ export function installHashlineSearch(sourceDir) {
   return patchFileInPlace(grepPath, patchHashlineGrep, patchHashlineSearch);
 }
 
+export function patchHashlineFileOperations(content) {
+  const marker = "AXUM_HASHLINE_NATIVE_REALPATH_V1";
+  if (content.includes(marker)) return content;
+  const importAnchor = 'import { randomUUID } from "crypto";';
+  const declaration = "export async function resolveTarget(path: string): Promise<string> {";
+  const resolution = "  const absolutePath = resolve(path);";
+  if (!content.includes(importAnchor) || !content.includes(declaration) || content.split(resolution).length !== 2) {
+    throw new Error("unable to patch Hashline file operations: resolveTarget layout changed");
+  }
+  return content.replace(importAnchor, importAnchor + '\nimport { realpath } from "fs/promises";')
+    .replace(resolution, resolution + `
+  // ${marker}: no path cache; symlink changes must take effect immediately.
+  if (process.platform === "android" || process.platform === "linux") {
+    try { return await realpath(absolutePath); }
+    catch { /* Missing targets and errors retain the original resolver below. */ }
+  }`);
+}
+
+export function installHashlineFileOperations(sourceDir) {
+  const file = path.join(sourceDir, "fs-write.ts");
+  if (!fs.existsSync(file)) return undefined;
+  return patchFileInPlace(file, patchHashlineFileOperations);
+}
+
 export function applyBundledPiPatches(options) {
   const results = [];
 
@@ -2639,6 +2663,8 @@ export function applyBundledPiPatches(options) {
 
   const hashlineSearch = installHashlineSearch(path.join(resolveBundledPackageRoot("pi-hashline-edit-pro", options), "src"));
   if (hashlineSearch) results.push(hashlineSearch);
+  const hashlineFileOperations = installHashlineFileOperations(path.join(resolveBundledPackageRoot("pi-hashline-edit-pro", options), "src"));
+  if (hashlineFileOperations) results.push(hashlineFileOperations);
 
   const piGoalRoot = resolveBundledPackageRoot(PI_GOAL_PACKAGE, options);
   for (const extension of ["ts", "js"]) {

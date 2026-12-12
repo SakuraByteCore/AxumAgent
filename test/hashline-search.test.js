@@ -80,6 +80,37 @@ for (const mode of ["native", "walk"]) {
   });
 }
 
+test("regex literal alternatives avoid reading unrelated candidates", { skip: !hasRg }, async t => {
+  const root = await sandbox(t);
+  await seed(root, 1200, 2048);
+  await writeFile(join(root, "match.ts"), "needle\n");
+  const fast = scan(root, { request: { pattern: "needle|absent_needle" } });
+  const result = await fast.result;
+  assert.equal(metrics(result).backend, "rg");
+  assert.deepEqual(fast.visited, ["match.ts"]);
+  const slow = scan(root, { request: { pattern: "(needle|absent_needle)" } });
+  const reference = await slow.result;
+  assert.equal(metrics(reference).backend, "walk");
+  assert.equal(slow.visited.length, 1201);
+  assert.deepEqual(result.content, reference.content);
+  t.diagnostic(`regex candidate reads: walk=${slow.visited.length}, rg=${fast.visited.length}`);
+  if (process.env.AXUM_HASHLINE_REGEX_BENCH) {
+    const samples = { rg: [], walk: [] };
+    for (let i = 0; i < 9; i++) {
+      for (const backend of i % 2 ? ["walk", "rg"] : ["rg", "walk"]) {
+        const pattern = backend === "rg" ? "needle|absent_needle" : "(needle|absent_needle)";
+        const sample = await scan(root, { request: { pattern } }).result;
+        assert.deepEqual(sample.content, reference.content);
+        samples[backend].push(metrics(sample).durationMs);
+      }
+    }
+    for (const [backend, times] of Object.entries(samples)) {
+      times.sort((a, b) => a - b);
+      t.diagnostic(`${backend}: p50=${times[4]}ms p95=${times[8]}ms (9 samples, alternating order)`);
+    }
+  }
+});
+
 test("synchronous native launch failure falls back for ignore-case searches", { skip: !hasRg || !["android", "linux"].includes(process.platform) }, async t => {
   const root = await sandbox(t);
   await writeFile(join(root, "a.txt"), "needle\n");
@@ -179,6 +210,75 @@ test("undecodable POSIX filenames cannot alias valid Unicode paths", { skip: pro
   }
 });
 
+test("reused regex workers reset patterns and keep concurrent searches isolated", async t => {
+  const root = await sandbox(t);
+  const run = (pattern, lines, overrides = {}) => scan(root, {
+    isFile: true, request: { pattern }, regex: new RegExp(pattern, "u"),
+    search: async (_file, remaining, _signal, _state, _budget, match) => {
+      const indices = await match(lines, remaining);
+      if (!indices.length) return;
+      const rows = indices.map(i => `h01│${lines[i]}`);
+      return { displayPath: "fixture", rows, hashes: rows.map(() => "h01"), matchCount: rows.length, totalMatchCount: rows.length };
+    },
+    ...overrides,
+  }).result;
+  assert.equal(metrics(await run("^a+$", ["aaa", "bbb"])).matches, 1);
+  assert.match(text(await run("^b+$", ["aaa", "bbb"])), /│bbb/);
+  const [first, second] = await Promise.all([run("^a+$", ["aaa"]), run("^b+$", ["bbb"])]);
+  assert.match(text(first), /│aaa/);
+  assert.match(text(second), /│bbb/);
+  const [timed, healthy] = await Promise.all([
+    run("^(a+)+b$", ["a".repeat(32)], { timeoutMs: 100 }),
+    run("^b+$", ["bbb"]),
+  ]);
+  assert.match(text(timed), /time budget reached/);
+  assert.match(text(healthy), /│bbb/);
+  await assert.rejects(run("abc+", ["abc"], { regex: { source: "[+", flags: "u" } }), /Invalid regular expression/);
+  assert.match(text(await run("^a+$", ["aaa"])), /│aaa/);
+});
+
+test("idle regex workers do not keep a completed process alive", () => {
+  const helper = new URL("../src/hashline-search.mjs", import.meta.url).href;
+  const script = `
+    import { searchHashline } from ${JSON.stringify(helper)};
+    await searchHashline({ root: '.', isFile: true, request: { pattern: '^a+$' }, regex: /^a+$/u, limit: 1,
+      record() {}, async search(_path, remaining, _signal, _state, _budget, match) {
+        if ((await match(['aaa'], remaining)).length !== 1) throw new Error('wrong match');
+      } });
+    console.log('completed with idle worker');
+  `;
+  const child = spawnSync(process.execPath, ["--input-type=module", "-e", script], {
+    encoding: "utf8", timeout: 3000, env: { ...process.env, NODE_OPTIONS: "" },
+  });
+  assert.equal(child.status, 0, child.stderr || child.error?.message);
+  assert.match(child.stdout, /completed with idle worker/);
+});
+
+test("regex worker pool is bounded and expires idle workers", () => {
+  const helper = new URL("../src/hashline-search.mjs", import.meta.url).href;
+  const script = `
+    import assert from 'node:assert/strict';
+    import { Worker } from 'node:worker_threads';
+    import { searchHashline } from ${JSON.stringify(helper)};
+    let retired = 0;
+    const terminate = Worker.prototype.terminate;
+    Worker.prototype.terminate = function() { retired++; return terminate.call(this); };
+    await Promise.all(Array.from({ length: 3 }, () => searchHashline({
+      root: '.', isFile: true, request: { pattern: '^a+$' }, regex: /^a+$/u, limit: 1, record() {},
+      async search(_path, remaining, _signal, _state, _budget, match) { assert.equal((await match(['aaa'], remaining)).length, 1); }
+    })));
+    assert.equal(retired, 1, 'only two healthy workers remain idle');
+    await new Promise(resolve => setTimeout(resolve, 5200));
+    assert.equal(retired, 3, 'idle workers actually expired');
+    console.log('pool bound and expiry verified');
+  `;
+  const child = spawnSync(process.execPath, ["--input-type=module", "-e", script], {
+    encoding: "utf8", timeout: 8000, env: { ...process.env, NODE_OPTIONS: "" },
+  });
+  assert.equal(child.status, 0, child.stderr || child.error?.message);
+  assert.match(child.stdout, /pool bound and expiry verified/);
+});
+
 test("regex time budget and cancellation leave the main loop responsive", async t => {
   const root = await sandbox(t);
   const request = { pattern: "^(a+)+b$" };
@@ -259,6 +359,23 @@ test("bundled Pi binds patched grep, finds matches past 4000 files and edits wit
   assert.equal(text(regex), text(reference));
   assert.equal(metrics(regex).backend, "walk");
   assert.equal(text(await grep.execute("miss", { ...query, pattern: "unique_absent_needle" })), "No matches found.");
+  if (process.env.AXUM_HASHLINE_TOOL_BENCH) {
+    for (const [label, args] of [
+      ["literal-direct", { ...query, path }],
+      ["regex-direct", { ...query, path, pattern: "^ne+dle$" }],
+      ["regex-directory", { ...query, pattern: "^ne+dle$" }],
+    ]) {
+      const times = [];
+      for (let i = 0; i < 10; i++) {
+        const started = performance.now();
+        const sample = await grep.execute(`tool-bench-${label}`, args);
+        assert.deepEqual(sample.content, reference.content);
+        if (i) times.push(performance.now() - started);
+      }
+      times.sort((a, b) => a - b);
+      t.diagnostic(`real Hashline ${label}: p50=${times[4].toFixed(2)}ms p95=${times[8].toFixed(2)}ms (9 samples)`);
+    }
+  }
   const foldedPath = "fixture/child/fold.txt";
   await writeFile(join(root, foldedPath), "Skip\nſKip\nskıp\n");
   for (const literal of [false, true]) {
@@ -272,6 +389,49 @@ test("bundled Pi binds patched grep, finds matches past 4000 files and edits wit
     assert.equal(metrics(folded).truncated, false);
     if (hasRg) assert.equal(metrics(folded).backend, "rg");
   }
+  await t.test("regex prefilters retain JS semantics, context, limits and editable anchors", async () => {
+    const dir = "regex-fixture";
+    const path = `${dir}/sample.txt`;
+    const target = join(root, path);
+    await mkdir(join(root, dir));
+    const original = "\uFEFFneedle\r\nneedlex\r\nprefix needle\r\nfoo bar\r\nbar foo\r\nfoobar\r\nFOO BAR\r\nſKip\r\nskıp\r\nother\r\n";
+    await writeFile(target, original);
+    const cases = [
+      ["needle|other", "rg"], ["^needle$", "rg"], ["foo.*bar", "rg"],
+      ["^foo.+bar$|^needle$", "rg"], ["SKIP|absent", "rg"],
+      ["foo.*bar|bar.*foo", "rg"], ["^absent$|^missing$", "rg"],
+      ["needle|needle", "rg"], ["needle|x", "walk"], ["needle|.*", "walk"],
+      ["(needle|other)", "walk"], ["foo.*", "walk"], ["foo?", "walk"],
+      ["[a-z]+", "walk"], ["(?<=prefix )needle", "walk"], ["needle|空", "walk"],
+      ["foo\\.bar|needle", "walk"], ["needle".repeat(1400) + "|other", "walk"],
+      [Array(65).fill("needle").join("|"), "walk"],
+    ];
+    for (const [pattern, backend] of cases) {
+      for (const ignoreCase of [false, true]) {
+        for (const limit of [1, 100]) {
+          const args = { path: dir, pattern, ignoreCase, limit, context: 1 };
+          const actual = await grep.execute("regex-filter", args);
+          const reference = await grep.execute("regex-reference", { ...args, path });
+          assert.deepEqual(actual.content, reference.content, `${pattern}, ignoreCase=${ignoreCase}, limit=${limit}`);
+          assert.equal(metrics(actual).backend, backend === "rg" && hasRg ? "rg" : "walk", pattern);
+          assert.equal(metrics(actual).matches, metrics(reference).matches, pattern);
+          assert.equal(metrics(actual).truncated, metrics(reference).truncated, pattern);
+        }
+      }
+    }
+    const args = { path: dir, pattern: "^needle$|^foo.*bar$", context: 1 };
+    const before = await grep.execute("regex-before", args);
+    const anchor = text(before).match(/^(.{3})│needle$/m)?.[1];
+    assert.ok(anchor);
+    await replace.execute("regex-edit", { path, remove_from: anchor, remove_to: anchor, replacement_lines: ["changed"] });
+    assert.equal(await readFile(target, "utf8"), original.replace("needle\r\n", "changed\r\n"));
+    const after = await grep.execute("regex-after", args);
+    assert.equal(metrics(after).matches, metrics(before).matches - 1);
+    const undo = session.agent.state.tools.find(tool => tool.name === "undo_last_change");
+    await undo.execute("regex-undo", { path });
+    assert.equal(await readFile(target, "utf8"), original);
+    assert.deepEqual((await grep.execute("regex-restored", args)).content, before.content);
+  });
   await t.test("case-folded-only candidates serve editable anchors and preserve undo bytes", async () => {
     const path = "fixture/child/fold-only.txt";
     const target = join(root, path);

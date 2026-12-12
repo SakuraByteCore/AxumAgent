@@ -36,6 +36,27 @@ function nativeLiteral({ pattern, literal }) {
   if (literal || !/[.*+?^${}()|[\]\\]/.test(pattern)) return pattern;
 }
 
+const MIN_REGEX_NEEDLE_CHARS = 3;
+const MAX_NATIVE_NEEDLES = 64;
+
+// Only recognize literal sequences joined by .* / .+ and top-level OR.
+// A literal from every branch is necessary, never sufficient: JS verifies hits.
+function nativeNeedles(request, literal) {
+  if (literal !== undefined) return literal.length <= MAX_NATIVE_LITERAL_CHARS ? [literal] : undefined;
+  const branches = request.pattern.split("|");
+  if (branches.length > MAX_NATIVE_NEEDLES) return undefined;
+  const needles = [];
+  for (const branch of branches) {
+    const chunks = branch.replace(/^\^/, "").replace(/\$$/, "").split(/\.\*|\.\+/);
+    if (chunks.some(chunk => !chunk || /[^\x20-\x7e]|[.*+?^${}()|[\]\\]/.test(chunk))) return undefined;
+    const needle = chunks.reduce((longest, chunk) => chunk.length > longest.length ? chunk : longest, "");
+    if (needle.length < MIN_REGEX_NEEDLE_CHARS) return undefined;
+    needles.push(needle);
+  }
+  const unique = [...new Set(needles)];
+  return unique.join("").length <= MAX_NATIVE_LITERAL_CHARS ? unique : undefined;
+}
+
 function matchLines(lines, matcher, maxMatches) {
   const matches = [];
   for (let i = 0; i < lines.length; i++) {
@@ -47,12 +68,37 @@ function matchLines(lines, matcher, maxMatches) {
 }
 
 const REGEX_WORKER = "axum-hashline-regex";
+const MAX_IDLE_REGEX_WORKERS = 2;
+const REGEX_WORKER_IDLE_MS = 5_000;
+const idleRegexWorkers = new Set();
+
+function parkRegexWorker(worker) {
+  const entry = { worker };
+  entry.retire = () => {
+    clearTimeout(entry.expiry);
+    idleRegexWorkers.delete(entry);
+    worker.off("error", entry.retire).off("exit", entry.retire);
+    void worker.terminate();
+  };
+  worker.unref();
+  worker.once("error", entry.retire).once("exit", entry.retire);
+  entry.expiry = setTimeout(entry.retire, REGEX_WORKER_IDLE_MS);
+  entry.expiry.unref();
+  idleRegexWorkers.add(entry);
+}
+
 if (workerData?.kind === REGEX_WORKER) {
-  const { pattern, glob } = workerData;
-  const regex = pattern && new RegExp(pattern.source, pattern.flags);
-  const globRegex = glob && new RegExp(glob.source, glob.flags);
-  parentPort.on("message", task => parentPort.postMessage(task.path === undefined
-    ? matchLines(task.lines, regex, task.maxMatches) : globRegex.test(task.path)));
+  let regex;
+  let globRegex;
+  parentPort.on("message", task => {
+    if (task.configuration) {
+      const { pattern, glob } = task.configuration;
+      regex = pattern && new RegExp(pattern.source, pattern.flags);
+      globRegex = glob && new RegExp(glob.source, glob.flags);
+    }
+    parentPort.postMessage(task.path === undefined
+      ? matchLines(task.lines, regex, task.maxMatches) : globRegex.test(task.path));
+  });
 }
 
 function createMatcher(options, signal) {
@@ -71,11 +117,20 @@ function createMatcher(options, signal) {
   const workerGlob = glob && (glob.source.match(/\.\*/g)?.length ?? 0) > 2;
   const serialize = re => ({ source: re.source, flags: re.flags });
   let worker;
+  let isConfigured = false;
+  let workerFailed = false;
   function evaluate(task) {
     signal.throwIfAborted();
-    worker ??= new Worker(new URL(import.meta.url), {
-      execArgv: [], workerData: { kind: REGEX_WORKER, pattern: workerPattern && serialize(regex), glob: workerGlob && serialize(glob) },
-    });
+    if (!worker) {
+      const idle = idleRegexWorkers.values().next().value;
+      if (idle) {
+        clearTimeout(idle.expiry);
+        idleRegexWorkers.delete(idle);
+        worker = idle.worker;
+        worker.off("error", idle.retire).off("exit", idle.retire);
+        worker.ref();
+      } else worker = new Worker(new URL(import.meta.url), { execArgv: [], workerData: { kind: REGEX_WORKER } });
+    }
     return new Promise((resolve, reject) => {
       const finish = (callback, value) => {
         signal.removeEventListener("abort", onAbort);
@@ -83,32 +138,40 @@ function createMatcher(options, signal) {
         callback(value);
       };
       const onMatch = matches => finish(resolve, matches);
-      const onError = error => finish(reject, error);
+      const onError = error => { workerFailed = true; finish(reject, error); };
       const onExit = code => onError(new Error(`Search matcher stopped (exit ${code})`));
       const onAbort = () => onError(signal.reason);
       worker.once("message", onMatch).once("error", onError).once("exit", onExit);
       signal.addEventListener("abort", onAbort, { once: true });
-      try { worker.postMessage(task); }
-      catch (error) { onError(error); }
+      try {
+        const configuration = { pattern: workerPattern && serialize(regex), glob: workerGlob && serialize(glob) };
+        worker.postMessage(isConfigured ? task : { ...task, configuration });
+        isConfigured = true;
+      } catch (error) { onError(error); }
     });
   }
   return {
     match: (lines, maxMatches) => workerPattern ? evaluate({ lines, maxMatches }) : matchLines(lines, lineMatcher, maxMatches),
     includesPath: workerGlob ? path => evaluate({ path }) : path => glob.test(path),
-    async close() { if (worker) await worker.terminate(); },
+    async close() {
+      if (!worker) return;
+      if (workerFailed || signal.aborted || idleRegexWorkers.size >= MAX_IDLE_REGEX_WORKERS) await worker.terminate();
+      else parkRegexWorker(worker);
+    },
   };
 }
 
 class NativeSearchError extends Error {}
 
-async function* nativeCandidates(executable, { root, literal, ignoreCase, suffix, signal, maxFileBytes, state }) {
+async function* nativeCandidates(executable, { root, needles, ignoreCase, suffix, signal, maxFileBytes, state }) {
   const threads = Math.min(availableParallelism(), process.platform === "android" ? 2 : 4);
   const args = ["--no-config", "--hidden", "--no-ignore", "--encoding", "none", "--fixed-strings",
     "--files-with-matches", "--line-buffered", "--null", "--max-filesize", String(maxFileBytes), "--threads", String(threads)];
   if (ignoreCase) args.push("--ignore-case");
   if (suffix) args.push("--glob", `**/*${suffix}`);
   for (const dir of SKIP_DIRS) args.push("--glob", `!**/${dir}/**`);
-  args.push("-e", literal, "--", ".");
+  for (const needle of needles) args.push("-e", needle);
+  args.push("--", ".");
   let child;
   try {
     child = spawn(executable, args, { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
@@ -159,7 +222,7 @@ async function* nativeCandidates(executable, { root, literal, ignoreCase, suffix
   }
 }
 
-async function* walkCandidates(root, { signal, state }) {
+async function* walkCandidates(root, { signal, state, suffix }) {
   const dirs = [root];
   while (dirs.length) {
     signal.throwIfAborted();
@@ -178,7 +241,7 @@ async function* walkCandidates(root, { signal, state }) {
         continue;
       }
       const name = entry.name.toString();
-      if (entry.isFile()) yield join(dir, name);
+      if (entry.isFile() && (!suffix || name.endsWith(suffix))) yield join(dir, name);
       else if (entry.isDirectory() && !SKIP_DIRS.includes(name)) dirs.push(join(dir, name));
     }
   }
@@ -244,12 +307,13 @@ export async function searchHashline(options) {
     scanSignal.throwIfAborted();
     if (isFile) await collect([root], scanOptions, state);
     else {
-      const executable = literal && literal.length <= MAX_NATIVE_LITERAL_CHARS && await findRipgrep(binDir);
+      const suffix = /^(?:\*\*\/)?\*(\.[a-zA-Z0-9_-]+)$/.exec(request.glob ?? "")?.[1];
+      const needles = nativeNeedles(request, literal);
+      const executable = needles && await findRipgrep(binDir);
       if (executable) {
         backend = "rg";
-        const suffix = /^(?:\*\*\/)?\*(\.[a-zA-Z0-9_-]+)$/.exec(request.glob ?? "")?.[1];
         let nativeFailed = false;
-        const candidates = nativeCandidates(executable, { root, literal, ignoreCase: request.ignoreCase, suffix, signal: scanSignal, maxFileBytes, state });
+        const candidates = nativeCandidates(executable, { root, needles, ignoreCase: request.ignoreCase, suffix, signal: scanSignal, maxFileBytes, state });
         // Only a candidate source failure should trigger the fallback, never a Hashline error.
         async function* guardedCandidates() {
           try { yield* candidates; }
@@ -262,7 +326,7 @@ export async function searchHashline(options) {
         await collect(guardedCandidates(), scanOptions, state);
         if (nativeFailed) backend = "walk";
       }
-      if (backend === "walk") await collect(walkCandidates(root, { signal: scanSignal, state }), scanOptions, state);
+      if (backend === "walk") await collect(walkCandidates(root, { signal: scanSignal, state, suffix }), scanOptions, state);
     }
     scanSignal.throwIfAborted();
   } catch (error) {
