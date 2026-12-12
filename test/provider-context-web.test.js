@@ -42,7 +42,10 @@ test("web model contexts use manual overrides, listing metadata, catalog and pre
   });
   const controls = new Map();
   const $ = id => {
-    if (!controls.has(id)) controls.set(id, { value: "", checked: false, querySelectorAll() { return []; } });
+    if (!controls.has(id)) controls.set(id, {
+      value: "", checked: false, hidden: true,
+      setAttribute() {}, querySelectorAll() { return []; },
+    });
     return controls.get(id);
   };
   const contextInputs = new Map();
@@ -70,7 +73,7 @@ test("web model contexts use manual overrides, listing metadata, catalog and pre
     setStatus(kind, message) { if (kind === "err") errors.push(message); }, loadExisting() {},
     fetch: (route, options) => fetch(new URL(route, url), options),
   });
-  for (const name of ["apiFetch", "setComboModels", "savedModelContext", "moreActionsButton", "modelListingContext", "renderModelList", "addModel", "currentModelConfig", "fillProvider", "newProviderForm", "fetchModelsAction", "applyPreset"]) {
+  for (const name of ["apiFetch", "setComboModels", "savedModelContext", "moreActionsButton", "modelListingContext", "renderModelList", "addModel", "currentModelConfig", "closeComboDropdown", "fillProvider", "newProviderForm", "fetchModelsAction", "applyPreset"]) {
     const match = new RegExp("(?:async )?function " + name + "\\(").exec(script);
     assert.ok(match, name);
     const start = match.index;
