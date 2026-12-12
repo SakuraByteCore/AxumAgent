@@ -142,6 +142,41 @@
 - 本次上线无失败或实际回滚。需要撤销多语言时，可反向提交功能 commit 并通过现有 Pages 工作流重新发布，保留其他功能和已发布历史；后续仅提交本主档的验收记录，不触发重复部署。
 
 
+## SEO：无损索引与分享优化
+
+### 改前范围与约定
+
+- 目前仅有标题/摘要与基础 OG 信息，缺少 canonical、hreflang、分享图片、结构化数据和 sitemap；英文/日文只在浏览器渲染后出现。原公网 27 项语言与 21 项交互检查均通过。
+- 保留主页 URL、完整可见文案、DOM 交互、样式、设备语言跟随及所有独立状态。只优化元数据并新增静态语言索引入口 `/zh-CN/`、`/en/`、`/ja/`，不增加可见入口、手动语言模式或重定向。
+- 明确语言 URL 必须保持该语言，保证抓取与分享内容稳定；主页继续跟随设备。此差异只适用于新语言入口，依据 Google localized versions 的独立 URL 与互相引用要求。
+- 现有仅上传源文件的 Pages 链路无法生成无脚本翻译页面，因此新增零依赖站点构建，并在已授权的 `.github/workflows/pages.yml` 增加站点构建步骤，上传限定的静态输出。不修改其他工作流、Agent 或依赖/锁文件。
+- 旧缓存的 i18n 脚本不识别固定语言入口，会按设备覆盖该页面语言；为 CSS/JavaScript 增加内容哈希 v 参数，保持文件名与业务接口不变，避免新 HTML 搭配旧脚本。
+- 构建输出限定于新确认不存在的 `.artifacts/site-pages/`，可用 `node site/build.mjs` 重建，不纳入 Git。预览仍是本任务独占实例 PID 9757，可正常重启恢复，不覆盖业务数据。
+- GitHub 项目 Pages 不控制域名根 `/robots.txt`，实测根返回 404，按 Google 规则默认允许抓取。项目内提供 robots 文件和 sitemap，但不把子目录 robots 称为已生效的域名根策略，不触碰其他仓库。
+- 结构化信息仅描述已核实的 WebSite、WebPage 与 SoftwareSourceCode；不编造评分、价格、作者或排名收益。分享图片为原创静态 PNG，不引入第三方资源。
+
+### 必需验收
+
+| 入口/结果 | 必需预期 | 验证 |
+| --- | --- | --- |
+| canonical/分享 | 根与各语言 URL 自引用，OG/Twitter 图片真实可用，标题摘要与语言一致 | 源 HTML、HTTP、图片尺寸 |
+| 无脚本语言页面 | 三语言静态文字、ARIA、标题与文档链接正确，命令与结构保留 | HTML 解析及无脚本浏览器 |
+| 语言入口与主页 | 明确语言 URL 不被系统覆盖；主页中→英→日→中仍保留状态 | 浏览器原入口按序操作 |
+| 结构化信息 | JSON 可解析，页面 URL/语言/描述与实际内容一致，无虚构评分价格 | JSON 字段核查 |
+| 索引与构建 | sitemap 只列四个真实规范 URL，hreflang 双向完整；仅生成和发布站点资源 | XML、构建与工作流断言 |
+| 版本缓存 | CSS/JS 的 v 参数对应内容 SHA-256 前缀，重建稳定，保持原资源路径与功能 | 哈希和浏览器加载 URL 核对 |
+| 无损保留 | 原 48 项公网断言通过，三语言窄屏不遮挡，无新增可见控制或跳转 | 定向浏览器回归与结构对比 |
+| 部署与恢复 | 精确提交、Pages 成功、公网与生成文件相同、预览恢复 | Git/API/HTTP/字节核验 |
+
+### 实现与结果
+
+- 完善 canonical、hreflang、OG/Twitter 和 WebSite/WebPage/SoftwareSourceCode JSON-LD，新增原创 1200×630 PNG 分享图。index.html 的 body 与原版本完全相同，app.js 和 styles.css 未修改，无新增可见控件。
+- 零依赖构建使用原翻译表生成四个 HTML 与共享资源、sitemap、项目 robots，共 14 个可重建文件；CSS/JS 使用内容 SHA-256 前 12 位作为版本参数。重复构建确定性通过，根与三语言 body 均保持不变。工作流只增加站点构建并上传隔离输出，其他 CI 不改。
+- 本地 18 项 SEO 与原 27 项语言/21 项交互验证全部通过，共 66 项，零页面异常/失败资源；静态 XML/JSON、命令、索引链接、缓存版本和无脚本内容检查通过。预览正常恢复为独占 PID 31191。证据 `.artifacts/site-seo-local/`、`.artifacts/site-seo-i18n-local/`、`.artifacts/site-seo-regression-local/`；公网结果在部署后补记。
+- 首次验证无产品失败或实际回滚。需要回退时，反向提交本次 SEO 功能并通过原 Pages 链路发布，恢复原主页和交互。实际收录、搜索排名、富结果展示以及 Search Console 提交未作为已验证结果；域名根 robots 404 的默认允许语义不扩展写入权限。
+- 依据：https://developers.google.com/search/docs/specialty/international/localized-versions 、https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt 。使用说明同步到 site/README.md，保留现有主分支交付与 Pages 发布边界。
+
+
 ## 回退
 
 本次仅新增隔离站点、定向验收脚本与本主档。停止本任务创建的预览进程即可恢复运行现场；移除本次新增文件可撤销实现，不影响既有功能或用户文档。

@@ -22,7 +22,7 @@ HOST=0.0.0.0 PORT=4173 node site/serve.mjs
 
 ## GitHub Pages
 
-发布内容为 `site/`，不需要安装依赖或运行构建。所有页面资源使用相对路径，兼容 `https://<owner>.github.io/AxumAgent/` 和自定义域名根路径。
+源文件位于 `site/`。`node site/build.mjs` 使用现有翻译表生成 `.artifacts/site-pages/`，包含主页、三种语言静态页面、分享图片、sitemap 和 robots 文件；不安装依赖、不构建 Agent。`node site/serve.mjs` 会先构建，再预览同一产物。
 
 仓库通过 `.github/workflows/pages.yml` 发布到 https://sakurabytecore.github.io/AxumAgent/ 。在 **Settings → Pages** 中使用 **GitHub Actions** 作为构建来源。
 
@@ -32,11 +32,11 @@ HOST=0.0.0.0 PORT=4173 node site/serve.mjs
 
 在 Actions 中确认运行成功后，再打开网站检查实际页面与资源。文档等无关变更不会触发重复部署。
 
-`serve.mjs` 和本说明不属于浏览器运行依赖；发布时保留它们也不影响页面，但可以仅上传 `index.html`、`styles.css`、`app.js`、`theme.js`、`i18n.js`、`assets/` 和 `.nojekyll`。
+Pages 工作流只上传 `.artifacts/site-pages/`。此目录由源码重建，不提交生成物；只包含 HTML、浏览器 CSS/JavaScript、图片、sitemap、robots 和 `.nojekyll`，不发布预览服务、构建脚本或说明文档。
 
 ## 页面交互
 
-- 站点支持简体中文、English、日本語，按设备/浏览器的语言偏好优先级自动选择；中文地区变体显示简体中文，没有匹配时显示英文。
+- 主页支持简体中文、English、日本語，按设备/浏览器的语言偏好优先级自动选择；中文地区变体显示简体中文，没有匹配时显示英文。固定语言网址不受设备语言覆盖。
 - 系统语言变化时响应 `languagechange`；重新聚焦、页面恢复或再次可见时补查。仅能跟随浏览器实际暴露的语言设置，不保存独立语言偏好，也无需手动刷新。
 - 语言切换同步标题、摘要、文案、文档链接和无障碍名称，不重置主题、标签、平台、任务顺序、暂停或复制状态。
 - 主题跟随系统；手动切换时，仅在当前浏览器保存主题偏好。
@@ -44,3 +44,15 @@ HOST=0.0.0.0 PORT=4173 node site/serve.mjs
 - 安装平台可以用鼠标、触摸、方向键和 Home / End 切换。
 - 复制命令使用 Clipboard API；不允许复制时，选中命令并提示手动复制。
 - 不加载第三方字体、分析脚本或外部资源；不收集或保存凭据。
+
+## 索引与分享
+
+主页继续跟随设备语言，不增加语言选择控件。固定语言网址优先于设备设置，适合分享与搜索索引：
+
+- 简体中文：https://sakurabytecore.github.io/AxumAgent/zh-CN/
+- English：https://sakurabytecore.github.io/AxumAgent/en/
+- 日本語：https://sakurabytecore.github.io/AxumAgent/ja/
+
+各语言页面在不执行 JavaScript 时也有完整内容，使用自身 canonical 与双向 hreflang。分享图片位于 `assets/social-card.png`，站点地图为 https://sakurabytecore.github.io/AxumAgent/sitemap.xml 。
+
+> GitHub 项目 Pages 不能设置域名根的 robots.txt。项目内 robots 文件不等于域名根策略；根地址目前为 404，搜索引擎默认允许抓取。需要提交站点地图时，在已验证站点的 Search Console 中使用上述 sitemap 地址。

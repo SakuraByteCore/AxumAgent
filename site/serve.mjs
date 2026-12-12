@@ -1,18 +1,26 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { buildSite, outputDirectory } from './build.mjs';
 
 // Only explicitly listed site assets are served, never the repository or user files.
 const types = new Map([
   ['index.html', 'text/html; charset=utf-8'],
+  ['zh-CN/index.html', 'text/html; charset=utf-8'],
+  ['en/index.html', 'text/html; charset=utf-8'],
+  ['ja/index.html', 'text/html; charset=utf-8'],
   ['styles.css', 'text/css; charset=utf-8'],
   ['app.js', 'text/javascript; charset=utf-8'],
   ['theme.js', 'text/javascript; charset=utf-8'],
   ['i18n.js', 'text/javascript; charset=utf-8'],
   ['assets/mark.svg', 'image/svg+xml'],
   ['assets/buddy.svg', 'image/svg+xml'],
+  ['assets/social-card.png', 'image/png'],
+  ['sitemap.xml', 'application/xml; charset=utf-8'],
+  ['robots.txt', 'text/plain; charset=utf-8'],
 ]);
-const siteRoot = new URL('./', import.meta.url);
+const siteRoot = outputDirectory;
+await buildSite();
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '127.0.0.1';
 const projectPrefix = '/AxumAgent/';
@@ -26,9 +34,14 @@ const server = createServer(async (request, response) => {
     response.writeHead(302, { Location: projectPrefix }).end();
     return;
   }
-  const filename = pathname.startsWith(projectPrefix)
+  let filename = pathname.startsWith(projectPrefix)
     ? pathname.slice(projectPrefix.length) || 'index.html'
     : pathname.slice(1) || 'index.html';
+  if (['zh-CN', 'en', 'ja'].includes(filename)) {
+    response.writeHead(302, { Location: pathname + '/' }).end();
+    return;
+  }
+  if (filename.endsWith('/')) filename += 'index.html';
   if (!types.has(filename)) {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
     return;

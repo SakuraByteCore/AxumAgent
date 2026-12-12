@@ -1,8 +1,8 @@
 (() => {
   const messages = {
-    'meta.title': { 'zh-CN': 'Axum Agent · 你的代码，你的搭档。', en: 'Axum Agent · Your code. Your partner.', ja: 'Axum Agent · あなたのコード、あなたの相棒。' },
-    'meta.description': { 'zh-CN': 'Axum Agent，把编码代理、任务规划、持久记忆和 Web 工具带进你的终端。一条命令安装，在电脑和 Android/Termux 上开始。', en: 'Axum Agent brings a coding agent, planning, persistent memory and web tools to your terminal. Install with one command on desktop or Android/Termux.', ja: 'コーディングエージェント、タスク計画、永続メモリ、Web ツールをターミナルへ。コマンドひとつで、パソコンでも Android/Termux でも始められます。' },
-    'meta.summary': { 'zh-CN': '一个终端，一位搭档。完整的编码代理工具箱，也能装进口袋。', en: 'One terminal. One partner. A complete coding toolkit that fits in your pocket.', ja: 'ひとつのターミナル、ひとりの相棒。ポケットにも入る、コーディングの道具箱。' },
+    'meta.title': { 'zh-CN': 'Axum Agent | 电脑与 Android 编码代理工具箱', en: 'Axum Agent | Coding agent for desktop and Android', ja: 'Axum Agent | パソコンと Android のコーディングエージェント' },
+    'meta.description': { 'zh-CN': 'Axum Agent 基于 Pi，集成任务规划、持久记忆、MCP 和 Web 工具。支持电脑及 Android/Termux，一条命令安装完整编码代理工具箱。', en: 'A coding agent powered by Pi, with planning, persistent memory, MCP and web tools. One-command setup for desktop and Android/Termux.', ja: 'Pi ベースのコーディングエージェント。タスク計画、永続メモリ、MCP、Web ツールをひとつに。パソコンや Android/Termux で、コマンドひとつから始められます。' },
+    'meta.imageAlt': { 'zh-CN': 'Axum Agent：你的代码，你的下一位搭档。支持电脑与 Android/Termux。', en: 'Axum Agent: your code, your next partner. For desktop and Android/Termux.', ja: 'Axum Agent：あなたのコード、あなたの新しい相棒。パソコンと Android/Termux に対応。' },
     'skip': { 'zh-CN': '跳到主要内容', en: 'Skip to content', ja: '本文へ移動' },
     'home': { 'zh-CN': 'Axum Agent 首页', en: 'Axum Agent home', ja: 'Axum Agent ホーム' },
     'nav.label': { 'zh-CN': '主导航', en: 'Main navigation', ja: 'メインナビゲーション' },
@@ -147,6 +147,8 @@
   let language;
 
   function resolveLanguage() {
+    const pageLanguage = document.documentElement.dataset.pageLanguage;
+    if (Object.hasOwn(documents, pageLanguage)) return pageLanguage;
     const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
     for (const preference of preferences) {
       const base = preference.toLowerCase().split('-')[0];
@@ -185,6 +187,16 @@
       link.href = `https://github.com/SakuraByteCore/AxumAgent/blob/main/${localizedDocument.file}${anchor}`;
     }
     document.querySelector('meta[property="og:locale"]').content = localizedDocument.og;
+    const structuredData = document.getElementById('site-structured-data');
+    if (structuredData) {
+      const schema = JSON.parse(structuredData.textContent);
+      const page = schema['@graph'].find(node => node['@type'] === 'WebPage');
+      page.name = t('meta.title');
+      page.description = t('meta.description');
+      page.inLanguage = language;
+      schema['@graph'].find(node => node['@type'] === 'SoftwareSourceCode').description = t('meta.description');
+      structuredData.textContent = JSON.stringify(schema).replaceAll('<', '\\u003c');
+    }
     window.dispatchEvent(new CustomEvent('axum-language-change', { detail: { language } }));
   }
 
