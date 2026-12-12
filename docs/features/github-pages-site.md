@@ -172,11 +172,11 @@
 
 - 完善 canonical、hreflang、OG/Twitter 和 WebSite/WebPage/SoftwareSourceCode JSON-LD，新增原创 1200×630 PNG 分享图。index.html 的 body 与原版本完全相同，app.js 和 styles.css 未修改，无新增可见控件。
 - 零依赖构建使用原翻译表生成四个 HTML 与共享资源、sitemap、项目 robots，共 14 个可重建文件；CSS/JS 使用内容 SHA-256 前 12 位作为版本参数。重复构建确定性通过，根与三语言 body 均保持不变。工作流只增加站点构建并上传隔离输出，其他 CI 不改。
-- 本地 18 项 SEO 与原 27 项语言/21 项交互验证全部通过，共 66 项，零页面异常/失败资源；静态 XML/JSON、命令、索引链接、缓存版本和无脚本内容检查通过。预览正常恢复为独占 PID 31191。证据 `.artifacts/site-seo-local/`、`.artifacts/site-seo-i18n-local/`、`.artifacts/site-seo-regression-local/`；公网结果在部署后补记。
-- 首次验证无产品失败或实际回滚。需要回退时，反向提交本次 SEO 功能并通过原 Pages 链路发布，恢复原主页和交互。实际收录、搜索排名、富结果展示以及 Search Console 提交未作为已验证结果；域名根 robots 404 的默认允许语义不扩展写入权限。
+- 本地与公网均完成 18 项 SEO、27 项语言、21 项原交互验证，共 66 项全部通过；零页面异常/失败资源，13 个公开资源 HTTP 200 且 SHA-256 与构建产物一致。预览已恢复为独占 PID 31191。证据 `.artifacts/site-seo-production/`、`.artifacts/site-seo-i18n-production/`、`.artifacts/site-seo-regression-production/`。功能提交 `ba9182eda57bd0dfdc2b0e0dd14a9e2ae49d7c0d` 的 Pages run `48969139763`（https://github.com/SakuraByteCore/AxumAgent/actions/runs/48969139763）构建与部署首次成功。
+- 首次产品验证无失败或实际回滚。最终汇总脚本曾误将字符串检查记录当成带 pass 字段的对象；按实际 errors/failures 格式修正读取后通过，未修改实现或原断言。回退时反向提交本次 SEO 功能并通过原 Pages 链路发布。实际收录、排名、富结果展示和 Search Console 提交未作为已验证结果；域名根 robots 404 的默认允许语义不扩展写入权限。
 - 依据：https://developers.google.com/search/docs/specialty/international/localized-versions 、https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt 。使用说明同步到 site/README.md，保留现有主分支交付与 Pages 发布边界。
 
 
 ## 回退
 
-本次仅新增隔离站点、定向验收脚本与本主档。停止本任务创建的预览进程即可恢复运行现场；移除本次新增文件可撤销实现，不影响既有功能或用户文档。
+按所需功能提交执行反向变更，并通过原 Pages 工作流重新发布；SEO 回退对应 `ba9182eda57bd0dfdc2b0e0dd14a9e2ae49d7c0d` 及其归档。仅停止本任务独占预览进程，不影响 Agent；保留此前已发布的其他功能、用户改动和无关未跟踪文档，不删除整个 site 目录。
