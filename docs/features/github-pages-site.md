@@ -136,7 +136,10 @@
 - 预览白名单加入 i18n.js，仅正常重启已核实归属的站点实例 `31421→9757`；根目录和 /AxumAgent/ 翻译资源均 HTTP 200。其他服务未中断。
 - 本地 27 项多语言检查及原有 21 项回归检查全部通过，含八组设备偏好、三语言三宽度/三面板、系统变化四入口及状态保留。证据 `.artifacts/site-i18n-local/results.json`、`.artifacts/site-i18n-regression/results.json`；多语言截图位于前一目录。
 - 语法、翻译绑定、HTML ID/资源/锚点和差异格式检查通过；首次验证无产品失败或返工，无实际回滚。浏览器语言前置及事件驱动检查未改变用户设备的实际系统设置；以浏览器提供的语言为运行契约。
-- 使用说明已更新到 site/README.md，根目录多语言 README 未描述此站点旧行为，不需改动。沿用当前授权的 main/Pages 发布链路；公网部署结果与最终版本在完成后补记。
+- 使用说明已更新到 site/README.md，根目录多语言 README 未描述此站点旧行为，不需改动。现有工作流和用户三个未跟踪文档保持不变。
+- 功能提交 `186c49bb116a8f5e88774861ac24e590a0307873` 已普通推送 main，Pages run `48965070449`（https://github.com/SakuraByteCore/AxumAgent/actions/runs/48965070449）部署成功，实际网址 https://sakurabytecore.github.io/AxumAgent/ 。
+- 公网入口重复完成 27 项多语言检查及 21 项保留行为回归，零页面异常与失败资源；七个静态文件 HTTP 200 且 SHA-256 与当前 site 逐一相同。证据 `.artifacts/site-i18n-production/`、`.artifacts/site-i18n-production-regression/`；全部必需断言通过，无未验收项。
+- 本次上线无失败或实际回滚。需要撤销多语言时，可反向提交功能 commit 并通过现有 Pages 工作流重新发布，保留其他功能和已发布历史；后续仅提交本主档的验收记录，不触发重复部署。
 
 
 ## 回退
