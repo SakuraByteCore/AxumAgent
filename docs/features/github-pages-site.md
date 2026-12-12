@@ -72,6 +72,35 @@
 - 提交标题：`feat(site): add Vandra-inspired static landing page`。沿用最终 21 项浏览器通过记录，本轮重新执行三个 JavaScript 入口语法检查及暂存差异格式检查。
 - 推送结果由最终报告中的远端 SHA 与 ahead/behind 核验确认；推送源代码不等同于 GitHub Pages 已启用或部署成功。
 
+## 返修：补齐 GitHub Pages 线上部署
+
+### 根因与改前范围
+
+- 原目标包含 GitHub Pages，但初次交付只完成本地站点和主分支推送，遗漏了启用 Pages、部署工作流及公网入口验收。这是交付漏项，不是 HTML 页面缺陷。
+- 已提交站点版本 `679fd1244690c60bfb10f3fbfeacc778c8421111` 未包含 Pages 工作流；部署修复前仓库 `has_pages=false`，Pages API 和公网地址均返回 404。替换 About 的 `homepage` 只更改链接，不会部署。
+- 当前用户明确要求修复该部署。写入范围为 `.github/workflows/pages.yml`、`site/README.md` 和本主档；远端动作限定启用 `SakuraByteCore/AxumAgent` 的 Actions Pages、普通推送 `main` 及执行该部署。
+- 保留现有 Release 与依赖更新工作流，不改 Agent 实现、锁文件、凭据、npm 发布或其他环境。既有三个未跟踪文档不暂存。
+- 基线无 Pages 站点，Actions 已启用，仓库管理权限可用；不存在既有 github-pages 环境。副作用为公开发布已公开仓库中的 `site/` 静态内容；回退可撤销本次工作流提交并关闭 Pages，不覆盖既有站点。
+
+### 部署验收断言
+
+| 入口/状态 | 必需结果 | 证据方式 |
+| --- | --- | --- |
+| 工作流 | main 上 site 或本工作流变更自动触发，允许手动运行，只上传 ./site | YAML 解析、差异与 Actions 运行 |
+| 权限与现场 | contents 只读，部署 job 才可写 pages/id-token；现有 CI 与用户文件不改变 | YAML 断言与精确提交清单 |
+| Pages 设置 | build_type 为 workflow，HTTPS 地址为项目站点 | 远端 API 读回 |
+| 部署完成 | 指定提交的部署 job 成功，不以排队/受理当完成 | Actions run/jobs 和 Pages deployment |
+| 公网页面 | 首页、CSS、两份 JavaScript、SVG 均 200，内容与当前 site 文件一致 | 公网 HTTP、内容 SHA-256 比对 |
+| 实际 UI | 从 HTTPS 项目入口加载页面并复验主题、平台、复制与演示；无失败资源 | 真实浏览器与既有定向断言 |
+| 主分支同步 | 远端 SHA 与最终 HEAD 一致，ahead/behind 0/0 | git ls-remote、rev-list |
+
+### 修复与结果
+
+- 新增基于 GitHub 官方静态 HTML 模板的独立工作流；仅部署 site，无安装或构建步骤。并发部署不取消正在进行的发布，文档等无关提交不触发部署。
+- 更新站点说明，明确 About 链接与 Pages 部署是不同动作，记录自动和手动部署入口。
+- 最终部署任务、公网验收、首次验证及回退结果在执行后补齐。
+
+
 ## 回退
 
 本次仅新增隔离站点、定向验收脚本与本主档。停止本任务创建的预览进程即可恢复运行现场；移除本次新增文件可撤销实现，不影响既有功能或用户文档。

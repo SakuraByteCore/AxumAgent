@@ -24,9 +24,13 @@ HOST=0.0.0.0 PORT=4173 node site/serve.mjs
 
 发布内容为 `site/`，不需要安装依赖或运行构建。所有页面资源使用相对路径，兼容 `https://<owner>.github.io/AxumAgent/` 和自定义域名根路径。
 
-在仓库 **Settings → Pages** 选择 **GitHub Actions**，使用 GitHub 的静态 HTML 部署模板，将 `actions/upload-pages-artifact` 的 `path` 改为 `./site`，保留模板所需的 Pages 权限与部署任务。先确认工作流和发布授权，再提交并运行工作流。
+仓库通过 `.github/workflows/pages.yml` 发布到 https://sakurabytecore.github.io/AxumAgent/ 。在 **Settings → Pages** 中使用 **GitHub Actions** 作为构建来源。
 
-也可以将 `site/` 中的静态文件发布到独立 Pages 分支的根目录，然后使用 **Deploy from a branch**。这两种方法都不在本次本地预览中自动执行。
+> 将网站链接填到仓库 About 不会启用 Pages；必须先启用 Pages 并成功执行部署工作流。
+
+推送 `main` 上的 `site/` 或该工作流变更时自动部署，也可以在 **Actions → Deploy site to GitHub Pages → Run workflow** 手动触发。工作流只上传 `site/`，不安装依赖、不构建 Agent、不发布 npm 包，也不修改既有 Release 工作流。
+
+在 Actions 中确认运行成功后，再打开网站检查实际页面与资源。文档等无关变更不会触发重复部署。
 
 `serve.mjs` 和本说明不属于浏览器运行依赖；发布时保留它们也不影响页面，但可以仅上传 `index.html`、`styles.css`、`app.js`、`theme.js`、`assets/` 和 `.nojekyll`。
 
