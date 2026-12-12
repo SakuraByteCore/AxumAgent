@@ -123,17 +123,21 @@ test("timeout kills descendant processes before returning", async (t) => {
 });
 
 function adapter(f) {
-  const listeners = new Map(), notifications = [];
-  registerCommandHooks({ getAllTools: () => [{ name: "bash", parameters: { type: "object", properties: { command: { type: "string" } }, required: ["command"] } }], on(name, handler) { listeners.set(name, handler); } });
-  const ctx = { cwd: f.cwd, isProjectTrusted: () => true, sessionManager: { getSessionId: () => "s", getSessionFile: () => "s.jsonl" }, ui: { notify: (...args) => notifications.push(args) } };
-  return { emit: (name, event) => listeners.get(name)(event, ctx), notifications };
+  const listeners = new Map(), notifications = [], messages = [];
+  const controller = registerCommandHooks({
+    sendUserMessage: (prompt, options) => messages.push({ prompt, options }),
+    getAllTools: () => [{ name: "bash", parameters: { type: "object", properties: { command: { type: "string" } }, required: ["command"] } }],
+    on(name, handler) { listeners.set(name, handler); },
+  });
+  const ctx = { cwd: f.cwd, isIdle: () => true, hasPendingMessages: () => false, isProjectTrusted: () => true, sessionManager: { getSessionId: () => "s", getSessionFile: () => "s.jsonl" }, ui: { notify: (...args) => notifications.push(args) } };
+  return { emit: (name, event) => listeners.get(name)(event, ctx), settle: (event = {}, blocked = false) => controller.settled(event, ctx, blocked), ctx, notifications, messages };
 }
 
 test("adapter maps all nine events; input block, context and tool result preservation", async (t) => {
   const f = fixture(t), old = process.env.PI_CODING_AGENT_DIR;
   process.env.PI_CODING_AGENT_DIR = f.agent;
   t.after(() => { if (old === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = old; });
-  f.save({ hooks: Object.fromEntries(HOOK_EVENTS.map(event => [event, [{ hooks: [{ type: "command", command: f.command("console.log(JSON.stringify({hookSpecificOutput:{hookEventName:input.hook_event_name,additionalContext:input.hook_event_name}}));") }] }]])) });
+  f.save({ hooks: Object.fromEntries(HOOK_EVENTS.filter(event => event !== "TaskCompleted").map(event => [event, [{ hooks: [{ type: "command", command: f.command("console.log(JSON.stringify({hookSpecificOutput:{hookEventName:input.hook_event_name,additionalContext:input.hook_event_name}}));") }] }]])) });
   const a = adapter(f);
   await a.emit("session_start", { reason: "startup" }); await a.emit("input", { text: "hi", source: "interactive" });
   assert.equal(a.emit("before_agent_start", {}).message.content, "SessionStart\n\nUserPromptSubmit");
@@ -164,4 +168,64 @@ test("Stop requests one continuation, skips error/abort and never loops forever"
   for (const outcome of ["error", "aborted"]) assert.equal(await a.emit("agent_before_settle", { ...event, outcome }), undefined);
   await a.emit("input", { text: "new", source: "interactive" });
   assert.equal((await a.emit("agent_before_settle", event)).entries[0].content, "run tests");
+});
+
+function promptFixture(t, hooks = [{ type: "prompt", name: "Summary", prompt: "summarize" }]) {
+  const f = fixture(t), previous = process.env.PI_CODING_AGENT_DIR;
+  process.env.PI_CODING_AGENT_DIR = f.agent;
+  t.after(() => { if (previous === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = previous; });
+  f.save({ hooks: { TaskCompleted: [{ hooks }] } }, "global");
+  return { ...adapter(f), f };
+}
+const completion = (outcome = "completed", continues = false) => ({ outcome, continue: continues, context: { llmMessages: [] } });
+
+test("TaskCompleted runs only after settlement, serially once, with name metadata", async t => {
+  const a = promptFixture(t, [{ type: "prompt", name: "First", prompt: "one" }, { type: "prompt", name: "Second", prompt: "two" }]);
+  await a.emit("input", { text: "task", source: "interactive" });
+  await a.emit("agent_before_settle", completion());
+  assert.equal(a.messages.length, 0);
+  a.settle(); assert.equal(a.messages.length, 1);
+  a.settle(); assert.equal(a.messages.length, 1, "duplicate settlement cannot advance an unstarted Hook");
+  assert.deepEqual(a.messages[0], { prompt: "one", options: { deliverAs: "followUp", expandPromptTemplates: false, commandLabel: "First", commandInput: "First" } });
+  await a.emit("input", { text: "one", source: "extension" });
+  await a.emit("agent_before_settle", completion());
+  a.settle(); assert.equal(a.messages.length, 2);
+  await a.emit("input", { text: "two", source: "extension" });
+  await a.emit("agent_before_settle", completion());
+  a.settle(); a.settle(); assert.equal(a.messages.length, 2);
+  await a.emit("input", { text: "next task", source: "interactive" });
+  await a.emit("agent_before_settle", completion()); a.settle();
+  assert.equal(a.messages.length, 3, "a new task can arm a new chain");
+});
+
+test("TaskCompleted respects errors, abort, recovery ownership and newer input", async t => {
+  const a = promptFixture(t);
+  for (const outcome of ["error", "aborted"]) {
+    await a.emit("agent_before_settle", completion(outcome)); a.settle();
+    assert.equal(a.messages.length, 0);
+  }
+  await a.emit("agent_before_settle", completion()); a.settle({}, true);
+  assert.equal(a.messages.length, 0);
+  await a.emit("input", { text: "new input", source: "interactive" }); a.settle();
+  assert.equal(a.messages.length, 0);
+  await a.emit("agent_before_settle", completion()); a.settle({ aborted: true });
+  assert.equal(a.messages.length, 0);
+  await a.emit("agent_before_settle", completion()); a.ctx.hasPendingMessages = () => true; a.settle();
+  a.ctx.hasPendingMessages = () => false; a.settle(); assert.equal(a.messages.length, 0);
+});
+
+test("TaskCompleted uses updated file contents and honors disable and session changes", async t => {
+  const a = promptFixture(t, [{ type: "prompt", name: "From file", promptFile: "hooks/summary.md" }]);
+  fs.mkdirSync(path.join(a.f.agent, "hooks"));
+  const file = path.join(a.f.agent, "hooks", "summary.md"); fs.writeFileSync(file, "first");
+  await a.emit("agent_before_settle", completion()); fs.writeFileSync(file, "updated"); a.settle();
+  assert.equal(a.messages[0].prompt, "updated");
+  await a.emit("input", { text: "updated", source: "extension" });
+  await a.emit("agent_before_settle", completion()); a.settle();
+  a.f.save({ disableAllHooks: true }, "global");
+  await a.emit("input", { text: "next", source: "interactive" });
+  await a.emit("agent_before_settle", completion()); a.settle(); assert.equal(a.messages.length, 1);
+  a.f.save({ hooks: { TaskCompleted: [{ hooks: [{ type: "prompt", name: "Next", prompt: "next" }] }] } }, "global");
+  await a.emit("agent_before_settle", completion());
+  a.ctx.sessionManager.getSessionId = () => "different"; a.settle(); assert.equal(a.messages.length, 1);
 });

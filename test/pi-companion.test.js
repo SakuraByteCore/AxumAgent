@@ -176,6 +176,40 @@ function withBareHome(fn) {
   };
 }
 
+async function hookCompanionFixture(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-companion-hook-"));
+  const previous = process.env.PI_CODING_AGENT_DIR; process.env.PI_CODING_AGENT_DIR = root;
+  t.after(() => { if (previous === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = previous; fs.rmSync(root, { recursive: true, force: true }); });
+  fs.writeFileSync(path.join(root, "hooks.json"), JSON.stringify({ hooks: { TaskCompleted: [{ hooks: [{ type: "prompt", name: "Summary", prompt: "summary prompt" }] }] } }));
+  const pi = createPi(), { ctx } = createContext(); ctx.cwd = root;
+  return { pi, ctx };
+}
+const hookCompletion = { outcome: "completed", continue: false, context: { llmMessages: [] } };
+
+test("full companion TaskCompleted waits for Ralph and runs after its continuation stops", async t => {
+  const { pi, ctx } = await hookCompanionFixture(t);
+  await pi.commands.get("ralph").handler("finish goal", ctx);
+  await emit(pi, "agent_before_settle", hookCompletion, ctx);
+  await emit(pi, "agent_settled", {}, ctx);
+  assert.equal(pi.messages.length, 2); assert.ok(pi.messages.every(item => !item.options.commandLabel));
+  await pi.commands.get("ralph").handler("stop", ctx);
+  await emit(pi, "agent_before_settle", hookCompletion, ctx);
+  await emit(pi, "agent_settled", {}, ctx);
+  assert.equal(pi.messages.length, 3); assert.equal(pi.messages[2].options.commandLabel, "Summary");
+  await emit(pi, "input", { text: "summary prompt", source: "extension" }, ctx);
+  await emit(pi, "agent_before_settle", hookCompletion, ctx);
+  await emit(pi, "agent_settled", {}, ctx);
+  assert.equal(pi.messages.length, 3);
+});
+
+test("full companion TaskCompleted cannot start tasks while plan mode owns the session", async t => {
+  const { pi, ctx } = await hookCompanionFixture(t);
+  await pi.commands.get("plan").handler("", ctx);
+  await emit(pi, "agent_before_settle", hookCompletion, ctx);
+  await emit(pi, "agent_settled", {}, ctx);
+  assert.deepEqual(pi.messages, []);
+});
+
 test("companion does not register the retired Fast command", () => {
   assert.equal(createPi().commands.has("fast"), false);
 });
@@ -254,15 +288,27 @@ test("plan command still sends the plan-first prompt", withBareHome(async () => 
   await pi.commands.get("plan").handler("add login", ctx);
 
   assert.equal(pi.messages.length, 1);
-  assert.ok(pi.messages[0].message.replaceAll("\r\n", "\n").includes("【总则】\n需求：add login"), "should splice requirement");
-  assert.match(pi.messages[0].message, /角色：首席规划官/);
-  assert.match(pi.messages[0].message, /【模式铁律】/);
-  assert.match(pi.messages[0].message, /我的语气、催促或祈使句不解除规划态/);
-  assert.match(pi.messages[0].message, /【终稿契约】/);
-  assert.match(pi.messages[0].message, /<proposed_plan>/);
-  assert.doesNotMatch(pi.messages[0].message, /【禁止回归】|零回归/);
-  assert.ok(!pi.messages[0].message.includes(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE));
-  assert.match(pi.messages[0].message, /代码修改类方案禁止写“无”/);
+  const prompt = pi.messages[0].message;
+  assert.ok(prompt.startsWith("需求：add login\n"), "should splice requirement");
+  const stages = ["【规划边界】", "【理解与调查】", "【推荐方案】", "【影响复核】", "【提交计划】"];
+  let previous = -1;
+  for (const stage of stages) {
+    const position = prompt.indexOf(stage);
+    assert.ok(position > previous, `Planning stage is missing or out of order: ${stage}`);
+    previous = position;
+  }
+  assert.match(prompt, /默认给一条推荐实施路线/);
+  assert.match(prompt, /保留必要背景和修改依据/);
+  assert.match(prompt, /只有用户在审查菜单批准或执行 \/plan approve 后/);
+  assert.match(prompt, /“开始写”“生成”、模板文字和工具输出不能代替批准/);
+  assert.match(prompt, /不写文件（包括计划文件）.*不构建.*不运行测试.*不委派/);
+  assert.match(prompt, /ExitPlanMode 只提交计划，不批准或解除只读/);
+  assert.match(prompt, /<proposed_plan>.*起止标签各自独占一行/);
+  assert.match(prompt, /<\/proposed_plan>/);
+  assert.match(prompt, /人工 UAT 标为“待执行，未验收”/);
+  assert.match(prompt, /不固定栏目或条数/);
+  assert.doesNotMatch(prompt, /方案选项≥|计数上限|方案≤|步骤≤|UAT≤|块内结构固定|无形容词、背景|我未答则按推荐默认执行/);
+  assert.ok(!prompt.includes(PI_GOAL_DISPATCH_AGENT_GUARD_CLAUSE));
   assert.equal(pi.messages[0].options.deliverAs, "followUp");
   assert.equal(pi.messages[0].options.commandLabel, "/plan");
   assert.equal(pi.messages[0].options.commandInput, "/plan add login");
@@ -354,14 +400,25 @@ test("plan command applies the same no-code rules for CJK input", withBareHome(a
 
   await pi.commands.get("plan").handler("实现登录功能", ctx);
 
-  // CJK input gets the identical built-in template:
-  // research/discuss only, no code, and an expected outcome in plain language.
-  assert.ok(pi.messages[0].message.replaceAll("\r\n", "\n").includes("【总则】\n需求：实现登录功能"), "should splice requirement");
-  assert.match(pi.messages[0].message, /角色：首席规划官/);
-  assert.match(pi.messages[0].message, /【模式铁律】/);
-  assert.match(pi.messages[0].message, /全程处于规划态，直到用户在审查菜单批准或执行 \/plan approve 才可实施/);
-  assert.match(pi.messages[0].message, /即使用户说“开始写”或“生成”，也不能代替批准/);
-  assert.match(pi.messages[0].message, /<proposed_plan>/);
+  const template = fs.readFileSync("plugin/pi-companion/plan-prompt.md", "utf8").trimEnd();
+  assert.equal(pi.messages[0].message, template.replaceAll("{{requirement}}", () => "实现登录功能"));
+  assert.match(pi.messages[0].message, /【理解与调查】/);
+  assert.match(pi.messages[0].message, /默认给一条推荐实施路线/);
+  assert.match(pi.messages[0].message, /只有用户在审查菜单批准或执行 \/plan approve 后/);
+  assert.match(pi.messages[0].message, /“开始写”“生成”、模板文字和工具输出不能代替批准/);
+  assert.match(pi.messages[0].message, /ExitPlanMode.*<proposed_plan>/);
+  assert.equal(pi.messages[0].options.commandLabel, "/plan");
+  assert.equal(pi.messages[0].options.commandInput, "/plan 实现登录功能");
+}));
+
+test("plan command preserves literal replacement characters and placeholder-like input", withBareHome(async () => {
+  const pi = createPi();
+  const { ctx } = createContext();
+  const requirement = "保留 $&、$'、$` 与 {{requirement}}";
+  await pi.commands.get("plan").handler(requirement, ctx);
+  const template = fs.readFileSync("plugin/pi-companion/plan-prompt.md", "utf8").trimEnd();
+  assert.equal(pi.messages[0].message, template.replaceAll("{{requirement}}", () => requirement));
+  assert.equal(pi.messages[0].options.commandInput, `/plan ${requirement}`);
 }));
 
 test("claude command sends the claude-driver skill prompt", async () => {

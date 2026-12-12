@@ -217,4 +217,12 @@ mark { background: var(--hover); color: var(--text); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+.hook-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 32px; }
+.hook-grid > section { min-width: 0; }
+.hook-list { display: grid; gap: 4px; margin-bottom: 24px; }
+.hook-item { display: block; width: 100%; min-height: 44px; padding: 12px; text-align: start; border: 0; background: var(--surface); border-radius: 8px; overflow-wrap: anywhere; }
+.hook-item:hover, .hook-item[aria-pressed="true"] { background: var(--hover); }
+.hook-grid textarea { width: 100%; min-width: 0; resize: vertical; padding: 12px; border: 0; border-radius: 8px; background: var(--surface); }
+#hooksPanel .path-box { user-select: text; cursor: text; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .hook-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 `;

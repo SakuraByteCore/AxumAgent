@@ -568,7 +568,7 @@ async function tryDeferredCompact(pi: ExtensionAPI, ctx: ExtensionContext): Prom
 		compactDeferred = false;
 		return;
 	}
-	void maybeCompact(pi, "agent_settled", ctx);
+	await maybeCompact(pi, "agent_settled", ctx);
 }
 
 /**
@@ -1242,7 +1242,7 @@ function buildClaudePrompt(requirement: string, skill: string): string {
 
 export default function (pi: ExtensionAPI): void {
 	registerModelInputRefresh(pi);
-	registerCommandHooks(pi);
+	const commandHooks = registerCommandHooks(pi);
 	registerProviderOutputTokens(pi);
 	registerLiveModelThinking(pi);
 	const planMode = registerPlanMode(pi, buildPlanPrompt);
@@ -1969,7 +1969,7 @@ export default function (pi: ExtensionAPI): void {
 
 	pi.on("agent_settled", async (_event, ctx) => {
 		await tryDeferredCompact(pi, ctx);
-		if (!compactResumePending) void maybeCompact(pi, "agent_settled", ctx);
+		if (!compactResumePending) await maybeCompact(pi, "agent_settled", ctx);
 		// 原生压缩打断了回合却没有重试：在此接管续跑。
 		resumeAfterNativeCompaction(ctx, lastAssistantMessage);
 		// 上下文型失败且尚未压缩过：先压缩一次再续跑。
@@ -1980,6 +1980,8 @@ export default function (pi: ExtensionAPI): void {
 		// A pending resume already owns the continuation; do not send a second prompt.
 		if (!compactResumePending && !planMode.isActive()) await maybeAutoContinueTerminal(ctx);
 		await maybeRalphContinue(ctx);
+		const continuationOwned = planMode.isActive() || pendingCompact || compactResumePending || Boolean(pendingAutoRetryMessage) || Boolean(deferredAutoContinueReason) || Boolean(ralphState) || Boolean(ralphContinueTimer);
+		commandHooks.settled(_event, ctx, continuationOwned);
 	});
 
 pi.on("session_start", async (_event, ctx) => {

@@ -30,7 +30,7 @@ test("workspace navigation, theme preferences and save guards keep their contrac
   t.after(() => new Promise(resolve => server.close(resolve)));
   const html = await (await fetch(url)).text();
   const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
-  const translations = JSON.parse(script.match(/const I18N=(\{.*?\});\s*const T=/s)[1]);
+  const translations = vm.runInNewContext(script.slice(script.indexOf("const I18N="), script.indexOf("const T=")) + ";I18N");
   const translatedKeys = [...html.matchAll(/data-i18n(?:-ph|-aria)?="([^"]+)"/g)].map(match => match[1]);
   for (const [language, dictionary] of Object.entries(translations)) {
     for (const key of translatedKeys) {
@@ -42,8 +42,8 @@ test("workspace navigation, theme preferences and save guards keep their contrac
   assert.equal(font.status, 200);
   assert.equal(font.headers.get("content-type"), "font/woff2");
   assert.equal(Buffer.from(await font.arrayBuffer()).subarray(0, 4).toString(), "wOF2");
-  assert.equal([...html.matchAll(/<svg[^>]*width="18" height="18"[^>]*class="reicon"/g)].length, 10);
-  const names = ["provider", "prompt", "retry", "sessions", "history", "transfer", "settings"];
+  assert.equal([...html.matchAll(/<svg[^>]*width="18" height="18"[^>]*class="reicon"/g)].length, 11);
+  const names = ["provider", "prompt", "retry", "sessions", "history", "transfer", "hooks", "settings"];
   const controls = new Map();
   const $ = id => {
     if (!controls.has(id)) controls.set(id, element(id));
@@ -58,7 +58,7 @@ test("workspace navigation, theme preferences and save guards keep their contrac
   const context = vm.createContext({ $, document, T: key => `copy:${key}`,
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
   });
-  for (const loader of ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadSettings", "loadPromptHistory", "updateBackupSessionHint"]) {
+  for (const loader of ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadSettings", "loadPromptHistory", "updateBackupSessionHint", "loadHooks"]) {
     context[loader] = () => loads.push(loader);
   }
   vm.runInContext(script.slice(script.indexOf("const TAB_TITLES="), script.indexOf("async function loadSettings()")), context);
@@ -75,7 +75,7 @@ test("workspace navigation, theme preferences and save guards keep their contrac
     assert.match(document.title, /^copy:tab/);
     assert.equal($("pageTitle").textContent, document.title.replace(" · Axum", ""));
   }
-  assert.deepEqual(loads, ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadPromptHistory", "updateBackupSessionHint", "loadSettings"]);
+  assert.deepEqual(loads, ["loadSystemPrompt", "loadRetry", "loadSteering", "loadSessions", "loadPromptHistory", "updateBackupSessionHint", "loadHooks", "loadSettings"]);
   const transferMarkup = html.slice(html.indexOf('id="transferPanel"'), html.indexOf('id="settingsPanel"'));
   for (const id of ["exportProviders", "importProviders", "importFile", "transferStatus"]) {
     assert.equal([...html.matchAll(new RegExp(`id="${id}"`, "g"))].length, 1);
@@ -106,7 +106,7 @@ test("workspace navigation, theme preferences and save guards keep their contrac
   const start = script.indexOf("for(const id of ['save','savePrompt'");
   const assignment = script.indexOf("$('saveCommands').onclick=saveCommandSettings;");
   assert.ok(assignment >= 0 && assignment < start, "bind command saving before installing guards");
-  vm.runInContext(script.slice(assignment, script.indexOf("loadLang();", start)), context);
+  vm.runInContext(script.slice(assignment, script.indexOf("const hookManager=", start)), context);
   const saving = $("saveCommands").onclick();
   await $("saveCommands").onclick();
   assert.equal(saves, 1);

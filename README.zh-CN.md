@@ -22,7 +22,7 @@
 - **MCP 开箱即用** —— `axum mcp add` 添加即生效；配置格式与 Cursor、Claude Code、Codex 通用。
 - **Web 配置 + 安全模式** —— Provider、重试与系统提示词设置均在本地 Web UI 完成；任何损坏的扩展都可被跳过，仅启动 Pi 本体。
 
-- **命令 Hook** —— 在 `~/.pi/agent/hooks.json`、`.pi/hooks.json` 或 `.pi/hooks.local.json` 配置 `hooks`。支持会话、输入、工具、停止及压缩事件的同步命令；项目配置要求项目信任。设置 `disableAllHooks: true` 可关闭。
+- **Hooks** —— 在 `axum web` → **Hooks** 管理全局生命周期配置，并新增、修改或删除 Hook 文件。默认配置为 `~/.axumAgent/agent/hooks.json`，文件位于 `~/.axumAgent/agent/hooks/`；已有 `PI_CODING_AGENT_DIR` 覆盖优先。运行层仍支持可信项目的 `.axumAgent/hooks.json`、`.axumAgent/hooks.local.json`，但 Web 不展示项目配置。仅在对应新配置不存在时兼容读取旧 `.pi` 配置。
 
 ## 目录
 
@@ -151,6 +151,22 @@ axum mcp remove <name>
 在 `axum code` 会话内运行 `/mcp`，可查看连接状态并管理服务。
 
 服务配置存于与 Cursor、Claude Code、Codex 通用的标准 `mcpServers` JSON 格式，写入 Pi 原生读取的位置：项目 `.pi/mcp.json` 或用户级 `~/.pi/agent/mcp.json`。项目文件存在时优先使用；`axum mcp add` 的 `--project` / `--global` 可强制指定其中一个文件。stdio 服务的命令行可携带参数：首个词作为 `command`，其余存入 `args`。`axum doctor` 会报告配置文件是否为合法 JSON，并在检测到旧版 pi-mcp-adapter 扩展残留时告警——它会替换内建的 `/mcp`。
+
+## 全局 Hooks
+
+打开 `axum web`，选择 **Hooks**。先新增 `task-summary.md` 等文件并保存内容，再新增命名的 `TaskCompleted` prompt Hook，选择该文件。Web 只管理全局配置和文件，并显示实际读取来源与保存路径。新增文件不会启用 Hook，保存命令不会执行命令。
+
+`Stop` 仍是结束前的命令检查。`TaskCompleted` 表示 Axum 会话成功结束且空闲，不等同于 Claude Code 的任务标记事件或 JSON 提示词评估器。提示词在当前会话串行执行，恢复和排队的用户输入优先；Hook 自己结束不会再触发一轮。触发消息仅显示名称，结果、工具与审批正常显示。
+
+```json
+{"hooks":{"TaskCompleted":[{"hooks":[{"type":"prompt","name":"任务总结","promptFile":"hooks/task-summary.md"}]}]}}
+```
+
+`promptFile` 相对于实际选中的配置根；内联 `prompt` 是互斥的替代来源。默认配置为 `~/.axumAgent/agent/hooks.json`，文件位于其 `hooks/` 子目录；已有 `PI_CODING_AGENT_DIR` 覆盖二者。对应新配置优先于旧 `.pi`，新文件无效不回退。Web 写入新位置，不改写旧来源；将旧定义保存到新位置前，先在显示的目标目录创建引用文件。
+
+点击 **保存 Hook 设置** 保存全局禁用开关；Web 新定义默认停用，需要在保存时明确勾选启用。定义中的 `enabled: false` 停用单项。文件保存会检测并发修改。删除定义会保留文件；引用中的提示词文件必须先解除引用再删。任意 shell 命令的间接引用无法可靠证明，因此仍有 command 定义时会保守阻止文件删除，不依据扩展名猜测安全性。仅支持受管理的 `.md`、`.js`、`.sh`、`.ps1` 文件，不支持任意路径或递归删除目录。
+
+缺失或空提示词文件会明确报错。配置修改只影响后续投递，不改变已经提交的提示词。名称是展示元数据，完整提示词仍送给模型，并可能保存在原始会话记录中；不会额外授予写入、Git 或发布权限。
 
 ## 配置 Provider
 

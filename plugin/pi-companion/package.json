@@ -26,6 +26,7 @@
     "LICENSE",
     "config.json",
     "skills",
+    "hook-config.js",
     "command-hooks.ts",
     "hooks.ts",
     "model-input.ts"

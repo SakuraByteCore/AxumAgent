@@ -87,3 +87,9 @@ test("page translates system prompt controls and leaves out command template con
   }
   assert.doesNotMatch(src, /data-i18n="modePlan"|id="planReset"|"editPlan":|"planHint":|"planResetConfirm":|"planResetDone":|"planResetFailed":/);
 });
+
+test("Hook management translations cover the same global file CRUD controls", async () => {
+  const { hookTranslations, hookMarkup } = await import("../src/provider-web-hooks.js");
+  const keys = [...hookMarkup().matchAll(/data-i18n="([^"]+)"/g)].map(match => match[1]);
+  for (const language of ["en", "ja", "zh"]) for (const key of keys) assert.ok(hookTranslations[language][key], `${language}: ${key}`);
+});

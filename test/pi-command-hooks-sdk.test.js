@@ -5,8 +5,9 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { compileExtensionPackage } from "../src/compile-bundled-extensions.js";
+import { getBundledPiNodeModules } from "../src/bundled-pi-cache.js";
 
-const modules = process.env.AXUM_INTEGRATION_NODE_MODULES || path.resolve("../../refs/axum-validation/pi-cache/node_modules");
+const modules = process.env.AXUM_INTEGRATION_NODE_MODULES || getBundledPiNodeModules();
 const sdkFile = path.join(modules, "@earendil-works/pi-coding-agent/dist/index.js");
 test("real SDK: command hooks block actual writes and continue once at Stop", { skip: !fs.existsSync(sdkFile), timeout: 30000 }, async (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-hooks-sdk-"));
@@ -14,7 +15,7 @@ test("real SDK: command hooks block actual writes and continue once at Stop", { 
   process.env.PI_CODING_AGENT_DIR = path.join(root, "agent");
   t.after(() => { if (oldDir === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = oldDir; fs.rmSync(root, { recursive: true, force: true }); });
   fs.mkdirSync(path.join(root, "hooks"));
-  for (const file of ["command-hooks.ts", "hooks.ts"]) fs.copyFileSync(path.resolve("plugin/pi-companion", file), path.join(root, "hooks", file));
+  for (const file of ["command-hooks.ts", "hooks.ts", "hook-config.js"]) fs.copyFileSync(path.resolve("plugin/pi-companion", file), path.join(root, "hooks", file));
   compileExtensionPackage({ packageRoot: path.join(root, "hooks") });
   fs.symlinkSync(modules, path.join(root, "node_modules"), process.platform === "win32" ? "junction" : "dir");
   const sdk = await import(pathToFileURL(sdkFile).href);
@@ -58,4 +59,54 @@ test("real SDK: command hooks block actual writes and continue once at Stop", { 
   await session.prompt("Reject invalid replacement before the write.");
   assert.ok(JSON.stringify(session.agent.state.messages).includes("Validation failed"));
 
+});
+
+test("real SDK: named file Hooks settle serially, reload, preserve tool approval and never recurse", { timeout: 30000 }, async t => {
+  assert.ok(fs.existsSync(sdkFile), `Required bundled SDK is missing: ${sdkFile}`);
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "axum-prompt-hook-sdk-"));
+  const previous = process.env.PI_CODING_AGENT_DIR; process.env.PI_CODING_AGENT_DIR = path.join(root, "agent");
+  t.after(() => { if (previous === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = previous; fs.rmSync(root, { recursive: true, force: true }); });
+  const extension = path.join(root, "extension"); fs.mkdirSync(extension);
+  for (const file of ["command-hooks.ts", "hooks.ts", "hook-config.js"]) fs.copyFileSync(path.resolve("plugin/pi-companion", file), path.join(extension, file));
+  compileExtensionPackage({ packageRoot: extension });
+  fs.symlinkSync(modules, path.join(root, "node_modules"), process.platform === "win32" ? "junction" : "dir");
+  const sdk = await import(pathToFileURL(sdkFile).href);
+  const aiFile = path.join(modules, "@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/index.js");
+  const ai = await import(pathToFileURL(fs.existsSync(aiFile) ? aiFile : path.join(modules, "@earendil-works/pi-ai/dist/index.js")).href);
+  const { registerCommandHooks } = await import(pathToFileURL(path.join(extension, "hooks.js")).href);
+  const agent = process.env.PI_CODING_AGENT_DIR; fs.mkdirSync(path.join(agent, "hooks"), { recursive: true });
+  const promptFile = path.join(agent, "hooks/summary.md"); fs.writeFileSync(promptFile, "file prompt");
+  fs.writeFileSync(path.join(agent, "hooks.json"), JSON.stringify({ hooks: { TaskCompleted: [{ hooks: [{ type: "prompt", name: "First", promptFile: "hooks/summary.md" }, { type: "prompt", name: "Second", prompt: "second prompt" }] }] } }));
+  const settings = sdk.SettingsManager.inMemory({ compaction: { enabled: false }, retry: { enabled: false } });
+  const runtime = await sdk.ModelRuntime.create({ modelsPath: null, refreshOnCreate: false });
+  const model = runtime.getModels().find(item => item.provider === "openai"); assert.ok(model);
+  runtime.hasConfiguredAuth = () => true; runtime.getAuth = async () => ({ auth: { apiKey: "local-fake-no-network" } });
+  const factory = pi => {
+    const controller = registerCommandHooks(pi);
+    pi.on("agent_settled", (event, ctx) => controller.settled(event, ctx));
+    pi.on("tool_call", event => event.toolName === "write" ? { block: true, reason: "Hook write denied by actual approval chain" } : undefined);
+  };
+  const loader = new sdk.DefaultResourceLoader({ cwd: root, agentDir: agent, settingsManager: settings, noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true, extensionFactories: [factory] });
+  await loader.reload();
+  const { session } = await sdk.createAgentSession({ cwd: root, agentDir: agent, modelRuntime: runtime, model, settingsManager: settings, sessionManager: sdk.SessionManager.inMemory(root), resourceLoader: loader, tools: ["write"] });
+  t.after(() => session.dispose()); await session.bindExtensions({});
+  const inputs = []; let requestedWrite = false;
+  session.agent.streamFunction = async (m, context) => {
+    const text = context.messages.filter(message => message.role === "user").at(-1)?.content.filter(part => part.type === "text").map(part => part.text).join("\n");
+    inputs.push(text);
+    const writes = text === "file prompt" && !requestedWrite; if (writes) requestedWrite = true;
+    const content = writes ? [{ type: "toolCall", id: "hook-write", name: "write", arguments: { path: "denied-hook.txt", content: "no" } }] : [{ type: "text", text: "completed" }];
+    const message = { role: "assistant", content, api: m.api, provider: m.provider, model: m.id, stopReason: writes ? "toolUse" : "stop", usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } }, timestamp: Date.now() };
+    const stream = new ai.AssistantMessageEventStream(); stream.push({ type: "done", reason: message.stopReason, message }); stream.end(message); return stream;
+  };
+  await session.prompt("main task");
+  assert.deepEqual(inputs, ["main task", "file prompt", "file prompt", "second prompt"]);
+  assert.equal(session.isIdle, true); assert.equal(fs.existsSync(path.join(root, "denied-hook.txt")), false);
+  assert.ok(JSON.stringify(session.agent.state.messages).includes("Hook write denied by actual approval chain"));
+  const labels = session.agent.state.messages.filter(message => message.role === "user" && message.commandLabel).map(message => message.commandLabel);
+  assert.deepEqual(labels, ["First", "Second"]);
+  fs.writeFileSync(promptFile, "updated file prompt"); inputs.length = 0;
+  await session.prompt("next main task");
+  assert.deepEqual(inputs, ["next main task", "updated file prompt", "second prompt"]);
+  assert.equal(session.isIdle, true);
 });

@@ -36,6 +36,18 @@ const agentSource = fs.existsSync(agentFile) ? fs.readFileSync(agentFile, "utf8"
 const expanded = "Private template instructions\n\nadd login";
 const command = { role: "user", commandLabel: "/plan", commandInput: "/plan add login", content: [{ type: "text", text: expanded }] };
 
+test("named Hook display keeps labels separate from prompt content in exports and previews", () => {
+  const hook = { role: "user", commandLabel: "Task summary", commandInput: "Task summary", content: [{ type: "text", text: "Private Hook prompt" }], timestamp: 1 };
+  const preview = patch("patchPiPromptCommandSessionPreview", "function view(message) { const textContent = extractTextContent(message); return textContent; }");
+  const view = new Function("extractTextContent", `${preview}; return view;`)(() => "Private Hook prompt");
+  assert.equal(view(hook), "Task summary");
+  const exportSource = patch("patchPiPromptCommandExport", "function exported(sessionData) { return JSON.stringify(sessionData); }");
+  const exported = new Function(`${exportSource}; return exported;`)();
+  const html = exported({ entries: [{ type: "message", message: hook }] });
+  assert.ok(html.includes("Task summary")); assert.ok(!html.includes("Private Hook prompt"));
+  assert.equal(hook.content[0].text, "Private Hook prompt");
+});
+
 function patch(name, content) {
   const source = patchSource.match(new RegExp(`(?:export )?function ${name}\\(content\\) \\{[\\s\\S]*?\\n\\}`))?.[0];
   assert.ok(source, `missing patch ${name}`);

@@ -130,8 +130,18 @@ test("compiled /plan gates writes, reviews revisions and restores session state"
   const templateMarker = "Edited bundled template fixture";
   fs.appendFileSync(path.join(packageRoot, "plan-prompt.md"), templateMarker + "\n");
   await command(separate, "/plan inspect fixture", 2);
-  assert.match(requests.at(-2).prompt, /需求：inspect fixture/);
-  assert.ok(requests.at(-2).prompt.includes(templateMarker));
+  const builtInPrompt = requests.at(-2).prompt;
+  const loadedTemplate = fs.readFileSync(path.join(packageRoot, "plan-prompt.md"), "utf8").trimEnd();
+  assert.equal(builtInPrompt, loadedTemplate.replaceAll("{{requirement}}", () => "inspect fixture"));
+  assert.match(builtInPrompt, /需求：inspect fixture/);
+  assert.match(builtInPrompt, /【理解与调查】[\s\S]*【推荐方案】[\s\S]*【影响复核】[\s\S]*【提交计划】/);
+  assert.match(builtInPrompt, /默认给一条推荐实施路线/);
+  assert.match(builtInPrompt, /ExitPlanMode 只提交计划，不批准或解除只读/);
+  assert.match(builtInPrompt, /<proposed_plan>.*<\/proposed_plan>.*起止标签各自独占一行/);
+  assert.doesNotMatch(builtInPrompt, /方案选项≥|计数上限|块内结构固定/);
+  assert.ok(builtInPrompt.includes(templateMarker));
+  const labeledPrompt = separate.agent.state.messages.find(message => message.role === "user" && message.commandInput === "/plan inspect fixture");
+  assert.equal(labeledPrompt?.commandLabel, "/plan");
   assert.equal(fs.readFileSync(target, "utf8"), "approved original");
   assert.equal(fs.existsSync(path.join(root, "rewind-v1")), false, "normal writes do not create rewind snapshots");
   await t.test("keeps a submitted plan reviewable after the model errors", async () => {

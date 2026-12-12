@@ -1,15 +1,11 @@
-import { readFile } from "node:fs/promises";
-import { homedir } from "node:os";
-import { join, resolve } from "node:path";
 import { spawn } from "node:child_process";
+import { HOOK_EVENTS, readHookConfigs } from "./hook-config.js";
+import type { HookEvent, CommandHook, HookGroup } from "./hook-config.js";
 
-export const HOOK_EVENTS = ["SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "PostToolUseFailure", "Stop", "SessionEnd", "PreCompact", "PostCompact"] as const;
-export type HookEvent = typeof HOOK_EVENTS[number];
+export { HOOK_EVENTS };
+export type { HookEvent };
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 export type JsonObject = { [key: string]: Json };
-type Command = { command: string; timeout: number };
-type Group = { matcher?: string; hooks: Command[] };
-type Config = { disabled: boolean; hooks: Partial<Record<HookEvent, Group[]>> };
 export type HookRequest = {
   event: HookEvent; cwd: string; sessionId: string; transcriptPath?: string;
   trusted: boolean; fields?: JsonObject; matchNames?: string[]; signal?: AbortSignal;
@@ -19,8 +15,6 @@ export type HookResult = {
   blocked: boolean; reason: string; context: string[]; warnings: string[];
   updatedInput?: JsonObject;
 };
-const DEFAULT_TIMEOUT_SECONDS = 10;
-const MAX_TIMEOUT_SECONDS = 60;
 const OUTPUT_LIMIT_BYTES = 256 * 1024;
 const BLOCKING_EVENTS = new Set<HookEvent>(["PreToolUse", "UserPromptSubmit"]);
 const CONTROLLABLE_EVENTS = new Set<HookEvent>([...BLOCKING_EVENTS, "Stop", "PreCompact"]);
@@ -30,60 +24,7 @@ const TOOL_ALIASES: Record<string, string> = { bash: "Bash", powershell: "PowerS
 function object(value: Json): value is JsonObject {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
-function configError(file: string, message: string): never {
-  throw new Error(`${file}: ${message}`);
-}
-function parseCommand(value: Json, file: string): Command {
-  if (!object(value) || value.type !== "command" || typeof value.command !== "string" || !value.command.trim()) {
-    return configError(file, "hooks require type=command and a non-empty command");
-  }
-  if (value.async || value.asyncRewake) return configError(file, "async hooks are not supported");
-  const timeout = value.timeout ?? DEFAULT_TIMEOUT_SECONDS;
-  if (typeof timeout !== "number" || !Number.isFinite(timeout) || timeout <= 0 || timeout > MAX_TIMEOUT_SECONDS) {
-    return configError(file, "timeout must be >0 and <=60 seconds");
-  }
-  return { command: value.command, timeout };
-}
-function parseConfig(value: Json, file: string): Config {
-  if (!object(value)) return configError(file, "configuration must be an object");
-  if (value.disableAllHooks !== undefined && typeof value.disableAllHooks !== "boolean") return configError(file, "disableAllHooks must be boolean");
-  const config: Config = { disabled: value.disableAllHooks === true, hooks: {} };
-  if (config.disabled || value.hooks === undefined) return config;
-  if (!object(value.hooks)) return configError(file, "hooks must be an object");
-  for (const [name, groups] of Object.entries(value.hooks)) {
-    const event = HOOK_EVENTS.find((item) => item === name);
-    if (!event || !Array.isArray(groups)) return configError(file, `unsupported event or invalid groups: ${name}`);
-    config.hooks[event] = groups.map((group) => {
-      if (!object(group) || !Array.isArray(group.hooks)) return configError(file, `${name} requires hooks arrays`);
-      const matcher = group.matcher;
-      if (matcher !== undefined && typeof matcher !== "string") return configError(file, "matcher must be a regular expression string");
-      if (matcher && matcher !== "*") new RegExp(matcher);
-      return { matcher, hooks: group.hooks.map((hook) => parseCommand(hook, file)) };
-    });
-  }
-  return config;
-}
-async function readConfigs(request: HookRequest): Promise<Config[]> {
-  const env = request.env ?? process.env;
-  const rawDir = env.PI_CODING_AGENT_DIR;
-  const agentDir = rawDir === "~" ? homedir() : rawDir?.startsWith("~/") ? join(homedir(), rawDir.slice(2)) : rawDir ? resolve(rawDir) : join(homedir(), ".pi", "agent");
-  const files = [join(agentDir, "hooks.json")];
-  if (request.trusted) files.push(join(request.cwd, ".pi", "hooks.json"), join(request.cwd, ".pi", "hooks.local.json"));
-  const configs: Config[] = [];
-  for (const file of files) {
-    let text: string;
-    try { text = await readFile(file, "utf8"); }
-    catch (error) { if (error instanceof Error && "code" in error && error.code === "ENOENT") continue; throw error; }
-    try {
-      const config = parseConfig(JSON.parse(text), file);
-      if (config.disabled) return [config];
-      configs.push(config);
-    }
-    catch (error) { throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`); }
-  }
-  return configs;
-}
-function matches(group: Group, request: HookRequest): boolean {
+function matches(group: HookGroup, request: HookRequest): boolean {
   if (!group.matcher || group.matcher === "*" || request.event === "Stop" || request.event === "UserPromptSubmit") return true;
   const names = [...(request.matchNames ?? [])];
   const toolName = request.fields?.tool_name;
@@ -91,7 +32,7 @@ function matches(group: Group, request: HookRequest): boolean {
   return names.some((name) => new RegExp(group.matcher!).test(name));
 }
 
-async function execute(command: Command, request: HookRequest, input: string): Promise<{ code: number; stdout: string; stderr: string }> {
+async function execute(command: CommandHook, request: HookRequest, input: string): Promise<{ code: number; stdout: string; stderr: string }> {
   if (request.signal?.aborted) throw new Error("Hook aborted");
   return new Promise((resolveResult, reject) => {
     const child = spawn(command.command, {
@@ -174,12 +115,13 @@ function applyOutput(text: string, request: HookRequest, result: HookResult): vo
 export async function runCommandHooks(request: HookRequest): Promise<HookResult> {
   const result: HookResult = { blocked: false, reason: "", context: [], warnings: [] };
   try {
-    const configs = await readConfigs(request);
+    const configs = readHookConfigs(request);
     if (configs.some((config) => config.disabled)) return result;
     const input = JSON.stringify({ ...request.fields, session_id: request.sessionId, transcript_path: request.transcriptPath ?? "", cwd: request.cwd, hook_event_name: request.event }) + "\n";
     for (const group of configs.flatMap((config) => config.hooks[request.event] ?? [])) {
       if (!matches(group, request)) continue;
       for (const command of group.hooks) {
+        if (command.type !== "command" || command.enabled === false) continue;
         try {
           const output = await execute(command, request, input);
           if (output.code === 2) {

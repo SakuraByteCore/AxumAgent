@@ -17,7 +17,7 @@
 >
 > Translations: [English](./README.md) • [日本語](./README.ja.md) • [中文](./README.zh-CN.md)
 
-- **Command hooks** — configure `hooks` in `~/.pi/agent/hooks.json`, `.pi/hooks.json` or `.pi/hooks.local.json`. Supports synchronous command hooks for session, prompt, tool, Stop and compaction events; project hooks require project trust. Set `disableAllHooks: true` to disable.
+- **Hooks** — use `axum web` → **Hooks** to manage global lifecycle definitions and create, edit or delete Hook files. The default configuration is `~/.axumAgent/agent/hooks.json`; files live in `~/.axumAgent/agent/hooks/`. Existing `PI_CODING_AGENT_DIR` overrides take precedence. Trusted project Hooks remain available at `.axumAgent/hooks.json` and `.axumAgent/hooks.local.json`, but are not shown in Web. Legacy `.pi` configuration is used only when the corresponding new file is absent.
 
 ## Highlights
 
@@ -144,6 +144,22 @@ axum mcp remove <name>
 Inside `axum code`, run `/mcp` to inspect connections and manage servers in the session.
 
 Servers are stored in the standard `mcpServers` JSON format shared with Cursor, Claude Code, and Codex, written where Pi reads them natively: the project `.pi/mcp.json` or the user-level `~/.pi/agent/mcp.json`. The project file is preferred once it exists; flags `--project` / `--global` on `axum mcp add` force one file. For stdio servers the command line may include arguments; the first token becomes the command and the rest are stored as `args`. `axum doctor` reports whether your config files are valid JSON and warns if the legacy pi-mcp-adapter extension is still installed — it would replace the built-in `/mcp`.
+
+## Global Hooks
+
+Open `axum web` and select **Hooks**. Create a file such as `task-summary.md`, save its contents, then create a named `TaskCompleted` prompt Hook and select that file. The Web page manages global definitions and files only; it shows the actual source and save paths. File creation does not enable a Hook, and saving a command never executes it.
+
+`Stop` remains a command check before settlement. `TaskCompleted` is Axum's successful final-settlement event, not Claude Code's task-marking event or JSON prompt evaluator. Prompt Hooks run serially in the current session after recovery and queued user input have priority. Their own completion does not start another chain. The trigger message shows the Hook name; results, tools and approvals remain visible.
+
+```json
+{"hooks":{"TaskCompleted":[{"hooks":[{"type":"prompt","name":"Task summary","promptFile":"hooks/task-summary.md"}]}]}}
+```
+
+`promptFile` is relative to the selected configuration root. Inline `prompt` is an alternative, not an additional source. Defaults are `~/.axumAgent/agent/hooks.json` and its `hooks/` directory; an existing `PI_CODING_AGENT_DIR` overrides both. The corresponding new config takes priority over legacy `.pi`; a malformed new file never falls back. The Web editor saves to the new location, not the legacy source. Create referenced files in the displayed destination before saving a legacy definition there.
+
+Use **Save Hook settings** to persist the global disable switch. New Web definitions start disabled; enable a Hook explicitly when saving it. A Hook's `enabled: false` disables that definition. File saves detect concurrent changes. Deleting a definition retains its file; deleting a referenced prompt file is blocked until its references are removed. File deletion is conservatively blocked while command definitions exist because arbitrary shell references cannot be proved safe, regardless of the extension. Only managed `.md`, `.js`, `.sh` and `.ps1` files are editable; no arbitrary paths or recursive directory deletion are supported.
+
+Missing/empty prompt files fail visibly. Configuration changes apply to later dispatches, not an already submitted prompt. Names are presentation metadata: full prompts still reach the model and may be stored in raw session records. No extra write, Git or publishing permission is granted.
 
 ## Configure a Provider
 
