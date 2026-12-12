@@ -98,7 +98,13 @@
 
 - 新增基于 GitHub 官方静态 HTML 模板的独立工作流；仅部署 site，无安装或构建步骤。并发部署不取消正在进行的发布，文档等无关提交不触发部署。
 - 更新站点说明，明确 About 链接与 Pages 部署是不同动作，记录自动和手动部署入口。
-- 最终部署任务、公网验收、首次验证及回退结果在执行后补齐。
+- 部署提交 `a947361a77698eae2cb938d98ee5cf960902951b` 已普通推送到 main。Pages 已启用，API 读回 `build_type=workflow`、`https_enforced=true`，站点 https://sakurabytecore.github.io/AxumAgent/ 。
+- Actions run `48961448997`（https://github.com/SakuraByteCore/AxumAgent/actions/runs/48961448997）首次运行成功，Checkout、Configure Pages、Upload site、Deploy to GitHub Pages 全部成功。部署记录 `8493557687` 的最终状态为 success，并返回上述 environment_url。
+- 公网首页、CSS、app.js、theme.js、两个 SVG 全部 HTTP 200，六项 SHA-256 与本地 site 文件逐一相同；证据 `.artifacts/pages-production/http-results.json`。
+- 从真实 HTTPS 项目入口完成 21 项浏览器复验，包含五种宽度、触摸、键盘、平台切换、主题重载、实际剪贴板及拒绝权限、任务排序与暂停、无脚本可读性；零页面异常与失败资源。证据 `.artifacts/pages-production/results.json` 及同目录截图。原断言未降低，只把本地模拟子路径前置改为真实项目入口。
+- 本次首次部署与首次公网验收均通过，无产品返工或实际回滚；已补齐原交付的部署漏项。一次环境只读请求出现 EOF，改用环境清单完成核查，未重放写操作或影响发布。
+- 现有 Release/依赖工作流、站点浏览器代码及用户三个未跟踪文档保持不变，不重启本地预览。后续仅提交本主档的实际验证记录，不触发重复部署；最终 Git 远端 SHA 与同步状态在最终报告核验。
+- 公网验收无剩余必需缺口；本次未执行任何真实 Agent 安装、npm 版本发布、自定义域名设置或凭据落盘。需要回退时可撤销本次工作流提交并关闭该 Pages 站点，恢复到此前无站点的状态。
 
 
 ## 回退
