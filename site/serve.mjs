@@ -8,6 +8,7 @@ const types = new Map([
   ['styles.css', 'text/css; charset=utf-8'],
   ['app.js', 'text/javascript; charset=utf-8'],
   ['theme.js', 'text/javascript; charset=utf-8'],
+  ['i18n.js', 'text/javascript; charset=utf-8'],
   ['assets/mark.svg', 'image/svg+xml'],
   ['assets/buddy.svg', 'image/svg+xml'],
 ]);

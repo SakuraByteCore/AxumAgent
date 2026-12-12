@@ -73,6 +73,7 @@ h1 { margin-top: 22px; font-size: clamp(42px, 5.5vw, 68px); font-weight: 850; le
 .muted { color: var(--muted); }
 .code-preview { font: 10px/2 ui-monospace, "Microsoft YaHei", monospace; margin-top: 12px; }
 .code-preview span { color: var(--success); margin-right: 9px; }
+.code-preview .check-text { color: var(--ink); margin-right: 0; }
 .code-preview .orange, .orange { color: var(--accent); }
 .demo-prompt { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: 10px; }
 .demo-prompt > span:first-child { color: var(--accent); font-size: 16px; }
