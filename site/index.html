@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Axum Agent，把编码代理、任务规划、持久记忆和 Web 工具带进你的终端。一条命令安装，在电脑和 Android/Termux 上开始。">
+  <meta name="theme-color" content="#f2ebdd">
+  <meta property="og:title" content="Axum Agent · 你的代码，你的搭档。">
+  <meta property="og:description" content="一个终端，一位搭档。完整的编码代理工具箱，也能装进口袋。">
+  <meta property="og:type" content="website">
+  <title>Axum Agent · 你的代码，你的搭档。</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./theme.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.4-2-1-2 3-.4 6-1.5 6-6a5 5 0 0 0-1.5-3.5c.2-1 .2-2-.2-3-1.5-.1-3 1-3.5 1.5a13 13 0 0 0-7.6 0C6.5 4.5 5 3.5 3.5 3.5c-.4 1-.4 2-.2 3A5 5 0 0 0 2 10c0 4.5 3 5.6 6 6-.6.5-1 1.3-1 2v4"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v12h5"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    </defs>
+  </svg>
+  <header class="header wrap">
+    <a class="brand" href="#" aria-label="Axum Agent 首页"><img src="./assets/mark.svg" width="32" height="32" alt=""><span>axum<span class="brand-dot">.</span></span></a>
+    <nav aria-label="主导航"><a href="#why">为什么 Axum</a><a href="#toolkit">工具箱</a><a href="#start">开始使用</a></nav>
+    <div class="header-actions">
+      <a class="github-link" href="https://github.com/SakuraByteCore/AxumAgent" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#icon-github"/></svg><span>GitHub</span><svg class="icon small"><use href="#icon-arrow"/></svg></a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden><svg class="icon sun"><use href="#icon-sun"/></svg><svg class="icon moon"><use href="#icon-moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="spark">✳</span> 少一点折腾，多一点创造</p>
+      <h1 id="hero-title">你的代码。<br>你的<span class="underlined">下一位搭档<svg viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11Q160 0 415 9M12 16Q180 7 396 14"/></svg></span>。</h1>
+      <p class="hero-description">把完整的编码代理工具箱，带进你的终端。<br>从电脑到 Android，一条命令，然后开始创造。</p>
+      <div class="hero-actions"><a class="button primary" href="#start">认识你的搭档 <svg class="icon"><use href="#icon-arrow"/></svg></a><a class="text-link" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">先看看文档 <span>↗</span></a></div>
+      <p class="platform-line"><span>macOS</span><i>·</i><span>Linux</span><i>·</i><span>Windows</span><i>·</i><span>Android / Termux</span></p>
+      <div class="workspace-scene">
+        <div class="scene-note note-left">想法在这里，<br>让它动起来。<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M6 4q-10 44 73 46m-14-13 16 13-17 8"/></svg></div>
+        <div class="laptop">
+          <div class="window-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>~/your-next-big-thing</span><span class="window-agent"><span class="status-dot"></span> axum</span></div>
+          <div class="demo-topline"><span><svg class="icon"><use href="#icon-terminal"/></svg> 一个想法，就从这里开始</span><small>交互演示</small></div>
+          <div class="demo-tabs" role="tablist" aria-label="产品演示" data-tablist>
+            <button id="tab-chat" type="button" role="tab" aria-selected="true" aria-controls="panel-chat" data-demo="chat">会话</button>
+            <button id="tab-tasks" type="button" role="tab" aria-selected="false" aria-controls="panel-tasks" tabindex="-1" data-demo="tasks">任务规划</button>
+            <button id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="panel-memory" tabindex="-1" data-demo="memory">记忆</button>
+          </div>
+          <div class="demo-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0">
+            <p class="demo-user"><span class="user-mark">你</span> 帮我把这个想法，做成一个真正的网站。</p>
+            <div class="agent-message"><img src="./assets/mark.svg" width="25" height="25" alt="Axum"><div><p>好，我们一步一步来。</p><p class="muted">先看项目，再写页面。把复杂的事，拆成能完成的小事。</p><div class="code-preview"><span>✓</span> 检查项目结构<br><span>✓</span> 实现响应式页面<br><span class="orange">›</span> 验证，让想法上线</div></div></div>
+            <div class="demo-prompt"><span>›</span> 接下来，我们做点什么？ <span class="prompt-key">↵</span></div>
+          </div>
+          <div class="demo-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" hidden>
+            <div class="tasks-heading"><p>先规划，再动手。</p><button id="queue-toggle" type="button" class="mini-button" aria-pressed="false">暂停演示</button></div>
+            <ol id="task-queue" class="task-queue">
+              <li data-task="structure"><span class="task-number">01</span><span>理解项目与需求</span><span class="task-status">待开始</span><button class="icon-button move-task" type="button" aria-label="将理解项目与需求移到最后" title="移到最后">↓</button></li>
+              <li data-task="build"><span class="task-number">02</span><span>把页面做出来</span><span class="task-status">待开始</span><button class="icon-button move-task" type="button" aria-label="将把页面做出来移到最后" title="移到最后">↓</button></li>
+              <li data-task="verify"><span class="task-number">03</span><span>检查每一个细节</span><span class="task-status">待开始</span><button class="icon-button move-task" type="button" aria-label="将检查每一个细节移到最后" title="移到最后">↓</button></li>
+            </ol>
+            <p id="queue-status" class="demo-footnote" role="status">试试调整顺序。这只是演示，不会运行实际任务。</p>
+          </div>
+          <div class="demo-panel" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" tabindex="0" hidden>
+            <p class="memory-heading">不必每次，都从自我介绍开始。</p>
+            <div class="memory-row"><span class="memory-tag">项目约定</span><p>使用 TypeScript，保持简单，先写测试。</p></div>
+            <div class="memory-row"><span class="memory-tag">你的偏好</span><p>少一点样板代码，多一点直接的解决办法。</p></div>
+            <p class="demo-footnote">示例记忆 · 用 /memory 管理跨会话的项目上下文。</p>
+          </div>
+          <div class="window-footer"><span><span class="status-dot"></span> 你的终端，你的工作流</span><span>Pi core + 12 extensions</span></div>
+        </div>
+        <div class="phone" aria-label="Android Termux 产品示意"><div class="phone-camera"></div><div class="phone-top">Termux <span>⌁</span></div><p class="phone-command">$ axum</p><img src="./assets/buddy.svg" width="100" height="110" alt="带着小天线的 Axum 搭档"><p>口袋里的<br><strong>创造力。</strong></p><div class="phone-bottom">Android，准备好了。</div></div>
+        <div class="scene-note note-right">也能装进<br>你的口袋。<svg viewBox="0 0 100 65" aria-hidden="true"><path d="M86 4q12 43-61 40m11-13L23 45l18 5"/></svg></div>
+        <svg class="scene-ground" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14q470-12 976 2"/></svg>
+      </div>
+      <p class="hero-caption">一个终端。一位搭档。还有你想做的任何事。</p>
+    </section>
+    <section id="why" class="why-section wrap" aria-labelledby="why-title">
+      <div class="section-heading"><p class="eyebrow">少一点配置，更多心流</p><h2 id="why-title">工具应该帮忙。<br>而不是，成为另一件工作。</h2><p>不用到处找扩展，也不用从头拼一套工作流。<br>把时间留给真正值得做的事情。</p></div>
+      <div class="feature-row">
+        <div class="feature-copy"><span class="section-number">01 / 开箱就绪</span><h3>一个安装。<br>一整个工具箱。</h3><p>Pi 编码代理，加上 12 个精选扩展。任务规划、Web 工具、持久记忆和快捷指令，同装同启。</p><a class="text-link" href="#toolkit">打开工具箱 <span>↗</span></a></div>
+        <div class="toolbox-sketch" aria-label="Pi 核心与工具一同打包的示意"><div class="sketch-chip chip-plan">✓ 任务规划</div><div class="sketch-chip chip-web">⌕ Web 工具</div><div class="sketch-chip chip-memory">✳ 持久记忆</div><div class="toolbox-core"><img src="./assets/buddy.svg" width="102" height="112" alt=""><span>Pi core</span></div><svg viewBox="0 0 400 240" class="toolbox-lines" aria-hidden="true"><path d="M98 60q50 0 80 46m130-25q-36 10-68 35m-30 51v34"/></svg><span class="sketch-label">都在这里，不用东拼西凑。</span></div>
+      </div>
+      <div class="feature-row reverse">
+        <div class="feature-copy"><span class="section-number">02 / 不限于书桌</span><h3>好想法，<br>不只发生在电脑前。</h3><p>macOS、Linux、Windows，还有 Android / Termux。同样的工具，同样的命令，换个地方继续创造。</p><p class="feature-aside">Android 是一等支持，不是顺便兼容。</p></div>
+        <div class="device-sketch"><svg viewBox="0 0 440 245" role="img" aria-label="电脑与手机都可以运行 Axum"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M47 36q95-4 196 0l2 136H46Z"/><path d="M47 158h197M30 172h231l16 19H18Z"/><path d="m83 72 21 17-21 17m38 1h42"/><path d="M316 48q34-4 66 0l3 159q-34 4-69 0Z"/><path d="M333 58h32m-20 137h12"/><path d="M274 99q18-27 44-15m-10-8 10 8-9 9" stroke-dasharray="4 8"/></g><g fill="var(--accent)"><circle cx="195" cy="115" r="6"/><circle cx="211" cy="115" r="6"/><circle cx="339" cy="113" r="5"/><circle cx="359" cy="113" r="5"/></g><g font-size="12" fill="currentColor" font-family="inherit"><text x="77" y="224">你的电脑</text><text x="325" y="234">你的手机</text></g></svg></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-copy"><span class="section-number">03 / 按你的方式</span><h3>模型你来选。<br>节奏你来定。</h3><p>在本地 Web 界面配置 OpenAI 兼容的 Provider。用熟悉的 MCP 连接工具，让代理融入你的项目，而不是反过来。</p><a class="text-link" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.zh-CN.md#配置-provider" target="_blank" rel="noopener noreferrer">了解 Provider 配置 <span>↗</span></a></div>
+        <div class="provider-sketch"><div class="provider-heading"><span class="status-dot"></span> 我的工作方式</div><div class="provider-line"><span>Provider</span><strong>你选择的服务</strong><span>⌄</span></div><div class="provider-line"><span>工具连接</span><strong>MCP</strong><svg class="icon"><use href="#icon-check"/></svg></div><div class="provider-line"><span>下一步</span><code>axum web</code><svg class="icon"><use href="#icon-arrow"/></svg></div><p>不替你做决定，只替你省点事。</p></div>
+      </div>
+    </section>
+    <section id="toolkit" class="toolkit-section wrap" aria-labelledby="toolkit-title"><div class="section-heading"><p class="eyebrow">小工具，大用途</p><h2 id="toolkit-title">那些顺手的事，<br>已经替你想好了。</h2></div><div class="toolkit-grid">
+      <article><span class="tool-symbol">↗</span><h3>先把路想清楚</h3><p>用 <code>/plan</code> 梳理任务，把下一步变得明确。</p></article>
+      <article><span class="tool-symbol">✳</span><h3>记得你在做什么</h3><p>用 <code>/memory</code> 保存项目上下文，跨会话继续。</p></article>
+      <article><span class="tool-symbol">⌕</span><h3>需要的时候，查一查</h3><p>搜索、网页提取与内容整理，Web 工具就在手边。</p></article>
+      <article><span class="tool-symbol">⌘</span><h3>和现有工具合拍</h3><p>用 <code>axum mcp add</code> 接入项目需要的 MCP 服务。</p></article>
+      <article><span class="tool-symbol">☷</span><h3>进度不用猜</h3><p>结构化 Todo，把任务和正在做的事清楚地列出来。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3>配置，不用翻文件</h3><p>Provider、重试、提示词，在本地 Web 界面管理。</p></article>
+    </div></section>
+    <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="./assets/buddy.svg" width="100" height="110" alt="Axum 搭档在等你"><p class="eyebrow">下一件好玩的事，从这里开始</p><h2 id="start-title">好了，动手吧。</h2><p class="start-description">装好你的搭档。打开终端。剩下的，一起做。</p>
+      <div class="install-box"><div class="install-tabs" role="tablist" aria-label="选择安装平台" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
+      <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">在终端中安装。需要 Node.js ≥ 22.19.0 和 npm ≥ 9。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://github.com/SakuraByteCore/AxumAgent/archive/refs/heads/main.tar.gz</code><button type="button" id="copy-install" class="icon-button" aria-label="复制安装命令" title="复制安装命令" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span>然后，运行 <code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">安装 Node.js ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
+      <p class="start-footnote">准备配置模型？运行 <code>axum web</code>，添加你的 Provider。<br><a href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.zh-CN.md#快速开始" target="_blank" rel="noopener noreferrer">完整安装指南 ↗</a></p>
+    </div></section>
+  </main>
+  <footer class="footer wrap"><div><a class="brand" href="#"><img src="./assets/mark.svg" width="28" height="28" alt=""><span>axum<span class="brand-dot">.</span></span></a><p>为想做点什么的人，准备的工具。</p></div><div class="footer-links"><a href="https://github.com/SakuraByteCore/AxumAgent" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">文档 ↗</a><a href="https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License ↗</a><span>Built on Pi. Made for you.</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+# Axum Agent 静态官网
+
+## 范围与依据
+
+- 新建 `site/`，参考 https://vandra.live/ 的暖纸色、深色墨迹、圆润排版、手绘设备插画和疏朗叙事，不复制其品牌、文案或产品承诺。
+- 产品事实与安装命令以当前 `package.json`、`README.zh-CN.md` 和 `README.md` 为依据。网站用中文介绍 Axum Agent，保留英文命令。
+- 静态 HTML/CSS/JavaScript，无新增依赖，不改现有 Agent、桌面端、配置、锁文件或工作流。首次实现仅本地交付，后续主分支推送按用户明确授权执行。
+- 交付包含本地预览启动和 GitHub Pages 可部署文件，不把本地预览称为已经发布到 GitHub Pages。
+
+## 改前验收约定
+
+新页面无既有基线；现有项目工作区有三个无关、未跟踪的技术文档，保留不动。
+
+| 入口与状态 | 操作及预期 | 验证 |
+| --- | --- | --- |
+| 首页首次进入 | 完整显示导航、标题、产品示意和真实安装入口；无脚本也可读 | 浏览器与无脚本检查 |
+| 桌面及手机 | 320px、390px、1440px 下文字、按钮、插画不互相遮挡，不横向溢出 | 浏览器布局断言及截图 |
+| 导航与 GitHub | 锚点到对应章节；仓库与文档指向 SakuraByteCore/AxumAgent | 点击及链接核查 |
+| 安装平台选择 | 切换显示对应平台指引，A→B→A 正确恢复，其他演示不改变 | 浏览器点击断言 |
+| 复制命令 | 复制准确命令；失败提供可选择的原文，不谎称成功 | 浏览器剪贴板与失败路径 |
+| 主题切换 | 浅色→深色→浅色；刷新恢复选择 | 浏览器点击、重载及截图 |
+| 产品演示 | 切换会话、任务、记忆；任务顺序与暂停只影响本地演示，不实际执行命令 | 浏览器点击、键盘及状态断言 |
+| GitHub Pages 子路径 | 相对静态资源在根目录和 /AxumAgent/ 下均成功加载 | HTTP 与浏览器检查 |
+| 本地预览 | 独占新进程，仅暴露 site/；入口实际返回最终页面 | HTTP 与进程记录 |
+
+明确排除真实 Agent 调用、凭据存储、用户数据、付费功能、线上部署和共享服务重启。演示须明确标注，不制造真实任务已经执行的印象。
+
+## 实现与实际验证
+
+- `site/index.html`：中文官网，含导航、原创手绘搭档与设备图、产品演示、功能介绍、平台安装指引、仓库与文档链接。
+- `site/styles.css`：暖纸色与墨色排版、橙色点缀，提供响应式和深色主题；不加载外部字体。手机插画不覆盖演示操作。
+- `site/theme.js`、`site/app.js`：主题偏好、可键盘操作的标签、演示任务排序及暂停、Clipboard API 复制及失败选中原文。只保存本地主题偏好。
+- `site/serve.mjs`：零依赖开发预览，只允许指定站点资源；支持根路径及 `/AxumAgent/` 模拟项目路径。拒绝访问源码、仓库文件及预览脚本。
+- `site/.nojekyll` 与相对资源路径兼容纯静态 GitHub Pages。使用方式记录在 `site/README.md`，现有用户文档没有描述旧官网行为，因此无需修改。
+
+验收入口为最终文件启动的 `http://127.0.0.1:4173/`：
+
+| 断言 | 实际结果 | 判定 |
+| --- | --- | --- |
+| 首次进入 | 标题、默认会话、图片、样式及安装命令加载成功；关闭脚本仍可读 | 通过 |
+| 响应式布局 | 320、390、640、900、1440px：scrollWidth = clientWidth，无越界元素或插画覆盖操作 | 通过 |
+| 导航与链接 | 点击开始使用到 #start，安装区顶部落在 0–50px；本地锚点存在，仓库/文档地址来自项目声明 | 通过 |
+| 平台选择 | Windows 显示 PowerShell，Android 显示 Termux 前置命令；桌面→Android→桌面恢复；不改变产品演示 | 通过 |
+| 复制 | 实际剪贴板读回与文档安装命令相同；拒绝权限时选中完整命令、提示手动复制、恢复按钮 | 通过 |
+| 主题 | 浅色→深色→浅色，重载保留深色选择 | 通过 |
+| 演示 | 各宽度切换会话/任务/记忆，排序三次回原序、暂停/继续正确；不执行真实 Agent 任务 | 通过 |
+| 键盘与触摸 | 两组标签支持方向键及 Home/End；390px 移动模式真实触摸事件完成切换与暂停，面板高度不跳变 | 通过 |
+| Pages 子路径 | /AxumAgent/ 下样式、图片、脚本成功加载，复制按钮正常初始化 | 通过 |
+| 预览隔离 | GET/HEAD 正常；POST 返回 405，仓库文件与源码路径返回 404 | 通过 |
+
+- 最终浏览器验收共 21 个通过记录，零页面异常、零失败资源请求。记录：`.artifacts/site-preview/results.json`。
+- 定向复验命令：`node .artifacts/site-preview/browser-check.mjs`。截图已生成：`site-1440-light.png`、`site-390-light.png`、`site-320-light.png`、`site-390-dark.png`、`site-390-touch-light.png`，均在 `.artifacts/site-preview/`。截图是浏览器实际绘制产物；本次几何与交互判定来自测量和实际输入，未把未进行的人工审美评阅称为已完成。
+- 首次浏览器检查把 innerWidth 和带滚动条的内容宽度直接比较，产生 15px 的测试测量误报；根据实测修正为 scrollWidth 与 clientWidth 比较，原来的无溢出要求保持不变。页面无需为此修改；补验和最终复验均通过。
+- `node --check` 检查三个 JavaScript 入口通过；HTML ID、相对资源、锚点、SVG 解析及新文件 `git diff --no-index --check` 通过。仅对本次差异检查无用代码、依赖与多余分支，未新增依赖。
+- 无产品缺陷返工、无回滚；这是新功能，不适用缺陷引入版本追溯。未运行无关全库测试，未改变现有运行实例。
+- 无第三方统计或网络资源依赖；未实际安装 Axum 或执行页面所示安装命令。未发布到 GitHub Pages，也未验证线上域名。
+
+交互依据：WAI-ARIA APG Tabs Pattern（https://www.w3.org/WAI/ARIA/apg/patterns/tabs/）与 MDN Clipboard.writeText（https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText）。落实 `tablist/tab/tabpanel`、选择与焦点状态、即时切换、键盘方向键，以及仅在 Promise 成功后显示复制成功。
+
+## 预览与部署
+
+- 已启动本任务独占预览：`node site/serve.mjs`，PID `31421`，地址 http://127.0.0.1:4173/ 。已从此入口完成实际浏览器验收。
+- 日志与 PID：`.artifacts/site-preview/server.log`、`.artifacts/site-preview/server.pid`。停止前先核对 PID 仍为本任务 `site/serve.mjs`，再使用 `kill 31421`。
+- 重建预览：在仓库根目录运行 `node site/serve.mjs`；端口被占用时使用 `PORT=4174 node site/serve.mjs`，不要停止其他服务。
+- GitHub Pages 发布方法见 `site/README.md`。上传内容为 `site/`，无需构建；通过 GitHub 静态 HTML 部署模板把 artifact path 设为 `./site`。未修改保护区工作流或更改 Pages 设置。
+
+## 主分支交付
+
+- 用户随后明确要求 `push主分支`，授权暂存、提交并普通推送本次交付到 `origin/main`。不包含强推、发布版本或新增部署工作流。
+- 交付范围为 `site/` 中的九个新增文件及本主档的精确路径，不纳入其他三个未跟踪文档、截图、浏览器配置或日志。
+- 提交身份来自 `git config`，与近期作者一致：`ymkiux <44744442+ymkiux@users.noreply.github.com>`。推送前 `HEAD` 与已获取的 `origin/main` 同步，基线 `a1bc7fe383c9130233100ca5b41aae26dcb2e13f`。
+- 提交标题：`feat(site): add Vandra-inspired static landing page`。沿用最终 21 项浏览器通过记录，本轮重新执行三个 JavaScript 入口语法检查及暂存差异格式检查。
+- 推送结果由最终报告中的远端 SHA 与 ahead/behind 核验确认；推送源代码不等同于 GitHub Pages 已启用或部署成功。
+
+## 回退
+
+本次仅新增隔离站点、定向验收脚本与本主档。停止本任务创建的预览进程即可恢复运行现场；移除本次新增文件可撤销实现，不影响既有功能或用户文档。
