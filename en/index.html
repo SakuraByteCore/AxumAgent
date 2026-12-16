@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-page-language="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-i18n-content="meta.description" content="A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update public packages on desktop or Android/Termux.">
+  <meta name="theme-color" content="#f2ebdd">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://sakurabytecore.github.io/AxumAgent/en/">
+  <link rel="alternate" hreflang="x-default" href="https://sakurabytecore.github.io/AxumAgent/">
+  <link rel="alternate" hreflang="zh-CN" href="https://sakurabytecore.github.io/AxumAgent/zh-CN/">
+  <link rel="alternate" hreflang="en" href="https://sakurabytecore.github.io/AxumAgent/en/">
+  <link rel="alternate" hreflang="ja" href="https://sakurabytecore.github.io/AxumAgent/ja/">
+  <link rel="sitemap" type="application/xml" href="https://sakurabytecore.github.io/AxumAgent/sitemap.xml">
+  <meta property="og:site_name" content="Axum Agent">
+  <meta property="og:url" content="https://sakurabytecore.github.io/AxumAgent/en/">
+  <meta property="og:title" data-i18n-content="meta.title" content="Axum Agent | Coding agent for desktop and Android">
+  <meta property="og:description" data-i18n-content="meta.description" content="A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update public packages on desktop or Android/Termux.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://sakurabytecore.github.io/AxumAgent/assets/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" data-i18n-content="meta.imageAlt" content="Axum Agent: your code, your next partner. For desktop and Android/Termux.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" data-i18n-content="meta.title" content="Axum Agent | Coding agent for desktop and Android">
+  <meta name="twitter:description" data-i18n-content="meta.description" content="A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update public packages on desktop or Android/Termux.">
+  <meta name="twitter:image" content="https://sakurabytecore.github.io/AxumAgent/assets/social-card.png">
+  <meta name="twitter:image:alt" data-i18n-content="meta.imageAlt" content="Axum Agent: your code, your next partner. For desktop and Android/Termux.">
+  <title data-i18n="meta.title">Axum Agent | Coding agent for desktop and Android</title>
+  <script id="site-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurabytecore.github.io/AxumAgent/#website","name":"Axum Agent","url":"https://sakurabytecore.github.io/AxumAgent/","inLanguage":["zh-CN","en","ja"]},{"@type":"WebPage","@id":"https://sakurabytecore.github.io/AxumAgent/en/#webpage","url":"https://sakurabytecore.github.io/AxumAgent/en/","name":"Axum Agent | Coding agent for desktop and Android","description":"A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update public packages on desktop or Android/Termux.","inLanguage":"en","isPartOf":{"@id":"https://sakurabytecore.github.io/AxumAgent/#website"},"about":{"@id":"https://sakurabytecore.github.io/AxumAgent/#software"}},{"@type":"SoftwareApplication","@id":"https://sakurabytecore.github.io/AxumAgent/#software","name":"Axum Agent","description":"A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update public packages on desktop or Android/Termux.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux, Android","runtimePlatform":"Node.js >= 22.19.0","license":"https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE"}]}</script>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=95ccfe38e5a7">
+  <script src="../theme.js?v=2bb9334c774d"></script>
+  <script src="../i18n.js?v=ff2093521cbe" defer></script>
+  <script src="../app.js?v=20f7a192dee5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.4-2-1-2 3-.4 6-1.5 6-6a5 5 0 0 0-1.5-3.5c.2-1 .2-2-.2-3-1.5-.1-3 1-3.5 1.5a13 13 0 0 0-7.6 0C6.5 4.5 5 3.5 3.5 3.5c-.4 1-.4 2-.2 3A5 5 0 0 0 2 10c0 4.5 3 5.6 6 6-.6.5-1 1.3-1 2v4"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v12h5"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    </defs>
+  </svg>
+  <header class="header wrap">
+    <a class="brand" href="#" aria-label="Axum Agent home" data-i18n-aria-label="home"><img src="../assets/mark.svg" width="32" height="32" alt=""><span>axum<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation" data-i18n-aria-label="nav.label"><a href="#why" data-i18n="nav.why">Why Axum</a><a href="#updates" data-i18n="nav.updates">What’s new</a><a href="#toolkit" data-i18n="nav.tools">Toolkit</a><a href="#start" data-i18n="nav.start">Get started</a></nav>
+    <div class="header-actions">
+      <a class="github-link" href="https://github.com/SakuraByteCore/AxumAgent" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#icon-github"/></svg><span>GitHub</span><svg class="icon small"><use href="#icon-arrow"/></svg></a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" hidden><svg class="icon sun"><use href="#icon-sun"/></svg><svg class="icon moon"><use href="#icon-moon"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="spark">✳</span> <span data-i18n="hero.eyebrow">Less setup. More making.</span></p>
+      <h1 id="hero-title"><span data-i18n="hero.first">Your code.</span><br><span data-i18n="hero.prefix">Your </span><span class="underlined"><span data-i18n="hero.partner">next partner</span><svg viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11Q160 0 415 9M12 16Q180 7 396 14"/></svg></span><span data-i18n="hero.suffix">.</span></h1>
+      <p class="hero-description"><span data-i18n="hero.description.first">A complete coding toolkit, right in your terminal.</span><br><span data-i18n="hero.description.second">From desktop to Android. One command, then create.</span></p>
+      <div class="hero-actions"><a class="button primary" href="#start"><span data-i18n="hero.action">Meet your partner</span><svg class="icon"><use href="#icon-arrow"/></svg></a><a class="text-link" data-doc-link="readme" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.docs">Read the docs</span><span>↗</span></a></div>
+      <p class="platform-line"><span>macOS</span><i>·</i><span>Linux</span><i>·</i><span>Windows</span><i>·</i><span>Android / Termux</span></p>
+      <div class="workspace-scene">
+        <div class="scene-note note-left"><span data-i18n="hero.note.first">An idea starts here.</span><br><span data-i18n="hero.note.second">Make it happen.</span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M6 4q-10 44 73 46m-14-13 16 13-17 8"/></svg></div>
+        <div class="laptop">
+          <div class="window-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>~/your-next-big-thing</span><span class="window-agent"><span class="status-dot"></span> axum</span></div>
+          <div class="demo-topline"><span><svg class="icon"><use href="#icon-terminal"/></svg><span data-i18n="demo.heading">Every idea starts somewhere</span></span><small data-i18n="demo.badge">Interactive demo</small></div>
+          <div class="demo-tabs" role="tablist" aria-label="Product demo" data-i18n-aria-label="demo.label" data-tablist>
+            <button id="tab-chat" type="button" role="tab" aria-selected="true" aria-controls="panel-chat" data-demo="chat" data-i18n="tab.chat">Chat</button>
+            <button id="tab-tasks" type="button" role="tab" aria-selected="false" aria-controls="panel-tasks" tabindex="-1" data-demo="tasks" data-i18n="tab.tasks">Planning</button>
+            <button id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="panel-memory" tabindex="-1" data-demo="memory" data-i18n="tab.memory">Memory</button>
+          </div>
+          <div class="demo-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0">
+            <p class="demo-user"><span class="user-mark" data-i18n="chat.you">You</span><span data-i18n="chat.request">Help me turn this idea into a real website.</span></p>
+            <div class="agent-message"><img src="../assets/mark.svg" width="25" height="25" alt="Axum"><div><p data-i18n="chat.response">Sure. One step at a time.</p><p class="muted" data-i18n="chat.detail">Explore the project, then build. Break big ideas into small, doable steps.</p><div class="code-preview"><span>✓</span><span class="check-text" data-i18n="chat.check.structure">Explore the project</span><br><span>✓</span><span class="check-text" data-i18n="chat.check.build">Build a responsive page</span><br><span class="orange">›</span><span class="check-text" data-i18n="chat.check.verify">Verify and bring it to life</span></div></div></div>
+            <div class="demo-prompt"><span>›</span><span data-i18n="chat.prompt">What should we make next?</span><span class="prompt-key">↵</span></div>
+          </div>
+          <div class="demo-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" hidden>
+            <div class="tasks-heading"><p data-i18n="queue.heading">Plan first. Build next.</p><button id="queue-toggle" type="button" class="mini-button" aria-pressed="false">Pause demo</button></div>
+            <ol id="task-queue" class="task-queue">
+              <li data-task="structure"><span class="task-number">01</span><span data-i18n="task.structure">Understand the project</span><span class="task-status">Not started</span><button class="icon-button move-task" type="button" aria-label="Move Understand the project to the end" title="Move to end">↓</button></li>
+              <li data-task="build"><span class="task-number">02</span><span data-i18n="task.build">Build the page</span><span class="task-status">Not started</span><button class="icon-button move-task" type="button" aria-label="Move Build the page to the end" title="Move to end">↓</button></li>
+              <li data-task="verify"><span class="task-number">03</span><span data-i18n="task.verify">Check every detail</span><span class="task-status">Not started</span><button class="icon-button move-task" type="button" aria-label="Move Check every detail to the end" title="Move to end">↓</button></li>
+            </ol>
+            <p id="queue-status" class="demo-footnote" role="status">Try reordering. This demo does not run real tasks.</p>
+          </div>
+          <div class="demo-panel" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" tabindex="0" hidden>
+            <p class="memory-heading" data-i18n="memory.heading">No need to start from scratch, every time.</p>
+            <div class="memory-row"><span class="memory-tag" data-i18n="memory.project">Project rules</span><p data-i18n="memory.rules">Use TypeScript. Keep it simple. Write tests first.</p></div>
+            <div class="memory-row"><span class="memory-tag" data-i18n="memory.preference">Preferences</span><p data-i18n="memory.preferences">Less boilerplate. More straightforward solutions.</p></div>
+            <p class="demo-footnote"><span data-i18n="memory.note.before">Example memories · Use </span><code>/memory</code><span data-i18n="memory.note.after"> to keep project context across sessions.</span></p>
+          </div>
+          <div class="window-footer"><span><span class="status-dot"></span><span data-i18n="window.footer">Your terminal. Your workflow.</span></span><span data-i18n="window.extensions">Pi core + 12 extensions</span></div>
+        </div>
+        <div class="phone" aria-label="Android Termux product illustration" data-i18n-aria-label="phone.label"><div class="phone-camera"></div><div class="phone-top">Termux <span>⌁</span></div><p class="phone-command">$ axum</p><img src="../assets/buddy.svg" width="100" height="110" alt="Your Axum partner with a little antenna" data-i18n-alt="buddy.alt"><p><span data-i18n="phone.pocket">Pocket-sized</span><br><strong data-i18n="phone.creativity">creativity.</strong></p><div class="phone-bottom" data-i18n="phone.ready">Android. Ready to go.</div></div>
+        <div class="scene-note note-right"><span data-i18n="hero.pocket.first">And yes, it fits</span><br><span data-i18n="hero.pocket.second">in your pocket.</span><svg viewBox="0 0 100 65" aria-hidden="true"><path d="M86 4q12 43-61 40m11-13L23 45l18 5"/></svg></div>
+        <svg class="scene-ground" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14q470-12 976 2"/></svg>
+      </div>
+      <p class="hero-caption" data-i18n="hero.caption">One terminal. One partner. Whatever you want to make.</p>
+    </section>
+    <section id="why" class="why-section wrap" aria-labelledby="why-title">
+      <div class="section-heading"><p class="eyebrow" data-i18n="why.eyebrow">Less configuration. More flow.</p><h2 id="why-title"><span data-i18n="why.first">Tools should help.</span><br><span data-i18n="why.second">Not become another job.</span></h2><p><span data-i18n="why.description.first">No extension hunt. No workflow to assemble from scratch.</span><br><span data-i18n="why.description.second">Save your time for the things worth making.</span></p></div>
+      <div class="feature-row">
+        <div class="feature-copy"><span class="section-number" data-i18n="feature.one.number">01 / READY TO GO</span><h3><span data-i18n="feature.one.first">One install.</span><br><span data-i18n="feature.one.second">A whole toolkit.</span></h3><p data-i18n="feature.one.description">The Pi coding agent, plus 12 curated extensions. Planning, web tools, persistent memory and shortcuts, installed and launched together.</p><a class="text-link" href="#toolkit"><span data-i18n="feature.one.link">Open the toolkit</span><span>↗</span></a></div>
+        <div class="toolbox-sketch" aria-label="Illustration of the Pi core and bundled tools" data-i18n-aria-label="tools.label"><div class="sketch-chip chip-plan">✓ <span data-i18n="tab.tasks">Planning</span></div><div class="sketch-chip chip-web">⌕ <span data-i18n="tools.web">Web tools</span></div><div class="sketch-chip chip-memory">✳ <span data-i18n="tools.memory">Persistent memory</span></div><div class="toolbox-core"><img src="../assets/buddy.svg" width="102" height="112" alt=""><span>Pi core</span></div><svg viewBox="0 0 400 240" class="toolbox-lines" aria-hidden="true"><path d="M98 60q50 0 80 46m130-25q-36 10-68 35m-30 51v34"/></svg><span class="sketch-label" data-i18n="tools.caption">All here. No assembly required.</span></div>
+      </div>
+      <div class="feature-row reverse">
+        <div class="feature-copy"><span class="section-number" data-i18n="feature.two.number">02 / BEYOND THE DESK</span><h3><span data-i18n="feature.two.first">Good ideas</span><br><span data-i18n="feature.two.second">happen anywhere.</span></h3><p data-i18n="feature.two.description">macOS, Linux, Windows, and Android / Termux. The same tools and commands. A different place to keep creating.</p><p class="feature-aside" data-i18n="feature.two.aside">Android is first-class, not an afterthought.</p></div>
+        <div class="device-sketch"><svg viewBox="0 0 440 245" role="img" aria-label="Axum runs on computers and phones" data-i18n-aria-label="device.label"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M47 36q95-4 196 0l2 136H46Z"/><path d="M47 158h197M30 172h231l16 19H18Z"/><path d="m83 72 21 17-21 17m38 1h42"/><path d="M316 48q34-4 66 0l3 159q-34 4-69 0Z"/><path d="M333 58h32m-20 137h12"/><path d="M274 99q18-27 44-15m-10-8 10 8-9 9" stroke-dasharray="4 8"/></g><g fill="var(--accent)"><circle cx="195" cy="115" r="6"/><circle cx="211" cy="115" r="6"/><circle cx="339" cy="113" r="5"/><circle cx="359" cy="113" r="5"/></g><g font-size="12" fill="currentColor" font-family="inherit"><text x="77" y="224" data-i18n="device.computer">Your computer</text><text x="430" y="234" text-anchor="end" data-i18n="device.phone">Your phone</text></g></svg></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-copy"><span class="section-number" data-i18n="feature.three.number">03 / YOUR WAY</span><h3><span data-i18n="feature.three.first">Your model.</span><br><span data-i18n="feature.three.second">Your rhythm.</span></h3><p data-i18n="feature.three.description">Configure OpenAI-compatible providers in a local web UI. Connect tools with MCP. Make the agent fit your project, not the other way around.</p><a class="text-link" data-doc-link="provider" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md#configure-a-provider" target="_blank" rel="noopener noreferrer"><span data-i18n="feature.three.link">Configure your provider</span><span>↗</span></a></div>
+        <div class="provider-sketch"><div class="provider-heading"><span class="status-dot"></span><span data-i18n="provider.heading">My way of working</span></div><div class="provider-line"><span>Provider</span><strong data-i18n="provider.selected">Your chosen service</strong><span>⌄</span></div><div class="provider-line"><span data-i18n="provider.tools">Tool connections</span><strong>MCP</strong><svg class="icon"><use href="#icon-check"/></svg></div><div class="provider-line"><span data-i18n="provider.next">Next step</span><code>axum web</code><svg class="icon"><use href="#icon-arrow"/></svg></div><p data-i18n="provider.caption">Fewer chores. Your decisions.</p></div>
+      </div>
+    </section>
+    <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
+      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">A few steps forward</p><h2 id="updates-title" data-i18n="updates.title">Less friction. More clarity.</h2><p class="updates-intro" data-i18n="updates.intro">These improvements are on main. Packages update with Pages deployments, not a new numbered release.</p></div>
+      <div class="updates-list">
+        <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.editor.title">Keep your draft. Keep going.</h3><p data-i18n="updates.editor.description">In the terminal, Alt+O optimizes an unsent prompt without submitting it; Esc cancels and keeps the original. Alt+C continues the current task while preserving your draft, only when idle, with no queued input, an existing task and plan mode off.</p><p data-i18n="updates.editor.history">Completed output shows total submission-to-idle time, still available when you reopen the session. Prompt history keeps up to 100 unique entries in latest-use order.</p></div></article>
+        <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.plan.title">Review first. Approve next.</h3><p data-i18n="updates.plan.description">/plan stays read-only. Once a proposal is ready, approve it through the review menu, /plan approve, or [approval][/approval] on its own line in a subsequent user message. Approval requires an idle session with no queued messages; quotes and code examples do not approve.</p></div></article>
+        <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.code.title">Find the code that matters</h3><p data-i18n="updates.code.description">code_search ranks local keyword matches or queries LSP symbols. ast_grep searches TypeScript AST structures read-only. Also available: ast queries and replacements, 11 read-only LSP actions and Node breakpoint debugging. LSP uses existing servers without installing them; keyword search is not vector search.</p></div></article>
+        <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.hooks.title">Put your Hooks in order</h3><p data-i18n="updates.hooks.description">In axum web, use ↑ / ↓ in Hooks to reorder global Hooks within a lifecycle; moves save immediately. Runtime order is global → trusted project → project-local. A started TaskCompleted chain keeps its order; later tasks use the new order. The web UI does not manage project configuration.</p></div></article>
+        <article><time datetime="2026-12-13">2026-12-13</time><div><h3 data-i18n="updates.distribution.title">Public packages, simpler updates</h3><p data-i18n="updates.distribution.description">Built packages and version manifests are distributed through public GitHub Pages without source-repository access or GitHub credentials. axum update gets main; axum versions lists releases, and updates can target a version. Development sources and history remain private; user documentation stays public. Changes follow deployment and CDN refresh.</p></div></article>
+        <article><time datetime="2026-12-13">2026-12-13</time><div><h3 data-i18n="updates.performance.title">Less repeated work</h3><p data-i18n="updates.performance.description">Startup reuses compile caches and unchanged extension output. File operations avoid repeated scans, and Responses WebSocket requests reuse connections. These improvements use the existing paths, with no extra configuration.</p></div></article>
+      </div>
+    </section>
+    <section id="toolkit" class="toolkit-section wrap" aria-labelledby="toolkit-title"><div class="section-heading"><p class="eyebrow" data-i18n="toolkit.eyebrow">Little tools. Big possibilities.</p><h2 id="toolkit-title"><span data-i18n="toolkit.first">The handy things,</span><br><span data-i18n="toolkit.second">already thought through.</span></h2></div><div class="toolkit-grid">
+      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">Find your next step</h3><p><span data-i18n="tool.plan.before">Use </span><code>/plan</code><span data-i18n="tool.plan.after"> to plan read-only, then implement after approval.</span></p></article>
+      <article><span class="tool-symbol">✳</span><h3 data-i18n="tool.memory.title">Keep the context</h3><p><span data-i18n="tool.memory.before">Use </span><code>/memory</code><span data-i18n="tool.memory.after"> to carry project context across sessions.</span></p></article>
+      <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">Look it up</h3><p data-i18n="tool.web.description">Search, extract pages and organize findings. Web tools are right at hand.</p></article>
+      <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">Connect your tools</h3><p><span data-i18n="tool.mcp.before">Use </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> to connect the MCP services your project needs.</span></p></article>
+      <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">See what is happening</h3><p data-i18n="tool.todo.description">Structured todos show the tasks and what is in progress.</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">Configure without digging</h3><p data-i18n="tool.config.description">Manage providers, retries, prompts and global Hooks in a local web UI. Reordering Hooks saves immediately.</p></article>
+      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">Find where to make the change</h3><p data-i18n="tool.code.description">Local code and document search, AST structure search, LSP queries and Node debugging help trace the evidence.</p></article>
+    </div></section>
+    <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Your Axum partner is ready" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">Your next good idea starts here</p><h2 id="start-title" data-i18n="start.title">All right. Let’s make.</h2><p class="start-description" data-i18n="start.description">Install your partner. Open a terminal. We’ll do the rest together.</p>
+      <div class="install-box"><div class="install-tabs" role="tablist" aria-label="Choose your platform" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
+      <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">Install in your terminal. Requires Node.js ≥ 22.19.0 and npm ≥ 9.</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="Copy installation command" title="Copy installation command" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">Then run </span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">Get Node.js ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
+      <p class="update-guide"><span data-i18n="update.latest.before">Later, run </span><code>axum update</code><span data-i18n="update.latest.after"> to get updates from main.</span><br><span data-i18n="update.versions.before">Use </span><code>axum versions</code><span data-i18n="update.versions.after"> to list release tags, or axum update &lt;version&gt; to install a specific version.</span><br><span data-i18n="update.note">Downloads need no GitHub credentials. New packages become available after Pages deployment and cache refresh. If an old updater fails, rerun the install command above.</span></p>
+      <p class="start-footnote"><span data-i18n="start.note.before">Ready to choose a model? Run </span><code>axum web</code><span data-i18n="start.note.after"> and add your provider.</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md#quick-start" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">Full installation guide ↗</a></p>
+    </div></section>
+  </main>
+  <footer class="footer wrap"><div><a class="brand" href="#"><img src="../assets/mark.svg" width="28" height="28" alt=""><span>axum<span class="brand-dot">.</span></span></a><p data-i18n="footer.caption">Tools for people who want to make something.</p></div><div class="footer-links"><a href="https://github.com/SakuraByteCore/AxumAgent" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a data-doc-link="readme" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.docs">Docs ↗</a><a href="https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">License ↗</a><span data-i18n="footer.made">Built on Pi. Made for you.</span></div></footer>
+</body>
+</html>
