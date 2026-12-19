@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=397142651799">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=5b4b20b6ced5" defer></script>
+  <script src="../i18n.js?v=3f8a97ea72a1" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -118,6 +118,7 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近、できるようになったこと</p><h2 id="updates-title" data-i18n="updates.title">使いやすく、わかりやすく。</h2><p class="updates-intro" data-i18n="updates.intro">機能変更の実際のコミット日時順に掲載しています。新しいリリースではなく、「開発中」の機能は未リリースです。</p></div>
       <div class="updates-list">
+        <article><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time><div><h3 data-i18n="updates.search.title">コード検索の抜粋と出力の境界を修正</h3><p data-i18n="updates.search.description">長い行の完全なフレーズの抜粋と Unicode の位置を修正。テキスト・AST・LSP シンボル検索の整形済み JSON 全体は、メタデータとインデントを含めて最大 24 KiB とし、件数と切り詰め表示を一致させます。ツールはモデルが必要に応じて選び、LSP は既存サーバーを使用して自動インストールしません。</p></div></article>
         <article><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><div><h3 data-i18n="updates.processes.title">開発中：shell タスクを確認して停止</h3><p data-i18n="updates.processes.description">新しく起動した Axum で /processes は現在のワークスペースの管理対象 shell タスクを一覧表示し、/processes stop &lt;id&gt; は識別情報を確認したタスクだけを停止。処理中もすぐ表示し、起動 shell の終了後も通常のバックグラウンドスクリプトを管理できます。識別情報の確認は Linux と Android/Termux に対応し、既存の孤立プロセスや別インスタンスのタスクは取り込みません。</p></div></article>
         <article><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">完了時や判断が必要なときに通知</h3><p data-i18n="updates.notifications.description">対話型ターミナルでは、30 秒以上のタスクが終了するとベルが鳴り、判断待ちの確認や入力画面ではすぐ通知。操作を勝手に承認しません。対応ターミナルはシステム通知も送れますが、配信はターミナルと OS の設定に依存。デスクトップ WebView は対象外です。</p></div></article>
         <article><time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time><div><h3 data-i18n="updates.calls.title">ツール呼び出しの待ち時間を減らす</h3><p data-i18n="updates.calls.description">ツール呼び出しの重複したパス確認を減らし、有効なコマンド Hook が一致しない場合は入力と結果をコピーしません。設定は毎回読み取り、権限チェックと Hooks の実行順を維持。追加設定は不要です。</p></div></article>
@@ -137,7 +138,7 @@
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">いつもの道具とつながる</h3><p><span data-i18n="tool.mcp.before"></span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> で必要な MCP サービスに接続。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">進み具合が見える</h3><p data-i18n="tool.todo.description">構造化された Todo で、タスクと今やっていることを見やすく。</p></article>
       <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">Provider、リトライ、プロンプト、グローバル Hooks をローカル Web 画面で管理。Hooks の並べ替えは即座に保存。</p></article>
-      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">ローカルのコード・文書検索、AST 構造検索、LSP 照会、Node デバッグで、コードから根拠を確認。</p></article>
+      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">コード検索、AST、LSP、Node デバッグはモデルが必要に応じて呼び出すツールです。プロンプトで指定できます。自動でバックグラウンド実行はせず、LSP には既存の言語サーバーが必要です。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum の相棒が待っています" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">次のおもしろいことは、ここから。</p><h2 id="start-title" data-i18n="start.title">さあ、作ろう。</h2><p class="start-description" data-i18n="start.description">相棒をインストールして、ターミナルを開こう。あとは、一緒に。</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="インストール先を選択" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>

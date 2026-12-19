@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=397142651799">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=5b4b20b6ced5" defer></script>
+  <script src="./i18n.js?v=3f8a97ea72a1" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -118,6 +118,7 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">按功能变更的实际提交时间排列，不代表新的发行版本；标记「开发中」的功能尚未发行。</p></div>
       <div class="updates-list">
+        <article><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time><div><h3 data-i18n="updates.search.title">代码搜索，片段更准、输出有界</h3><p data-i18n="updates.search.description">修复长行中完整短语的片段与 Unicode 定位；文本、AST 和 LSP 符号搜索的完整 JSON（含元数据与缩进）最多 24 KiB，截断数量与标记保持一致。工具由模型按需调用，LSP 使用已有语言服务器，不自动安装。</p></div></article>
         <article><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><div><h3 data-i18n="updates.processes.title">开发中：后台进程，看得见也停得掉</h3><p data-i18n="updates.processes.description">在新启动的 Axum 实例中，/processes 列出当前工作区的受管 shell 任务；/processes stop &lt;id&gt; 只终止身份已核实的任务。忙时即时显示，普通后台脚本在启动 shell 返回后仍可管理。身份核查支持 Linux 和 Android/Termux，不收养旧孤儿进程或其他实例的任务。</p></div></article>
         <article><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">任务结束，或等你决定时提醒</h3><p data-i18n="updates.notifications.description">交互终端中，持续至少 30 秒的任务结束后响铃；打开阻塞式确认或输入界面时立即提醒，不替你批准操作。支持的终端还可发送系统通知，是否送达取决于终端和系统设置；桌面 WebView 不在覆盖范围内。</p></div></article>
         <article><time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time><div><h3 data-i18n="updates.calls.title">工具调用，少一点等待</h3><p data-i18n="updates.calls.description">工具调用减少重复路径检查；没有匹配且启用的命令 Hook 时，不再复制工具输入和结果。配置仍实时读取，权限校验与 Hooks 执行顺序保持不变，无需额外配置。</p></div></article>
@@ -137,7 +138,7 @@
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">和现有工具合拍</h3><p><span data-i18n="tool.mcp.before">用 </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> 接入项目需要的 MCP 服务。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">进度不用猜</h3><p data-i18n="tool.todo.description">结构化 Todo，把任务和正在做的事清楚地列出来。</p></article>
       <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">Provider、重试、提示词和全局 Hooks，在本地 Web 界面管理；Hook 顺序移动即保存。</p></article>
-      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">本地代码与文档搜索、AST 结构检索、LSP 查询和 Node 调试，沿着代码找到依据。</p></article>
+      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">代码搜索、AST、LSP 与 Node 调试由模型按需调用，也可在提示词中点名；不是自动后台动作。LSP 需要已有语言服务器。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="./assets/buddy.svg" width="100" height="110" alt="Axum 搭档在等你" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">下一件好玩的事，从这里开始</p><h2 id="start-title" data-i18n="start.title">好了，动手吧。</h2><p class="start-description" data-i18n="start.description">装好你的搭档。打开终端。剩下的，一起做。</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="选择安装平台" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>

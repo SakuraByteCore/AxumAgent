@@ -16,7 +16,9 @@ Axum brings the Pi coding core, a curated extension toolkit, local web configura
 - **Keep useful context.** Persistent memory, session history and session-local scheduled prompts help you pick up work later.
 - **Use the tools you need.** MCP, web search, code search, AST inspection, LSP and Node debugging are available through the runtime. Extensions load according to platform support.
 
-LSP uses existing language servers; Axum does not install them automatically.
+Code analysis tools are selected by the model as needed; they do not run automatically in the background and are not slash commands such as `/code_search`. You can name a tool in your prompt, for example: “Use code_search to find invalidate cache in src”, or “Use ast_grep to find FunctionDeclaration nodes named loadConfig.”
+
+Text and AST directory searches scan up to 1000 files and 1000 directories, skip files larger than 128 KiB, and return at most 24 KiB of formatted JSON with explicit truncation. LSP uses existing language servers; Axum does not install them automatically.
 
 ## Requirements
 
