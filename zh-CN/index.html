@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=397142651799">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=965646a2b8e1" defer></script>
+  <script src="../i18n.js?v=5b4b20b6ced5" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -116,18 +116,18 @@
       </div>
     </section>
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
-      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">近期进展与重点能力回顾，不代表新的发行版本；标记「开发中」的功能尚未发行。</p></div>
+      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">按功能变更的实际提交时间排列，不代表新的发行版本；标记「开发中」的功能尚未发行。</p></div>
       <div class="updates-list">
-        <article><time datetime="2026-12-19">2026-12-19</time><div><h3 data-i18n="updates.rules.title">系统规则，不用重启就生效</h3><p data-i18n="updates.rules.description">能力回顾：在 axum web 的 System Prompt 页面保存全局或项目的 SYSTEM.md / APPEND_SYSTEM.md，同一会话的下一次模型请求就会读取新规则，包括工具执行后的续请求。已发出的请求不被改写，项目的信任与优先级照旧。</p></div></article>
-        <article><time datetime="2026-12-19">2026-12-19</time><div><h3 data-i18n="updates.processes.title">开发中：后台进程，看得见也停得掉</h3><p data-i18n="updates.processes.description">在新启动的 Axum 实例中，/processes 列出当前工作区的受管 shell 任务；/processes stop &lt;id&gt; 只终止身份已核实的任务。忙时即时显示，普通后台脚本在启动 shell 返回后仍可管理。身份核查支持 Linux 和 Android/Termux，不收养旧孤儿进程或其他实例的任务。</p></div></article>
-        <article><time datetime="2026-12-18">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">任务结束，或等你决定时提醒</h3><p data-i18n="updates.notifications.description">交互终端中，持续至少 30 秒的任务结束后响铃；打开阻塞式确认或输入界面时立即提醒，不替你批准操作。支持的终端还可发送系统通知，是否送达取决于终端和系统设置；桌面 WebView 不在覆盖范围内。</p></div></article>
-        <article><time datetime="2026-12-18">2026-12-18</time><div><h3 data-i18n="updates.calls.title">工具调用，少一点等待</h3><p data-i18n="updates.calls.description">工具调用减少重复路径检查；没有匹配且启用的命令 Hook 时，不再复制工具输入和结果。配置仍实时读取，权限校验与 Hooks 执行顺序保持不变，无需额外配置。</p></div></article>
-        <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.editor.title">草稿不丢，任务接着做</h3><p data-i18n="updates.editor.description">终端中用 Alt+O 优化未发送的提示词；成功只替换草稿，不自动发送，Esc 可停止并保留原文。用 Alt+C 续当前任务并保留草稿；忙碌、有排队输入、无任务或计划模式时不触发。</p><p data-i18n="updates.editor.history">结束输出显示从发送到空闲的总耗时，重入会话仍可查看；提示词历史按最近使用去重，最多保留 100 条。</p></div></article>
-        <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.plan.title">先审查方案，再批准实施</h3><p data-i18n="updates.plan.description">/plan 保持只读。方案就绪后，可通过审查菜单、/plan approve，或在后续用户输入中单独一行发送 [approval][/approval] 批准实施。仅在空闲且无排队消息时生效；引用与代码示例不触发批准。</p></div></article>
-        <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.code.title">查代码，不只靠关键词</h3><p data-i18n="updates.code.description">code_search 在本地按关键词排序，或通过 LSP 查询符号；ast_grep 按 TypeScript AST 结构只读检索。另有 ast 查询与替换、11 项只读 LSP 操作及 Node 断点调试。LSP 使用已有语言服务器，不自动安装；关键词搜索不是向量搜索。</p></div></article>
-        <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.hooks.title">Hooks 顺序，在 Web 里安排</h3><p data-i18n="updates.hooks.description">在 axum web 的 Hooks 页，用 ↑ / ↓ 调整同一生命周期内的全局 Hook，移动即保存。运行时按全局 → 可信项目 → 项目本地执行；已开始的 TaskCompleted 链保持原顺序，后续任务使用新顺序。Web 不管理项目配置。</p></div></article>
-        <article><time datetime="2026-12-13">2026-12-13</time><div><h3 data-i18n="updates.distribution.title">安装与更新，一条命令</h3><p data-i18n="updates.distribution.description">使用 npm 安装 Axum，运行 axum update 更新；用 axum versions 查看可用版本，也可指定版本更新。</p></div></article>
-        <article><time datetime="2026-12-13">2026-12-13</time><div><h3 data-i18n="updates.performance.title">少做重复的工作</h3><p data-i18n="updates.performance.description">启动时复用编译缓存与未变化的扩展产物；文件操作减少重复扫描，Responses WebSocket 复用连接。改进发生在现有链路，不需要额外配置。</p></div></article>
+        <article><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><div><h3 data-i18n="updates.processes.title">开发中：后台进程，看得见也停得掉</h3><p data-i18n="updates.processes.description">在新启动的 Axum 实例中，/processes 列出当前工作区的受管 shell 任务；/processes stop &lt;id&gt; 只终止身份已核实的任务。忙时即时显示，普通后台脚本在启动 shell 返回后仍可管理。身份核查支持 Linux 和 Android/Termux，不收养旧孤儿进程或其他实例的任务。</p></div></article>
+        <article><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">任务结束，或等你决定时提醒</h3><p data-i18n="updates.notifications.description">交互终端中，持续至少 30 秒的任务结束后响铃；打开阻塞式确认或输入界面时立即提醒，不替你批准操作。支持的终端还可发送系统通知，是否送达取决于终端和系统设置；桌面 WebView 不在覆盖范围内。</p></div></article>
+        <article><time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time><div><h3 data-i18n="updates.calls.title">工具调用，少一点等待</h3><p data-i18n="updates.calls.description">工具调用减少重复路径检查；没有匹配且启用的命令 Hook 时，不再复制工具输入和结果。配置仍实时读取，权限校验与 Hooks 执行顺序保持不变，无需额外配置。</p></div></article>
+        <article><time datetime="2026-12-14T23:46:21+08:00">2026-12-14</time><div><h3 data-i18n="updates.hooks.title">Hooks 顺序，在 Web 里安排</h3><p data-i18n="updates.hooks.description">在 axum web 的 Hooks 页，用 ↑ / ↓ 调整同一生命周期内的全局 Hook，移动即保存。运行时按全局 → 可信项目 → 项目本地执行；已开始的 TaskCompleted 链保持原顺序，后续任务使用新顺序。Web 不管理项目配置。</p></div></article>
+        <article><time datetime="2026-12-14T22:04:19+08:00">2026-12-14</time><div><h3 data-i18n="updates.editor.title">草稿不丢，任务接着做</h3><p data-i18n="updates.editor.description">终端中用 Alt+O 优化未发送的提示词；成功只替换草稿，不自动发送，Esc 可停止并保留原文。用 Alt+C 续当前任务并保留草稿；忙碌、有排队输入、无任务或计划模式时不触发。</p><p data-i18n="updates.editor.history">结束输出显示从发送到空闲的总耗时，重入会话仍可查看；提示词历史按最近使用去重，最多保留 100 条。</p></div></article>
+        <article><time datetime="2026-12-14T20:32:06+08:00">2026-12-14</time><div><h3 data-i18n="updates.plan.title">先审查方案，再批准实施</h3><p data-i18n="updates.plan.description">/plan 保持只读。方案就绪后，可通过审查菜单、/plan approve，或在后续用户输入中单独一行发送 [approval][/approval] 批准实施。仅在空闲且无排队消息时生效；引用与代码示例不触发批准。</p></div></article>
+        <article><time datetime="2026-12-14T00:05:48+08:00">2026-12-14</time><div><h3 data-i18n="updates.code.title">查代码，不只靠关键词</h3><p data-i18n="updates.code.description">code_search 在本地按关键词排序，或通过 LSP 查询符号；ast_grep 按 TypeScript AST 结构只读检索。另有 ast 查询与替换、11 项只读 LSP 操作及 Node 断点调试。LSP 使用已有语言服务器，不自动安装；关键词搜索不是向量搜索。</p></div></article>
+        <article><time datetime="2026-12-13T12:58:53+08:00">2026-12-13</time><div><h3 data-i18n="updates.distribution.title">安装与更新，一条命令</h3><p data-i18n="updates.distribution.description">使用 npm 安装 Axum，运行 axum update 更新；用 axum versions 查看可用版本，也可指定版本更新。</p></div></article>
+        <article><time datetime="2026-12-13T00:14:22+08:00">2026-12-13</time><div><h3 data-i18n="updates.performance.title">少做重复的工作</h3><p data-i18n="updates.performance.description">启动时复用编译缓存与未变化的扩展产物；文件操作减少重复扫描，Responses WebSocket 复用连接。改进发生在现有链路，不需要额外配置。</p></div></article>
+        <article><time datetime="2026-11-17T21:38:20+08:00">2026-11-17</time><div><h3 data-i18n="updates.rules.title">系统规则，不用重启就生效</h3><p data-i18n="updates.rules.description">在 axum web 的 System Prompt 页面保存全局或项目的 SYSTEM.md / APPEND_SYSTEM.md，同一会话的下一次模型请求就会读取新规则，包括工具执行后的续请求。已发出的请求不被改写，项目的信任与优先级照旧。</p></div></article>
       </div>
     </section>
     <section id="toolkit" class="toolkit-section wrap" aria-labelledby="toolkit-title"><div class="section-heading"><p class="eyebrow" data-i18n="toolkit.eyebrow">小工具，大用途</p><h2 id="toolkit-title"><span data-i18n="toolkit.first">那些顺手的事，</span><br><span data-i18n="toolkit.second">已经替你想好了。</span></h2></div><div class="toolkit-grid">
