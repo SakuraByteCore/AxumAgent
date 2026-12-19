@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=397142651799">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=264318a87764" defer></script>
+  <script src="../i18n.js?v=965646a2b8e1" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -116,8 +116,11 @@
       </div>
     </section>
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
-      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近、できるようになったこと</p><h2 id="updates-title" data-i18n="updates.title">使いやすく、わかりやすく。</h2><p class="updates-intro" data-i18n="updates.intro">main ブランチの最近の改善です。新しいリリース番号を示すものではありません。</p></div>
+      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近、できるようになったこと</p><h2 id="updates-title" data-i18n="updates.title">使いやすく、わかりやすく。</h2><p class="updates-intro" data-i18n="updates.intro">最近の進展と主な機能を紹介します。新しいリリースではなく、「開発中」の機能は未リリースです。</p></div>
       <div class="updates-list">
+        <article><time datetime="2026-12-19">2026-12-19</time><div><h3 data-i18n="updates.rules.title">ルールの変更に再起動は不要</h3><p data-i18n="updates.rules.description">機能紹介：axum web の System Prompt でグローバルまたはプロジェクトの SYSTEM.md / APPEND_SYSTEM.md を保存すると、同じセッションの次のモデルリクエストから反映。ツール実行後の継続リクエストも対象です。送信済みのリクエストは変更せず、プロジェクトの信頼と優先順位を維持します。</p></div></article>
+        <article><time datetime="2026-12-19">2026-12-19</time><div><h3 data-i18n="updates.processes.title">開発中：shell タスクを確認して停止</h3><p data-i18n="updates.processes.description">新しく起動した Axum で /processes は現在のワークスペースの管理対象 shell タスクを一覧表示し、/processes stop &lt;id&gt; は識別情報を確認したタスクだけを停止。処理中もすぐ表示し、起動 shell の終了後も通常のバックグラウンドスクリプトを管理できます。識別情報の確認は Linux と Android/Termux に対応し、既存の孤立プロセスや別インスタンスのタスクは取り込みません。</p></div></article>
+        <article><time datetime="2026-12-18">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">完了時や判断が必要なときに通知</h3><p data-i18n="updates.notifications.description">対話型ターミナルでは、30 秒以上のタスクが終了するとベルが鳴り、判断待ちの確認や入力画面ではすぐ通知。操作を勝手に承認しません。対応ターミナルはシステム通知も送れますが、配信はターミナルと OS の設定に依存。デスクトップ WebView は対象外です。</p></div></article>
         <article><time datetime="2026-12-18">2026-12-18</time><div><h3 data-i18n="updates.calls.title">ツール呼び出しの待ち時間を減らす</h3><p data-i18n="updates.calls.description">ツール呼び出しの重複したパス確認を減らし、有効なコマンド Hook が一致しない場合は入力と結果をコピーしません。設定は毎回読み取り、権限チェックと Hooks の実行順を維持。追加設定は不要です。</p></div></article>
         <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.editor.title">下書きを残して、タスクを続ける</h3><p data-i18n="updates.editor.description">ターミナルの Alt+O で未送信のプロンプトを改善。送信はせず、Esc で停止して原文を残せます。Alt+C は下書きを残して現在のタスクを続行。処理中、入力待ち、タスクなし、計画モードでは動作しません。</p><p data-i18n="updates.editor.history">出力完了後に、送信から待機状態までの総所要時間を表示。セッションを開き直しても確認できます。プロンプト履歴は最新の使用順で重複を除き、最大 100 件を保持。</p></div></article>
         <article><time datetime="2026-12-14">2026-12-14</time><div><h3 data-i18n="updates.plan.title">計画を確認してから、実行を承認</h3><p data-i18n="updates.plan.description">/plan は読み取り専用。計画の準備ができたら、確認メニュー、/plan approve、または後続のユーザー入力の独立した行に [approval][/approval] を送って承認。待機中かつ入力待ちがない場合のみ有効で、引用やコード例では承認されません。</p></div></article>

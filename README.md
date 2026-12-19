@@ -82,6 +82,24 @@ Global installation also registers `code` and `pi`. `pi` uses the same entry as 
 
 In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
 
+### Task reminders
+
+In an interactive terminal, Axum rings the terminal bell once when a task lasting at least 30 seconds finally settles. Retries, queued input and `TaskCompleted` prompt Hooks finish first. Blocking confirmation or input dialogs, including plan review, trigger an immediate reminder. A failed task is labelled as failed; pressing `Esc` to abort does not trigger an end reminder.
+
+Set `AXUM_TASK_NOTIFY=0` before starting Axum to disable reminders. Set `AXUM_TASK_NOTIFY_MIN_MS` to a non-negative number of milliseconds to change the end threshold; `0` includes short tasks, and invalid values use 30000. Reminders never approve an operation.
+
+Recognized Kitty terminals receive OSC 99 notifications; Ghostty, iTerm2, WezTerm and rxvt receive OSC 777 notifications alongside the bell. Unknown terminals receive only the bell. Notification and audible/visual bell settings must be enabled in the terminal and operating system; sending an escape sequence does not guarantee delivery. SSH/tmux forwarding may need terminal-specific setup. Print/JSON/RPC output, the desktop WebView, background child agents and `--safe` are not covered.
+
+### Shell processes
+
+Run `/processes` to list live shell tasks started by this Axum instance in the current workspace. It shows task IDs, executable-only summaries (arguments are not retained), PID/PGID, start time and session ownership. While the agent is busy, the list appears above the editor immediately; its history entry is appended when the turn ends.
+
+Run `/processes stop <id>` to stop that task's verified process group without a model request. Completion is checked after `SIGTERM`; remaining verified members receive `SIGKILL` after two seconds. Other tasks are left running. Foreground servers and ordinary redirected `command &` / `nohup command >log 2>&1 &` tasks remain manageable after the launching shell returns and across sessions in the same instance.
+
+In the desktop app, open the existing **Pi panel** to view the immediate terminal list while a task is running; submit the same commands from the composer.
+
+Identity checks currently support Linux and Android/Termux. Other platforms report unverified tasks and refuse termination. Old orphan processes, other Axum instances, restarted hosts and daemons that leave the tracked group are not adopted. The command is unavailable in `--safe` mode.
+
 ## Configure a Provider
 
 Use **Provider** in `axum web`:
