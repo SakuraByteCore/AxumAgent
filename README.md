@@ -8,6 +8,8 @@ Axum brings the Pi coding core, a curated extension toolkit, local web configura
 
 > This is the public website and distribution repository. Development sources and history are private. Installing and updating the public runtime packages does not require GitHub authentication.
 
+Public packages include runtime files, user guides, skills and license notices, not internal development notes. The publication checks cover current and historical-version packages and block recognizable credentials, personal machine paths and private service URLs. Regenerating a package does not erase older Git commits or cached copies.
+
 ## Highlights
 
 - **Work in your terminal or browser.** Code in a project directory, resume previous sessions, or use the browser chat UI.
