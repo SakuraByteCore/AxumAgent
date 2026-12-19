@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=397142651799">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=8862cb53d1b9" defer></script>
+  <script src="../i18n.js?v=a725986bd0dd" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -118,6 +118,7 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近、できるようになったこと</p><h2 id="updates-title" data-i18n="updates.title">使いやすく、わかりやすく。</h2><p class="updates-intro" data-i18n="updates.intro">今できることと、使いやすくなった点を紹介します。機能変更のコミット日時順で、新バージョンの公開を示すものではありません。「開発中」の内容は未リリースです。</p></div>
       <div class="updates-list">
+        <article><time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time><div><h3 data-i18n="updates.taskOutput.title">開発中：完了したタスクを一行にまとめる</h3><p data-i18n="updates.taskOutput.description">成功したタスクの出力全体をタイトル・状態・所要時間の一行にまとめ、クリックで展開します。実行中・失敗・中止・確認待ちと手動展開したタスクは閉じません。ブラウザーの axum chat は削除し、axum web の管理、デスクトップ入口、既存のセッションを保持します。実機検証は未完了で、新しい安定版のリリースではありません。</p></div></article>
         <article><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time><div><h3 data-i18n="updates.search.title">コード検索で、大切な一致を見落とさない</h3><p data-i18n="updates.search.description">長い行で検索フレーズが途切れる問題と、英語以外の文字の位置ずれを修正。結果が多い場合は省略を明示し、変更すべき場所を見つけやすくしました。</p></div></article>
         <article><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><div><h3 data-i18n="updates.processes.title">開発中：バックグラウンドタスクの確認と停止</h3><p data-i18n="updates.processes.description">新しく起動した Axum で /processes を使うと、現在のプロジェクトで起動したバックグラウンドタスクを確認できます。停止は /processes stop &lt;id&gt;。Linux と Android/Termux に対応し、別のインスタンスや以前の残留プロセスは対象外です。</p></div></article>
         <article><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">完了時や判断が必要なときに通知</h3><p data-i18n="updates.notifications.description">ターミナルでは、30 秒以上のタスクが終わるとベルで通知。確認や入力が必要なときはすぐ知らせますが、勝手に承認はしません。システム通知は端末と OS の設定に依存し、デスクトップ WebView は対象外です。</p></div></article>
@@ -133,7 +134,7 @@
         <article><time datetime="2026-12-07T13:16:14+08:00">2026-12-07</time><div><h3 data-i18n="updates.agents.title">バックグラウンド Agent は、必要なときだけ</h3><p data-i18n="updates.agents.description">作業を分けたいときは、起動前にバックグラウンド Agent を明示的に有効にし、/spawn、/scout、/blueprint を使用。標準では派遣せず、子タスクには明確な文脈が必要で、権限も増えません。</p></div></article>
         <article><time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time><div><h3 data-i18n="updates.scheduled.title">今のセッションに、定期的なリマインダー</h3><p data-i18n="updates.scheduled.description">CronCreate で一度だけ、または繰り返す提示を予約し、CronList で確認、CronDelete で取消。Axum セッションの稼働中に予定を実行し、繰り返しは七日で期限切れになります。終了後も動く外部サービスではありません。</p></div></article>
         <article><time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time><div><h3 data-i18n="updates.desktop.title">開発中：ターミナルの作業をデスクトップへ</h3><p data-i18n="updates.desktop.description">MyGo のデスクトップ入口は、ターミナルのモデル、セッション、コマンドを再利用し、Pi パネルで対話出力を確認できます。現時点ではソースからのビルドが必要で、独立したインストーラーではありません。ネイティブ画面の実機検証も未完了です。</p></div></article>
-        <article><time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time><div><h3 data-i18n="updates.workspace.title">ブラウザーで会話し、過去の作業も探せる</h3><p data-i18n="updates.workspace.description">axum chat で、ターミナルとプロバイダーやセッションを共有してブラウザーから会話。axum web では履歴の検索・閲覧・管理やリトライ設定ができます。自動リトライは標準で無効です。</p></div></article>
+        <article><time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time><div><h3 data-i18n="updates.workspace.title">ブラウザーで履歴を探して管理</h3><p data-i18n="updates.workspace.description">axum web で履歴を検索・閲覧・管理し、リトライを設定できます。自動リトライは標準で無効です。</p></div></article>
         <article><time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time><div><h3 data-i18n="updates.backup.title">設定と履歴を、バックアップして持ち運ぶ</h3><p data-i18n="updates.backup.description">axum web の「インポート / エクスポート」でプロバイダーとプロンプト履歴を保存。選択したセッションも含められます。読込時は一致する記録を上書きします。API キーを含む場合があるため、公開しないでください。</p></div></article>
         <article><time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time><div><h3 data-i18n="updates.pet.title">デスクトップペットは、使いたいときだけ</h3><p data-i18n="updates.pet.description">対応する対話型ターミナルで /pet を入力するとペットを表示。標準では非表示で、通常のコーディングには影響しません。利用可否はプラットフォームと画面環境によります。</p></div></article>
         <article><time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time><div><h3 data-i18n="updates.extensions.title">必要な道具は、拡張で追加</h3><p data-i18n="updates.extensions.description">axum install &lt;pkg&gt; でユーザー拡張を追加し、axum uninstall &lt;pkg&gt; で削除。更新した一覧は次回起動時に読み込みます。互換性は各拡張が対応する実行環境によります。</p></div></article>

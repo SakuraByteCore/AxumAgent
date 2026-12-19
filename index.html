@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=397142651799">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=8862cb53d1b9" defer></script>
+  <script src="./i18n.js?v=a725986bd0dd" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -118,6 +118,7 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">看看现在能做什么、哪些地方更好用了。按功能变更的实际提交时间排列，不代表新版本发布；标记「开发中」的内容尚未发行。</p></div>
       <div class="updates-list">
+        <article><time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time><div><h3 data-i18n="updates.taskOutput.title">开发中：终端任务，完成后一行收起</h3><p data-i18n="updates.taskOutput.description">成功任务整段收成标题、状态和耗时的一行，点击展开。运行、失败、中止、等待确认和手动展开的任务不自动收起。已移除浏览器 axum chat，保留 axum web 管理、桌面入口和原会话；实机验收仍待完成，尚非新的稳定发行版。</p></div></article>
         <article><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time><div><h3 data-i18n="updates.search.title">搜索代码，关键内容不再漏掉</h3><p data-i18n="updates.search.description">修复长行中搜索短语被截断、非英文字符位置不准的问题。结果太多时会明确标出省略内容，让代理更容易找到该改的地方。</p></div></article>
         <article><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><div><h3 data-i18n="updates.processes.title">开发中：查看和停止后台任务</h3><p data-i18n="updates.processes.description">新启动 Axum 后，用 /processes 查看本实例在当前项目启动的后台任务，用 /processes stop &lt;id&gt; 停止指定任务。支持 Linux 和 Android/Termux；不会接管其他实例或旧的遗留进程。</p></div></article>
         <article><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">任务完成，或需要你决定时提醒</h3><p data-i18n="updates.notifications.description">终端里，持续至少 30 秒的任务结束后响铃；需要确认或输入时立即提醒，但不会替你批准。系统通知取决于终端和系统设置，不覆盖桌面 WebView。</p></div></article>
@@ -133,7 +134,7 @@
         <article><time datetime="2026-12-07T13:16:14+08:00">2026-12-07</time><div><h3 data-i18n="updates.agents.title">后台 Agent，默认关闭、按需启用</h3><p data-i18n="updates.agents.description">需要拆分任务时，可在启动前显式启用后台 Agent，再用 /spawn、/scout 或 /blueprint。默认不会派发；子任务需要明确上下文，也不会获得额外权限。</p></div></article>
         <article><time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time><div><h3 data-i18n="updates.scheduled.title">定时提醒，留在当前会话里</h3><p data-i18n="updates.scheduled.description">让代理用 CronCreate 安排一次或重复提示，用 CronList 查看、CronDelete 取消。任务只在 Axum 会话运行时调度，循环任务七天后过期；不是关闭程序后仍运行的外部定时服务。</p></div></article>
         <article><time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time><div><h3 data-i18n="updates.desktop.title">开发中：把终端工作带进桌面窗口</h3><p data-i18n="updates.desktop.description">MyGo 桌面入口复用终端的模型、会话和命令，Pi 面板可查看交互输出。目前需要从源码构建，不是即装即用的独立桌面安装包；原生窗口仍待实机验证。</p></div></article>
-        <article><time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time><div><h3 data-i18n="updates.workspace.title">浏览器里聊天，也能管理历史</h3><p data-i18n="updates.workspace.description">用 axum chat 在浏览器聊天，与终端共享提供商和会话。axum web 可搜索、查看和管理历史记录，也能设置重试策略；自动重试默认关闭。</p></div></article>
+        <article><time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time><div><h3 data-i18n="updates.workspace.title">在浏览器管理历史记录</h3><p data-i18n="updates.workspace.description">axum web 可搜索、查看和管理历史记录，也能设置重试策略；自动重试默认关闭。</p></div></article>
         <article><time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time><div><h3 data-i18n="updates.backup.title">配置和历史，可以备份带走</h3><p data-i18n="updates.backup.description">在 axum web 的「导入 / 导出」备份提供商和提示词历史，选中会话后也能一起导出。导入会覆盖匹配记录；备份可能包含 API 密钥，请勿公开。</p></div></article>
         <article><time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time><div><h3 data-i18n="updates.pet.title">桌宠想用再开，不打扰工作</h3><p data-i18n="updates.pet.description">在支持的交互终端输入 /pet 打开桌宠，默认隐藏。它是可选陪伴，不影响正常编码流程；是否可用取决于平台和窗口环境。</p></div></article>
         <article><time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time><div><h3 data-i18n="updates.extensions.title">需要更多工具，再添加扩展</h3><p data-i18n="updates.extensions.description">用 axum install &lt;pkg&gt; 添加用户扩展，用 axum uninstall &lt;pkg&gt; 移除，下次启动加载更新后的列表。扩展是否兼容取决于它支持的运行环境。</p></div></article>

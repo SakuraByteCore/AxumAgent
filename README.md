@@ -74,7 +74,6 @@ The runtime uses a user cache; reinstalling Axum normally preserves that cache a
 | --- | --- |
 | `axum` / `axum code` | Start the terminal coding agent |
 | `axum resume` | Open the previous-session picker |
-| `axum chat` | Chat in the browser using shared providers and sessions |
 | `axum web` | Manage local providers, prompts, retries and Hooks |
 | `axum versions` | List publicly distributed versions |
 | `axum update [version]` | Install main, or switch to a specific published version |
@@ -85,6 +84,12 @@ The runtime uses a user cache; reinstalling Axum normally preserves that cache a
 Global installation also registers `code` and `pi`. `pi` uses the same entry as `axum code`; `pi --version` reports Pi's version, while `axum --version` reports Axum's. Keep npm's global executable directory on `PATH`.
 
 In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
+
+### Task output (in development)
+
+Completed terminal tasks fold their entire output into one clickable line with the original title, status and duration. Click to show the original messages and tool results. Running, failed, aborted and confirmation-waiting work stays expanded; manually expanded tasks stay open across later updates and same-process session re-entry. Legacy records without reliable completion metadata stay expanded. No output or model context is deleted.
+
+The browser `axum chat` command is removed in this development change. Use `axum code` for tasks and `axum web` for workspace settings; existing sessions and configuration are preserved. This is not a new stable release; real-terminal validation is still pending.
 
 ### Task reminders
 
