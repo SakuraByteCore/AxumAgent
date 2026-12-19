@@ -1,0 +1,188 @@
+# Axum Agent
+
+**把编码代理工具箱带进终端，电脑与 Android/Termux 都能用。**
+
+[官网](https://sakurabytecore.github.io/AxumAgent/) · [快速开始](#快速开始) · [更新](#更新) · [English](./README.md) · [日本語](./README.ja.md)
+
+Axum 将 Pi 编码内核、精选扩展、本地 Web 配置与持久记忆整合为一次安装。
+
+> 这是官网与运行产物的公开分发仓库，开发源码和历史保持私有。安装及更新公开运行包不需要 GitHub 登录或源码仓库权限。
+
+公开安装包仅保留运行文件、用户说明、技能与许可，不包含内部开发笔记。发布检查覆盖当前包与历史版本包，发现可识别凭据、个人本机路径或私人服务地址时阻断。重建安装包不会清除旧 Git 提交或缓存副本。
+
+## 能做什么
+
+- **在终端或浏览器中工作。** 在项目目录编码、恢复会话，或使用浏览器聊天界面。
+- **在本地管理模型。** 用 `axum web` 配置提供商、模型、系统提示词与 Hooks。
+- **先审查，再实施。** `/plan` 保持只读，方案就绪后由你批准执行。
+- **保留有用的上下文。** 持久记忆、会话历史与会话内定时提示，方便继续之前的工作。
+- **按需使用工具。** 运行时提供 MCP、Web 搜索、代码搜索、AST 检索、LSP 与 Node 调试；扩展按平台支持情况加载。
+
+代码分析工具由模型按需选择，不会自动在后台运行，也不是 `/code_search` 这样的斜杠命令。可以在提示词中点名，例如「用 code_search 在 src 中查 invalidate cache」，或「用 ast_grep 找 name 为 loadConfig 的 FunctionDeclaration 节点」。
+
+文本与 AST 目录搜索最多扫描 1000 个文件和 1000 个目录，跳过超过 128 KiB 的文件；完整格式化 JSON 最多 24 KiB，截断会明确标记。LSP 使用已有的语言服务器，不会自动安装。
+
+## 环境要求
+
+- Node.js **22.19.0 或更新版本**，npm **9 或更新版本**。
+- Windows、macOS、Linux 终端，或 Android 上的 Termux。
+- 已配置的模型提供商，以及它要求的认证信息。
+
+<details>
+<summary>Android / Termux 前置准备</summary>
+
+先在 Termux 中安装 Node.js，再执行全局安装命令：
+
+```sh
+pkg update
+pkg install nodejs-lts
+node --version
+npm --version
+```
+
+确认安装的版本满足上述要求。
+
+</details>
+
+## 快速开始
+
+**1. 安装公开运行包。**
+
+```sh
+npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz
+```
+
+**2. 配置模型。**
+
+```sh
+axum web
+```
+
+打开 Provider 页面，填写 API 协议、Base URL、认证信息与模型并保存。模型选择规则见[配置 Provider](#配置-provider)。
+
+**3. 打开一个已有项目目录，启动编码代理。**
+
+```sh
+axum
+```
+
+运行时使用用户缓存，重装通常可保留缓存与配置。无需克隆源码仓库，也无需本地构建。
+
+## 常用命令
+
+| 命令 | 用途 |
+| --- | --- |
+| `axum` / `axum code` | 启动终端编码代理 |
+| `axum resume` | 打开历史会话选择器 |
+| `axum chat` | 在浏览器聊天，共享提供商与会话 |
+| `axum web` | 管理本地提供商、提示词、重试与 Hooks |
+| `axum versions` | 查看公开分发的版本 |
+| `axum update [version]` | 更新到 main，或切换到指定发行版本 |
+| `axum doctor` | 检查运行时、扩展与 MCP 配置 |
+| `axum code --safe` | 不加载打包扩展，仅启动 Pi |
+| `axum --help` | 查看 CLI 参数 |
+
+全局安装也会注册 `code` 与 `pi`。`pi` 和 `axum code` 使用同一入口；`pi --version` 显示 Pi 版本，`axum --version` 显示 Axum 版本。请将 npm 全局命令目录加入 `PATH`。
+
+终端输入框中，`Alt+O` 优化未发送草稿，不会自动发送；`Esc` 取消该优化。`Alt+C` 可保留草稿并继续空闲任务；繁忙、存在排队输入或处于计划模式时不续跑。
+
+### 任务提醒
+
+在交互终端中，持续至少 30 秒的任务真正结束后，Axum 响铃一次；自动重试、排队输入与 `TaskCompleted` 提示词 Hook 会先执行完。打开阻塞式确认或输入界面（包括计划审查）时立即提醒。失败任务显示失败状态；按 `Esc` 主动中止不发送结束提醒。
+
+启动前设置 `AXUM_TASK_NOTIFY=0` 可关闭提醒。用 `AXUM_TASK_NOTIFY_MIN_MS` 设置非负毫秒数，调整结束阈值；`0` 包括短任务，无效值沿用 30000。提醒不会批准任何操作。
+
+识别到 Kitty 时发送 OSC 99 桌面通知；Ghostty、iTerm2、WezTerm 和 rxvt 发送 OSC 777，同时保留响铃。其他终端只响铃。终端与系统必须允许通知和声音、振动或视觉铃声；控制序列已发送不等于实际送达。SSH/tmux 可能需要对应终端的转发设置。本功能不覆盖 print/JSON/RPC 输出、桌面 WebView、后台子代理或 `--safe`。
+
+### Shell 进程管理
+
+输入 `/processes`，列出本 Axum 实例在当前工作区启动且仍存活的 shell 任务。列表显示任务 ID、仅含可执行文件名的摘要（不保留参数）、PID/PGID、启动时间和所属会话。agent 繁忙时立即显示在输入框上方，回合结束后再写入历史。
+
+输入 `/processes stop <id>`，无需模型请求即可终止该任务已核实的进程组。发送 `SIGTERM` 后复查，两秒后仍存活且身份有效的成员使用 `SIGKILL`；其他任务继续运行。前台 server，以及普通重定向的 `command &`、`nohup command >log 2>&1 &`，在启动 shell 返回和同实例会话切换后仍可管理。
+
+桌面端任务运行时，打开现有 **Pi 面板** 查看即时终端列表；在输入框提交同样的命令。
+
+身份核查目前支持 Linux 和 Android/Termux；其他平台显示无法核实并拒绝终止。不收养旧孤儿进程、其他 Axum 实例、宿主重启前的任务或脱离受管进程组的 daemon。`--safe` 模式不提供此命令。
+
+## 配置 Provider
+
+在 `axum web` 的 **Provider** 页面：
+
+- 选择 API 协议，填写 **Base URL**、认证信息与 **Model**。端点不提供模型列表时，可手动填写模型 ID。
+- OpenAI 兼容端点使用 `openai-completions`。Anthropic 原生协议使用 `anthropic-messages`，Base URL 为不带 `/v1` 的 `https://api.anthropic.com`。
+- Responses 提供商默认使用 HTTP SSE；只有端点支持时，才在偏好设置中选择 WebSocket。上下文窗口与最大输出 token 数是两个独立设置。
+
+空列表中新增的第一个提供商会成为默认项。保存其他提供商不会切换默认项或正在运行的会话；使用**设为默认**影响后续新会话。`/usemodel` 只临时切换当前会话。
+
+Web 与终端会话须使用同一 `PI_CODING_AGENT_DIR`。支持实时刷新的连接与模型设置从后续请求生效，已经发出的请求不会被中断或重放。
+
+## 计划模式
+
+输入 `/plan <需求>` 请求只读方案。方案就绪后审查并选择 **Approve and implement**，或执行 `/plan approve`。`/plan review` 重新打开审查菜单；`/plan cancel` 退出，不实施方案。
+
+计划模式不授予额外写入或发布权限，批准后仍遵守正常工具权限。
+
+## MCP 服务
+
+MCP 已内置于运行时，不需要额外的 MCP 适配器。
+
+```sh
+axum mcp add
+axum mcp list
+axum mcp remove <name>
+```
+
+`add` 会引导填写 stdio 命令或 HTTP(S) 端点；会话内用 `/mcp` 查看连接状态。配置采用标准 `mcpServers` 格式，存于 `.pi/mcp.json` 或 `~/.pi/agent/mcp.json`，可用 `--project`、`--global` 明确选择作用域。
+
+## 全局 Hooks
+
+在 `axum web` → **Hooks** 新建受管理的 Hook 文件，保存后在命名定义中选择它。新定义默认停用，需要明确启用；保存命令不会执行命令。
+
+`TaskCompleted` 在任务成功结束后触发，提示词 Hook 在当前会话串行执行，排队输入和恢复优先。用 ↑ / ↓ 调整同一生命周期内的顺序；已开始的链保持原顺序，后续任务使用保存后的顺序。
+
+Web 只管理全局 Hooks。默认配置为 `~/.axumAgent/agent/hooks.json`，文件在其 `hooks/` 目录，`PI_CODING_AGENT_DIR` 可覆盖路径。可信项目 Hooks 仍可在运行时使用。删除定义保留文件，仍被引用的提示词文件不能直接删除。
+
+## 重试设置
+
+自动重试**默认关闭**，在 `axum web` 的重试页面启用和配置。重试针对适用的传输、过载、限流及服务器错误；上下文超长由压缩处理，不属于这项重试设置。
+
+## 编辑 System Prompt
+
+在 `axum web` 的 **System Prompt** 页面编辑全局或项目的 `SYSTEM.md` / `APPEND_SYSTEM.md`。保存前显示差异，文件被外部修改时拒绝覆盖。
+
+保存后的规则由同一会话的后续请求读取，无需重启；项目的信任与提示词优先级仍然生效。
+
+## 更新
+
+```sh
+axum update
+axum versions
+axum update 0.1.31
+```
+
+不指定版本时，`update` 安装从 main 构建的运行包；`0.1.31` 或 `v0.1.31` 选择对应发行包。更新在 Pages 部署和 CDN 缓存刷新后生效。
+
+旧客户端若仍访问 GitHub 源码归档地址，请用[快速开始中的安装命令](#快速开始)重新安装；无需克隆私有源码，也无需清空配置。
+
+## 可选功能
+
+- **额外扩展：** `axum install <pkg>`、`axum uninstall <pkg>` 管理用户扩展，注册项在下次启动时加载；兼容性取决于扩展本身。
+- **后台 Agent：** 派发默认关闭。在启动环境中明确设置 `AXUM_SUBAGENT_DISPATCH=1` 后，可使用 `/spawn`、`/scout`、`/blueprint`。子任务需要明确上下文，不会获得额外权限。
+- **定时提示：** `CronCreate`、`CronList`、`CronDelete` 管理会话内任务，循环任务七天后过期；不是外部调度服务。
+- **桌宠：** 在支持的交互终端用 `/pet` 打开，默认隐藏；`AXUM_DESKTOP_PET=0` 可禁用该命令。
+
+## 排查问题
+
+```sh
+axum --version
+axum doctor
+axum code --safe
+```
+
+找不到命令时，检查 npm 全局命令目录是否在 `PATH` 中。安装时若 `pi` 报 `EEXIST`，请移除冲突包或使用独立 npm prefix，不强制覆盖。
+
+API Key 与导出的配置备份应保持私密。反馈问题时，在 [Issues](https://github.com/SakuraByteCore/AxumAgent/issues) 提供平台、Node/npm/Axum 版本与去除敏感信息的错误。
+
+## License
+
+Axum Agent 使用 **FSL-1.1-ALv2**，未来 Apache License 2.0 授予以 [LICENSE](./LICENSE) 为准。公开包包含构建后的运行产物，不包含开发仓库及其历史；运行产物仍可被分析。

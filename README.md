@@ -1,0 +1,188 @@
+# Axum Agent
+
+**A coding agent for your terminal — on desktop and Android/Termux.**
+
+[Website](https://sakurabytecore.github.io/AxumAgent/) · [Quick Start](#quick-start) · [Update](#update) · [简体中文](./README.zh-CN.md) · [日本語](./README.ja.md)
+
+Axum brings the Pi coding core, a curated extension toolkit, local web configuration and persistent memory into one installation.
+
+> This is the public website and distribution repository. Development sources and history are private. Installing and updating the public runtime packages does not require GitHub authentication.
+
+Public packages include runtime files, user guides, skills and license notices, not internal development notes. The publication checks cover current and historical-version packages and block recognizable credentials, personal machine paths and private service URLs. Regenerating a package does not erase older Git commits or cached copies.
+
+## Highlights
+
+- **Work in your terminal or browser.** Code in a project directory, resume previous sessions, or use the browser chat UI.
+- **Configure models locally.** Manage providers, models, system prompts and Hooks with `axum web`.
+- **Plan before editing.** Review a read-only `/plan` proposal before approving implementation.
+- **Keep useful context.** Persistent memory, session history and session-local scheduled prompts help you pick up work later.
+- **Use the tools you need.** MCP, web search, code search, AST inspection, LSP and Node debugging are available through the runtime. Extensions load according to platform support.
+
+Code analysis tools are selected by the model as needed; they do not run automatically in the background and are not slash commands such as `/code_search`. You can name a tool in your prompt, for example: “Use code_search to find invalidate cache in src”, or “Use ast_grep to find FunctionDeclaration nodes named loadConfig.”
+
+Text and AST directory searches scan up to 1000 files and 1000 directories, skip files larger than 128 KiB, and return at most 24 KiB of formatted JSON with explicit truncation. LSP uses existing language servers; Axum does not install them automatically.
+
+## Requirements
+
+- Node.js **22.19.0 or newer**, with npm **9 or newer**.
+- A terminal on Windows, macOS, Linux, or Android with Termux.
+- A configured model provider and the credentials it requires.
+
+<details>
+<summary>Android / Termux setup</summary>
+
+Install Node.js in Termux before running the global installation command:
+
+```sh
+pkg update
+pkg install nodejs-lts
+node --version
+npm --version
+```
+
+Check that the installed versions meet the requirements above.
+
+</details>
+
+## Quick Start
+
+**1. Install the public runtime package.**
+
+```sh
+npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz
+```
+
+**2. Configure your model.**
+
+```sh
+axum web
+```
+
+Open the Provider page, enter your API form, Base URL, credentials and model, then save. See [Configure a Provider](#configure-a-provider) for selection behavior.
+
+**3. Open an existing project directory and start coding.**
+
+```sh
+axum
+```
+
+The runtime uses a user cache; reinstalling Axum normally preserves that cache and your configuration. No source checkout or local build is needed.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `axum` / `axum code` | Start the terminal coding agent |
+| `axum resume` | Open the previous-session picker |
+| `axum chat` | Chat in the browser using shared providers and sessions |
+| `axum web` | Manage local providers, prompts, retries and Hooks |
+| `axum versions` | List publicly distributed versions |
+| `axum update [version]` | Install main, or switch to a specific published version |
+| `axum doctor` | Check runtime, extension and MCP configuration health |
+| `axum code --safe` | Start Pi without bundled extensions |
+| `axum --help` | Show CLI options |
+
+Global installation also registers `code` and `pi`. `pi` uses the same entry as `axum code`; `pi --version` reports Pi's version, while `axum --version` reports Axum's. Keep npm's global executable directory on `PATH`.
+
+In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
+
+### Task reminders
+
+In an interactive terminal, Axum rings the terminal bell once when a task lasting at least 30 seconds finally settles. Retries, queued input and `TaskCompleted` prompt Hooks finish first. Blocking confirmation or input dialogs, including plan review, trigger an immediate reminder. A failed task is labelled as failed; pressing `Esc` to abort does not trigger an end reminder.
+
+Set `AXUM_TASK_NOTIFY=0` before starting Axum to disable reminders. Set `AXUM_TASK_NOTIFY_MIN_MS` to a non-negative number of milliseconds to change the end threshold; `0` includes short tasks, and invalid values use 30000. Reminders never approve an operation.
+
+Recognized Kitty terminals receive OSC 99 notifications; Ghostty, iTerm2, WezTerm and rxvt receive OSC 777 notifications alongside the bell. Unknown terminals receive only the bell. Notification and audible/visual bell settings must be enabled in the terminal and operating system; sending an escape sequence does not guarantee delivery. SSH/tmux forwarding may need terminal-specific setup. Print/JSON/RPC output, the desktop WebView, background child agents and `--safe` are not covered.
+
+### Shell processes
+
+Run `/processes` to list live shell tasks started by this Axum instance in the current workspace. It shows task IDs, executable-only summaries (arguments are not retained), PID/PGID, start time and session ownership. While the agent is busy, the list appears above the editor immediately; its history entry is appended when the turn ends.
+
+Run `/processes stop <id>` to stop that task's verified process group without a model request. Completion is checked after `SIGTERM`; remaining verified members receive `SIGKILL` after two seconds. Other tasks are left running. Foreground servers and ordinary redirected `command &` / `nohup command >log 2>&1 &` tasks remain manageable after the launching shell returns and across sessions in the same instance.
+
+In the desktop app, open the existing **Pi panel** to view the immediate terminal list while a task is running; submit the same commands from the composer.
+
+Identity checks currently support Linux and Android/Termux. Other platforms report unverified tasks and refuse termination. Old orphan processes, other Axum instances, restarted hosts and daemons that leave the tracked group are not adopted. The command is unavailable in `--safe` mode.
+
+## Configure a Provider
+
+Use **Provider** in `axum web`:
+
+- Choose the API form and enter the **Base URL**, credentials and **Model**. If the endpoint has no model list, enter the model ID manually.
+- OpenAI-compatible endpoints use `openai-completions`. Anthropic's native form is `anthropic-messages`, with `https://api.anthropic.com` as its base URL, without `/v1`.
+- Responses providers default to HTTP SSE. Select WebSocket in provider preferences only if the endpoint supports it. Context window and maximum output tokens are separate settings.
+
+The first provider added to an empty list becomes the default. Saving another provider does not change the default or switch a running session; use **Set Default** for future sessions. `/usemodel` switches the current session temporarily.
+
+Web and terminal sessions must use the same `PI_CODING_AGENT_DIR`. Supported connection and model-setting changes apply to subsequent requests; already-running requests are not interrupted or replayed.
+
+## Plan Mode
+
+Use `/plan <requirement>` to request a read-only proposal. When it is ready, review it and choose **Approve and implement**, or run `/plan approve`. `/plan review` reopens the review menu; `/plan cancel` exits without implementing the proposal.
+
+Planning does not grant extra write or publishing permissions. Approving a proposal still uses the normal tool permissions.
+
+## MCP Servers
+
+MCP support is built into the runtime; no extra MCP adapter is needed.
+
+```sh
+axum mcp add
+axum mcp list
+axum mcp remove <name>
+```
+
+`add` prompts for a stdio command or an HTTP(S) endpoint. Inside a session, `/mcp` shows connection status. Configuration uses the standard `mcpServers` format in `.pi/mcp.json` or `~/.pi/agent/mcp.json`; `--project` and `--global` select the scope explicitly.
+
+## Global Hooks
+
+In `axum web` → **Hooks**, create a managed Hook file, save it, and select it in a named definition. New definitions start disabled; enable them explicitly. Saving a command does not execute it.
+
+`TaskCompleted` runs after successful final settlement. Prompt Hooks run serially in the current session; queued user input and recovery take priority. Reorder Hooks within a lifecycle with ↑ / ↓. An already-started chain retains its order; later tasks use the saved order.
+
+The Web UI manages global Hooks only. Defaults are `~/.axumAgent/agent/hooks.json` and its `hooks/` directory; `PI_CODING_AGENT_DIR` overrides them. Trusted project Hooks remain available to the runtime. Deleting a definition retains its file, and referenced prompt files cannot be deleted until references are removed.
+
+## Retry Settings
+
+Automatic retry is **off by default**. Enable and configure it in the Retry page of `axum web`. Retries handle eligible transport, overload, rate-limit and server errors; context overflow is handled by compaction, not this retry setting.
+
+## Edit the System Prompt
+
+Use **System Prompt** in `axum web` to edit global or project `SYSTEM.md` / `APPEND_SYSTEM.md`. The UI shows a diff and refuses to overwrite an externally changed file.
+
+Saved rules are picked up by subsequent requests in the same session without a restart. Project trust and prompt priority still apply.
+
+## Update
+
+```sh
+axum update
+axum versions
+axum update 0.1.31
+```
+
+Without a version, `update` installs the package built from main. A version such as `0.1.31` or `v0.1.31` selects that published package. Updates appear after Pages deployment and CDN cache refresh.
+
+If an old client still uses GitHub source-archive URLs, reinstall with the [Quick Start installation command](#quick-start). There is no need to clone the private source repository or erase your configuration.
+
+## Optional Features
+
+- **Extra extensions:** `axum install <pkg>` and `axum uninstall <pkg>` manage user extensions. Registrations load on the next start; platform compatibility depends on the extension.
+- **Background agents:** dispatch is off by default. Explicitly set `AXUM_SUBAGENT_DISPATCH=1` in the launcher environment to use `/spawn`, `/scout` and `/blueprint`. Child tasks need explicit context and do not gain extra permissions.
+- **Scheduled prompts:** `CronCreate`, `CronList` and `CronDelete` manage session-local schedules. Recurring tasks expire after seven days; this is not an external scheduler.
+- **Desktop pet:** `/pet` opens it in a supported interactive terminal. It is hidden by default; `AXUM_DESKTOP_PET=0` disables the command.
+
+## Troubleshooting
+
+```sh
+axum --version
+axum doctor
+axum code --safe
+```
+
+If the executable is not found, check npm's global executable directory on `PATH`. If installation reports `EEXIST` for `pi`, remove the conflicting package or use a separate npm prefix rather than forcing an overwrite.
+
+Keep API keys and exported configuration backups private. For support, include your platform, Node/npm/Axum versions and a redacted error in [Issues](https://github.com/SakuraByteCore/AxumAgent/issues).
+
+## License
+
+Axum Agent is distributed under **FSL-1.1-ALv2**, with a future Apache License 2.0 grant as specified in [LICENSE](./LICENSE). Public packages contain built runtime artifacts, not the development repository or its history; runtime artifacts remain inspectable.

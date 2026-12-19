@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /AxumAgent/
+Sitemap: https://sakurabytecore.github.io/AxumAgent/sitemap.xml
