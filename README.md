@@ -127,6 +127,8 @@ For multi-step work, ask the agent to use `update_plan`. Its **Updated Plan** ch
 
 This records progress only: it does not execute tasks or approve a proposal. It does not add model requests by itself.
 
+Available on main (not included in the `v0.1.32` tag): terminal displays for `todo` and `update_plan` follow Codex, with □ for pending steps, a bold active step, and dimmed, struck-through ✔ completed steps. Wrapped lines stay aligned; long lists prioritize current work, and `/todo` still shows the full list. Tool calls also avoid repeated parsing and data copies while retaining permission checks and live configuration changes.
+
 ## Plan Mode
 
 Use `/plan <requirement>` to request a read-only proposal. When it is ready, review it and choose **Approve and implement**, or run `/plan approve`. `/plan review` reopens the review menu; `/plan cancel` exits without implementing the proposal.
