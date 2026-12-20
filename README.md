@@ -85,6 +85,8 @@ Global installation also registers `code` and `pi`. `pi` uses the same entry as 
 
 In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
 
+On main (not included in the `v0.1.32` tag), the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
+
 ### Task output (in development)
 
 Available on main: successful terminal tasks fold only the intermediate work, keeping the full question and final reply visible. Click the summary between them to expand or hide the work; it retains status and duration. Tasks without intermediate content or an identifiable final reply do not auto-fold. Running, failed, aborted and confirmation-waiting work stays expanded; manually expanded tasks stay open across later updates and same-process session re-entry. Legacy records without reliable completion metadata stay expanded. No output or model context is deleted.
