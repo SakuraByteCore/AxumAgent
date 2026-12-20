@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=397142651799">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=a1bb8ff61e21" defer></script>
+  <script src="../i18n.js?v=2deac1f17bb3" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -118,6 +118,7 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近、できるようになったこと</p><h2 id="updates-title" data-i18n="updates.title">使いやすく、わかりやすく。</h2><p class="updates-intro" data-i18n="updates.intro">今できることと、使いやすくなった点を紹介します。機能変更のコミット日時順で、新バージョンの公開を示すものではありません。「開発中」の内容は未リリースです。</p></div>
       <div class="updates-list">
+        <article><time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time><div><h3 data-i18n="updates.webClarity.title">Web 設定画面の不要な空白を解消</h3><p data-i18n="updates.webClarity.description">重複する説明、不要なプレースホルダー、閉じた差分プレビューの空白を削除。必要な案内と「差分を表示」は維持しています。main で対応し、新しい安定版のリリースではありません。</p></div></article>
         <article><time datetime="2026-12-20T12:51:53+08:00">2026-12-20</time><div><h3 data-i18n="updates.ruleEditor.title">ルールファイルを Web 画面で管理</h3><p data-i18n="updates.ruleEditor.description">プロンプト画面で Markdown ルールを作成・編集・削除。Content の右側で選択したパスを挿入し、保存して適用します。変更のないリクエストのプレフィックスも安定させ、キャッシュ再利用を支援。ヒットと課金は提供元が決めます。main で対応し、新しい安定版のリリースではありません。</p></div></article>
         <article><time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time><div><h3 data-i18n="updates.updatedPlan.title">Codex のように作業の進捗を確認</h3><p data-i18n="updates.updatedPlan.description">Updated Plan が未着手・進行中・完了のステップを表示。/todo で同じ一覧を確認・編集でき、セッション再開時に進捗が復元されます。再インストール時に計画ツールの読み込みが失敗する問題も修正。一覧は進捗を記録するだけで、タスクの自動実行や計画の承認は行いません。</p></div></article>
         <article><time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time><div><h3 data-i18n="updates.updateRepair.title">更新時のインストール失敗を修正</h3><p data-i18n="updates.updateRepair.description">既存のキャッシュを再利用すると axum update のインストールが失敗する問題を修正し、同梱スキルの文書を補いました。更新方法は変わらず、キャッシュの削除や再設定は不要です。main の修正であり、新しい安定版のリリースではありません。</p></div></article>
@@ -155,7 +156,7 @@
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">必要なときに、調べる</h3><p data-i18n="tool.web.description">検索、ページの読み取り、情報の整理。Web ツールはすぐそばに。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">いつもの道具とつながる</h3><p><span data-i18n="tool.mcp.before"></span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> で必要な MCP サービスに接続。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">進み具合が見える</h3><p data-i18n="tool.todo.description">Updated Plan と Todo が同じ一覧を使い、作業がどこまで進んだかを表示。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">Provider、リトライ、プロンプト、グローバル Hooks をローカル Web 画面で管理。Hooks の並べ替えは即座に保存。main で対応：プロンプト画面で Markdown ルールを作成・編集・削除し、Content（内容）の右側で選択したファイルの絶対パス参照を挿入。Responses リクエストはキャッシュ再利用に役立つ安定したプレフィックスを保持しますが、ヒットと書込は提供元が決めます。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">Provider、リトライ、プロンプト、グローバル Hooks をローカル Web 画面で管理。Hooks の並べ替えは即座に保存。main で対応：プロンプト画面で Markdown ルールを作成・編集・削除し、Content（内容）の右側で選択したファイルの絶対パス参照を挿入。Responses リクエストはキャッシュ再利用に役立つ安定したプレフィックスを保持しますが、ヒットと書込は提供元が決めます。main で対応：重複する説明や不要なプレースホルダーを削減。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">コード検索、AST、LSP、Node デバッグはモデルが必要に応じて呼び出すツールです。プロンプトで指定できます。自動でバックグラウンド実行はせず、LSP には既存の言語サーバーが必要です。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum の相棒が待っています" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">次のおもしろいことは、ここから。</p><h2 id="start-title" data-i18n="start.title">さあ、作ろう。</h2><p class="start-description" data-i18n="start.description">相棒をインストールして、ターミナルを開こう。あとは、一緒に。</p>
