@@ -163,6 +163,10 @@ Use **System Prompt** in `axum web` to edit global or project `SYSTEM.md` / `APP
 
 Saved rules are picked up by subsequent requests in the same session without a restart. Project trust and prompt priority still apply.
 
+**Available on main (not a new stable release):** the same tab manages Markdown rule files: create `rules.md` or another `.md` file, edit, save, reload and delete it. Global files live in the agent directory's `rules/` folder (`PI_CODING_AGENT_DIR` overrides the agent directory); project files live in `.pi/rules/`. The dropdown shows managed files and the selected file's absolute path. **Insert rule reference**, to the right of **Content** (not in the rules section), inserts `Always follow the rules defined in` followed by the single-quoted absolute path into your prompt draft at the cursor. Save the system prompt separately to apply it. Files are not automatically injected; deleting a file leaves existing references for you to remove. External edits block stale saves and deletes; reload before trying again. Arbitrary paths and symbolic links are not editable through this API.
+
+Also available on main: OpenAI Responses and Codex Responses requests serialize unchanged system text, tool definitions and historical input items deterministically, including after payload hooks. Object keys and tool declaration sets are ordered consistently; text bytes and history order are retained. Appended turns retain the existing input prefix and still send full history. Actual rule, tool or history changes and compaction can invalidate the affected prefix. Cache hits and write accounting are controlled by the provider, subject to model, minimum-prefix, retention and routing requirements; Axum cannot guarantee that only new content is charged or written to cache.
+
 ## Update
 
 ```sh
