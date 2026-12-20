@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=397142651799">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=2deac1f17bb3" defer></script>
+  <script src="../i18n.js?v=0fc1c09ec064" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -116,13 +116,13 @@
       </div>
     </section>
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
-      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">看看现在能做什么、哪些地方更好用了。按功能变更的实际提交时间排列，不代表新版本发布；标记「开发中」的内容尚未发行。</p></div>
+      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">0.1.32 已包含 main 的最新改进。下列条目按功能变更的实际提交时间排列；标记「开发中」的功能仍有各自列出的使用或验证限制。</p></div>
       <div class="updates-list">
-        <article><time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time><div><h3 data-i18n="updates.webClarity.title">Web 配置页，不再留空白</h3><p data-i18n="updates.webClarity.description">移除重复说明、非必要占位和未展开差异预览的空白。必要提示和「显示差异」仍保留。main 已支持，尚非新的稳定发行版。</p></div></article>
-        <article><time datetime="2026-12-20T12:51:53+08:00">2026-12-20</time><div><h3 data-i18n="updates.ruleEditor.title">规则文件，直接在网页里管理</h3><p data-i18n="updates.ruleEditor.description">提示词页可新增、编辑和删除 Markdown 规则，在 Content 右侧将所选文件路径插入提示词，保存后应用。也让未变的请求前缀更稳定，帮助复用缓存；缓存命中与计费由提供商决定。main 已支持，不代表新的稳定版本发布。</p></div></article>
+        <article><time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time><div><h3 data-i18n="updates.webClarity.title">Web 配置页，不再留空白</h3><p data-i18n="updates.webClarity.description">移除重复说明、非必要占位和未展开差异预览的空白。必要提示和「显示差异」仍保留。0.1.32 与 main 已支持。</p></div></article>
+        <article><time datetime="2026-12-20T12:51:53+08:00">2026-12-20</time><div><h3 data-i18n="updates.ruleEditor.title">规则文件，直接在网页里管理</h3><p data-i18n="updates.ruleEditor.description">提示词页可新增、编辑和删除 Markdown 规则，在 Content 右侧将所选文件路径插入提示词，保存后应用。也让未变的请求前缀更稳定，帮助复用缓存；缓存命中与计费由提供商决定。0.1.32 与 main 已支持。</p></div></article>
         <article><time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time><div><h3 data-i18n="updates.updatedPlan.title">像 Codex 一样看任务进度</h3><p data-i18n="updates.updatedPlan.description">新增 Updated Plan 清单，显示待办、正在进行和已完成的步骤；可用 /todo 查看或编辑同一清单，重开会话时恢复进度。也修复了重复安装时计划工具的加载失败。清单只记录进度，不会自行执行任务或批准计划。</p></div></article>
-        <article><time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time><div><h3 data-i18n="updates.updateRepair.title">更新不再卡在安装阶段</h3><p data-i18n="updates.updateRepair.description">修复 axum update 复用已有缓存时安装失败的问题，并补齐内置技能文档。更新方式不变，无需清空缓存或重新配置；这是 main 的修复，不代表新的稳定版本发布。</p></div></article>
-        <article><time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time><div><h3 data-i18n="updates.taskOutput.title">开发中：终端任务，完成后一行收起</h3><p data-i18n="updates.taskOutput.description">成功任务整段收成标题、状态和耗时的一行，点击展开。运行、失败、中止、等待确认和手动展开的任务不自动收起。已移除浏览器 axum chat，保留 axum web 管理、桌面入口和原会话；实机验收仍待完成，尚非新的稳定发行版。</p></div></article>
+        <article><time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time><div><h3 data-i18n="updates.updateRepair.title">更新不再卡在安装阶段</h3><p data-i18n="updates.updateRepair.description">修复 axum update 复用已有缓存时安装失败的问题，并补齐内置技能文档。更新方式不变，无需清空缓存或重新配置；0.1.32 与 main 已包含此修复。</p></div></article>
+        <article><time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time><div><h3 data-i18n="updates.taskOutput.title">开发中：终端任务，完成后一行收起</h3><p data-i18n="updates.taskOutput.description">成功任务整段收成标题、状态和耗时的一行，点击展开。运行、失败、中止、等待确认和手动展开的任务不自动收起。0.1.32 已包含此实验性功能并移除浏览器 axum chat，保留 axum web 管理、桌面入口和原会话；实机验收仍待完成。</p></div></article>
         <article><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time><div><h3 data-i18n="updates.search.title">搜索代码，关键内容不再漏掉</h3><p data-i18n="updates.search.description">修复长行中搜索短语被截断、非英文字符位置不准的问题。结果太多时会明确标出省略内容，让代理更容易找到该改的地方。</p></div></article>
         <article><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><div><h3 data-i18n="updates.processes.title">开发中：查看和停止后台任务</h3><p data-i18n="updates.processes.description">新启动 Axum 后，用 /processes 查看本实例在当前项目启动的后台任务，用 /processes stop &lt;id&gt; 停止指定任务。支持 Linux 和 Android/Termux；不会接管其他实例或旧的遗留进程。</p></div></article>
         <article><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">任务完成，或需要你决定时提醒</h3><p data-i18n="updates.notifications.description">终端里，持续至少 30 秒的任务结束后响铃；需要确认或输入时立即提醒，但不会替你批准。系统通知取决于终端和系统设置，不覆盖桌面 WebView。</p></div></article>
@@ -156,7 +156,7 @@
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">需要的时候，查一查</h3><p data-i18n="tool.web.description">搜索、网页提取与内容整理，Web 工具就在手边。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">和现有工具合拍</h3><p><span data-i18n="tool.mcp.before">用 </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> 接入项目需要的 MCP 服务。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">进度不用猜</h3><p data-i18n="tool.todo.description">Updated Plan 和 Todo 共用清单，清楚显示任务做到哪一步。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">Provider、重试、提示词和全局 Hooks，在本地 Web 界面管理；Hook 顺序移动即保存。main 已支持：提示词页可增删编辑 Markdown 规则，在 Content（内容）右侧插入所选文件的绝对路径引用；Responses 请求保留稳定前缀以帮助复用缓存，命中与写入由提供商决定。main 已精简重复说明和非必要占位。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">Provider、重试、提示词和全局 Hooks，在本地 Web 界面管理；Hook 顺序移动即保存。0.1.32 与 main 已支持：提示词页可增删编辑 Markdown 规则，在 Content（内容）右侧插入所选文件的绝对路径引用；Responses 请求保留稳定前缀以帮助复用缓存，命中与写入由提供商决定。也已精简重复说明和非必要占位。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">代码搜索、AST、LSP 与 Node 调试由模型按需调用，也可在提示词中点名；不是自动后台动作。LSP 需要已有语言服务器。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum 搭档在等你" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">下一件好玩的事，从这里开始</p><h2 id="start-title" data-i18n="start.title">好了，动手吧。</h2><p class="start-description" data-i18n="start.description">装好你的搭档。打开终端。剩下的，一起做。</p>

@@ -89,7 +89,7 @@ In the terminal editor, `Alt+O` improves the unsent draft without sending it; `E
 
 Completed terminal tasks fold their entire output into one clickable line with the original title, status and duration. Click to show the original messages and tool results. Running, failed, aborted and confirmation-waiting work stays expanded; manually expanded tasks stay open across later updates and same-process session re-entry. Legacy records without reliable completion metadata stay expanded. No output or model context is deleted.
 
-The browser `axum chat` command is removed in this development change. Use `axum code` for tasks and `axum web` for workspace settings; existing sessions and configuration are preserved. This is not a new stable release; real-terminal validation is still pending.
+0.1.32 includes this experimental task-output feature and removes the browser `axum chat` command. Use `axum code` for tasks and `axum web` for workspace settings; existing sessions and configuration are preserved. Real-terminal validation is still pending.
 
 ### Task reminders
 
@@ -163,19 +163,19 @@ Use **System Prompt** in `axum web` to edit global or project `SYSTEM.md` / `APP
 
 Saved rules are picked up by subsequent requests in the same session without a restart. Project trust and prompt priority still apply.
 
-**Available on main (not a new stable release):** the same tab manages Markdown rule files: create `rules.md` or another `.md` file, edit, save, reload and delete it. Global files live in the agent directory's `rules/` folder (`PI_CODING_AGENT_DIR` overrides the agent directory); project files live in `.pi/rules/`. The dropdown shows managed files and the selected file's absolute path. **Insert rule reference**, to the right of **Content** (not in the rules section), inserts `Always follow the rules defined in` followed by the single-quoted absolute path into your prompt draft at the cursor. Save the system prompt separately to apply it. Files are not automatically injected; deleting a file leaves existing references for you to remove. External edits block stale saves and deletes; reload before trying again. Arbitrary paths and symbolic links are not editable through this API.
+**Available in 0.1.32 and on main:** the same tab manages Markdown rule files: create `rules.md` or another `.md` file, edit, save, reload and delete it. Global files live in the agent directory's `rules/` folder (`PI_CODING_AGENT_DIR` overrides the agent directory); project files live in `.pi/rules/`. The dropdown shows managed files and the selected file's absolute path. **Insert rule reference**, to the right of **Content** (not in the rules section), inserts `Always follow the rules defined in` followed by the single-quoted absolute path into your prompt draft at the cursor. Save the system prompt separately to apply it. Files are not automatically injected; deleting a file leaves existing references for you to remove. External edits block stale saves and deletes; reload before trying again. Arbitrary paths and symbolic links are not editable through this API.
 
-Also available on main: OpenAI Responses and Codex Responses requests serialize unchanged system text, tool definitions and historical input items deterministically, including after payload hooks. Object keys and tool declaration sets are ordered consistently; text bytes and history order are retained. Appended turns retain the existing input prefix and still send full history. Actual rule, tool or history changes and compaction can invalidate the affected prefix. Cache hits and write accounting are controlled by the provider, subject to model, minimum-prefix, retention and routing requirements; Axum cannot guarantee that only new content is charged or written to cache.
+Also available in 0.1.32 and on main: OpenAI Responses and Codex Responses requests serialize unchanged system text, tool definitions and historical input items deterministically, including after payload hooks. Object keys and tool declaration sets are ordered consistently; text bytes and history order are retained. Appended turns retain the existing input prefix and still send full history. Actual rule, tool or history changes and compaction can invalidate the affected prefix. Cache hits and write accounting are controlled by the provider, subject to model, minimum-prefix, retention and routing requirements; Axum cannot guarantee that only new content is charged or written to cache.
 
 ## Update
 
 ```sh
 axum update
 axum versions
-axum update 0.1.31
+axum update 0.1.32
 ```
 
-Without a version, `update` installs the package built from main. A version such as `0.1.31` or `v0.1.31` selects that published package. Updates appear after Pages deployment and CDN cache refresh.
+Without a version, `update` installs the package built from main. A version such as `0.1.32` or `v0.1.32` selects that published package. Updates appear after Pages deployment and CDN cache refresh.
 
 If an old client still uses GitHub source-archive URLs, reinstall with the [Quick Start installation command](#quick-start). There is no need to clone the private source repository or erase your configuration.
 

@@ -1,5 +1,14 @@
 [
   {
+    "name": "v0.1.32",
+    "file": "axum-0.1.32.tgz",
+    "version": "0.1.32",
+    "commit": "7e31247a2ac18d9f3d0f4794915480fb5f018c8e",
+    "sha256": "4358e07d24a74922d4c76ac465af39e442d95fba1fea11a98d770a03f79ce19a",
+    "bytes": 4223969,
+    "format": "axum-built-v1"
+  },
+  {
     "name": "v0.1.31",
     "file": "axum-0.1.31.tgz",
     "version": "0.1.31",
