@@ -45,17 +45,17 @@
     "downloads/axum-0.1.7.tgz": "294c6ca2040d4f811095fde5011f6bb171e048b84540e6c15ce9e941f754f92f",
     "downloads/axum-0.1.8.tgz": "36b394ca8ab684b323e8b2e30d6ddafd3c7fe1380ed3b56fca82c6fb77406e53",
     "downloads/axum-0.1.9.tgz": "67be1fa9b280cf28f3e0ab2102754381b5f965d4611dcbbabb097a2ef5bca796",
-    "downloads/axum-latest.tgz": "caadad57c63bcf67d29af4d476ff43588ad1fdf4e692322f1b9ee2a8fe348ba7",
-    "downloads/latest.json": "e3b29e17cca4adfc2206eefd0856aae66a1bb5aa0e944141f0163315e9d3873f",
+    "downloads/axum-latest.tgz": "5198962af019c60aa39a12dabd1a0a61b8e93bc255b939b270ba9b6a1c69bbe3",
+    "downloads/latest.json": "646f4e5fd47deab55f29c3d0c620c3946f420efb89b89ef461bfcacce5c40682",
     "downloads/versions.json": "5d0337cb1e945c2edd12949077c232756d6a82ec3c22ddee88a05e43a31062bc",
-    "en/index.html": "1ca90b9e471b36963775c97700d785124e4758e1a7b77102d3cf015fe7d08171",
-    "i18n.js": "647a43e9a5c4d1d7ecc9eea0e0fd4b2e5e7c80553e83d3cd197f02944858560c",
-    "index.html": "e7b1f8271bba30d12e8e272b16e19eb3fb1f955108ffabac19807009136c3b62",
-    "ja/index.html": "cf4c0617ab83528b7f238b3a441017a8d090cf7c6bb6cc34b6acad2a4962357b",
+    "en/index.html": "33e48a9ba89edeadcfd5a116c08b1bc605dabfa868617af4549849c4796ed9b8",
+    "i18n.js": "f5bb15abf7457739bd80f673be5b40439e0d02d8495b5c6db3d119a53f452f12",
+    "index.html": "232eefc72d1f74e9a03c7b0ce9fd56c4d1dfb6439c2d0c190bb39d1a09c78753",
+    "ja/index.html": "cea5fcf8593faaab30ae9d5caf49bb2d23f0474708cd8ecfd18b2f7daca85bb2",
     "robots.txt": "00cee8d022ba8d135346b2376e54b1dcdd6d3145d3ab9858e59e420930e328a8",
     "sitemap.xml": "49488e4cf68ee7131963386386b6be5184aa9914b31697d4f82cf0065553fd07",
     "styles.css": "3971426517994890dac5edbb6d3544489fa2583858d978e40381940601b70eee",
     "theme.js": "aff76a4b780cfe181d165d189d01ec25d44f4dfe5756ae219d0bb72619193150",
-    "zh-CN/index.html": "247473dccdc87e0e985009070465d5cb19a897de9ce9c178634cda2c2a2baf40"
+    "zh-CN/index.html": "9b6c89882b4fbb447ba203b60e7a819ab7b3ae76a5eb87a18cdeb9b4da82e249"
   }
 }
