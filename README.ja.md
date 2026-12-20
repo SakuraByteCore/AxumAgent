@@ -115,6 +115,8 @@ Kitty を識別した場合は OSC 99、Ghostty、iTerm2、WezTerm、rxvt では
 
 `axum web` の **Provider** ページを使用します。
 
+main 開発版では、プロバイダーの詳細設定、ルール編集、一覧の操作を必要なときだけ展開します。「詳細設定」「ルール」または行末の「その他の操作」を選んでください。保存中の表示と削除前の確認を維持します。この改修は 0.1.32 タグには未収録で、実機のタッチ操作と Chromium 以外のブラウザーは未検証です。
+
 - API 形式を選び、**Base URL**、認証情報、**Model** を入力します。モデル一覧がない端点ではモデル ID を手動入力できます。
 - OpenAI 互換端点は `openai-completions` を使用します。Anthropic のネイティブ形式は `anthropic-messages`、Base URL は `/v1` を付けない `https://api.anthropic.com` です。
 - Responses プロバイダーは既定で HTTP SSE を使います。WebSocket は端点が対応する場合のみ設定してください。コンテキストウィンドウと最大出力トークン数は別の設定です。

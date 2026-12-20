@@ -115,6 +115,8 @@ main 开发版已支持：成功的终端任务仅折叠中间的处理过程，
 
 在 `axum web` 的 **Provider** 页面：
 
+main 开发版将提供商偏好、规则编辑与列表操作改为按需展开。点击「高级设置」「规则」或行尾「更多操作」即可使用。保存立即显示进度，删除仍需确认。这轮重构尚未收入 0.1.32 标签；实体触屏与非 Chromium 浏览器仍待验证。
+
 - 选择 API 协议，填写 **Base URL**、认证信息与 **Model**。端点不提供模型列表时，可手动填写模型 ID。
 - OpenAI 兼容端点使用 `openai-completions`。Anthropic 原生协议使用 `anthropic-messages`，Base URL 为不带 `/v1` 的 `https://api.anthropic.com`。
 - Responses 提供商默认使用 HTTP SSE；只有端点支持时，才在偏好设置中选择 WebSocket。上下文窗口与最大输出 token 数是两个独立设置。

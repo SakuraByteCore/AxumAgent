@@ -115,6 +115,8 @@ Identity checks currently support Linux and Android/Termux. Other platforms repo
 
 Use **Provider** in `axum web`:
 
+On main, provider preferences, rule editing and list actions expand on demand. Use **Advanced settings**, **Rules** or the row’s **More actions** button. Saves show progress immediately; deleting still requires confirmation. This redesign is not included in the 0.1.32 tag; physical touch devices and non-Chromium browsers still need testing.
+
 - Choose the API form and enter the **Base URL**, credentials and **Model**. If the endpoint has no model list, enter the model ID manually.
 - OpenAI-compatible endpoints use `openai-completions`. Anthropic's native form is `anthropic-messages`, with `https://api.anthropic.com` as its base URL, without `/v1`.
 - Responses providers default to HTTP SSE. Select WebSocket in provider preferences only if the endpoint supports it. Context window and maximum output tokens are separate settings.
