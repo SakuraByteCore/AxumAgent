@@ -87,9 +87,9 @@ In the terminal editor, `Alt+O` improves the unsent draft without sending it; `E
 
 ### Task output (in development)
 
-Completed terminal tasks fold their entire output into one clickable line with the original title, status and duration. Click to show the original messages and tool results. Running, failed, aborted and confirmation-waiting work stays expanded; manually expanded tasks stay open across later updates and same-process session re-entry. Legacy records without reliable completion metadata stay expanded. No output or model context is deleted.
+Available on main: successful terminal tasks fold only the intermediate work, keeping the full question and final reply visible. Click the summary between them to expand or hide the work; it retains status and duration. Tasks without intermediate content or an identifiable final reply do not auto-fold. Running, failed, aborted and confirmation-waiting work stays expanded; manually expanded tasks stay open across later updates and same-process session re-entry. Legacy records without reliable completion metadata stay expanded. No output or model context is deleted.
 
-0.1.32 includes this experimental task-output feature and removes the browser `axum chat` command. Use `axum code` for tasks and `axum web` for workspace settings; existing sessions and configuration are preserved. Real-terminal validation is still pending.
+0.1.32 includes the experimental whole-task folding feature and removes the browser `axum chat` command; the question-and-result refinement above is not included in the 0.1.32 tag. Use `axum update` to get the main improvements, `axum code` for tasks and `axum web` for workspace settings; existing sessions and configuration are preserved. Real-terminal validation is still pending.
 
 ### Task reminders
 
