@@ -121,6 +121,12 @@ The first provider added to an empty list becomes the default. Saving another pr
 
 Web and terminal sessions must use the same `PI_CODING_AGENT_DIR`. Supported connection and model-setting changes apply to subsequent requests; already-running requests are not interrupted or replayed.
 
+## Task Progress
+
+For multi-step work, ask the agent to use `update_plan`. Its **Updated Plan** checklist shows pending (□), in-progress (→) and completed (✔) steps, with at most one active step. `/todo` opens the same list for viewing or editing; `todo` remains available for phases and blockers. Progress is saved with the session and restored when reopening or branching it. Disabling Todo also disables `update_plan`; safe mode does not load extensions.
+
+This records progress only: it does not execute tasks or approve a proposal. It does not add model requests by itself.
+
 ## Plan Mode
 
 Use `/plan <requirement>` to request a read-only proposal. When it is ready, review it and choose **Approve and implement**, or run `/plan approve`. `/plan review` reopens the review menu; `/plan cancel` exits without implementing the proposal.

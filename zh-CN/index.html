@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=397142651799">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=b489d8b416c3" defer></script>
+  <script src="../i18n.js?v=0c0d49e11b06" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -118,6 +118,7 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">看看现在能做什么、哪些地方更好用了。按功能变更的实际提交时间排列，不代表新版本发布；标记「开发中」的内容尚未发行。</p></div>
       <div class="updates-list">
+        <article><time datetime="2026-12-20T11:54:31+08:00">2026-12-20</time><div><h3 data-i18n="updates.updatedPlan.title">像 Codex 一样看任务进度</h3><p data-i18n="updates.updatedPlan.description">新增 Updated Plan 清单，显示待办、正在进行和已完成的步骤；可用 /todo 查看或编辑同一清单，重开会话时恢复进度。它只记录进度，不会自行执行任务或批准计划。</p></div></article>
         <article><time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time><div><h3 data-i18n="updates.updateRepair.title">更新不再卡在安装阶段</h3><p data-i18n="updates.updateRepair.description">修复 axum update 复用已有缓存时安装失败的问题，并补齐内置技能文档。更新方式不变，无需清空缓存或重新配置；这是 main 的修复，不代表新的稳定版本发布。</p></div></article>
         <article><time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time><div><h3 data-i18n="updates.taskOutput.title">开发中：终端任务，完成后一行收起</h3><p data-i18n="updates.taskOutput.description">成功任务整段收成标题、状态和耗时的一行，点击展开。运行、失败、中止、等待确认和手动展开的任务不自动收起。已移除浏览器 axum chat，保留 axum web 管理、桌面入口和原会话；实机验收仍待完成，尚非新的稳定发行版。</p></div></article>
         <article><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time><div><h3 data-i18n="updates.search.title">搜索代码，关键内容不再漏掉</h3><p data-i18n="updates.search.description">修复长行中搜索短语被截断、非英文字符位置不准的问题。结果太多时会明确标出省略内容，让代理更容易找到该改的地方。</p></div></article>
@@ -152,7 +153,7 @@
       <article><span class="tool-symbol">✳</span><h3 data-i18n="tool.memory.title">记得你在做什么</h3><p><span data-i18n="tool.memory.before">用 </span><code>/memory</code><span data-i18n="tool.memory.after"> 保存项目上下文，跨会话继续。</span></p></article>
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">需要的时候，查一查</h3><p data-i18n="tool.web.description">搜索、网页提取与内容整理，Web 工具就在手边。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">和现有工具合拍</h3><p><span data-i18n="tool.mcp.before">用 </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> 接入项目需要的 MCP 服务。</span></p></article>
-      <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">进度不用猜</h3><p data-i18n="tool.todo.description">结构化 Todo，把任务和正在做的事清楚地列出来。</p></article>
+      <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">进度不用猜</h3><p data-i18n="tool.todo.description">Updated Plan 和 Todo 共用清单，清楚显示任务做到哪一步。</p></article>
       <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">Provider、重试、提示词和全局 Hooks，在本地 Web 界面管理；Hook 顺序移动即保存。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">代码搜索、AST、LSP 与 Node 调试由模型按需调用，也可在提示词中点名；不是自动后台动作。LSP 需要已有语言服务器。</p></article>
     </div></section>
