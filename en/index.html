@@ -31,9 +31,9 @@
   <title data-i18n="meta.title">Axum Agent | Coding agent for desktop and Android</title>
   <script id="site-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurabytecore.github.io/AxumAgent/#website","name":"Axum Agent","url":"https://sakurabytecore.github.io/AxumAgent/","inLanguage":["zh-CN","en","ja"]},{"@type":"WebPage","@id":"https://sakurabytecore.github.io/AxumAgent/en/#webpage","url":"https://sakurabytecore.github.io/AxumAgent/en/","name":"Axum Agent | Coding agent for desktop and Android","description":"A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update on desktop or Android/Termux.","inLanguage":"en","isPartOf":{"@id":"https://sakurabytecore.github.io/AxumAgent/#website"},"about":{"@id":"https://sakurabytecore.github.io/AxumAgent/#software"}},{"@type":"SoftwareApplication","@id":"https://sakurabytecore.github.io/AxumAgent/#software","name":"Axum Agent","description":"A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update on desktop or Android/Termux.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux, Android","runtimePlatform":"Node.js >= 22.19.0","license":"https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE"}]}</script>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=398a218d7008">
+  <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=165bb467ab7c" defer></script>
+  <script src="../i18n.js?v=5baa2a690b98" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -45,6 +45,12 @@
       <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
       <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
       <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <path id="updates-rail-bend" d="M0 0C0 16 16 16 16 32" fill="none" stroke="url(#updates-rail-gradient)" vector-effect="non-scaling-stroke"/>
+      <linearGradient id="updates-rail-gradient" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="var(--line)"/>
+        <stop offset=".55" stop-color="color-mix(in oklch, var(--accent) 45%, var(--line))"/>
+        <stop offset="1" stop-color="var(--line)"/>
+      </linearGradient>
       <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
     </defs>
   </svg>
@@ -116,18 +122,20 @@
       </div>
     </section>
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
-      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">A few steps forward</p><h2 id="updates-title" data-i18n="updates.title">Less friction. More clarity.</h2><p class="updates-intro" data-i18n="updates.intro">Browse changes by release tag. The current stable release is 0.1.32, with later improvements from main listed separately. Items marked “In development” retain the usage or validation limits listed below.</p></div>
+      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">A few steps forward</p><h2 id="updates-title" data-i18n="updates.title">Less friction. More clarity.</h2><p class="updates-intro" data-i18n="updates.intro">See what’s new, what’s fixed, and what changes for you.</p></div>
       <div class="updates-list">
         <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
-          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span data-i18n="updates.development">In development</span></header>
+          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">In development</span></header>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-workspaceAgents">
               <div class="update-meta">
                 <time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-workspaceAgents" data-i18n="updates.workspaceAgents.title">Edit workspace rules in the web UI</h4>
-                <p data-i18n="updates.workspaceAgents.description">Switch to workspace AGENTS.md in the System Prompt tab to read, edit and save the root rule file. Switching keeps separate drafts, and external edits block stale overwrites. Running sessions are not automatically reloaded. Available on main, not included in the 0.1.32 tag.</p>
+                <p data-i18n="updates.workspaceAgents.description" data-i18n-inline>In the System Prompt tab, switch to workspace <code>AGENTS.md</code> to edit and save the rules in the workspace root. Drafts stay separate when you switch, and external edits are protected from stale overwrites.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workspaceAgents.note">Saving does not reload running sessions.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-webRedesign">
@@ -135,8 +143,10 @@
                 <time datetime="2026-12-20T21:10:41+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-webRedesign" data-i18n="updates.webRedesign.title">Clearer everyday web settings</h4>
-                <p data-i18n="updates.webRedesign.description">Advanced settings, rule editing and list actions expand on demand, with immediate save feedback. Delete confirmations support the keyboard, and touch history rows retain their delete action. Available on main, not included in the 0.1.32 tag; physical touch devices and non-Chromium browsers still need testing.</p>
+                <p data-i18n="updates.webRedesign.description">Open advanced settings, rule editing, and list actions only when needed. Saving shows feedback immediately. You can confirm deletion with the keyboard, and the delete button stays visible for history entries on touch screens.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.webRedesign.note">Physical touch devices and non-Chromium browsers still need testing.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-inputPanel">
@@ -144,8 +154,10 @@
                 <time datetime="2026-12-20T18:43:48+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-inputPanel" data-i18n="updates.inputPanel.title">A roomier gray input panel</h4>
-                <p data-i18n="updates.inputPanel.description">The default Codex-style input is now a full-width gray panel with a blank row above and below the draft, even when empty. It grows with multiline input; the optimizer, completions and shortcuts stay the same, as do classic borders. Available on main, not included in the 0.1.32 tag. Reopen your terminal session after updating to load it.</p>
+                <p data-i18n="updates.inputPanel.description">The default Codex-style input is a full-width gray panel with a blank row above and below the draft, even when empty. It grows with multiline input. The optimizer, completions, shortcuts, and classic borders stay the same.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.inputPanel.note">Reopen your terminal session after updating.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-taskVisibility">
@@ -153,8 +165,10 @@
                 <time datetime="2026-12-20T16:01:55+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-taskVisibility" data-i18n="updates.taskVisibility.title">Keep the question and result visible after folding</h4>
-                <p data-i18n="updates.taskVisibility.description">Successful tasks fold only the intermediate work, keeping the full question and final reply visible. Click the summary to expand or hide the work; tasks with no intermediate content, failures, aborts or pending confirmation stay open. Available on main, not included in the 0.1.32 tag; real-terminal validation is pending.</p>
+                <p data-i18n="updates.taskVisibility.description">When a task succeeds, only the intermediate work folds. The full question and final reply stay visible. Click the summary to expand or collapse the work. Tasks without intermediate work, or those that fail, stop, or await confirmation, do not fold automatically.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskVisibility.note">Testing in a real terminal is pending.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-toolEfficiency">
@@ -162,22 +176,25 @@
                 <time datetime="2026-12-20T14:54:03+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
                 <h4 id="update-toolEfficiency" data-i18n="updates.toolEfficiency.title">Smoother tools, clearer progress</h4>
-                <p data-i18n="updates.toolEfficiency.description">Tool calls avoid repeated work. Todo and Updated Plan share a Codex-style display that highlights the active step, dims completed items and prioritizes current work in long lists. Permission checks and viewing the full list with /todo stay unchanged. Available on main, not included in the 0.1.32 tag.</p>
+                <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>Tool calls avoid repeated work. Todo and Updated Plan now share a Codex-style display that highlights the active step and dims completed items. Long lists prioritize current work; use <code>/todo</code> to see the full list. Permission checks are unchanged.</p>
               </div>
             </article>
           </div>
         </div>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
         <div class="update-release" id="updates-0-1-32" data-release="v0.1.32" role="group" aria-labelledby="updates-0-1-32-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-32-label"><a href="#updates-0-1-32">v0.1.32</a></h3></header>
+          <header class="update-release-heading"><h3 id="updates-0-1-32-label"><a href="#updates-0-1-32">v0.1.32</a></h3><span class="update-release-badge" data-i18n="updates.stable">Latest stable</span></header>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-webClarity">
               <div class="update-meta">
                 <time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-webClarity" data-i18n="updates.webClarity.title">A cleaner web configuration page</h4>
-                <p data-i18n="updates.webClarity.description">Removed repeated descriptions, unnecessary placeholders and the blank space left by collapsed diff previews. Essential guidance and Show diff remain. Available in 0.1.32 and on main.</p>
+                <p data-i18n="updates.webClarity.description">Removes repeated instructions and unnecessary placeholders. Collapsed diff previews no longer leave blank space. Essential guidance and the Show diff button remain.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-ruleEditor">
@@ -185,8 +202,10 @@
                 <time datetime="2026-12-20T12:51:53+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-ruleEditor" data-i18n="updates.ruleEditor.title">Manage rule files directly in the web UI</h4>
-                <p data-i18n="updates.ruleEditor.description">Create, edit and delete Markdown rules in the Prompt tab. Insert the selected path beside Content, then save the prompt to apply it. Unchanged request prefixes are more stable for cache reuse; hits and billing remain provider-controlled. Available in 0.1.32 and on main.</p>
+                <p data-i18n="updates.ruleEditor.description">Create, edit, or delete Markdown rules in the Prompt tab. Use the control beside Content to insert the selected file path, then save the prompt to apply it. Unchanged request prefixes are easier to cache.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.ruleEditor.note">The provider determines cache hits and billing.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-updatedPlan">
@@ -194,8 +213,10 @@
                 <time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.planning">Planning</p>
                 <h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">Follow task progress, Codex-style</h4>
-                <p data-i18n="updates.updatedPlan.description">The new Updated Plan checklist shows pending, in-progress and completed steps. Use /todo to view or edit the same list, with progress restored when reopening a session. Reinstalling no longer fails to load the plan tool. The list only records progress; it does not execute tasks or approve plans.</p>
+                <p data-i18n="updates.updatedPlan.description" data-i18n-inline>The new Updated Plan checklist shows pending, in-progress and completed steps. Use <code>/todo</code> to view or edit the same list, with progress restored when reopening a session. Reinstalling no longer fails to load the plan tool.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.updatedPlan.note">The list only records progress; it does not execute tasks or approve plans.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-updateRepair">
@@ -203,8 +224,9 @@
                 <time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.install">Install &amp; update</p>
                 <h4 id="update-updateRepair" data-i18n="updates.updateRepair.title">Updates no longer get stuck during installation</h4>
-                <p data-i18n="updates.updateRepair.description">Fixes axum update failing during installation when reusing an existing cache, and restores bundled skill documentation. Update as usual, without clearing the cache or reconfiguring. Included in 0.1.32 and on main.</p>
+                <p data-i18n="updates.updateRepair.description" data-i18n-inline>Fixes an installation failure when <code>axum update</code> reuses an existing cache and restores the bundled skill docs. Update as usual without clearing the cache or changing your settings.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-taskOutput">
@@ -213,8 +235,10 @@
                 <span class="update-status" data-i18n="updates.development">In development</span>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-taskOutput" data-i18n="updates.taskOutput.title">Completed tasks fold into one line</h4>
-                <p data-i18n="updates.taskOutput.description">Successful tasks fold into one line with a title, status and duration; click to expand. Running, failed, aborted, confirmation-waiting and manually expanded tasks stay open. 0.1.32 includes this experimental feature and removes browser axum chat; axum web settings, the desktop entry and existing sessions remain. Real-terminal validation is pending.</p>
+                <p data-i18n="updates.taskOutput.description" data-i18n-inline>Successful tasks fold into one line with a title, status and duration. Click to expand. Running, failed, stopped, confirmation-waiting, and manually expanded tasks do not fold automatically. Browser-based <code>axum chat</code> is gone; <code>axum web</code> settings, the desktop entry, and existing sessions remain.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskOutput.note">Testing in a real terminal is pending.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-search">
@@ -222,6 +246,7 @@
                 <time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
                 <h4 id="update-search" data-i18n="updates.search.title">Code search keeps the important matches</h4>
                 <p data-i18n="updates.search.description">Fixes cut-off phrase matches on long lines and incorrect positions for non-English characters. Large results clearly show what was omitted, helping the agent find where to make a change.</p>
               </div>
@@ -232,8 +257,10 @@
                 <span class="update-status" data-i18n="updates.development">In development</span>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-processes" data-i18n="updates.processes.title">View and stop background tasks</h4>
-                <p data-i18n="updates.processes.description">In a newly started Axum instance, use /processes to list its background tasks in the current project and /processes stop &lt;id&gt; to stop one. Supported on Linux and Android/Termux; other instances and old orphaned processes are not adopted.</p>
+                <p data-i18n="updates.processes.description" data-i18n-inline>In a newly started Axum instance, use <code>/processes</code> to list its background tasks in the current project and <code>/processes stop &lt;id&gt;</code> to stop one.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.processes.note">Supported on Linux and Android/Termux; other instances and old orphaned processes are not adopted.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-notifications">
@@ -241,8 +268,10 @@
                 <time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-notifications" data-i18n="updates.notifications.title">Know when a task finishes or needs you</h4>
-                <p data-i18n="updates.notifications.description">In the terminal, tasks lasting at least 30 seconds ring the bell when finished. Confirmations and input prompts notify immediately, without approving anything for you. System notifications depend on terminal and OS settings; desktop WebView is not covered.</p>
+                <p data-i18n="updates.notifications.description">In the terminal, tasks lasting at least 30 seconds ring the bell when finished. Confirmations and input prompts notify immediately, without approving anything for you.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.notifications.note">System notifications depend on terminal and OS settings; desktop WebView is not covered.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-calls">
@@ -250,6 +279,7 @@
                 <time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
                 <h4 id="update-calls" data-i18n="updates.calls.title">Less unnecessary waiting between tools</h4>
                 <p data-i18n="updates.calls.description">Reduces repeated checks and data copying around tool calls, making consecutive tasks smoother. Permission checks and configured automation still run as before, with no extra setup.</p>
               </div>
@@ -259,8 +289,9 @@
                 <time datetime="2026-12-16T00:48:58+08:00">2026-12-16</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-providers" data-i18n="updates.providers.title">Save model settings and keep working</h4>
-                <p data-i18n="updates.providers.description">Change the current model’s connection, reasoning level and output limit in axum web. Running regular terminal sessions use them on the next request, without interrupting requests already sent or switching models when you save another provider.</p>
+                <p data-i18n="updates.providers.description" data-i18n-inline>Change the current model’s connection, reasoning level and output limit in <code>axum web</code>. Running regular terminal sessions use them on the next request, without interrupting requests already sent or switching models when you save another provider.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-editor">
@@ -268,8 +299,9 @@
                 <time datetime="2026-12-15T14:23:52+08:00">2026-12-15</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-editor" data-i18n="updates.editor.title">Improve your prompt without losing your draft</h4>
-                <p data-i18n="updates.editor.description">Alt+O improves an unsent prompt, even while a task runs. It replaces the draft without sending it; Esc cancels and keeps the original. Alt+C continues an existing task while keeping your draft, only when idle, with no queued input and plan mode off.</p>
+                <p data-i18n="updates.editor.description" data-i18n-inline><kbd>Alt+O</kbd> improves an unsent prompt, even while a task runs. It replaces the draft without sending it; <kbd>Esc</kbd> cancels and keeps the original. <kbd>Alt+C</kbd> continues an existing task while keeping your draft, only when idle, with no queued input and plan mode off.</p>
                 <p data-i18n="updates.editor.history">See total task time after completion, including when you reopen the session. Prompt history keeps up to 100 unique entries in latest-use order.</p>
               </div>
             </article>
@@ -278,8 +310,9 @@
                 <time datetime="2026-12-14T23:46:21+08:00">2026-12-14</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
                 <h4 id="update-hooks" data-i18n="updates.hooks.title">Run follow-up automation in your order</h4>
-                <p data-i18n="updates.hooks.description">Manage global automation in the Hooks page of axum web, such as checks after a successful task. Reorder with ↑ / ↓; changes save immediately and apply to later tasks, not chains already running. Project configuration stays in the project.</p>
+                <p data-i18n="updates.hooks.description" data-i18n-inline>Manage global automation in the Hooks page of <code>axum web</code>, such as checks after a successful task. Reorder with <kbd>↑</kbd> / <kbd>↓</kbd>; changes save immediately and apply to later tasks, not chains already running. Project configuration stays in the project.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-plan">
@@ -287,8 +320,9 @@
                 <time datetime="2026-12-14T20:32:06+08:00">2026-12-14</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.planning">Planning</p>
                 <h4 id="update-plan" data-i18n="updates.plan.title">Review the plan before anything changes</h4>
-                <p data-i18n="updates.plan.description">Use /plan to explore a request read-only, without changing files. When the proposal is ready, approve it through the review menu or /plan approve, or leave with /plan cancel. Approval does not grant extra permissions.</p>
+                <p data-i18n="updates.plan.description" data-i18n-inline>Use <code>/plan</code> to explore a request read-only, without changing files. When the proposal is ready, approve it through the review menu or <code>/plan approve</code>, or leave with <code>/plan cancel</code>. Approval does not grant extra permissions.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-code">
@@ -296,8 +330,10 @@
                 <time datetime="2026-12-14T00:05:48+08:00">2026-12-14</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
                 <h4 id="update-code" data-i18n="updates.code.title">Find functions, follow references and debug</h4>
-                <p data-i18n="updates.code.description">The agent can use code_search for keywords and functions, ast_grep for code structure, and tools for definitions, references and Node debugging. LSP code analysis requires an existing language server; tools are not installed or run automatically in the background.</p>
+                <p data-i18n="updates.code.description" data-i18n-inline>The agent can use <code>code_search</code> for keywords and functions, <code>ast_grep</code> for code structure, and tools for definitions, references and Node debugging.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.code.note">LSP code analysis requires an existing language server; tools are not installed or run automatically in the background.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-distribution">
@@ -305,8 +341,9 @@
                 <time datetime="2026-12-13T12:58:53+08:00">2026-12-13</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.install">Install &amp; update</p>
                 <h4 id="update-distribution" data-i18n="updates.distribution.title">Install and update with one command</h4>
-                <p data-i18n="updates.distribution.description">Install Axum with npm, then run axum update for the latest improvements from main. Use axum versions to browse releases, or axum update &lt;version&gt; to choose one.</p>
+                <p data-i18n="updates.distribution.description" data-i18n-inline>Install Axum with <code>npm</code>, then run <code>axum update</code> whenever you want the latest improvements.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-performance">
@@ -314,22 +351,28 @@
                 <time datetime="2026-12-13T00:14:22+08:00">2026-12-13</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.performance">Performance</p>
                 <h4 id="update-performance" data-i18n="updates.performance.title">Less repeated work at startup and between tasks</h4>
                 <p data-i18n="updates.performance.description">Reuses unchanged extensions at startup, avoids repeated file scans and reuses connections for supported WebSocket requests. These improvements use your existing settings, with no reconfiguration needed.</p>
               </div>
             </article>
           </div>
         </div>
-        <div class="update-release" id="updates-0-1-31" data-release="v0.1.31" role="group" aria-labelledby="updates-0-1-31-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-31-label"><a href="#updates-0-1-31">v0.1.31</a></h3></header>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-31" data-release="v0.1.31">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.31</span>
+            <time datetime="2026-12-09">2026-12-09</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-status">
               <div class="update-meta">
                 <time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-status" data-i18n="updates.status.title">See your model and connection at a glance</h4>
-                <p data-i18n="updates.status.description">The terminal status bar shows your model, context usage and actual connection. Responses uses streaming by default; choose WebSocket in axum web if supported. Fast tiers and balance information appear only with provider support.</p>
+                <p data-i18n="updates.status.description" data-i18n-inline>The terminal status bar shows your model, context usage and actual connection. Responses uses streaming by default; choose WebSocket in <code>axum web</code> if supported. Fast tiers and balance information appear only with provider support.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-agents">
@@ -337,8 +380,9 @@
                 <time datetime="2026-12-07T13:16:14+08:00">2026-12-07</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
                 <h4 id="update-agents" data-i18n="updates.agents.title">Background agents are optional, not automatic</h4>
-                <p data-i18n="updates.agents.description">When you need to split work, explicitly enable background agents before startup, then use /spawn, /scout or /blueprint. Dispatch is off by default; child tasks need clear context and receive no extra permissions.</p>
+                <p data-i18n="updates.agents.description" data-i18n-inline>When you need to split work, explicitly enable background agents before startup, then use <code>/spawn</code>, <code>/scout</code> or <code>/blueprint</code>. Dispatch is off by default; child tasks need clear context and receive no extra permissions.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-scheduled">
@@ -346,14 +390,20 @@
                 <time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
                 <h4 id="update-scheduled" data-i18n="updates.scheduled.title">Schedule reminders within your session</h4>
-                <p data-i18n="updates.scheduled.description">Ask the agent to schedule one-off or recurring prompts with CronCreate, view them with CronList and cancel with CronDelete. Scheduling requires a running Axum session; recurring tasks expire after seven days. It is not an external service that runs after Axum closes.</p>
+                <p data-i18n="updates.scheduled.description" data-i18n-inline>Ask the agent to schedule one-off or recurring prompts with <code>CronCreate</code>, view them with <code>CronList</code> and cancel with <code>CronDelete</code>.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.scheduled.note">Scheduling requires a running Axum session; recurring tasks expire after seven days. It is not an external service that runs after Axum closes.</span></p>
               </div>
             </article>
           </div>
-        </div>
-        <div class="update-release" id="updates-0-1-30" data-release="v0.1.30" role="group" aria-labelledby="updates-0-1-30-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-30-label"><a href="#updates-0-1-30">v0.1.30</a></h3></header>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-30" data-release="v0.1.30">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.30</span>
+            <time datetime="2026-12-05">2026-12-05</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-desktop">
               <div class="update-meta">
@@ -361,8 +411,10 @@
                 <span class="update-status" data-i18n="updates.development">In development</span>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.desktop">Desktop</p>
                 <h4 id="update-desktop" data-i18n="updates.desktop.title">Bring terminal work into a window</h4>
-                <p data-i18n="updates.desktop.description">The MyGo desktop entry reuses terminal models, sessions and commands, with a Pi panel for interactive output. It currently requires a source build, is not a standalone desktop installer, and still needs native-window testing.</p>
+                <p data-i18n="updates.desktop.description">The MyGo desktop entry reuses terminal models, sessions and commands, with a Pi panel for interactive output.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.desktop.note">It currently requires a source build, is not a standalone desktop installer, and still needs native-window testing.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-workspace">
@@ -370,8 +422,10 @@
                 <time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-workspace" data-i18n="updates.workspace.title">Find and manage past work in the browser</h4>
-                <p data-i18n="updates.workspace.description">In axum web, search, read and manage history or configure retry behavior. Automatic retries are off by default.</p>
+                <p data-i18n="updates.workspace.description" data-i18n-inline>In <code>axum web</code>, search, read and manage history or configure retry behavior.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workspace.note">Automatic retries are off by default.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-backup">
@@ -379,8 +433,10 @@
                 <time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-backup" data-i18n="updates.backup.title">Back up your settings and history</h4>
-                <p data-i18n="updates.backup.description">Use Import / Export in axum web to back up providers and prompt history; selected sessions can be included too. Import replaces matching records. Backups may contain API keys, so do not share them publicly.</p>
+                <p data-i18n="updates.backup.description" data-i18n-inline>Use Import / Export in <code>axum web</code> to back up providers and prompt history; selected sessions can be included too.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.backup.note">Import replaces matching records. Backups may contain API keys, so do not share them publicly.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-pet">
@@ -388,22 +444,30 @@
                 <time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.desktop">Desktop</p>
                 <h4 id="update-pet" data-i18n="updates.pet.title">A companion only when you want one</h4>
-                <p data-i18n="updates.pet.description">Open the companion with /pet in a supported interactive terminal. It is hidden by default and optional, leaving normal coding unchanged. Availability depends on your platform and window environment.</p>
+                <p data-i18n="updates.pet.description" data-i18n-inline>Open the companion with <code>/pet</code> in a supported interactive terminal. It is hidden by default and optional, leaving normal coding unchanged.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.pet.note">Availability depends on your platform and window environment.</span></p>
               </div>
             </article>
           </div>
-        </div>
-        <div class="update-release" id="updates-0-1-29" data-release="v0.1.29" role="group" aria-labelledby="updates-0-1-29-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-29-label"><a href="#updates-0-1-29">v0.1.29</a></h3></header>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-29" data-release="v0.1.29">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.29</span>
+            <time datetime="2026-11-18">2026-11-18</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-extensions">
               <div class="update-meta">
                 <time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.extensions">Extensions</p>
                 <h4 id="update-extensions" data-i18n="updates.extensions.title">Add extensions when you need more tools</h4>
-                <p data-i18n="updates.extensions.description">Add user extensions with axum install &lt;pkg&gt; and remove them with axum uninstall &lt;pkg&gt;. The updated list loads on the next startup; compatibility depends on each extension’s runtime support.</p>
+                <p data-i18n="updates.extensions.description" data-i18n-inline>Add user extensions with <code>axum install &lt;pkg&gt;</code> and remove them with <code>axum uninstall &lt;pkg&gt;</code>. The updated list loads on the next startup.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.extensions.note">Compatibility depends on each extension’s runtime support.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-rules">
@@ -411,82 +475,110 @@
                 <time datetime="2026-11-17T21:38:20+08:00">2026-11-17</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-rules" data-i18n="updates.rules.title">Change your rules without restarting</h4>
-                <p data-i18n="updates.rules.description">Save SYSTEM.md / APPEND_SYSTEM.md in System Prompt in axum web. The next model request in the same session reads the new rules, including continuations after tools. Requests already sent are unchanged; project trust and priority still apply.</p>
+                <p data-i18n="updates.rules.description" data-i18n-inline>Save <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code> in System Prompt in <code>axum web</code>. The next model request in the same session reads the new rules, including continuations after tools. Requests already sent are unchanged; project trust and priority still apply.</p>
               </div>
             </article>
           </div>
-        </div>
-        <div class="update-release" id="updates-0-1-28" data-release="v0.1.28" role="group" aria-labelledby="updates-0-1-28-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-28-label"><a href="#updates-0-1-28">v0.1.28</a></h3></header>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-28" data-release="v0.1.28">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.28</span>
+            <time datetime="2026-10-27">2026-10-27</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-remote">
               <div class="update-meta">
                 <time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.remote">Remote</p>
                 <h4 id="update-remote" data-i18n="updates.remote.title">Optional: connect your current session to WeChat</h4>
-                <p data-i18n="updates.remote.description">After configuring OpenClaw and its WeChat channel plugin, bind the current Axum session with /remote on and unbind with /remote off. No listener starts by default. Extra setup and authentication are required; real WeChat compatibility still needs verification.</p>
+                <p data-i18n="updates.remote.description" data-i18n-inline>After configuring OpenClaw and its WeChat channel plugin, bind the current Axum session with <code>/remote on</code> and unbind with <code>/remote off</code>.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.remote.note">No listener starts by default. Extra setup and authentication are required; real WeChat compatibility still needs verification.</span></p>
               </div>
             </article>
           </div>
-        </div>
-        <div class="update-release" id="updates-0-1-25" data-release="v0.1.25" role="group" aria-labelledby="updates-0-1-25-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-25-label"><a href="#updates-0-1-25">v0.1.25</a></h3></header>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-25" data-release="v0.1.25">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.25</span>
+            <time datetime="2026-10-02">2026-10-02</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-mcp">
               <div class="update-meta">
                 <time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.mcp">MCP</p>
                 <h4 id="update-mcp" data-i18n="updates.mcp.title">Connect the tools you already use</h4>
-                <p data-i18n="updates.mcp.description">MCP is a standard interface for external tools. Connect a service with axum mcp add, inspect it with axum mcp list and remove it with axum mcp remove &lt;name&gt;. Use /mcp in a session to check connections; no extra MCP adapter extension is needed.</p>
+                <p data-i18n="updates.mcp.description" data-i18n-inline>MCP is a standard interface for external tools. Connect a service with <code>axum mcp add</code>, inspect it with <code>axum mcp list</code> and remove it with <code>axum mcp remove &lt;name&gt;</code>. Use <code>/mcp</code> in a session to check connections; no extra MCP adapter extension is needed.</p>
               </div>
             </article>
           </div>
-        </div>
-        <div class="update-release" id="updates-0-1-13" data-release="v0.1.13" role="group" aria-labelledby="updates-0-1-13-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-13-label"><a href="#updates-0-1-13">v0.1.13</a></h3></header>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-13" data-release="v0.1.13">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.13</span>
+            <time datetime="2026-09-13">2026-09-13</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-memory">
               <div class="update-meta">
                 <time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.memory">Memory</p>
                 <h4 id="update-memory" data-i18n="updates.memory.title">Keep project context between conversations</h4>
-                <p data-i18n="updates.memory.description">Save project rules or preferences with /memory save, find them with /memory find and bring them into a conversation with /memory recall. Memories stay local across sessions, including on Android/Termux.</p>
+                <p data-i18n="updates.memory.description" data-i18n-inline>Save project rules or preferences with <code>/memory save</code>, find them with <code>/memory find</code> and bring them into a conversation with <code>/memory recall</code>. Memories stay local across sessions, including on Android/Termux.</p>
               </div>
             </article>
           </div>
-        </div>
-        <div class="update-release" id="updates-0-1-12" data-release="v0.1.12" role="group" aria-labelledby="updates-0-1-12-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-12-label"><a href="#updates-0-1-12">v0.1.12</a></h3></header>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-12" data-release="v0.1.12">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.12</span>
+            <time datetime="2026-09-08">2026-09-08</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-todo">
               <div class="update-meta">
                 <time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.planning">Planning</p>
                 <h4 id="update-todo" data-i18n="updates.todo.title">See which step your task has reached</h4>
                 <p data-i18n="updates.todo.description">For multi-step work, the agent can record pending, active and completed items with Todo, shown in the terminal progress panel. It displays recorded progress; the list does not execute tasks by itself.</p>
               </div>
             </article>
           </div>
-        </div>
-        <div class="update-release" id="updates-0-1-7" data-release="v0.1.7" role="group" aria-labelledby="updates-0-1-7-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-7-label"><a href="#updates-0-1-7">v0.1.7</a></h3></header>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-7" data-release="v0.1.7">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.7</span>
+            <time datetime="2026-08-25">2026-08-25</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-webtools">
               <div class="update-meta">
                 <time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time>
               </div>
               <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
                 <h4 id="update-webtools" data-i18n="updates.webtools.title">Look up sources without leaving your task</h4>
-                <p data-i18n="updates.webtools.description">The agent can search the web, read pages and organize findings with sources when needed. Ask for a search or source check in your prompt. Access depends on available search services and connectivity; it does not continuously monitor pages.</p>
+                <p data-i18n="updates.webtools.description">The agent can search the web, read pages and organize findings with sources when needed. Ask for a search or source check in your prompt.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.webtools.note">Access depends on available search services and connectivity; it does not continuously monitor pages.</span></p>
               </div>
             </article>
           </div>
-        </div>
+        </details>
       </div>
     </section>
     <section id="toolkit" class="toolkit-section wrap" aria-labelledby="toolkit-title"><div class="section-heading"><p class="eyebrow" data-i18n="toolkit.eyebrow">Little tools. Big possibilities.</p><h2 id="toolkit-title"><span data-i18n="toolkit.first">The handy things,</span><br><span data-i18n="toolkit.second">already thought through.</span></h2></div><div class="toolkit-grid">
