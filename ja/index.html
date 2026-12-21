@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=10bbb3e3a3f8" defer></script>
+  <script src="../i18n.js?v=a12ee408d28b" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,17 @@
         <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">開発中</span></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-toolDisplay">
+              <div class="update-meta">
+                <time datetime="2026-12-21T21:35:41+08:00">2026-12-21</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
+                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">ツールをコンパクトに、開いても閉じられる</h4>
+                <p data-i18n="updates.toolDisplay.description">ツール呼び出しをコンパクトな Codex スタイルにし、広い背景を減らして実行中・失敗の状態を見やすくしました。要約をクリックして途中の作業を開き、もう一度クリックして閉じられます。質問の全文と最終回答は表示したままで、ツールの結果は個別に開閉できます。権限と異常時の保護は変更しません。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.toolDisplay.note">更新後にターミナルのセッションを開き直すと、新しい表示を読み込みます。実際のターミナルとシステムのクリップボードは未検証です。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-workspaceAgents">
               <div class="update-meta">
                 <time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time>
@@ -595,6 +606,7 @@
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">ターミナルでインストール。Node.js ≥ 22.19.0 と npm ≥ 9 が必要です。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="インストールコマンドをコピー" title="インストールコマンドをコピー" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">次に実行：</span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">Node.js を入手 ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
       <p class="update-guide"><span data-i18n="update.latest.before">更新は </span><code>axum update</code><span data-i18n="update.latest.after"> で main ブランチから取得。</span><br><span data-i18n="update.versions.before"></span><code>axum versions</code><span data-i18n="update.versions.after"> でリリースタグを確認。特定のバージョンは axum update &lt;version&gt; でインストールできます。</span><br><span data-i18n="update.note">旧版で更新できない場合は、上のインストールコマンドを再実行してください。</span></p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>main 開発版で対応（リリースタグには未収録）：<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次のモデル応答で数値に戻ります。Codex は残り、Classic は使用済みのコンテキスト割合を表示します。</p>
+      <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>開発中：ツール呼び出しを Codex スタイルのコンパクトな見出しと字下げした結果で表示します。タスクの要約をクリックして開き、もう一度クリックして閉じられます。ツールの結果をクリックすると、そのツールだけを開閉します。質問の全文と最終回答は表示したままで、失敗・中止・確認待ちの保護は変更しません。実際のターミナルとシステムのクリップボードは未検証です。更新後に <code>axum code</code> を開き直すと新しい表示を読み込みます。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">モデルを設定するには </span><code>axum web</code><span data-i18n="start.note.after"> を実行し、Provider を追加。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md#クイックスタート" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">インストールガイド ↗</a></p>
     </div></section>
   </main>
