@@ -31,9 +31,9 @@
   <title data-i18n="meta.title">Axum Agent | 电脑与 Android 编码代理工具箱</title>
   <script id="site-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurabytecore.github.io/AxumAgent/#website","name":"Axum Agent","url":"https://sakurabytecore.github.io/AxumAgent/","inLanguage":["zh-CN","en","ja"]},{"@type":"WebPage","@id":"https://sakurabytecore.github.io/AxumAgent/#webpage","url":"https://sakurabytecore.github.io/AxumAgent/","name":"Axum Agent | 电脑与 Android 编码代理工具箱","description":"Axum Agent 基于 Pi，集成只读计划、代码分析、持久记忆、MCP 与 Web Hooks。支持电脑及 Android/Termux，一条命令安装与更新。","inLanguage":"zh-CN","isPartOf":{"@id":"https://sakurabytecore.github.io/AxumAgent/#website"},"about":{"@id":"https://sakurabytecore.github.io/AxumAgent/#software"}},{"@type":"SoftwareApplication","@id":"https://sakurabytecore.github.io/AxumAgent/#software","name":"Axum Agent","description":"Axum Agent 基于 Pi，集成只读计划、代码分析、持久记忆、MCP 与 Web Hooks。支持电脑及 Android/Termux，一条命令安装与更新。","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux, Android","runtimePlatform":"Node.js >= 22.19.0","license":"https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE"}]}</script>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=f974f2ad7f47">
+  <link rel="stylesheet" href="./styles.css?v=398a218d7008">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=9bd9fee36139" defer></script>
+  <script src="./i18n.js?v=165bb467ab7c" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -118,89 +118,373 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">按发行标签查看每次更新，当前稳定版为 0.1.32。main 的后续改进单独列出；标记「开发中」的功能仍保留所列使用或验证限制。</p></div>
       <div class="updates-list">
-        <div class="update-release" data-release="main" role="group" aria-labelledby="updates-main">
-          <header class="update-release-heading"><h3 id="updates-main">main</h3><span data-i18n="updates.development">开发中</span></header>
+        <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
+          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span data-i18n="updates.development">开发中</span></header>
           <div class="update-entries">
-        <article><time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time><div><h3 data-i18n="updates.workspaceAgents.title">工作区规则，直接在网页里修改</h3><p data-i18n="updates.workspaceAgents.description">在系统提示词页切换到当前工作区 AGENTS.md，查看、修改并保存根目录的规则文件。切换时分别保留草稿，外部修改会阻止旧内容覆盖；不自动重新加载运行中的会话。main 开发版已支持，尚未收入 0.1.32 标签。</p></div></article>
-        <article><time datetime="2026-12-20T21:10:41+08:00">2026-12-20</time><div><h3 data-i18n="updates.webRedesign.title">Web 配置，常用操作更清楚</h3><p data-i18n="updates.webRedesign.description">高级设置、规则编辑与列表操作按需展开，保存立即显示进度。删除确认支持键盘操作，也修复了触屏历史行缺少删除按钮的问题。main 开发版已支持，尚未收入 0.1.32 标签；实体触屏与非 Chromium 浏览器仍待验证。</p></div></article>
-        <article><time datetime="2026-12-20T18:43:48+08:00">2026-12-20</time><div><h3 data-i18n="updates.inputPanel.title">输入框，更宽大舒展</h3><p data-i18n="updates.inputPanel.description">默认 Codex 风格输入框现在是完整的全宽灰色面板，正文上下各留一行，空输入也不再只是一条细灰线。多行输入随正文扩展，优化按钮、补全和快捷键照旧；classic 边框不变。main 开发版已支持，尚未收入 0.1.32 标签；更新后重开终端会话即可加载。</p></div></article>
-        <article><time datetime="2026-12-20T16:01:55+08:00">2026-12-20</time><div><h3 data-i18n="updates.taskVisibility.title">任务收起后，问题和结果仍看得见</h3><p data-i18n="updates.taskVisibility.description">成功任务只折叠中间的处理过程，完整问题和最终回复保持可见。点击摘要可展开或收起过程；没有中间内容、失败、中止或等待确认时不自动收起。main 开发版已支持，尚未收入 0.1.32 标签；实机验收仍待完成。</p></div></article>
-        <article><time datetime="2026-12-20T14:54:03+08:00">2026-12-20</time><div><h3 data-i18n="updates.toolEfficiency.title">工具更顺畅，进度更清楚</h3><p data-i18n="updates.toolEfficiency.description">工具执行减少重复处理；Todo 和 Updated Plan 统一采用 Codex 风格，突出当前步骤、淡化已完成项，长清单优先显示当前工作。权限检查和 /todo 查看完整清单的方式不变。main 开发版已支持，尚未收入 0.1.32 标签。</p></div></article>
+            <article class="update-item" aria-labelledby="update-workspaceAgents">
+              <div class="update-meta">
+                <time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-workspaceAgents" data-i18n="updates.workspaceAgents.title">工作区规则，直接在网页里修改</h4>
+                <p data-i18n="updates.workspaceAgents.description">在系统提示词页切换到当前工作区 AGENTS.md，查看、修改并保存根目录的规则文件。切换时分别保留草稿，外部修改会阻止旧内容覆盖；不自动重新加载运行中的会话。main 开发版已支持，尚未收入 0.1.32 标签。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-webRedesign">
+              <div class="update-meta">
+                <time datetime="2026-12-20T21:10:41+08:00">2026-12-20</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-webRedesign" data-i18n="updates.webRedesign.title">Web 配置，常用操作更清楚</h4>
+                <p data-i18n="updates.webRedesign.description">高级设置、规则编辑与列表操作按需展开，保存立即显示进度。删除确认支持键盘操作，也修复了触屏历史行缺少删除按钮的问题。main 开发版已支持，尚未收入 0.1.32 标签；实体触屏与非 Chromium 浏览器仍待验证。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-inputPanel">
+              <div class="update-meta">
+                <time datetime="2026-12-20T18:43:48+08:00">2026-12-20</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-inputPanel" data-i18n="updates.inputPanel.title">输入框，更宽大舒展</h4>
+                <p data-i18n="updates.inputPanel.description">默认 Codex 风格输入框现在是完整的全宽灰色面板，正文上下各留一行，空输入也不再只是一条细灰线。多行输入随正文扩展，优化按钮、补全和快捷键照旧；classic 边框不变。main 开发版已支持，尚未收入 0.1.32 标签；更新后重开终端会话即可加载。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-taskVisibility">
+              <div class="update-meta">
+                <time datetime="2026-12-20T16:01:55+08:00">2026-12-20</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-taskVisibility" data-i18n="updates.taskVisibility.title">任务收起后，问题和结果仍看得见</h4>
+                <p data-i18n="updates.taskVisibility.description">成功任务只折叠中间的处理过程，完整问题和最终回复保持可见。点击摘要可展开或收起过程；没有中间内容、失败、中止或等待确认时不自动收起。main 开发版已支持，尚未收入 0.1.32 标签；实机验收仍待完成。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-toolEfficiency">
+              <div class="update-meta">
+                <time datetime="2026-12-20T14:54:03+08:00">2026-12-20</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-toolEfficiency" data-i18n="updates.toolEfficiency.title">工具更顺畅，进度更清楚</h4>
+                <p data-i18n="updates.toolEfficiency.description">工具执行减少重复处理；Todo 和 Updated Plan 统一采用 Codex 风格，突出当前步骤、淡化已完成项，长清单优先显示当前工作。权限检查和 /todo 查看完整清单的方式不变。main 开发版已支持，尚未收入 0.1.32 标签。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.32" role="group" aria-labelledby="updates-0-1-32">
-          <header class="update-release-heading"><h3 id="updates-0-1-32">v0.1.32</h3></header>
+        <div class="update-release" id="updates-0-1-32" data-release="v0.1.32" role="group" aria-labelledby="updates-0-1-32-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-32-label"><a href="#updates-0-1-32">v0.1.32</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time><div><h3 data-i18n="updates.webClarity.title">Web 配置页，不再留空白</h3><p data-i18n="updates.webClarity.description">移除重复说明、非必要占位和未展开差异预览的空白。必要提示和「显示差异」仍保留。0.1.32 与 main 已支持。</p></div></article>
-        <article><time datetime="2026-12-20T12:51:53+08:00">2026-12-20</time><div><h3 data-i18n="updates.ruleEditor.title">规则文件，直接在网页里管理</h3><p data-i18n="updates.ruleEditor.description">提示词页可新增、编辑和删除 Markdown 规则，在 Content 右侧将所选文件路径插入提示词，保存后应用。也让未变的请求前缀更稳定，帮助复用缓存；缓存命中与计费由提供商决定。0.1.32 与 main 已支持。</p></div></article>
-        <article><time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time><div><h3 data-i18n="updates.updatedPlan.title">像 Codex 一样看任务进度</h3><p data-i18n="updates.updatedPlan.description">新增 Updated Plan 清单，显示待办、正在进行和已完成的步骤；可用 /todo 查看或编辑同一清单，重开会话时恢复进度。也修复了重复安装时计划工具的加载失败。清单只记录进度，不会自行执行任务或批准计划。</p></div></article>
-        <article><time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time><div><h3 data-i18n="updates.updateRepair.title">更新不再卡在安装阶段</h3><p data-i18n="updates.updateRepair.description">修复 axum update 复用已有缓存时安装失败的问题，并补齐内置技能文档。更新方式不变，无需清空缓存或重新配置；0.1.32 与 main 已包含此修复。</p></div></article>
-        <article><time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time><div><h3 data-i18n="updates.taskOutput.title">开发中：终端任务，完成后一行收起</h3><p data-i18n="updates.taskOutput.description">成功任务整段收成标题、状态和耗时的一行，点击展开。运行、失败、中止、等待确认和手动展开的任务不自动收起。0.1.32 已包含此实验性功能并移除浏览器 axum chat，保留 axum web 管理、桌面入口和原会话；实机验收仍待完成。</p></div></article>
-        <article><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time><div><h3 data-i18n="updates.search.title">搜索代码，关键内容不再漏掉</h3><p data-i18n="updates.search.description">修复长行中搜索短语被截断、非英文字符位置不准的问题。结果太多时会明确标出省略内容，让代理更容易找到该改的地方。</p></div></article>
-        <article><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><div><h3 data-i18n="updates.processes.title">开发中：查看和停止后台任务</h3><p data-i18n="updates.processes.description">新启动 Axum 后，用 /processes 查看本实例在当前项目启动的后台任务，用 /processes stop &lt;id&gt; 停止指定任务。支持 Linux 和 Android/Termux；不会接管其他实例或旧的遗留进程。</p></div></article>
-        <article><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time><div><h3 data-i18n="updates.notifications.title">任务完成，或需要你决定时提醒</h3><p data-i18n="updates.notifications.description">终端里，持续至少 30 秒的任务结束后响铃；需要确认或输入时立即提醒，但不会替你批准。系统通知取决于终端和系统设置，不覆盖桌面 WebView。</p></div></article>
-        <article><time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time><div><h3 data-i18n="updates.calls.title">工具执行，减少不必要的等待</h3><p data-i18n="updates.calls.description">减少工具执行前后的重复检查和数据复制，连续处理任务更顺畅。原有权限检查和自动化步骤照常执行，不需要额外配置。</p></div></article>
-        <article><time datetime="2026-12-16T00:48:58+08:00">2026-12-16</time><div><h3 data-i18n="updates.providers.title">模型设置，保存后接着用</h3><p data-i18n="updates.providers.description">在 axum web 调整当前模型的连接、思考强度和输出上限，运行中的普通终端会话从下一次请求起使用新设置。不会打断已发出的请求，也不会因为保存另一个提供商就切换当前模型。</p></div></article>
-        <article><time datetime="2026-12-15T14:23:52+08:00">2026-12-15</time><div><h3 data-i18n="updates.editor.title">改好提示词，再继续任务</h3><p data-i18n="updates.editor.description">Alt+O 优化未发送的提示词，任务运行中也能用；成功只替换草稿，不自动发送，Esc 取消并保留原文。空闲且无排队输入时，Alt+C 可保留草稿继续已有任务；计划模式下不续跑。</p><p data-i18n="updates.editor.history">完成后可查看总耗时，重开会话仍保留；常用提示词按最近使用排序、自动去重，最多保存 100 条。</p></div></article>
-        <article><time datetime="2026-12-14T23:46:21+08:00">2026-12-14</time><div><h3 data-i18n="updates.hooks.title">任务完成后，按你的顺序自动处理</h3><p data-i18n="updates.hooks.description">在 axum web 的 Hooks 页管理全局自动化步骤，例如任务成功后的检查。用 ↑ / ↓ 调整顺序，移动即保存；已开始的步骤不变，后续任务用新顺序。项目配置仍在项目中管理。</p></div></article>
-        <article><time datetime="2026-12-14T20:32:06+08:00">2026-12-14</time><div><h3 data-i18n="updates.plan.title">先看方案，同意后再动手</h3><p data-i18n="updates.plan.description">用 /plan 先梳理需求，只读检查、不改文件。方案准备好后，通过审查菜单或 /plan approve 批准实施；/plan cancel 可退出。批准不会增加原有操作权限。</p></div></article>
-        <article><time datetime="2026-12-14T00:05:48+08:00">2026-12-14</time><div><h3 data-i18n="updates.code.title">找函数、查引用，也能断点调试</h3><p data-i18n="updates.code.description">代理可按需用 code_search 搜索关键词和函数，用 ast_grep 按代码结构查找，还能查询定义、引用或调试 Node 程序。LSP 代码分析需要已有语言服务器，不会自动安装或在后台自行运行。</p></div></article>
-        <article><time datetime="2026-12-13T12:58:53+08:00">2026-12-13</time><div><h3 data-i18n="updates.distribution.title">安装与更新，一条命令</h3><p data-i18n="updates.distribution.description">使用 npm 安装 Axum，运行 axum update 获取 main 的最新改进。用 axum versions 查看发行记录，也可用 axum update &lt;version&gt; 切换到指定标签。</p></div></article>
-        <article><time datetime="2026-12-13T00:14:22+08:00">2026-12-13</time><div><h3 data-i18n="updates.performance.title">启动和连续操作，少做重复工作</h3><p data-i18n="updates.performance.description">再次启动时复用没变的扩展，文件操作减少重复扫描，支持的 WebSocket 请求复用连接。改进沿用现有设置，不需要重新配置。</p></div></article>
+            <article class="update-item" aria-labelledby="update-webClarity">
+              <div class="update-meta">
+                <time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-webClarity" data-i18n="updates.webClarity.title">Web 配置页，不再留空白</h4>
+                <p data-i18n="updates.webClarity.description">移除重复说明、非必要占位和未展开差异预览的空白。必要提示和「显示差异」仍保留。0.1.32 与 main 已支持。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-ruleEditor">
+              <div class="update-meta">
+                <time datetime="2026-12-20T12:51:53+08:00">2026-12-20</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-ruleEditor" data-i18n="updates.ruleEditor.title">规则文件，直接在网页里管理</h4>
+                <p data-i18n="updates.ruleEditor.description">提示词页可新增、编辑和删除 Markdown 规则，在 Content 右侧将所选文件路径插入提示词，保存后应用。也让未变的请求前缀更稳定，帮助复用缓存；缓存命中与计费由提供商决定。0.1.32 与 main 已支持。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-updatedPlan">
+              <div class="update-meta">
+                <time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">像 Codex 一样看任务进度</h4>
+                <p data-i18n="updates.updatedPlan.description">新增 Updated Plan 清单，显示待办、正在进行和已完成的步骤；可用 /todo 查看或编辑同一清单，重开会话时恢复进度。也修复了重复安装时计划工具的加载失败。清单只记录进度，不会自行执行任务或批准计划。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-updateRepair">
+              <div class="update-meta">
+                <time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-updateRepair" data-i18n="updates.updateRepair.title">更新不再卡在安装阶段</h4>
+                <p data-i18n="updates.updateRepair.description">修复 axum update 复用已有缓存时安装失败的问题，并补齐内置技能文档。更新方式不变，无需清空缓存或重新配置；0.1.32 与 main 已包含此修复。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-taskOutput">
+              <div class="update-meta">
+                <time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time>
+                <span class="update-status" data-i18n="updates.development">开发中</span>
+              </div>
+              <div class="update-card">
+                <h4 id="update-taskOutput" data-i18n="updates.taskOutput.title">终端任务，完成后一行收起</h4>
+                <p data-i18n="updates.taskOutput.description">成功任务整段收成标题、状态和耗时的一行，点击展开。运行、失败、中止、等待确认和手动展开的任务不自动收起。0.1.32 已包含此实验性功能并移除浏览器 axum chat，保留 axum web 管理、桌面入口和原会话；实机验收仍待完成。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-search">
+              <div class="update-meta">
+                <time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-search" data-i18n="updates.search.title">搜索代码，关键内容不再漏掉</h4>
+                <p data-i18n="updates.search.description">修复长行中搜索短语被截断、非英文字符位置不准的问题。结果太多时会明确标出省略内容，让代理更容易找到该改的地方。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-processes">
+              <div class="update-meta">
+                <time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time>
+                <span class="update-status" data-i18n="updates.development">开发中</span>
+              </div>
+              <div class="update-card">
+                <h4 id="update-processes" data-i18n="updates.processes.title">查看和停止后台任务</h4>
+                <p data-i18n="updates.processes.description">新启动 Axum 后，用 /processes 查看本实例在当前项目启动的后台任务，用 /processes stop &lt;id&gt; 停止指定任务。支持 Linux 和 Android/Termux；不会接管其他实例或旧的遗留进程。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-notifications">
+              <div class="update-meta">
+                <time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-notifications" data-i18n="updates.notifications.title">任务完成，或需要你决定时提醒</h4>
+                <p data-i18n="updates.notifications.description">终端里，持续至少 30 秒的任务结束后响铃；需要确认或输入时立即提醒，但不会替你批准。系统通知取决于终端和系统设置，不覆盖桌面 WebView。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-calls">
+              <div class="update-meta">
+                <time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-calls" data-i18n="updates.calls.title">工具执行，减少不必要的等待</h4>
+                <p data-i18n="updates.calls.description">减少工具执行前后的重复检查和数据复制，连续处理任务更顺畅。原有权限检查和自动化步骤照常执行，不需要额外配置。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-providers">
+              <div class="update-meta">
+                <time datetime="2026-12-16T00:48:58+08:00">2026-12-16</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-providers" data-i18n="updates.providers.title">模型设置，保存后接着用</h4>
+                <p data-i18n="updates.providers.description">在 axum web 调整当前模型的连接、思考强度和输出上限，运行中的普通终端会话从下一次请求起使用新设置。不会打断已发出的请求，也不会因为保存另一个提供商就切换当前模型。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-editor">
+              <div class="update-meta">
+                <time datetime="2026-12-15T14:23:52+08:00">2026-12-15</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-editor" data-i18n="updates.editor.title">改好提示词，再继续任务</h4>
+                <p data-i18n="updates.editor.description">Alt+O 优化未发送的提示词，任务运行中也能用；成功只替换草稿，不自动发送，Esc 取消并保留原文。空闲且无排队输入时，Alt+C 可保留草稿继续已有任务；计划模式下不续跑。</p>
+                <p data-i18n="updates.editor.history">完成后可查看总耗时，重开会话仍保留；常用提示词按最近使用排序、自动去重，最多保存 100 条。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-hooks">
+              <div class="update-meta">
+                <time datetime="2026-12-14T23:46:21+08:00">2026-12-14</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-hooks" data-i18n="updates.hooks.title">任务完成后，按你的顺序自动处理</h4>
+                <p data-i18n="updates.hooks.description">在 axum web 的 Hooks 页管理全局自动化步骤，例如任务成功后的检查。用 ↑ / ↓ 调整顺序，移动即保存；已开始的步骤不变，后续任务用新顺序。项目配置仍在项目中管理。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-plan">
+              <div class="update-meta">
+                <time datetime="2026-12-14T20:32:06+08:00">2026-12-14</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-plan" data-i18n="updates.plan.title">先看方案，同意后再动手</h4>
+                <p data-i18n="updates.plan.description">用 /plan 先梳理需求，只读检查、不改文件。方案准备好后，通过审查菜单或 /plan approve 批准实施；/plan cancel 可退出。批准不会增加原有操作权限。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-code">
+              <div class="update-meta">
+                <time datetime="2026-12-14T00:05:48+08:00">2026-12-14</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-code" data-i18n="updates.code.title">找函数、查引用，也能断点调试</h4>
+                <p data-i18n="updates.code.description">代理可按需用 code_search 搜索关键词和函数，用 ast_grep 按代码结构查找，还能查询定义、引用或调试 Node 程序。LSP 代码分析需要已有语言服务器，不会自动安装或在后台自行运行。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-distribution">
+              <div class="update-meta">
+                <time datetime="2026-12-13T12:58:53+08:00">2026-12-13</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-distribution" data-i18n="updates.distribution.title">安装与更新，一条命令</h4>
+                <p data-i18n="updates.distribution.description">使用 npm 安装 Axum，运行 axum update 获取 main 的最新改进。用 axum versions 查看发行记录，也可用 axum update &lt;version&gt; 切换到指定标签。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-performance">
+              <div class="update-meta">
+                <time datetime="2026-12-13T00:14:22+08:00">2026-12-13</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-performance" data-i18n="updates.performance.title">启动和连续操作，少做重复工作</h4>
+                <p data-i18n="updates.performance.description">再次启动时复用没变的扩展，文件操作减少重复扫描，支持的 WebSocket 请求复用连接。改进沿用现有设置，不需要重新配置。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.31" role="group" aria-labelledby="updates-0-1-31">
-          <header class="update-release-heading"><h3 id="updates-0-1-31">v0.1.31</h3></header>
+        <div class="update-release" id="updates-0-1-31" data-release="v0.1.31" role="group" aria-labelledby="updates-0-1-31-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-31-label"><a href="#updates-0-1-31">v0.1.31</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time><div><h3 data-i18n="updates.status.title">当前模型和连接状态，一眼看清</h3><p data-i18n="updates.status.description">终端状态栏显示当前模型、上下文使用和实际请求连接。Responses 默认使用流式连接，也可在 axum web 选择 WebSocket；Fast 档位与余额仅在提供商支持时显示。</p></div></article>
-        <article><time datetime="2026-12-07T13:16:14+08:00">2026-12-07</time><div><h3 data-i18n="updates.agents.title">后台 Agent，默认关闭、按需启用</h3><p data-i18n="updates.agents.description">需要拆分任务时，可在启动前显式启用后台 Agent，再用 /spawn、/scout 或 /blueprint。默认不会派发；子任务需要明确上下文，也不会获得额外权限。</p></div></article>
-        <article><time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time><div><h3 data-i18n="updates.scheduled.title">定时提醒，留在当前会话里</h3><p data-i18n="updates.scheduled.description">让代理用 CronCreate 安排一次或重复提示，用 CronList 查看、CronDelete 取消。任务只在 Axum 会话运行时调度，循环任务七天后过期；不是关闭程序后仍运行的外部定时服务。</p></div></article>
+            <article class="update-item" aria-labelledby="update-status">
+              <div class="update-meta">
+                <time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-status" data-i18n="updates.status.title">当前模型和连接状态，一眼看清</h4>
+                <p data-i18n="updates.status.description">终端状态栏显示当前模型、上下文使用和实际请求连接。Responses 默认使用流式连接，也可在 axum web 选择 WebSocket；Fast 档位与余额仅在提供商支持时显示。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-agents">
+              <div class="update-meta">
+                <time datetime="2026-12-07T13:16:14+08:00">2026-12-07</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-agents" data-i18n="updates.agents.title">后台 Agent，默认关闭、按需启用</h4>
+                <p data-i18n="updates.agents.description">需要拆分任务时，可在启动前显式启用后台 Agent，再用 /spawn、/scout 或 /blueprint。默认不会派发；子任务需要明确上下文，也不会获得额外权限。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-scheduled">
+              <div class="update-meta">
+                <time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-scheduled" data-i18n="updates.scheduled.title">定时提醒，留在当前会话里</h4>
+                <p data-i18n="updates.scheduled.description">让代理用 CronCreate 安排一次或重复提示，用 CronList 查看、CronDelete 取消。任务只在 Axum 会话运行时调度，循环任务七天后过期；不是关闭程序后仍运行的外部定时服务。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.30" role="group" aria-labelledby="updates-0-1-30">
-          <header class="update-release-heading"><h3 id="updates-0-1-30">v0.1.30</h3></header>
+        <div class="update-release" id="updates-0-1-30" data-release="v0.1.30" role="group" aria-labelledby="updates-0-1-30-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-30-label"><a href="#updates-0-1-30">v0.1.30</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time><div><h3 data-i18n="updates.desktop.title">开发中：把终端工作带进桌面窗口</h3><p data-i18n="updates.desktop.description">MyGo 桌面入口复用终端的模型、会话和命令，Pi 面板可查看交互输出。目前需要从源码构建，不是即装即用的独立桌面安装包；原生窗口仍待实机验证。</p></div></article>
-        <article><time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time><div><h3 data-i18n="updates.workspace.title">在浏览器管理历史记录</h3><p data-i18n="updates.workspace.description">axum web 可搜索、查看和管理历史记录，也能设置重试策略；自动重试默认关闭。</p></div></article>
-        <article><time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time><div><h3 data-i18n="updates.backup.title">配置和历史，可以备份带走</h3><p data-i18n="updates.backup.description">在 axum web 的「导入 / 导出」备份提供商和提示词历史，选中会话后也能一起导出。导入会覆盖匹配记录；备份可能包含 API 密钥，请勿公开。</p></div></article>
-        <article><time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time><div><h3 data-i18n="updates.pet.title">桌宠想用再开，不打扰工作</h3><p data-i18n="updates.pet.description">在支持的交互终端输入 /pet 打开桌宠，默认隐藏。它是可选陪伴，不影响正常编码流程；是否可用取决于平台和窗口环境。</p></div></article>
+            <article class="update-item" aria-labelledby="update-desktop">
+              <div class="update-meta">
+                <time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time>
+                <span class="update-status" data-i18n="updates.development">开发中</span>
+              </div>
+              <div class="update-card">
+                <h4 id="update-desktop" data-i18n="updates.desktop.title">把终端工作带进桌面窗口</h4>
+                <p data-i18n="updates.desktop.description">MyGo 桌面入口复用终端的模型、会话和命令，Pi 面板可查看交互输出。目前需要从源码构建，不是即装即用的独立桌面安装包；原生窗口仍待实机验证。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-workspace">
+              <div class="update-meta">
+                <time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-workspace" data-i18n="updates.workspace.title">在浏览器管理历史记录</h4>
+                <p data-i18n="updates.workspace.description">axum web 可搜索、查看和管理历史记录，也能设置重试策略；自动重试默认关闭。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-backup">
+              <div class="update-meta">
+                <time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-backup" data-i18n="updates.backup.title">配置和历史，可以备份带走</h4>
+                <p data-i18n="updates.backup.description">在 axum web 的「导入 / 导出」备份提供商和提示词历史，选中会话后也能一起导出。导入会覆盖匹配记录；备份可能包含 API 密钥，请勿公开。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-pet">
+              <div class="update-meta">
+                <time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-pet" data-i18n="updates.pet.title">桌宠想用再开，不打扰工作</h4>
+                <p data-i18n="updates.pet.description">在支持的交互终端输入 /pet 打开桌宠，默认隐藏。它是可选陪伴，不影响正常编码流程；是否可用取决于平台和窗口环境。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.29" role="group" aria-labelledby="updates-0-1-29">
-          <header class="update-release-heading"><h3 id="updates-0-1-29">v0.1.29</h3></header>
+        <div class="update-release" id="updates-0-1-29" data-release="v0.1.29" role="group" aria-labelledby="updates-0-1-29-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-29-label"><a href="#updates-0-1-29">v0.1.29</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time><div><h3 data-i18n="updates.extensions.title">需要更多工具，再添加扩展</h3><p data-i18n="updates.extensions.description">用 axum install &lt;pkg&gt; 添加用户扩展，用 axum uninstall &lt;pkg&gt; 移除，下次启动加载更新后的列表。扩展是否兼容取决于它支持的运行环境。</p></div></article>
-        <article><time datetime="2026-11-17T21:38:20+08:00">2026-11-17</time><div><h3 data-i18n="updates.rules.title">工作规则，修改后不用重启</h3><p data-i18n="updates.rules.description">在 axum web 的 System Prompt 页保存 SYSTEM.md / APPEND_SYSTEM.md，同一会话的下一次模型请求读取新规则，包括工具执行后的续请求。已发出的请求不被改写，项目的信任与优先级照旧。</p></div></article>
+            <article class="update-item" aria-labelledby="update-extensions">
+              <div class="update-meta">
+                <time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-extensions" data-i18n="updates.extensions.title">需要更多工具，再添加扩展</h4>
+                <p data-i18n="updates.extensions.description">用 axum install &lt;pkg&gt; 添加用户扩展，用 axum uninstall &lt;pkg&gt; 移除，下次启动加载更新后的列表。扩展是否兼容取决于它支持的运行环境。</p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-rules">
+              <div class="update-meta">
+                <time datetime="2026-11-17T21:38:20+08:00">2026-11-17</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-rules" data-i18n="updates.rules.title">工作规则，修改后不用重启</h4>
+                <p data-i18n="updates.rules.description">在 axum web 的 System Prompt 页保存 SYSTEM.md / APPEND_SYSTEM.md，同一会话的下一次模型请求读取新规则，包括工具执行后的续请求。已发出的请求不被改写，项目的信任与优先级照旧。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.28" role="group" aria-labelledby="updates-0-1-28">
-          <header class="update-release-heading"><h3 id="updates-0-1-28">v0.1.28</h3></header>
+        <div class="update-release" id="updates-0-1-28" data-release="v0.1.28" role="group" aria-labelledby="updates-0-1-28-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-28-label"><a href="#updates-0-1-28">v0.1.28</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time><div><h3 data-i18n="updates.remote.title">可选：从微信连接当前会话</h3><p data-i18n="updates.remote.description">配置好 OpenClaw 与微信渠道插件后，可用 /remote on 绑定当前 Axum 会话，/remote off 解除。默认不监听；需要额外配置与认证，不是装好 Axum 就能直接使用，真实微信兼容性仍待验证。</p></div></article>
+            <article class="update-item" aria-labelledby="update-remote">
+              <div class="update-meta">
+                <time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-remote" data-i18n="updates.remote.title">可选：从微信连接当前会话</h4>
+                <p data-i18n="updates.remote.description">配置好 OpenClaw 与微信渠道插件后，可用 /remote on 绑定当前 Axum 会话，/remote off 解除。默认不监听；需要额外配置与认证，不是装好 Axum 就能直接使用，真实微信兼容性仍待验证。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.25" role="group" aria-labelledby="updates-0-1-25">
-          <header class="update-release-heading"><h3 id="updates-0-1-25">v0.1.25</h3></header>
+        <div class="update-release" id="updates-0-1-25" data-release="v0.1.25" role="group" aria-labelledby="updates-0-1-25-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-25-label"><a href="#updates-0-1-25">v0.1.25</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time><div><h3 data-i18n="updates.mcp.title">连接你已经在用的外部工具</h3><p data-i18n="updates.mcp.description">MCP 是连接外部工具的标准接口。用 axum mcp add 接入服务，axum mcp list 查看、axum mcp remove &lt;name&gt; 移除；会话中用 /mcp 检查连接，不需要另装 MCP 适配扩展。</p></div></article>
+            <article class="update-item" aria-labelledby="update-mcp">
+              <div class="update-meta">
+                <time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-mcp" data-i18n="updates.mcp.title">连接你已经在用的外部工具</h4>
+                <p data-i18n="updates.mcp.description">MCP 是连接外部工具的标准接口。用 axum mcp add 接入服务，axum mcp list 查看、axum mcp remove &lt;name&gt; 移除；会话中用 /mcp 检查连接，不需要另装 MCP 适配扩展。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.13" role="group" aria-labelledby="updates-0-1-13">
-          <header class="update-release-heading"><h3 id="updates-0-1-13">v0.1.13</h3></header>
+        <div class="update-release" id="updates-0-1-13" data-release="v0.1.13" role="group" aria-labelledby="updates-0-1-13-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-13-label"><a href="#updates-0-1-13">v0.1.13</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time><div><h3 data-i18n="updates.memory.title">项目约定，不必每次重新说明</h3><p data-i18n="updates.memory.description">用 /memory save 保存项目约定或个人偏好，/memory find 查找、/memory recall 带入对话。记忆保存在本地，跨会话保留，也支持 Android/Termux。</p></div></article>
+            <article class="update-item" aria-labelledby="update-memory">
+              <div class="update-meta">
+                <time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-memory" data-i18n="updates.memory.title">项目约定，不必每次重新说明</h4>
+                <p data-i18n="updates.memory.description">用 /memory save 保存项目约定或个人偏好，/memory find 查找、/memory recall 带入对话。记忆保存在本地，跨会话保留，也支持 Android/Termux。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.12" role="group" aria-labelledby="updates-0-1-12">
-          <header class="update-release-heading"><h3 id="updates-0-1-12">v0.1.12</h3></header>
+        <div class="update-release" id="updates-0-1-12" data-release="v0.1.12" role="group" aria-labelledby="updates-0-1-12-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-12-label"><a href="#updates-0-1-12">v0.1.12</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time><div><h3 data-i18n="updates.todo.title">任务做到哪一步，进度看得见</h3><p data-i18n="updates.todo.description">多步骤任务可由代理用 Todo 列出待办、正在进行和已完成的事项，终端进度面板同步显示。它展示代理记录的进度，不会自行执行清单里的任务。</p></div></article>
+            <article class="update-item" aria-labelledby="update-todo">
+              <div class="update-meta">
+                <time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-todo" data-i18n="updates.todo.title">任务做到哪一步，进度看得见</h4>
+                <p data-i18n="updates.todo.description">多步骤任务可由代理用 Todo 列出待办、正在进行和已完成的事项，终端进度面板同步显示。它展示代理记录的进度，不会自行执行清单里的任务。</p>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="update-release" data-release="v0.1.7" role="group" aria-labelledby="updates-0-1-7">
-          <header class="update-release-heading"><h3 id="updates-0-1-7">v0.1.7</h3></header>
+        <div class="update-release" id="updates-0-1-7" data-release="v0.1.7" role="group" aria-labelledby="updates-0-1-7-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-7-label"><a href="#updates-0-1-7">v0.1.7</a></h3></header>
           <div class="update-entries">
-        <article><time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time><div><h3 data-i18n="updates.webtools.title">查网页、找资料，不用离开任务</h3><p data-i18n="updates.webtools.description">代理可按需搜索网页、读取内容并整理带来源的资料。可在提示词中直接要求搜索或核对来源；联网能力取决于可用的搜索服务和网络，不会自动持续监控网页。</p></div></article>
+            <article class="update-item" aria-labelledby="update-webtools">
+              <div class="update-meta">
+                <time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time>
+              </div>
+              <div class="update-card">
+                <h4 id="update-webtools" data-i18n="updates.webtools.title">查网页、找资料，不用离开任务</h4>
+                <p data-i18n="updates.webtools.description">代理可按需搜索网页、读取内容并整理带来源的资料。可在提示词中直接要求搜索或核对来源；联网能力取决于可用的搜索服务和网络，不会自动持续监控网页。</p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
