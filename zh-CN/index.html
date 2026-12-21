@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=397142651799">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=7b453dc579a3" defer></script>
+  <script src="../i18n.js?v=5074da156c54" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -118,6 +118,7 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">当前稳定版为 0.1.32，main 开发版还有后续改进。下列条目按功能变更的实际提交时间排列；标记「开发中」的功能仍有各自列出的使用或验证限制。</p></div>
       <div class="updates-list">
+        <article><time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time><div><h3 data-i18n="updates.workspaceAgents.title">工作区规则，直接在网页里修改</h3><p data-i18n="updates.workspaceAgents.description">在系统提示词页切换到当前工作区 AGENTS.md，查看、修改并保存根目录的规则文件。切换时分别保留草稿，外部修改会阻止旧内容覆盖；不自动重新加载运行中的会话。main 开发版已支持，尚未收入 0.1.32 标签。</p></div></article>
         <article><time datetime="2026-12-20T21:10:41+08:00">2026-12-20</time><div><h3 data-i18n="updates.webRedesign.title">Web 配置，常用操作更清楚</h3><p data-i18n="updates.webRedesign.description">高级设置、规则编辑与列表操作按需展开，保存立即显示进度。删除确认支持键盘操作，也修复了触屏历史行缺少删除按钮的问题。main 开发版已支持，尚未收入 0.1.32 标签；实体触屏与非 Chromium 浏览器仍待验证。</p></div></article>
         <article><time datetime="2026-12-20T18:43:48+08:00">2026-12-20</time><div><h3 data-i18n="updates.inputPanel.title">输入框，更宽大舒展</h3><p data-i18n="updates.inputPanel.description">默认 Codex 风格输入框现在是完整的全宽灰色面板，正文上下各留一行，空输入也不再只是一条细灰线。多行输入随正文扩展，优化按钮、补全和快捷键照旧；classic 边框不变。main 开发版已支持，尚未收入 0.1.32 标签；更新后重开终端会话即可加载。</p></div></article>
         <article><time datetime="2026-12-20T16:01:55+08:00">2026-12-20</time><div><h3 data-i18n="updates.taskVisibility.title">任务收起后，问题和结果仍看得见</h3><p data-i18n="updates.taskVisibility.description">成功任务只折叠中间的处理过程，完整问题和最终回复保持可见。点击摘要可展开或收起过程；没有中间内容、失败、中止或等待确认时不自动收起。main 开发版已支持，尚未收入 0.1.32 标签；实机验收仍待完成。</p></div></article>
@@ -160,7 +161,7 @@
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">需要的时候，查一查</h3><p data-i18n="tool.web.description">搜索、网页提取与内容整理，Web 工具就在手边。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">和现有工具合拍</h3><p><span data-i18n="tool.mcp.before">用 </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> 接入项目需要的 MCP 服务。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">进度不用猜</h3><p data-i18n="tool.todo.description">Updated Plan 和 Todo 共用清单，清楚显示任务做到哪一步。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">在本地管理提供商、重试、提示词与全局 Hooks。0.1.32 与 main 已支持 Markdown 规则编辑与引用，Responses 缓存是否命中由提供商决定。main 开发版进一步精简界面，将高级设置、规则和列表操作改为按需展开；这轮重构尚未收入 0.1.32 标签。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">在本地管理提供商、重试、提示词与全局 Hooks。0.1.32 与 main 已支持 Markdown 规则编辑与引用，Responses 缓存是否命中由提供商决定。main 开发版将高级设置、规则和列表操作改为按需展开，也支持切换到工作区 AGENTS.md 编辑；切换保留独立草稿，保存不会自动重新加载运行中会话。以上 main 改进尚未收入 0.1.32 标签。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">代码搜索、AST、LSP 与 Node 调试由模型按需调用，也可在提示词中点名；不是自动后台动作。LSP 需要已有语言服务器。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum 搭档在等你" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">下一件好玩的事，从这里开始</p><h2 id="start-title" data-i18n="start.title">好了，动手吧。</h2><p class="start-description" data-i18n="start.description">装好你的搭档。打开终端。剩下的，一起做。</p>
