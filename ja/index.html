@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=29740f4e0548" defer></script>
+  <script src="../i18n.js?v=9454ec8ca35a" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -123,9 +123,9 @@
     </section>
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近、できるようになったこと</p><h2 id="updates-title" data-i18n="updates.title">使いやすく、わかりやすく。</h2><p class="updates-intro" data-i18n="updates.intro">追加・修正された機能と、使い方の変化を紹介します。</p></div>
-      <div class="updates-list">
-        <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
-          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">開発中</span></header>
+      <div class="updates-list" id="updates-main">
+        <div class="update-release" id="updates-0-1-33" data-release="v0.1.33" role="group" aria-labelledby="updates-0-1-33-label">
+          <header class="update-release-heading"><h3 id="updates-0-1-33-label"><a href="#updates-0-1-33">v0.1.33</a></h3><span class="update-release-badge" data-i18n="updates.stable">最新の安定版</span></header>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-toolDisplay">
               <div class="update-meta">
@@ -195,8 +195,11 @@
           </div>
         </div>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <div class="update-release" id="updates-0-1-32" data-release="v0.1.32" role="group" aria-labelledby="updates-0-1-32-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-32-label"><a href="#updates-0-1-32">v0.1.32</a></h3><span class="update-release-badge" data-i18n="updates.stable">最新の安定版</span></header>
+        <details class="update-release" id="updates-0-1-32" data-release="v0.1.32">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.32</span>
+            <time datetime="2026-12-20">2026-12-20</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-webClarity">
               <div class="update-meta">
@@ -368,7 +371,7 @@
               </div>
             </article>
           </div>
-        </div>
+        </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
         <details class="update-release" id="updates-0-1-31" data-release="v0.1.31">
           <summary class="update-release-heading update-summary">
@@ -598,16 +601,16 @@
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">必要なときに、調べる</h3><p data-i18n="tool.web.description">検索、ページの読み取り、情報の整理。Web ツールはすぐそばに。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">いつもの道具とつながる</h3><p><span data-i18n="tool.mcp.before"></span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> で必要な MCP サービスに接続。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">進み具合が見える</h3><p data-i18n="tool.todo.description">Updated Plan と Todo が同じ一覧を使い、作業がどこまで進んだかを表示。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">プロバイダー、リトライ、プロンプト、グローバル Hooks をローカルで管理。0.1.32 と main は Markdown ルールの編集と参照に対応し、Responses キャッシュのヒットは提供元が決めます。main は詳細設定、ルール、一覧の操作を必要時に展開し、作業フォルダーの AGENTS.md 編集と個別の下書きにも対応します。保存は実行中セッションの自動再読込を行いません。これらの main 改善は 0.1.32 タグには未収録です。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">プロバイダー、リトライ、プロンプト、グローバル Hooks をローカルで管理。0.1.33 は詳細設定・ルール・一覧の操作を必要時に展開し、作業フォルダーの AGENTS.md 編集と個別の下書きにも対応します。Markdown ルールの編集と参照に対応し、Responses キャッシュのヒットは提供元が決めます。保存は実行中セッションの自動再読込を行いません。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">コード検索、AST、LSP、Node デバッグはモデルが必要に応じて呼び出すツールです。プロンプトで指定できます。自動でバックグラウンド実行はせず、LSP には既存の言語サーバーが必要です。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum の相棒が待っています" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">次のおもしろいことは、ここから。</p><h2 id="start-title" data-i18n="start.title">さあ、作ろう。</h2><p class="start-description" data-i18n="start.description">相棒をインストールして、ターミナルを開こう。あとは、一緒に。</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="インストール先を選択" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">ターミナルでインストール。Node.js ≥ 22.19.0 と npm ≥ 9 が必要です。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="インストールコマンドをコピー" title="インストールコマンドをコピー" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">次に実行：</span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">Node.js を入手 ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
       <p class="update-guide"><span data-i18n="update.latest.before">更新は </span><code>axum update</code><span data-i18n="update.latest.after"> で main ブランチから取得。</span><br><span data-i18n="update.versions.before"></span><code>axum versions</code><span data-i18n="update.versions.after"> でリリースタグを確認。特定のバージョンは axum update &lt;version&gt; でインストールできます。</span><br><span data-i18n="update.note">旧版で更新できない場合は、上のインストールコマンドを再実行してください。</span></p>
-      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>main 開発版で対応（リリースタグには未収録）：<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次のモデル応答で数値に戻ります。Codex は残り、Classic は使用済みのコンテキスト割合を表示します。</p>
-      <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>開発中：ツール呼び出しを Codex スタイルのコンパクトな見出しと字下げした結果で表示します。タスクの要約をクリックして開き、もう一度クリックして閉じられます。ツールの結果をクリックすると、そのツールだけを開閉します。質問の全文と最終回答は表示したままで、失敗・中止・確認待ちの保護は変更しません。実際のターミナルとシステムのクリップボードは未検証です。更新後に <code>axum code</code> を開き直すと新しい表示を読み込みます。</p>
-      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>開発中：<code>fullTools:true</code> で、主 Agent の有効なファイル、コマンド、Web、MCP、コード解析、メモリ、進捗ツールを利用し、現在の設定・指示・スキル説明も引き継ぎます。操作は親の承認経路を通り、会話履歴の継承と再帰的な派遣は行いません。派遣は標準で無効のため、起動前に <code>AXUM_SUBAGENT_DISPATCH=1</code> を設定してください。既定の scoped モードは維持します。</p>
+      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 で対応：<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次のモデル応答で数値に戻ります。Codex は残り、Classic は使用済みのコンテキスト割合を表示します。</p>
+      <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>試験的：ツール呼び出しを Codex スタイルのコンパクトな見出しと字下げした結果で表示します。タスクの要約をクリックして開き、もう一度クリックして閉じられます。ツールの結果をクリックすると、そのツールだけを開閉します。質問の全文と最終回答は表示したままで、失敗・中止・確認待ちの保護は変更しません。実際のターミナルとシステムのクリップボードは未検証です。更新後に <code>axum code</code> を開き直すと新しい表示を読み込みます。</p>
+      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>試験的：<code>fullTools:true</code> で、主 Agent の有効なファイル、コマンド、Web、MCP、コード解析、メモリ、進捗ツールを利用し、現在の設定・指示・スキル説明も引き継ぎます。操作は親の承認経路を通り、会話履歴の継承と再帰的な派遣は行いません。派遣は標準で無効のため、起動前に <code>AXUM_SUBAGENT_DISPATCH=1</code> を設定してください。既定の scoped モードは維持します。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">モデルを設定するには </span><code>axum web</code><span data-i18n="start.note.after"> を実行し、Provider を追加。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md#クイックスタート" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">インストールガイド ↗</a></p>
     </div></section>
   </main>

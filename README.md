@@ -85,17 +85,17 @@ Global installation also registers `code` and `pi`. `pi` uses the same entry as 
 
 In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
 
-Available on main (not included in a release tag): after `/compact`, unknown context usage is shown as `—%` until the next model response supplies usage. Codex shows context remaining; Classic shows context used. The old percentage is cleared immediately.
+Available in 0.1.33: after `/compact`, unknown context usage is shown as `—%` until the next model response supplies usage. Codex shows context remaining; Classic shows context used. The old percentage is cleared immediately.
 
-On main (not included in the `v0.1.32` tag), the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
+In 0.1.33, the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
 
-### Task output (in development)
+### Task output (experimental)
 
-Available on main: successful terminal tasks fold only the intermediate work, keeping the full question and final reply visible. Click the summary between them to expand or hide the work; it retains status and duration. Tasks without intermediate content or an identifiable final reply do not auto-fold. Running, failed, aborted and confirmation-waiting work stays expanded; manually expanded tasks stay open across later updates and same-process session re-entry. Legacy records without reliable completion metadata stay expanded. No output or model context is deleted.
+Successful terminal tasks fold only the intermediate work, keeping the full question and final reply visible. Click the summary between them to expand or hide the work; it retains status and duration. Tasks without intermediate content or an identifiable final reply do not auto-fold. Running, failed, aborted and confirmation-waiting work stays expanded; manually expanded tasks stay open across later updates and same-process session re-entry. Legacy records without reliable completion metadata stay expanded. No output or model context is deleted.
 
-Available on main (not included in a release tag): ordinary tool calls use a compact display matching the Codex-style input and Updated Plan, with a leading `•`, indented results, and recognizable running and failure states. Specialized diffs, self-rendered tools, images, and full-output notices remain available. Click a task summary to expand the intermediate work, then click the same summary again to collapse it. Clicking a tool result only toggles that tool, not the whole task. Manual choices survive later updates and same-process session re-entry, but you can still toggle them again. Failure, abort, and confirmation-waiting protections are unchanged. Isolated SDK checks passed; real-terminal and system-clipboard validation is pending. Reopen `axum code` after updating to load the new display; running sessions do not hot-reload it.
+Available in 0.1.33: ordinary tool calls use a compact display matching the Codex-style input and Updated Plan, with a leading `•`, indented results, and recognizable running and failure states. Specialized diffs, self-rendered tools, images, and full-output notices remain available. Click a task summary to expand the intermediate work, then click the same summary again to collapse it. Clicking a tool result only toggles that tool, not the whole task. Manual choices survive later updates and same-process session re-entry, but you can still toggle them again. Failure, abort, and confirmation-waiting protections are unchanged. Isolated SDK checks passed; real-terminal and system-clipboard validation is pending. Reopen `axum code` after updating to load the new display; running sessions do not hot-reload it.
 
-0.1.32 includes the experimental whole-task folding feature and removes the browser `axum chat` command; the question-and-result refinement above is not included in the 0.1.32 tag. Use `axum update` to get the main improvements, `axum code` for tasks and `axum web` for workspace settings; existing sessions and configuration are preserved. Real-terminal validation is still pending.
+0.1.33 includes these experimental task-output improvements. The browser `axum chat` command remains removed. Use `axum update` to update, `axum code` for tasks and `axum web` for workspace settings; existing sessions and configuration are preserved. Real-terminal validation is still pending.
 
 ### Task reminders
 
@@ -119,7 +119,7 @@ Identity checks currently support Linux and Android/Termux. Other platforms repo
 
 Use **Provider** in `axum web`:
 
-On main, provider preferences, rule editing and list actions expand on demand. Use **Advanced settings**, **Rules** or the row’s **More actions** button. Saves show progress immediately; deleting still requires confirmation. This redesign is not included in the 0.1.32 tag; physical touch devices and non-Chromium browsers still need testing.
+In 0.1.33, provider preferences, rule editing and list actions expand on demand. Use **Advanced settings**, **Rules** or the row’s **More actions** button. Saves show progress immediately; deleting still requires confirmation. Physical touch devices and non-Chromium browsers still need testing.
 
 - Choose the API form and enter the **Base URL**, credentials and **Model**. If the endpoint has no model list, enter the model ID manually.
 - OpenAI-compatible endpoints use `openai-completions`. Anthropic's native form is `anthropic-messages`, with `https://api.anthropic.com` as its base URL, without `/v1`.
@@ -135,7 +135,7 @@ For multi-step work, ask the agent to use `update_plan`. Its **Updated Plan** ch
 
 This records progress only: it does not execute tasks or approve a proposal. It does not add model requests by itself.
 
-Available on main (not included in the `v0.1.32` tag): terminal displays for `todo` and `update_plan` follow Codex, with □ for pending steps, a bold active step, and dimmed, struck-through ✔ completed steps. Wrapped lines stay aligned; long lists prioritize current work, and `/todo` still shows the full list. Tool calls also avoid repeated parsing and data copies while retaining permission checks and live configuration changes.
+Available in 0.1.33: terminal displays for `todo` and `update_plan` follow Codex, with □ for pending steps, a bold active step, and dimmed, struck-through ✔ completed steps. Wrapped lines stay aligned; long lists prioritize current work, and `/todo` still shows the full list. Tool calls also avoid repeated parsing and data copies while retaining permission checks and live configuration changes.
 
 ## Plan Mode
 
@@ -171,7 +171,7 @@ Automatic retry is **off by default**. Enable and configure it in the Retry page
 
 Use **System Prompt** in `axum web` to edit global or project `SYSTEM.md` / `APPEND_SYSTEM.md`. The UI shows a diff and refuses to overwrite an externally changed file.
 
-**Available on main, not included in the `v0.1.32` tag:** select **Workspace AGENTS.md** in the File dropdown to edit the root file of the directory where `axum web` was started. Existing `AGENTS.md`, `AGENTS.MD` or `agents.md` is used in that order; if none exists, saving creates `AGENTS.md`. File switching keeps separate in-memory drafts. Use **Reload file** to discard changes only after confirmation; externally changed files block stale saves. This does not edit global or parent rules, follow symbolic links, change runtime discovery or trust, or automatically reload AGENTS in a running session. Reload resources or reopen the session to pick up changes; an existing `AGENTS.override.md` retains priority. Lowercase `agents.md` is editable, but the runtime still discovers the standard uppercase names. Refresh restores the selection, not unsaved drafts.
+**Available in `v0.1.33`:** select **Workspace AGENTS.md** in the File dropdown to edit the root file of the directory where `axum web` was started. Existing `AGENTS.md`, `AGENTS.MD` or `agents.md` is used in that order; if none exists, saving creates `AGENTS.md`. File switching keeps separate in-memory drafts. Use **Reload file** to discard changes only after confirmation; externally changed files block stale saves. This does not edit global or parent rules, follow symbolic links, change runtime discovery or trust, or automatically reload AGENTS in a running session. Reload resources or reopen the session to pick up changes; an existing `AGENTS.override.md` retains priority. Lowercase `agents.md` is editable, but the runtime still discovers the standard uppercase names. Refresh restores the selection, not unsaved drafts.
 
 Saved rules are picked up by subsequent requests in the same session without a restart. Project trust and prompt priority still apply.
 
@@ -184,10 +184,10 @@ Also available in 0.1.32 and on main: OpenAI Responses and Codex Responses reque
 ```sh
 axum update
 axum versions
-axum update 0.1.32
+axum update 0.1.33
 ```
 
-Without a version, `update` installs the package built from main. A version such as `0.1.32` or `v0.1.32` selects that published package. Updates appear after Pages deployment and CDN cache refresh.
+Without a version, `update` installs the package built from main. A version such as `0.1.33` or `v0.1.33` selects that published package. Updates appear after Pages deployment and CDN cache refresh.
 
 If an old client still uses GitHub source-archive URLs, reinstall with the [Quick Start installation command](#quick-start). There is no need to clone the private source repository or erase your configuration.
 
