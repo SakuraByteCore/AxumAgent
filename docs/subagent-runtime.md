@@ -2,7 +2,7 @@
 
 ## Default: controlled-pi
 
-`dispatch_agent` is the only model-callable dispatch entry. Omitted backend selects **controlled-pi**, using bundled Pi SDK 0.99.2 and the current main-agent model/provider authentication. No Docker, new API key, external CLI, separate login or deployment setup is required. OAR was abandoned; its former Codex/Claude backends are retired, not default or optional deployment paths. Explicit retired backend requests fail clearly rather than starting a different runtime.
+`dispatch_agent` is the only model-callable dispatch entry. Dispatch is off by default; enable it explicitly with `AXUM_SUBAGENT_DISPATCH=1` before startup. Omitted backend selects **controlled-pi**, using the bundled Pi SDK and the current main-agent model/provider authentication. No Docker, new API key, external CLI, separate login or deployment setup is required. Retired OAR/Codex/Claude backend requests fail rather than silently starting a different runtime.
 
 Each dispatch is an independent one-shot context, not a fork of parent conversation history. Package the complete goal, necessary source/context, owned paths, non-goals, input/output interfaces and acceptance checks. Historical tasks are not automatically replayed.
 
@@ -14,9 +14,13 @@ The parent collects all required results, inspects scoped changes and failure/pa
 
 ## Live parent tool bridge and permissions
 
-Tool-dispatched workers use the live parent `ExtensionToolContext.executeTool` bridge: allowed builtin tools re-enter the actual parent validation, hooks and approval chain with builtin provenance. The child tool set intersects the parent active builtin tools; custom tools and recursive delegation are not forwarded. Missing proxies must not fall back to raw builtin mutation. Automatic/custom child extension discovery is disabled; only the explicit bundled response companion is loaded.
+Tool-dispatched workers use the live parent `ExtensionToolContext.executeTool` bridge. In default scoped mode, verified builtin/read/search/web/LSP tools re-enter parent validation, hooks and approval. In explicit **`fullTools:true` mode**, every active parent tool except `dispatch_agent` is inherited, including custom file tools, shell, web, MCP, code analysis, memory, Todo and management tools. Tool schemas, prompt snippets, guidelines, results and progress callbacks are preserved. Missing proxies never fall back to raw mutation. Automatic/custom child extension discovery remains disabled.
 
-Omitting `writeScope` means read-only. Writable dispatch requires explicit owned paths inside cwd and the live bridge. `write`/`edit` targets are canonically checked, including symlink resolution; out-of-scope targets and dangling symlinks fail closed. Overlapping child write scopes reject; terminal execution releases ownership. Parent revocation, replaced/disposed contexts, shutdown and inactive/closed child capabilities invalidate access. Legacy SDK or slash-command contexts without the live bridge remain read/search-only; writable requests fail visibly.
+In scoped mode, omitting `writeScope` means read-only. Writable scoped dispatch requires explicit owned paths inside cwd and the live bridge. `write`/`edit` targets are canonically checked, including symlink resolution; out-of-scope targets and dangling symlinks fail closed. Overlapping child write scopes reject; terminal execution releases ownership. Parent revocation, replaced/disposed contexts, shutdown and inactive/closed child capabilities invalidate access. Legacy SDK or slash-command contexts without the live bridge remain read/search-only; writable requests fail visibly.
+
+Full mode holds a workspace-wide exclusive child lock and uses the same parent-approved commands without an extra child command allowlist. Do not combine `fullTools:true` with `writeScope` or `testCommands`; ambiguous combinations are rejected before startup. Choose scoped mode with disjoint owned paths for concurrent writers.
+
+Children inherit the parent's current effective settings (including in-memory overrides) and system prompt at dispatch time, including project instructions and skill descriptions. Explicit child system-prompt/resource flags remain supported. Conversation history is not copied; child capability lists and recursive-dispatch restrictions remain authoritative. Session-level tools run in the parent context, not a separate child UI, memory store, Todo panel or scheduler.
 
 Workers have no shell by default. `testCommands` requires explicit `writeScope` and the live bridge, authorizes **only exact command strings**, and still passes each execution through parent hooks/approval. It takes a workspace-wide exclusive child lock. Put the required checks in the task and pass their exact shell strings in `testCommands` if child execution is authorized; describing a check in prose alone does not grant shell access.
 
@@ -24,9 +28,9 @@ These guards are **not an OS, shell or filesystem sandbox**. Approved test/repos
 
 ## Lifecycle and compatibility
 
-`manage_agent` supports **status / wait / interrupt / close only**. Wait expiry observes state and never cancels work. Interrupt stops the current task; close explicitly tears down the child. New requirements require a new incremental dispatch after inspecting existing effects: no send/resume/rebase, in-memory continuation or automatic replay. Cancellation/deadline partial evidence must not be reported as successful completion; there is no automatic rollback of writes or retry of side effects.
+`manage_agent` supports **history / status / wait / interrupt / close**. History queries persisted results in the current workspace; old unfinished records become `unknown_after_restart`, never resumed workers. Wait expiry observes state and never cancels work. Interrupt stops the current task; close explicitly tears down the child. New requirements require a new incremental dispatch after inspecting existing effects: no send/resume/rebase or automatic replay. Cancellation partial evidence is not successful completion; writes are not automatically rolled back.
 
-There is no default task deadline. An explicit timeout includes startup and is distinct from wait observation timeout. `/agent` uses the same independent one-shot runtime but remains read-only without a live tool bridge; legacy slash contexts do not grant writable scope or shell execution. `/dispatch` and `/quick` guide the parent to dispatch; `/quick` has no implicit time budget.
+Child tasks have no execution timeout. A wait timeout only ends observation. `/agent` is disabled and starts no task. `/dispatch` and `/quick` guide the parent to dispatch when enabled; `/quick` has no implicit time budget. Legacy slash contexts without a live bridge do not grant mutation or shell execution.
 
 Managed policy **v1–v6 migrates to v7**, replacing the managed policy while preserving surrounding custom text. Historical session data is neither deleted nor replayed. Legacy supervisor extension/package aliases remain blocked; no second model dispatch tool is introduced.
 

@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=a12ee408d28b" defer></script>
+  <script src="../i18n.js?v=29740f4e0548" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -607,6 +607,7 @@
       <p class="update-guide"><span data-i18n="update.latest.before">Later, run </span><code>axum update</code><span data-i18n="update.latest.after"> to get updates from main.</span><br><span data-i18n="update.versions.before">Use </span><code>axum versions</code><span data-i18n="update.versions.after"> to list release tags, or axum update &lt;version&gt; to install a specific version.</span><br><span data-i18n="update.note">If an old updater fails, rerun the install command above.</span></p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>Available on main (not included in a release tag): after <code>/compact</code>, unknown usage displays <code>—%</code> until the next model response. Codex shows context remaining; Classic shows context used.</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>In development: tool calls use compact Codex-style titles and indented results. Click a task summary to expand, then click again to collapse; clicking a tool result only toggles that tool. The full question and final reply stay visible, with failure, abort, and confirmation-waiting protections unchanged. Real-terminal and system-clipboard validation is pending. Reopen <code>axum code</code> after updating to load the new display.</p>
+      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>In development: with <code>fullTools:true</code>, children reuse active main-agent tools for files, commands, web, MCP, code analysis, memory and task progress, along with current settings, instructions and skill descriptions. Operations still use parent approval; conversation history and recursive dispatch are excluded. Dispatch is off by default; set <code>AXUM_SUBAGENT_DISPATCH=1</code> before startup. Scoped mode remains the default.</p>
       <p class="start-footnote"><span data-i18n="start.note.before">Ready to choose a model? Run </span><code>axum web</code><span data-i18n="start.note.after"> and add your provider.</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md#quick-start" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">Full installation guide ↗</a></p>
     </div></section>
   </main>
