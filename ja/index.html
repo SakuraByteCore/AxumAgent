@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=5baa2a690b98" defer></script>
+  <script src="../i18n.js?v=10bbb3e3a3f8" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -594,6 +594,7 @@
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="インストール先を選択" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">ターミナルでインストール。Node.js ≥ 22.19.0 と npm ≥ 9 が必要です。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="インストールコマンドをコピー" title="インストールコマンドをコピー" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">次に実行：</span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">Node.js を入手 ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
       <p class="update-guide"><span data-i18n="update.latest.before">更新は </span><code>axum update</code><span data-i18n="update.latest.after"> で main ブランチから取得。</span><br><span data-i18n="update.versions.before"></span><code>axum versions</code><span data-i18n="update.versions.after"> でリリースタグを確認。特定のバージョンは axum update &lt;version&gt; でインストールできます。</span><br><span data-i18n="update.note">旧版で更新できない場合は、上のインストールコマンドを再実行してください。</span></p>
+      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>main 開発版で対応（リリースタグには未収録）：<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次のモデル応答で数値に戻ります。Codex は残り、Classic は使用済みのコンテキスト割合を表示します。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">モデルを設定するには </span><code>axum web</code><span data-i18n="start.note.after"> を実行し、Provider を追加。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md#クイックスタート" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">インストールガイド ↗</a></p>
     </div></section>
   </main>

@@ -85,6 +85,8 @@ Global installation also registers `code` and `pi`. `pi` uses the same entry as 
 
 In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
 
+Available on main (not included in a release tag): after `/compact`, unknown context usage is shown as `—%` until the next model response supplies usage. Codex shows context remaining; Classic shows context used. The old percentage is cleared immediately.
+
 On main (not included in the `v0.1.32` tag), the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
 
 ### Task output (in development)
