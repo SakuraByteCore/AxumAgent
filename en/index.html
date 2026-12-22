@@ -31,9 +31,9 @@
   <title data-i18n="meta.title">Axum Agent | Coding agent for desktop and Android</title>
   <script id="site-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurabytecore.github.io/AxumAgent/#website","name":"Axum Agent","url":"https://sakurabytecore.github.io/AxumAgent/","inLanguage":["zh-CN","en","ja"]},{"@type":"WebPage","@id":"https://sakurabytecore.github.io/AxumAgent/en/#webpage","url":"https://sakurabytecore.github.io/AxumAgent/en/","name":"Axum Agent | Coding agent for desktop and Android","description":"A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update on desktop or Android/Termux.","inLanguage":"en","isPartOf":{"@id":"https://sakurabytecore.github.io/AxumAgent/#website"},"about":{"@id":"https://sakurabytecore.github.io/AxumAgent/#software"}},{"@type":"SoftwareApplication","@id":"https://sakurabytecore.github.io/AxumAgent/#software","name":"Axum Agent","description":"A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update on desktop or Android/Termux.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux, Android","runtimePlatform":"Node.js >= 22.19.0","license":"https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE"}]}</script>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
+  <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=6815de514182" defer></script>
+  <script src="../i18n.js?v=8927a648228b" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -133,9 +133,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-responseGuard" data-i18n="updates.responseGuard.title">Fewer false continuations, quieter recovery</h4>
-                <p data-i18n="updates.responseGuard.description">Error detection no longer scans generated replies or mistakes IDs and counts for error codes. Authentication, permission and quota failures do not trigger repeated continuations. Transient failures still recover within a retry limit, without a notice on every attempt by default.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.responseGuard.note">Reopen the terminal session after updating. Explicitly enabled recovery notices remain active; exhaustion and delivery failures still warn. Native retry and compaction settings are unchanged.</span></p>
+                <h4 id="update-responseGuard" data-i18n="updates.responseGuard.title">Fix false continuations and reduce recovery notices</h4>
+                <p data-i18n="updates.responseGuard.description">Fixes replies, IDs and counts being mistaken for errors. Authentication, permission and quota failures no longer repeat; transient failures still recover within a retry limit.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.responseGuard.note">Reopen the terminal session after updating. Recovery notices are off by default. Explicitly enabled notices remain active; exhaustion and delivery failures still warn. Native retry and compaction settings are unchanged.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-promptInteraction">
@@ -145,7 +145,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.performance">Performance</p>
                 <h4 id="update-promptInteraction" data-i18n="updates.promptInteraction.title">Smoother prompt optimization</h4>
-                <p data-i18n="updates.promptInteraction.description">Does less display work on repeated editor refreshes and gives cancellation a turn during large response bursts. Success still only replaces the draft without sending it; cancellation and single-step undo stay unchanged.</p>
+                <p data-i18n="updates.promptInteraction.description">Reduces repeated refreshes during prompt optimization and keeps cancellation responsive during response bursts. Success replaces the draft without sending it; cancellation and single-step undo are unchanged.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptInteraction.note">Reopen the terminal session after updating. Supports Codex and classic appearances; model network latency is unchanged.</span></p>
               </div>
             </article>
@@ -155,9 +155,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-reasoningRecovery" data-i18n="updates.reasoningRecovery.title">Fix repeated failures when resuming interrupted work</h4>
-                <p data-i18n="updates.reasoningRecovery.description">When the model service rejects encrypted reasoning from earlier turns, removes those items from the current request and retries once. User instructions, completed tool results and session history stay intact, without clearing the conversation.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.reasoningRecovery.note">Reopen the session after updating, then resume. Supports Responses over HTTP and WebSocket. Explicit cancellation is respected; other service failures still follow existing retry limits.</span></p>
+                <h4 id="update-reasoningRecovery" data-i18n="updates.reasoningRecovery.title">Fix resuming interrupted work</h4>
+                <p data-i18n="updates.reasoningRecovery.description">When a service rejects earlier encrypted reasoning, removes it from the current request and retries once. Instructions, tool results and session history stay intact.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.reasoningRecovery.note">Reopen the session after updating. Supports Responses over HTTP and WebSocket; no conversation reset is needed. Explicit cancellation is respected; other failures follow existing retry limits.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-toolTree">
@@ -166,9 +166,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-toolTree" data-i18n="updates.toolTree.title">Clearer tool calls, Codex-style</h4>
-                <p data-i18n="updates.toolTree.description">Command headings show running, completed or failed calls. Results follow directly below, with a tree marker and consistent indentation. Unknown tools start with compact arguments; click to view their full content. Diffs, images and full-output notices are unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolTree.note">Reopen your terminal session after updating. Automated terminal checks passed; physical-screen and system-clipboard validation is pending.</span></p>
+                <h4 id="update-toolTree" data-i18n="updates.toolTree.title">Clearer tool-call status</h4>
+                <p data-i18n="updates.toolTree.description">Command headings show running, completed and failed states, with results directly below in a tree layout. Unknown tools show compact arguments; click to expand.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolTree.note">Reopen the terminal session after updating. Diffs, images and full-output notices are unchanged. Automated checks passed; physical-screen and system-clipboard validation is pending.</span></p>
               </div>
             </article>
           </div>
@@ -187,9 +187,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">Compact tools that expand and collapse</h4>
-                <p data-i18n="updates.toolDisplay.description">Tool calls use a compact Codex-style display with less background clutter and clearer running and failure states. Click a task summary to expand, then click again to collapse the intermediate work. The full question and final reply stay visible, and tool results expand independently. Permissions and error protections are unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolDisplay.note">Reopen your terminal session after updating to load the new display. Real-terminal and system-clipboard validation is pending.</span></p>
+                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">Compact, independently expandable tools</h4>
+                <p data-i18n="updates.toolDisplay.description">Compact Codex-style tool calls make running and failed states clearer. Click summaries to fold intermediate work; the question and final reply stay visible, and tool results expand independently.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolDisplay.note">Reopen your terminal session after updating. Permissions and error protections are unchanged; real-terminal and system-clipboard validation is pending.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-workspaceAgents">
@@ -210,7 +210,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-webRedesign" data-i18n="updates.webRedesign.title">Clearer everyday web settings</h4>
-                <p data-i18n="updates.webRedesign.description">Open advanced settings, rule editing, and list actions only when needed. Saving shows feedback immediately. You can confirm deletion with the keyboard, and the delete button stays visible for history entries on touch screens.</p>
+                <p data-i18n="updates.webRedesign.description">Open advanced settings, rules and list actions on demand, with immediate save feedback. Confirm deletion by keyboard; history delete buttons stay visible on touch screens.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.webRedesign.note">Physical touch devices and non-Chromium browsers still need testing.</span></p>
               </div>
             </article>
@@ -221,7 +221,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-inputPanel" data-i18n="updates.inputPanel.title">A roomier gray input panel</h4>
-                <p data-i18n="updates.inputPanel.description">The default Codex-style input is a full-width gray panel with a blank row above and below the draft, even when empty. It grows with multiline input. The optimizer, completions, shortcuts, and classic borders stay the same.</p>
+                <p data-i18n="updates.inputPanel.description">Codex input becomes a full-width gray panel with blank rows above and below, even when empty, and grows with multiline drafts. Optimizer, completions, shortcuts and classic borders are unchanged.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.inputPanel.note">Reopen your terminal session after updating.</span></p>
               </div>
             </article>
@@ -231,8 +231,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-taskVisibility" data-i18n="updates.taskVisibility.title">Keep the question and result visible after folding</h4>
-                <p data-i18n="updates.taskVisibility.description">When a task succeeds, only the intermediate work folds. The full question and final reply stay visible. Click the summary to expand or collapse the work. Tasks without intermediate work, or those that fail, stop, or await confirmation, do not fold automatically.</p>
+                <h4 id="update-taskVisibility" data-i18n="updates.taskVisibility.title">Keep questions and results visible when folding</h4>
+                <p data-i18n="updates.taskVisibility.description">Successful tasks fold only intermediate work; the full question and final reply stay visible. Click the summary to toggle; empty, failed, stopped or confirmation-waiting tasks never auto-fold.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskVisibility.note">Testing in a real terminal is pending.</span></p>
               </div>
             </article>
@@ -243,7 +243,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">Tools</p>
                 <h4 id="update-toolEfficiency" data-i18n="updates.toolEfficiency.title">Smoother tools, clearer progress</h4>
-                <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>Tool calls avoid repeated work. Todo and Updated Plan now share a Codex-style display that highlights the active step and dims completed items. Long lists prioritize current work; use <code>/todo</code> to see the full list. Permission checks are unchanged.</p>
+                <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>Reduces repeated tool work. Todo and Updated Plan share a Codex-style display emphasizing active steps and dimming completed ones; <code>/todo</code> shows the full list, with permission checks unchanged.</p>
               </div>
             </article>
           </div>
@@ -262,7 +262,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-webClarity" data-i18n="updates.webClarity.title">A cleaner web configuration page</h4>
-                <p data-i18n="updates.webClarity.description">Removes repeated instructions and unnecessary placeholders. Collapsed diff previews no longer leave blank space. Essential guidance and the Show diff button remain.</p>
+                <p data-i18n="updates.webClarity.description">Removes repeated instructions, placeholders and blank space from collapsed diff previews, keeping essential guidance and the Show diff button.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-ruleEditor">
@@ -272,7 +272,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-ruleEditor" data-i18n="updates.ruleEditor.title">Manage rule files directly in the web UI</h4>
-                <p data-i18n="updates.ruleEditor.description">Create, edit, or delete Markdown rules in the Prompt tab. Use the control beside Content to insert the selected file path, then save the prompt to apply it. Unchanged request prefixes are easier to cache.</p>
+                <p data-i18n="updates.ruleEditor.description">Manage Markdown rules in the Prompt tab and insert the selected file path beside Content, then save to apply. Unchanged request prefixes are easier to cache.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.ruleEditor.note">The provider determines cache hits and billing.</span></p>
               </div>
             </article>
@@ -282,8 +282,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.planning">Planning</p>
-                <h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">Follow task progress, Codex-style</h4>
-                <p data-i18n="updates.updatedPlan.description" data-i18n-inline>The new Updated Plan checklist shows pending, in-progress and completed steps. Use <code>/todo</code> to view or edit the same list, with progress restored when reopening a session. Reinstalling no longer fails to load the plan tool.</p>
+                <h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">A task checklist that restores progress</h4>
+                <p data-i18n="updates.updatedPlan.description" data-i18n-inline>Adds Updated Plan with pending, active and completed steps; <code>/todo</code> views or edits the list, with progress restored on reopening. Fixes plan-tool loading after reinstalling.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.updatedPlan.note">The list only records progress; it does not execute tasks or approve plans.</span></p>
               </div>
             </article>
@@ -305,8 +305,8 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-taskOutput" data-i18n="updates.taskOutput.title">Completed tasks fold into one line</h4>
-                <p data-i18n="updates.taskOutput.description" data-i18n-inline>Successful tasks fold into one line with a title, status and duration. Click to expand. Running, failed, stopped, confirmation-waiting, and manually expanded tasks do not fold automatically. Browser-based <code>axum chat</code> is gone; <code>axum web</code> settings, the desktop entry, and existing sessions remain.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskOutput.note">Testing in a real terminal is pending.</span></p>
+                <p data-i18n="updates.taskOutput.description" data-i18n-inline>Successful tasks fold into one line with a title, status and duration; click to expand. Removes browser-based <code>axum chat</code>, keeping <code>axum web</code> settings, the desktop entry and existing sessions.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskOutput.note">Running, failed, stopped, confirmation-waiting and manually expanded tasks do not auto-fold. Testing in a real terminal is pending.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-search">
@@ -359,7 +359,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-providers" data-i18n="updates.providers.title">Save model settings and keep working</h4>
-                <p data-i18n="updates.providers.description" data-i18n-inline>Change the current model’s connection, reasoning level and output limit in <code>axum web</code>. Running regular terminal sessions use them on the next request, without interrupting requests already sent or switching models when you save another provider.</p>
+                <p data-i18n="updates.providers.description" data-i18n-inline>Model connection, reasoning and output settings in <code>axum web</code> apply to regular terminal sessions on the next request, without interrupting requests or switching models when you save another provider.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-editor">
@@ -368,9 +368,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-editor" data-i18n="updates.editor.title">Improve your prompt without losing your draft</h4>
-                <p data-i18n="updates.editor.description" data-i18n-inline><kbd>Alt+O</kbd> improves an unsent prompt, even while a task runs. It replaces the draft without sending it; <kbd>Esc</kbd> cancels and keeps the original. <kbd>Alt+C</kbd> continues an existing task while keeping your draft, only when idle, with no queued input and plan mode off.</p>
-                <p data-i18n="updates.editor.history">See total task time after completion, including when you reopen the session. Prompt history keeps up to 100 unique entries in latest-use order.</p>
+                <h4 id="update-editor" data-i18n="updates.editor.title">Improve drafts and continue existing tasks</h4>
+                <p data-i18n="updates.editor.description" data-i18n-inline><kbd>Alt+O</kbd> improves drafts, even while a task runs, without sending; <kbd>Esc</kbd> cancels and keeps the original. <kbd>Alt+C</kbd> continues work with your draft intact, only when idle, with no queued input and plan mode off.</p>
+                <p data-i18n="updates.editor.history">Total task time survives session reopening; prompt history keeps up to 100 unique entries in latest-use order.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-hooks">
@@ -379,8 +379,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-hooks" data-i18n="updates.hooks.title">Run follow-up automation in your order</h4>
-                <p data-i18n="updates.hooks.description" data-i18n-inline>Manage global automation in the Hooks page of <code>axum web</code>, such as checks after a successful task. Reorder with <kbd>↑</kbd> / <kbd>↓</kbd>; changes save immediately and apply to later tasks, not chains already running. Project configuration stays in the project.</p>
+                <h4 id="update-hooks" data-i18n="updates.hooks.title">Reorder follow-up automation</h4>
+                <p data-i18n="updates.hooks.description" data-i18n-inline>Reorder global automation with <kbd>↑</kbd> / <kbd>↓</kbd> in the Hooks page of <code>axum web</code>; changes save immediately for later tasks. Running steps and project configuration are unchanged.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-plan">
@@ -390,7 +390,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.planning">Planning</p>
                 <h4 id="update-plan" data-i18n="updates.plan.title">Review the plan before anything changes</h4>
-                <p data-i18n="updates.plan.description" data-i18n-inline>Use <code>/plan</code> to explore a request read-only, without changing files. When the proposal is ready, approve it through the review menu or <code>/plan approve</code>, or leave with <code>/plan cancel</code>. Approval does not grant extra permissions.</p>
+                <p data-i18n="updates.plan.description" data-i18n-inline><code>/plan</code> explores tasks read-only. Approve through the review menu or <code>/plan approve</code>, or leave with <code>/plan cancel</code>; approval grants no extra permissions.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-code">
@@ -400,7 +400,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">Tools</p>
                 <h4 id="update-code" data-i18n="updates.code.title">Find functions, follow references and debug</h4>
-                <p data-i18n="updates.code.description" data-i18n-inline>The agent can use <code>code_search</code> for keywords and functions, <code>ast_grep</code> for code structure, and tools for definitions, references and Node debugging.</p>
+                <p data-i18n="updates.code.description" data-i18n-inline>The agent can search keywords and functions with <code>code_search</code>, find code structure with <code>ast_grep</code>, query definitions and references, and debug Node programs.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.code.note">LSP code analysis requires an existing language server; tools are not installed or run automatically in the background.</span></p>
               </div>
             </article>
@@ -411,7 +411,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.install">Install &amp; update</p>
                 <h4 id="update-distribution" data-i18n="updates.distribution.title">Install and update with one command</h4>
-                <p data-i18n="updates.distribution.description" data-i18n-inline>Install Axum with <code>npm</code>, then run <code>axum update</code> whenever you want the latest improvements.</p>
+                <p data-i18n="updates.distribution.description" data-i18n-inline>Install Axum with <code>npm</code>, then run <code>axum update</code> to get the latest improvements.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-performance">
@@ -421,7 +421,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.performance">Performance</p>
                 <h4 id="update-performance" data-i18n="updates.performance.title">Less repeated work at startup and between tasks</h4>
-                <p data-i18n="updates.performance.description">Reuses unchanged extensions at startup, avoids repeated file scans and reuses connections for supported WebSocket requests. These improvements use your existing settings, with no reconfiguration needed.</p>
+                <p data-i18n="updates.performance.description">Reuses unchanged extensions and supported WebSocket connections, and avoids repeated file scans, without reconfiguration.</p>
               </div>
             </article>
           </div>
@@ -440,7 +440,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-status" data-i18n="updates.status.title">See your model and connection at a glance</h4>
-                <p data-i18n="updates.status.description" data-i18n-inline>The terminal status bar shows your model, context usage and actual connection. Responses uses streaming by default; choose WebSocket in <code>axum web</code> if supported. Fast tiers and balance information appear only with provider support.</p>
+                <p data-i18n="updates.status.description" data-i18n-inline>The status bar shows model, context usage and connection. Responses streams by default; choose WebSocket in <code>axum web</code> if supported, with Fast and balance shown only for supported providers.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-agents">
@@ -450,7 +450,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
                 <h4 id="update-agents" data-i18n="updates.agents.title">Background agents are optional, not automatic</h4>
-                <p data-i18n="updates.agents.description" data-i18n-inline>When you need to split work, explicitly enable background agents before startup, then use <code>/spawn</code>, <code>/scout</code> or <code>/blueprint</code>. Dispatch is off by default; child tasks need clear context and receive no extra permissions.</p>
+                <p data-i18n="updates.agents.description" data-i18n-inline>Enable background agents before startup to split work with <code>/spawn</code>, <code>/scout</code> or <code>/blueprint</code>. Dispatch is off by default; child tasks need clear context and receive no extra permissions.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-scheduled">
@@ -545,7 +545,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-rules" data-i18n="updates.rules.title">Change your rules without restarting</h4>
-                <p data-i18n="updates.rules.description" data-i18n-inline>Save <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code> in System Prompt in <code>axum web</code>. The next model request in the same session reads the new rules, including continuations after tools. Requests already sent are unchanged; project trust and priority still apply.</p>
+                <p data-i18n="updates.rules.description" data-i18n-inline>Save <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code> in <code>axum web</code>; the next model request, including continuations after tools, reads the new rules. Requests already sent are unchanged; trust and priority remain.</p>
               </div>
             </article>
           </div>
@@ -564,7 +564,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.remote">Remote</p>
                 <h4 id="update-remote" data-i18n="updates.remote.title">Optional: connect your current session to WeChat</h4>
-                <p data-i18n="updates.remote.description" data-i18n-inline>After configuring OpenClaw and its WeChat channel plugin, bind the current Axum session with <code>/remote on</code> and unbind with <code>/remote off</code>.</p>
+                <p data-i18n="updates.remote.description" data-i18n-inline>After configuring OpenClaw and its WeChat plugin, bind the current session with <code>/remote on</code> and unbind with <code>/remote off</code>.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.remote.note">No listener starts by default. Extra setup and authentication are required; real WeChat compatibility still needs verification.</span></p>
               </div>
             </article>
@@ -584,7 +584,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.mcp">MCP</p>
                 <h4 id="update-mcp" data-i18n="updates.mcp.title">Connect the tools you already use</h4>
-                <p data-i18n="updates.mcp.description" data-i18n-inline>MCP is a standard interface for external tools. Connect a service with <code>axum mcp add</code>, inspect it with <code>axum mcp list</code> and remove it with <code>axum mcp remove &lt;name&gt;</code>. Use <code>/mcp</code> in a session to check connections; no extra MCP adapter extension is needed.</p>
+                <p data-i18n="updates.mcp.description" data-i18n-inline>Connect external tools with <code>axum mcp add</code>, list with <code>axum mcp list</code>, remove with <code>axum mcp remove &lt;name&gt;</code> and check connections with <code>/mcp</code> in a session; no adapter extension is needed.</p>
               </div>
             </article>
           </div>
@@ -603,7 +603,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.memory">Memory</p>
                 <h4 id="update-memory" data-i18n="updates.memory.title">Keep project context between conversations</h4>
-                <p data-i18n="updates.memory.description" data-i18n-inline>Save project rules or preferences with <code>/memory save</code>, find them with <code>/memory find</code> and bring them into a conversation with <code>/memory recall</code>. Memories stay local across sessions, including on Android/Termux.</p>
+                <p data-i18n="updates.memory.description" data-i18n-inline>Save rules or preferences with <code>/memory save</code>, find with <code>/memory find</code> and recall with <code>/memory recall</code>. Local memories persist across sessions, including on Android/Termux.</p>
               </div>
             </article>
           </div>
@@ -622,7 +622,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.planning">Planning</p>
                 <h4 id="update-todo" data-i18n="updates.todo.title">See which step your task has reached</h4>
-                <p data-i18n="updates.todo.description">For multi-step work, the agent can record pending, active and completed items with Todo, shown in the terminal progress panel. It displays recorded progress; the list does not execute tasks by itself.</p>
+                <p data-i18n="updates.todo.description">The agent records pending, active and completed items with Todo in the terminal progress panel; the list shows recorded progress without executing tasks itself.</p>
               </div>
             </article>
           </div>

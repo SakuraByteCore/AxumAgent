@@ -183,7 +183,7 @@ h3 { margin-top: 12px; font-size: 28px; line-height: 1.5; letter-spacing: -.03em
 .update-release:target .update-release-heading a { text-decoration: underline; text-underline-offset: 4px; }
 .update-summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(max-content, 1fr) auto;
   align-items: center;
   gap: 0 10px;
   min-height: 44px;
@@ -281,18 +281,14 @@ h3 { margin-top: 12px; font-size: 28px; line-height: 1.5; letter-spacing: -.03em
 .update-callout strong { margin-inline-end: .5em; color: var(--ink); font-weight: 650; }
 @media (min-width: 641px) {
   .update-release-heading {
-    position: sticky;
-    inset-block-start: 32px;
-    z-index: 1;
     width: var(--meta-column);
-    background: var(--paper);
   }
   .update-item {
     display: grid;
     grid-template-columns: var(--meta-column) minmax(0, 1fr);
     column-gap: calc(32px + var(--lane-shift));
   }
-  .update-meta { position: sticky; inset-block-start: 112px; align-self: start; }
+  .update-meta { position: sticky; inset-block-start: 32px; align-self: start; }
 }
 .update-guide { max-width: 70ch; margin: 16px auto 0; font-size: 11px; color: var(--muted); line-height: 2; }
 .update-guide code { white-space: nowrap; }

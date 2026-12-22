@@ -31,9 +31,9 @@
   <title data-i18n="meta.title">Axum Agent | 电脑与 Android 编码代理工具箱</title>
   <script id="site-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurabytecore.github.io/AxumAgent/#website","name":"Axum Agent","url":"https://sakurabytecore.github.io/AxumAgent/","inLanguage":["zh-CN","en","ja"]},{"@type":"WebPage","@id":"https://sakurabytecore.github.io/AxumAgent/zh-CN/#webpage","url":"https://sakurabytecore.github.io/AxumAgent/zh-CN/","name":"Axum Agent | 电脑与 Android 编码代理工具箱","description":"Axum Agent 基于 Pi，集成只读计划、代码分析、持久记忆、MCP 与 Web Hooks。支持电脑及 Android/Termux，一条命令安装与更新。","inLanguage":"zh-CN","isPartOf":{"@id":"https://sakurabytecore.github.io/AxumAgent/#website"},"about":{"@id":"https://sakurabytecore.github.io/AxumAgent/#software"}},{"@type":"SoftwareApplication","@id":"https://sakurabytecore.github.io/AxumAgent/#software","name":"Axum Agent","description":"Axum Agent 基于 Pi，集成只读计划、代码分析、持久记忆、MCP 与 Web Hooks。支持电脑及 Android/Termux，一条命令安装与更新。","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux, Android","runtimePlatform":"Node.js >= 22.19.0","license":"https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE"}]}</script>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
+  <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=6815de514182" defer></script>
+  <script src="../i18n.js?v=8927a648228b" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -133,9 +133,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">自动化</p>
-                <h4 id="update-responseGuard" data-i18n="updates.responseGuard.title">减少误续跑，恢复更安静</h4>
-                <p data-i18n="updates.responseGuard.description">错误检测不再扫描已生成的回答，也不把编号或数量当成错误码。认证、权限和额度不足不会反复续跑；真正的临时故障仍有次数限制地恢复，默认不逐次弹出提示。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.responseGuard.note">更新后重开终端会话。显式开启的恢复提示保持有效，次数耗尽和投递失败仍告警；不会改变原生重试或压缩设置。</span></p>
+                <h4 id="update-responseGuard" data-i18n="updates.responseGuard.title">修复误续跑，减少恢复提示</h4>
+                <p data-i18n="updates.responseGuard.description">修复把回答、编号或数量误判为错误的问题；认证、权限和额度不足不再反复续跑，临时故障仍有次数限制地恢复。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.responseGuard.note">更新后重开终端会话。恢复提示默认关闭，显式开启仍有效；次数耗尽和投递失败仍告警，原生重试与压缩设置不变。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-promptInteraction">
@@ -144,8 +144,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.performance">性能</p>
-                <h4 id="update-promptInteraction" data-i18n="updates.promptInteraction.title">提示词优化，操作更顺畅</h4>
-                <p data-i18n="updates.promptInteraction.description">减少输入框重复刷新时的显示处理；大量优化响应到来时，也给停止操作留出执行机会。成功仍只替换草稿，不自动发送，取消和一次撤销保持原样。</p>
+                <h4 id="update-promptInteraction" data-i18n="updates.promptInteraction.title">提示词优化更流畅</h4>
+                <p data-i18n="updates.promptInteraction.description">减少提示词优化时的重复刷新，大量响应下仍可及时停止；成功只替换草稿，不自动发送，取消和一次撤销保持不变。</p>
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.promptInteraction.note">更新后重开终端会话。支持 Codex 与 classic 外观；模型网络耗时不变。</span></p>
               </div>
             </article>
@@ -155,9 +155,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">自动化</p>
-                <h4 id="update-reasoningRecovery" data-i18n="updates.reasoningRecovery.title">修复工作中断后反复续跑失败</h4>
-                <p data-i18n="updates.reasoningRecovery.description">模型服务拒绝历史加密推理时，自动清理本次请求中的相关项并重试一次。用户指令、已完成的工具结果和会话历史保持不变，无需清空会话。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.reasoningRecovery.note">更新后重开会话再续跑。支持 Responses 的 HTTP 与 WebSocket；主动取消不恢复，其他服务故障仍受原重试设置限制。</span></p>
+                <h4 id="update-reasoningRecovery" data-i18n="updates.reasoningRecovery.title">修复中断任务的续跑失败</h4>
+                <p data-i18n="updates.reasoningRecovery.description">服务拒绝历史加密推理时，从本次请求移除相关项并重试一次；指令、工具结果和会话历史保持不变。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.reasoningRecovery.note">更新后重开会话再续跑。支持 Responses 的 HTTP 与 WebSocket；无需清空会话，主动取消不恢复，其他故障遵循原重试限制。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-toolTree">
@@ -166,9 +166,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">工具</p>
-                <h4 id="update-toolTree" data-i18n="updates.toolTree.title">工具调用，像 Codex 一样清楚</h4>
-                <p data-i18n="updates.toolTree.description">命令标题直接显示运行、完成或失败，结果紧接标题，以树形引导和统一缩进呈现。未知工具先显示精简参数，点击即可查看完整内容；差异、图片和完整输出提示保持不变。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.toolTree.note">更新后重新打开终端会话。终端自动化检查已通过，实机显示与系统剪贴板仍待验收。</span></p>
+                <h4 id="update-toolTree" data-i18n="updates.toolTree.title">工具调用状态更清楚</h4>
+                <p data-i18n="updates.toolTree.description">命令标题区分运行、完成和失败，结果以树形缩进紧随其后；未知工具先显示精简参数，点击可查看完整内容。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.toolTree.note">更新后重开终端会话。差异、图片与完整输出提示不变；自动化检查已通过，实机显示与系统剪贴板仍待验收。</span></p>
               </div>
             </article>
           </div>
@@ -187,9 +187,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">工具</p>
-                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">工具更紧凑，展开也能收起</h4>
-                <p data-i18n="updates.toolDisplay.description">工具调用采用紧凑的 Codex 风格，减少大块背景，让运行和失败状态更清楚。点击任务摘要展开，再次点击收起中间过程；完整问题与最终回复始终可见，工具结果可独立开合。权限与异常保护不变。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.toolDisplay.note">更新后重新打开终端会话加载新显示。真实终端及系统剪贴板仍待验收。</span></p>
+                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">工具显示更紧凑，可独立开合</h4>
+                <p data-i18n="updates.toolDisplay.description">工具调用采用紧凑的 Codex 风格，运行和失败状态更清楚；点击摘要开合中间过程，完整问题与最终回复始终可见，工具结果独立开合。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.toolDisplay.note">更新后重开终端会话。权限与异常保护不变；真实终端及系统剪贴板仍待验收。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-workspaceAgents">
@@ -210,7 +210,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web 配置</p>
                 <h4 id="update-webRedesign" data-i18n="updates.webRedesign.title">Web 配置，常用操作更清楚</h4>
-                <p data-i18n="updates.webRedesign.description">高级设置、规则编辑和列表操作按需展开，保存时立即显示进度。可用键盘确认删除，触屏也能看到历史记录的删除按钮。</p>
+                <p data-i18n="updates.webRedesign.description">高级设置、规则和列表操作按需展开，保存即显示进度；键盘可确认删除，触屏始终显示历史删除按钮。</p>
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.webRedesign.note">实体触屏与非 Chromium 浏览器仍待验证。</span></p>
               </div>
             </article>
@@ -220,8 +220,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">终端</p>
-                <h4 id="update-inputPanel" data-i18n="updates.inputPanel.title">输入框，更宽大舒展</h4>
-                <p data-i18n="updates.inputPanel.description">默认 Codex 风格输入框改为全宽灰色面板，文字上下各留一行，空输入也不会缩成细线。面板随多行输入扩展，优化按钮、补全、快捷键和 classic 边框不变。</p>
+                <h4 id="update-inputPanel" data-i18n="updates.inputPanel.title">输入框更宽大舒展</h4>
+                <p data-i18n="updates.inputPanel.description">Codex 输入框改为全宽灰色面板，上下各留一行，随多行输入扩展；空输入不再缩成细线，优化按钮、补全、快捷键和 classic 边框不变。</p>
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.inputPanel.note">更新后重开终端会话即可生效。</span></p>
               </div>
             </article>
@@ -231,8 +231,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">终端</p>
-                <h4 id="update-taskVisibility" data-i18n="updates.taskVisibility.title">任务收起后，问题和结果仍看得见</h4>
-                <p data-i18n="updates.taskVisibility.description">任务成功时只折叠中间过程，完整问题和最终回复仍然可见。点击摘要可展开或收起。没有中间内容，或任务失败、中止、等待确认时，不会自动收起。</p>
+                <h4 id="update-taskVisibility" data-i18n="updates.taskVisibility.title">收起任务时保留问题与结果</h4>
+                <p data-i18n="updates.taskVisibility.description">成功任务只折叠中间过程，完整问题和最终回复仍可见，点击摘要可开合；没有中间内容或失败、中止、等待确认时不自动收起。</p>
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.taskVisibility.note">终端实机验证仍未完成。</span></p>
               </div>
             </article>
@@ -242,8 +242,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">工具</p>
-                <h4 id="update-toolEfficiency" data-i18n="updates.toolEfficiency.title">工具更顺畅，进度更清楚</h4>
-                <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>工具执行减少重复处理。Todo 和 Updated Plan 统一采用 Codex 风格，突出当前步骤、淡化已完成项。长清单优先显示当前工作，仍可用 <code>/todo</code> 查看完整清单；权限检查不变。</p>
+                <h4 id="update-toolEfficiency" data-i18n="updates.toolEfficiency.title">减少工具重复处理，突出当前进度</h4>
+                <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>减少工具重复处理，Todo 与 Updated Plan 统一采用 Codex 风格，突出当前步骤、淡化完成项；长清单可用 <code>/todo</code> 查看完整内容，权限检查不变。</p>
               </div>
             </article>
           </div>
@@ -261,8 +261,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web 配置</p>
-                <h4 id="update-webClarity" data-i18n="updates.webClarity.title">Web 配置页，不再留空白</h4>
-                <p data-i18n="updates.webClarity.description">移除重复说明和不必要的占位。差异预览收起时不再留空白，必要提示和「显示差异」入口仍保留。</p>
+                <h4 id="update-webClarity" data-i18n="updates.webClarity.title">清理 Web 配置页空白</h4>
+                <p data-i18n="updates.webClarity.description">移除重复说明和占位，差异预览收起后不再留空白；保留必要提示和「显示差异」入口。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-ruleEditor">
@@ -272,7 +272,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web 配置</p>
                 <h4 id="update-ruleEditor" data-i18n="updates.ruleEditor.title">规则文件，直接在网页里管理</h4>
-                <p data-i18n="updates.ruleEditor.description">在提示词页新增、编辑或删除 Markdown 规则。在 Content 右侧将所选文件路径插入提示词，保存即可应用。未改动的请求开头更容易复用缓存。</p>
+                <p data-i18n="updates.ruleEditor.description">在提示词页管理 Markdown 规则，从 Content 右侧插入所选文件路径并保存；未改动的请求开头更容易复用缓存。</p>
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.ruleEditor.note">是否命中、如何计费由提供商决定。</span></p>
               </div>
             </article>
@@ -282,8 +282,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.planning">计划与进度</p>
-                <h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">像 Codex 一样看任务进度</h4>
-                <p data-i18n="updates.updatedPlan.description" data-i18n-inline>新增 Updated Plan 清单，显示待办、正在进行和已完成的步骤；可用 <code>/todo</code> 查看或编辑同一清单，重开会话时恢复进度。也修复了重复安装时计划工具的加载失败。</p>
+                <h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">新增可恢复的任务进度清单</h4>
+                <p data-i18n="updates.updatedPlan.description" data-i18n-inline>新增 Updated Plan，显示待办、进行中和完成步骤，<code>/todo</code> 可查看或编辑，重开会话恢复进度；修复重复安装时计划工具加载失败。</p>
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.updatedPlan.note">清单只记录进度，不会自行执行任务或批准计划。</span></p>
               </div>
             </article>
@@ -304,9 +304,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">终端</p>
-                <h4 id="update-taskOutput" data-i18n="updates.taskOutput.title">终端任务，完成后一行收起</h4>
-                <p data-i18n="updates.taskOutput.description" data-i18n-inline>成功任务整段收成一行，显示标题、状态和耗时，点击即可展开。运行、失败、中止、等待确认或手动展开的任务不会自动收起。浏览器里的 <code>axum chat</code> 入口已移除；<code>axum web</code> 管理、桌面入口和原有会话不受影响。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.taskOutput.note">终端实机验证仍未完成。</span></p>
+                <h4 id="update-taskOutput" data-i18n="updates.taskOutput.title">完成的任务一行收起</h4>
+                <p data-i18n="updates.taskOutput.description" data-i18n-inline>成功任务收成显示标题、状态和耗时的一行，点击可展开；移除浏览器 <code>axum chat</code>，保留 <code>axum web</code> 管理、桌面入口和原有会话。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.taskOutput.note">运行、失败、中止、等待确认或手动展开的任务不自动收起。终端实机验证仍未完成。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-search">
@@ -359,7 +359,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web 配置</p>
                 <h4 id="update-providers" data-i18n="updates.providers.title">模型设置，保存后接着用</h4>
-                <p data-i18n="updates.providers.description" data-i18n-inline>在 <code>axum web</code> 调整当前模型的连接、思考强度和输出上限，运行中的普通终端会话从下一次请求起使用新设置。不会打断已发出的请求，也不会因为保存另一个提供商就切换当前模型。</p>
+                <p data-i18n="updates.providers.description" data-i18n-inline>在 <code>axum web</code> 调整模型连接、思考强度和输出上限，普通终端会话从下一次请求起生效；不会打断已有请求，也不会因为保存其他提供商而切换模型。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-editor">
@@ -368,9 +368,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">终端</p>
-                <h4 id="update-editor" data-i18n="updates.editor.title">改好提示词，再继续任务</h4>
-                <p data-i18n="updates.editor.description" data-i18n-inline><kbd>Alt+O</kbd> 优化未发送的提示词，任务运行中也能用；成功只替换草稿，不自动发送，<kbd>Esc</kbd> 取消并保留原文。空闲且无排队输入时，<kbd>Alt+C</kbd> 可保留草稿继续已有任务；计划模式下不续跑。</p>
-                <p data-i18n="updates.editor.history">完成后可查看总耗时，重开会话仍保留；常用提示词按最近使用排序、自动去重，最多保存 100 条。</p>
+                <h4 id="update-editor" data-i18n="updates.editor.title">优化草稿，继续已有任务</h4>
+                <p data-i18n="updates.editor.description" data-i18n-inline><kbd>Alt+O</kbd> 优化草稿，任务运行中也能用；不自动发送，<kbd>Esc</kbd> 取消并保留原文。<kbd>Alt+C</kbd> 保留草稿继续已有任务，仅限空闲、无排队输入，计划模式下不续跑。</p>
+                <p data-i18n="updates.editor.history">完成后显示总耗时，重开会话仍保留；提示词历史按最近使用排序，最多保存 100 条且自动去重。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-hooks">
@@ -379,8 +379,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">自动化</p>
-                <h4 id="update-hooks" data-i18n="updates.hooks.title">任务完成后，按你的顺序自动处理</h4>
-                <p data-i18n="updates.hooks.description" data-i18n-inline>在 <code>axum web</code> 的 Hooks 页管理全局自动化步骤，例如任务成功后的检查。用 <kbd>↑</kbd> / <kbd>↓</kbd> 调整顺序，移动即保存；已开始的步骤不变，后续任务用新顺序。项目配置仍在项目中管理。</p>
+                <h4 id="update-hooks" data-i18n="updates.hooks.title">调整自动化步骤顺序</h4>
+                <p data-i18n="updates.hooks.description" data-i18n-inline>在 <code>axum web</code> 的 Hooks 页用 <kbd>↑</kbd> / <kbd>↓</kbd> 调整全局自动化步骤，移动即保存；后续任务使用新顺序，已开始的步骤和项目配置不变。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-plan">
@@ -390,7 +390,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.planning">计划与进度</p>
                 <h4 id="update-plan" data-i18n="updates.plan.title">先看方案，同意后再动手</h4>
-                <p data-i18n="updates.plan.description" data-i18n-inline>用 <code>/plan</code> 先梳理需求，只读检查、不改文件。方案准备好后，通过审查菜单或 <code>/plan approve</code> 批准实施；<code>/plan cancel</code> 可退出。批准不会增加原有操作权限。</p>
+                <p data-i18n="updates.plan.description" data-i18n-inline><code>/plan</code> 只读梳理任务，审查菜单或 <code>/plan approve</code> 批准实施，<code>/plan cancel</code> 退出；批准不增加操作权限。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-code">
@@ -400,7 +400,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">工具</p>
                 <h4 id="update-code" data-i18n="updates.code.title">找函数、查引用，也能断点调试</h4>
-                <p data-i18n="updates.code.description" data-i18n-inline>代理可按需用 <code>code_search</code> 搜索关键词和函数，用 <code>ast_grep</code> 按代码结构查找，还能查询定义、引用或调试 Node 程序。</p>
+                <p data-i18n="updates.code.description" data-i18n-inline>代理可用 <code>code_search</code> 搜索关键词和函数、<code>ast_grep</code> 搜索代码结构，还能查询定义、引用和调试 Node 程序。</p>
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.code.note">LSP 代码分析需要已有语言服务器，不会自动安装或在后台自行运行。</span></p>
               </div>
             </article>
@@ -411,7 +411,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.install">安装与更新</p>
                 <h4 id="update-distribution" data-i18n="updates.distribution.title">安装与更新，一条命令</h4>
-                <p data-i18n="updates.distribution.description" data-i18n-inline>用 <code>npm</code> 安装 Axum。安装后，运行 <code>axum update</code> 即可获取最新改进。</p>
+                <p data-i18n="updates.distribution.description" data-i18n-inline>用 <code>npm</code> 安装 Axum，之后运行 <code>axum update</code> 获取最新改进。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-performance">
@@ -420,8 +420,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.performance">性能</p>
-                <h4 id="update-performance" data-i18n="updates.performance.title">启动和连续操作，少做重复工作</h4>
-                <p data-i18n="updates.performance.description">再次启动时复用没变的扩展，文件操作减少重复扫描，支持的 WebSocket 请求复用连接。改进沿用现有设置，不需要重新配置。</p>
+                <h4 id="update-performance" data-i18n="updates.performance.title">减少启动与连续操作的重复处理</h4>
+                <p data-i18n="updates.performance.description">复用没变的扩展，减少文件重复扫描，并复用支持的 WebSocket 连接，无需重新配置。</p>
               </div>
             </article>
           </div>
@@ -439,8 +439,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">终端</p>
-                <h4 id="update-status" data-i18n="updates.status.title">当前模型和连接状态，一眼看清</h4>
-                <p data-i18n="updates.status.description" data-i18n-inline>终端状态栏显示当前模型、上下文使用和实际请求连接。Responses 默认使用流式连接，也可在 <code>axum web</code> 选择 WebSocket；Fast 档位与余额仅在提供商支持时显示。</p>
+                <h4 id="update-status" data-i18n="updates.status.title">看清模型与连接状态</h4>
+                <p data-i18n="updates.status.description" data-i18n-inline>状态栏显示模型、上下文使用和实际连接；Responses 默认流式连接，也可在 <code>axum web</code> 选 WebSocket，Fast 和余额需提供商支持。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-agents">
@@ -449,8 +449,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">自动化</p>
-                <h4 id="update-agents" data-i18n="updates.agents.title">后台 Agent，默认关闭、按需启用</h4>
-                <p data-i18n="updates.agents.description" data-i18n-inline>需要拆分任务时，可在启动前显式启用后台 Agent，再用 <code>/spawn</code>、<code>/scout</code> 或 <code>/blueprint</code>。默认不会派发；子任务需要明确上下文，也不会获得额外权限。</p>
+                <h4 id="update-agents" data-i18n="updates.agents.title">后台 Agent 按需启用</h4>
+                <p data-i18n="updates.agents.description" data-i18n-inline>启动前启用后台 Agent 后，可用 <code>/spawn</code>、<code>/scout</code> 或 <code>/blueprint</code> 拆分任务；默认不会派发，子任务需明确上下文且不会获得额外权限。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-scheduled">
@@ -545,7 +545,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web 配置</p>
                 <h4 id="update-rules" data-i18n="updates.rules.title">工作规则，修改后不用重启</h4>
-                <p data-i18n="updates.rules.description" data-i18n-inline>在 <code>axum web</code> 的 System Prompt 页保存 <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code>，同一会话的下一次模型请求读取新规则，包括工具执行后的续请求。已发出的请求不被改写，项目的信任与优先级照旧。</p>
+                <p data-i18n="updates.rules.description" data-i18n-inline>在 <code>axum web</code> 保存 <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code>，同会话下一次模型请求读取新规则，包括工具执行后的续请求；已发出的请求不被改写，信任与优先级不变。</p>
               </div>
             </article>
           </div>
@@ -564,8 +564,8 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.remote">远程连接</p>
                 <h4 id="update-remote" data-i18n="updates.remote.title">可选：从微信连接当前会话</h4>
-                <p data-i18n="updates.remote.description" data-i18n-inline>配置好 OpenClaw 与微信渠道插件后，可用 <code>/remote on</code> 绑定当前 Axum 会话，<code>/remote off</code> 解除。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.remote.note">默认不监听；需要额外配置与认证，不是装好 Axum 就能直接使用，真实微信兼容性仍待验证。</span></p>
+                <p data-i18n="updates.remote.description" data-i18n-inline>配置好 OpenClaw 与微信渠道插件后，用 <code>/remote on</code> 绑定当前会话，<code>/remote off</code> 解除。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.remote.note">默认不监听；需要额外配置与认证，真实微信兼容性仍待验证。</span></p>
               </div>
             </article>
           </div>
@@ -583,8 +583,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.mcp">MCP</p>
-                <h4 id="update-mcp" data-i18n="updates.mcp.title">连接你已经在用的外部工具</h4>
-                <p data-i18n="updates.mcp.description" data-i18n-inline>MCP 是连接外部工具的标准接口。用 <code>axum mcp add</code> 接入服务，<code>axum mcp list</code> 查看、<code>axum mcp remove &lt;name&gt;</code> 移除；会话中用 <code>/mcp</code> 检查连接，不需要另装 MCP 适配扩展。</p>
+                <h4 id="update-mcp" data-i18n="updates.mcp.title">连接现有外部工具</h4>
+                <p data-i18n="updates.mcp.description" data-i18n-inline>用 <code>axum mcp add</code> 接入外部工具、<code>axum mcp list</code> 查看、<code>axum mcp remove &lt;name&gt;</code> 移除，会话中用 <code>/mcp</code> 检查连接，无需另装适配扩展。</p>
               </div>
             </article>
           </div>
@@ -602,8 +602,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.memory">记忆</p>
-                <h4 id="update-memory" data-i18n="updates.memory.title">项目约定，不必每次重新说明</h4>
-                <p data-i18n="updates.memory.description" data-i18n-inline>用 <code>/memory save</code> 保存项目约定或个人偏好，<code>/memory find</code> 查找、<code>/memory recall</code> 带入对话。记忆保存在本地，跨会话保留，也支持 Android/Termux。</p>
+                <h4 id="update-memory" data-i18n="updates.memory.title">跨会话保留项目约定</h4>
+                <p data-i18n="updates.memory.description" data-i18n-inline><code>/memory save</code> 保存约定或偏好、<code>/memory find</code> 查找、<code>/memory recall</code> 带入对话；本地记忆跨会话保留，支持 Android/Termux。</p>
               </div>
             </article>
           </div>
@@ -621,8 +621,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.planning">计划与进度</p>
-                <h4 id="update-todo" data-i18n="updates.todo.title">任务做到哪一步，进度看得见</h4>
-                <p data-i18n="updates.todo.description">多步骤任务可由代理用 Todo 列出待办、正在进行和已完成的事项，终端进度面板同步显示。它展示代理记录的进度，不会自行执行清单里的任务。</p>
+                <h4 id="update-todo" data-i18n="updates.todo.title">任务进度实时可见</h4>
+                <p data-i18n="updates.todo.description">代理用 Todo 记录待办、进行中和完成事项，终端面板同步显示；清单只展示记录的进度，不自行执行任务。</p>
               </div>
             </article>
           </div>
