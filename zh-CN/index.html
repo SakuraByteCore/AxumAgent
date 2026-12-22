@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=9454ec8ca35a" defer></script>
+  <script src="../i18n.js?v=5564c64e922b" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -608,6 +608,7 @@
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="选择安装平台" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">在终端中安装。需要 Node.js ≥ 22.19.0 和 npm ≥ 9。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="复制安装命令" title="复制安装命令" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">然后，运行 </span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">安装 Node.js ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
       <p class="update-guide"><span data-i18n="update.latest.before">后续运行 </span><code>axum update</code><span data-i18n="update.latest.after"> 获取 main 分支更新。</span><br><span data-i18n="update.versions.before">用 </span><code>axum versions</code><span data-i18n="update.versions.after"> 查看发行标签，或用 axum update &lt;version&gt; 安装指定版本。</span><br><span data-i18n="update.note">旧版更新失效时，重新运行上方安装命令。</span></p>
+      <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新更新修复了 <code>axum code</code> 刚进入界面时的输入停顿：启动不再扫描全部文件编辑历史库，语法高亮分步加载。文件校验、撤销和高亮保持不变；执行 <code>axum update</code> 后重开会话即可，无需清空缓存或重新配置。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 已修复：<code>/compact</code> 后用量未知时显示 <code>—%</code>，下一次模型回复后恢复数字。Codex 显示剩余上下文，Classic 显示已用上下文。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>实验性：工具调用采用 Codex 风格的紧凑标题和结果缩进。点击任务摘要展开，再次点击收起；点击工具结果只切换该工具。完整问题与最终回复始终可见，失败、中止和等待确认的保护不变。真实终端及系统剪贴板仍待验收，更新后重新打开 <code>axum code</code> 加载新显示。</p>
       <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>实验性：子代理可用 <code>fullTools:true</code> 复用主代理已启用的工具，包括文件、命令、网页、MCP、代码分析、记忆和任务进度；当前设置、规则与技能说明一并继承。操作仍经父级审批，不继承会话历史，也不能递归派发。派发默认关闭，需在启动前设置 <code>AXUM_SUBAGENT_DISPATCH=1</code>；默认 scoped 模式保持不变。</p>

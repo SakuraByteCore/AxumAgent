@@ -83,6 +83,8 @@ The runtime uses a user cache; reinstalling Axum normally preserves that cache a
 
 Global installation also registers `code` and `pi`. `pi` uses the same entry as `axum code`; `pi --version` reports Pi's version, while `axum --version` reports Axum's. Keep npm's global executable directory on `PATH`.
 
+The latest updates fix initial typing stalls in `axum code`: startup no longer opens and scans the entire file-edit history database, and syntax grammars load in small steps. File validation, undo and highlighting remain available. Run `axum update`, then reopen `axum code`; no cache clearing or configuration changes are needed.
+
 In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
 
 Available in 0.1.33: after `/compact`, unknown context usage is shown as `—%` until the next model response supplies usage. Codex shows context remaining; Classic shows context used. The old percentage is cleared immediately.
