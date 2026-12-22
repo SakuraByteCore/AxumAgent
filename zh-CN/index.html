@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=5564c64e922b" defer></script>
+  <script src="../i18n.js?v=b1f638f6120a" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -123,9 +123,30 @@
     </section>
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">看看新增了什么、修好了什么，以及这些变化对使用有什么影响。</p></div>
-      <div class="updates-list" id="updates-main">
-        <div class="update-release" id="updates-0-1-33" data-release="v0.1.33" role="group" aria-labelledby="updates-0-1-33-label">
-          <header class="update-release-heading"><h3 id="updates-0-1-33-label"><a href="#updates-0-1-33">v0.1.33</a></h3><span class="update-release-badge" data-i18n="updates.stable">最新稳定版</span></header>
+      <div class="updates-list" id="updates-list">
+        <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
+          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">开发中</span></header>
+          <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-toolTree">
+              <div class="update-meta">
+                <time datetime="2026-12-22T20:02:53+08:00">2026-12-22</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">工具</p>
+                <h4 id="update-toolTree" data-i18n="updates.toolTree.title">工具调用，像 Codex 一样清楚</h4>
+                <p data-i18n="updates.toolTree.description">命令标题直接显示运行、完成或失败，结果紧接标题，以树形引导和统一缩进呈现。未知工具先显示精简参数，点击即可查看完整内容；差异、图片和完整输出提示保持不变。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.toolTree.note">更新后重新打开终端会话。终端自动化检查已通过，实机显示与系统剪贴板仍待验收。</span></p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-0-1-33" data-release="v0.1.33">
+          <summary class="update-release-heading update-summary">
+            <span class="update-summary-version">v0.1.33</span>
+            <span class="update-release-badge" data-i18n="updates.stable">最新稳定版</span>
+            <time datetime="2026-12-22">2026-12-22</time>
+          </summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-toolDisplay">
               <div class="update-meta">
@@ -193,7 +214,7 @@
               </div>
             </article>
           </div>
-        </div>
+        </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
         <details class="update-release" id="updates-0-1-32" data-release="v0.1.32">
           <summary class="update-release-heading update-summary">
@@ -610,7 +631,7 @@
       <p class="update-guide"><span data-i18n="update.latest.before">后续运行 </span><code>axum update</code><span data-i18n="update.latest.after"> 获取 main 分支更新。</span><br><span data-i18n="update.versions.before">用 </span><code>axum versions</code><span data-i18n="update.versions.after"> 查看发行标签，或用 axum update &lt;version&gt; 安装指定版本。</span><br><span data-i18n="update.note">旧版更新失效时，重新运行上方安装命令。</span></p>
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新更新修复了 <code>axum code</code> 刚进入界面时的输入停顿：启动不再扫描全部文件编辑历史库，语法高亮分步加载。文件校验、撤销和高亮保持不变；执行 <code>axum update</code> 后重开会话即可，无需清空缓存或重新配置。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 已修复：<code>/compact</code> 后用量未知时显示 <code>—%</code>，下一次模型回复后恢复数字。Codex 显示剩余上下文，Classic 显示已用上下文。</p>
-      <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>实验性：工具调用采用 Codex 风格的紧凑标题和结果缩进。点击任务摘要展开，再次点击收起；点击工具结果只切换该工具。完整问题与最终回复始终可见，失败、中止和等待确认的保护不变。真实终端及系统剪贴板仍待验收，更新后重新打开 <code>axum code</code> 加载新显示。</p>
+      <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>实验性：工具调用更贴近 Codex，Shell 标题区分运行、完成和失败，结果以 <code>└</code> 引导并四列缩进。未知工具先显示紧凑参数，点击可展开，再次点击收起；任务摘要与工具结果独立开合，完整问题与最终回复始终可见，失败、中止和等待确认的保护不变。更新后重开 <code>axum code</code> 或 <code>npm run code</code> 即可。真实 PTY 已验证，物理屏幕和系统剪贴板仍待验收。</p>
       <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>实验性：子代理可用 <code>fullTools:true</code> 复用主代理已启用的工具，包括文件、命令、网页、MCP、代码分析、记忆和任务进度；当前设置、规则与技能说明一并继承。操作仍经父级审批，不继承会话历史，也不能递归派发。派发默认关闭，需在启动前设置 <code>AXUM_SUBAGENT_DISPATCH=1</code>；默认 scoped 模式保持不变。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">准备配置模型？运行 </span><code>axum web</code><span data-i18n="start.note.after">，添加你的 Provider。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.zh-CN.md#快速开始" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">完整安装指南 ↗</a></p>
     </div></section>
