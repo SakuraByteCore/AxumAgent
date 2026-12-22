@@ -87,6 +87,8 @@ The latest updates fix initial typing stalls in `axum code`: startup no longer o
 
 In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
 
+When a Responses session encounters `invalid_encrypted_content`, it removes the rejected encrypted reasoning items from the request and retries once, preserving user instructions and completed tool results without rewriting session history. Both HTTP and WebSocket are supported; explicit cancellation never triggers recovery. Other timeouts, rate limits and service failures still follow the existing retry settings and are not guaranteed to recover automatically.
+
 Available in 0.1.33: after `/compact`, unknown context usage is shown as `—%` until the next model response supplies usage. Codex shows context remaining; Classic shows context used. The old percentage is cleared immediately.
 
 In 0.1.33, the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
