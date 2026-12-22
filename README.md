@@ -85,7 +85,7 @@ Global installation also registers `code` and `pi`. `pi` uses the same entry as 
 
 The latest updates fix initial typing stalls in `axum code`: startup no longer opens and scans the entire file-edit history database, and syntax grammars load in small steps. File validation, undo and highlighting remain available. Run `axum update`, then reopen `axum code`; no cache clearing or configuration changes are needed.
 
-In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
+In the terminal editor, `Alt+O` improves the unsent draft without sending it; `Esc` cancels that optimization. Repeated refreshes reuse unchanged input decoration, and large response bursts yield to keep cancellation responsive; model network latency is unchanged. `Alt+C` continues an idle task while preserving the draft; busy sessions, queued input and plan mode do not continue.
 
 When a Responses session encounters `invalid_encrypted_content`, it removes the rejected encrypted reasoning items from the request and retries once, preserving user instructions and completed tool results without rewriting session history. Both HTTP and WebSocket are supported; explicit cancellation never triggers recovery. Other timeouts, rate limits and service failures still follow the existing retry settings and are not guaranteed to recover automatically.
 

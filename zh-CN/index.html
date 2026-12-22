@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=ac81f82a2ea0">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=8c9fa4d4cddd" defer></script>
+  <script src="../i18n.js?v=a5cb09dc8c97" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,17 @@
         <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">开发中</span></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-promptInteraction">
+              <div class="update-meta">
+                <time datetime="2026-12-22T22:52:41+08:00">2026-12-22</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.performance">性能</p>
+                <h4 id="update-promptInteraction" data-i18n="updates.promptInteraction.title">提示词优化，操作更顺畅</h4>
+                <p data-i18n="updates.promptInteraction.description">减少输入框重复刷新时的显示处理；大量优化响应到来时，也给停止操作留出执行机会。成功仍只替换草稿，不自动发送，取消和一次撤销保持原样。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.promptInteraction.note">更新后重开终端会话。支持 Codex 与 classic 外观；模型网络耗时不变。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-reasoningRecovery">
               <div class="update-meta">
                 <time datetime="2026-12-22T22:23:36+08:00">2026-12-22</time>
