@@ -171,6 +171,8 @@ The Web UI manages global Hooks only. Defaults are `~/.axumAgent/agent/hooks.jso
 
 Automatic retry is **off by default**. Enable and configure it in the Retry page of `axum web`. Retries handle eligible transport, overload, rate-limit and server errors; context overflow is handled by compaction, not this retry setting.
 
+The bundled response guard is a separate, bounded fallback for interrupted replies. It matches only provider diagnostics, not partial reply text; numeric patterns must be HTTP statuses, not IDs or counts. Authentication, permission and hard quota failures are not auto-continued, even with legacy patterns. Transient recovery is quiet by default; retry exhaustion and delivery failures still warn. Existing explicit `notifyOnAutoContinue: true` remains supported. Guard configuration precedence is `.pi-response-guard.json`, `.pi/pi-response-guard.json`, then `~/.pi/agent/extensions/pi-response-guard/config.json`. Set `errorPatterns: []` to disable error-pattern continuation only, or `enabled: false` to disable the guard; this does not change native retry or compaction settings. Run `axum update` and reopen the terminal session.
+
 ## Edit the System Prompt
 
 Use **System Prompt** in `axum web` to edit global or project `SYSTEM.md` / `APPEND_SYSTEM.md`. The UI shows a diff and refuses to overwrite an externally changed file.

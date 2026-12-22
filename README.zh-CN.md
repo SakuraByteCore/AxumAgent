@@ -171,6 +171,8 @@ Web 只管理全局 Hooks。默认配置为 `~/.axumAgent/agent/hooks.json`，�
 
 自动重试**默认关闭**，在 `axum web` 的重试页面启用和配置。重试针对适用的传输、过载、限流及服务器错误；上下文超长由压缩处理，不属于这项重试设置。
 
+内置响应守卫是独立且有次数上限的中断兜底。只匹配服务返回的错误信息，不扫描已生成的回复；数字模式必须是 HTTP 状态码，而不是编号或数量。认证、权限和硬性额度不足不会自动续跑，旧配置中的宽泛模式也不能绕过此限制。瞬态恢复默认不逐次提示，但次数耗尽和投递失败仍会告警；显式设置的 `notifyOnAutoContinue: true` 保持有效。守卫配置优先级依次为 `.pi-response-guard.json`、`.pi/pi-response-guard.json`、`~/.pi/agent/extensions/pi-response-guard/config.json`。用 `errorPatterns: []` 仅关闭错误模式续跑，用 `enabled: false` 关闭守卫；不改变原生重试与压缩设置。执行 `axum update` 后重开终端会话。
+
 ## 编辑 System Prompt
 
 在 `axum web` 的 **System Prompt** 页面编辑全局或项目的 `SYSTEM.md` / `APPEND_SYSTEM.md`。保存前显示差异，文件被外部修改时拒绝覆盖。
