@@ -143,6 +143,8 @@ Web and terminal sessions must use the same `PI_CODING_AGENT_DIR`. Supported con
 
 For multi-step work, ask the agent to use `update_plan`. Its **Updated Plan** checklist shows pending (□), in-progress (→) and completed (✔) steps, with at most one active step. `/todo` opens the same list for viewing or editing; `todo` remains available for phases and blockers. Progress is saved with the session and restored when reopening or branching it. Disabling Todo also disables `update_plan`; safe mode does not load extensions.
 
+In the latest development build, `todo` and `update_plan` show progress only in the panel above the editor, without duplicate plan-status, empty-list or failure cards in chat. Tool results and errors remain in the session journal for the agent to handle; `/todo` viewing and editing are unchanged. Read-only `/plan` also allows Todo tracking without approving implementation or enabling file writes. Run `axum update`, then reopen the session.
+
 This records progress only: it does not execute tasks or approve a proposal. It does not add model requests by itself.
 
 Available in 0.1.33: terminal displays for `todo` and `update_plan` follow Codex, with □ for pending steps, a bold active step, and dimmed, struck-through ✔ completed steps. Wrapped lines stay aligned; long lists prioritize current work, and `/todo` still shows the full list. Tool calls also avoid repeated parsing and data copies while retaining permission checks and live configuration changes.
