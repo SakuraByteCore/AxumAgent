@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=6833f13aa468">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=09a77b370fa2" defer></script>
+  <script src="./i18n.js?v=2d532a3b6390" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -676,6 +676,7 @@
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新更新修复了 <code>axum code</code> 刚进入界面时的输入停顿：启动不再扫描全部文件编辑历史库，语法高亮分步加载。文件校验、撤销和高亮保持不变；执行 <code>axum update</code> 后重开会话即可，无需清空缓存或重新配置。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 已修复压缩后旧用量显示。最新开发构建中，空会话的 Codex 剩余上下文从 <code>100%</code> 开始，Classic 已用上下文从 <code>0%</code> 开始；<code>/compact</code> 后用量未知时仍显示 <code>—%</code>，下次回复后恢复数字。</p>
       <p class="start-footnote" data-i18n="start.providerSaveNote">最新开发构建修复了默认提供商编辑后的启动配置：保存当前默认模型的思考强度后，下次 axum code 使用新值；保留已有模型选择，删除它后使用该提供商的默认模型。</p>
+      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新开发构建中，<code>axum code</code> 隐藏未知速率的 <code>— t/s</code>，实测速率仍保留。Codex 紧凑显示先模型、后余额；宽屏余额在上、模型在下。余额需提供商支持，更新后重开会话生效。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>实验性：工具调用更贴近 Codex，Shell 标题区分运行、完成和失败，结果以 <code>└</code> 引导并四列缩进。未知工具先显示紧凑参数，点击可展开，再次点击收起；任务摘要与工具结果独立开合，完整问题与最终回复始终可见，失败、中止和等待确认的保护不变。更新后重开 <code>axum code</code> 或 <code>npm run code</code> 即可。真实 PTY 已验证，物理屏幕和系统剪贴板仍待验收。</p>
       <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>实验性：子代理可用 <code>fullTools:true</code> 复用主代理已启用的工具，包括文件、命令、网页、MCP、代码分析、记忆和任务进度；当前设置、规则与技能说明一并继承。操作仍经父级审批，不继承会话历史，也不能递归派发。派发默认关闭，需在启动前设置 <code>AXUM_SUBAGENT_DISPATCH=1</code>；默认 scoped 模式保持不变。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">准备配置模型？运行 </span><code>axum web</code><span data-i18n="start.note.after">，添加你的 Provider。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.zh-CN.md#快速开始" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">完整安装指南 ↗</a></p>
