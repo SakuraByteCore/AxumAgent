@@ -93,6 +93,8 @@ When a Responses session encounters `invalid_encrypted_content`, it removes the 
 
 Available in 0.1.33: after `/compact`, unknown context usage is shown as `—%` until the next model response supplies usage. Codex shows context remaining; Classic shows context used. The old percentage is cleared immediately.
 
+In the latest development build, a new empty `axum code` session starts at `100%` context remaining in Codex and `0%` context used in Classic. Sessions with history and unknown usage still show `—%`.
+
 In 0.1.33, the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
 
 ### Task output (experimental)
@@ -132,6 +134,8 @@ In 0.1.33, provider preferences, rule editing and list actions expand on demand.
 - Responses providers default to HTTP SSE. Select WebSocket in provider preferences only if the endpoint supports it. Context window and maximum output tokens are separate settings.
 
 The first provider added to an empty list becomes the default. Saving another provider does not change the default or switch a running session; use **Set Default** for future sessions. `/usemodel` switches the current session temporarily.
+
+The latest development build fixes startup settings after editing the default provider: saving the selected model's reasoning level makes the next `axum code` use it without overwriting the configuration with the old level. The selected model stays selected while it exists; removing it selects the provider's marked default, or its first model if none is marked.
 
 Web and terminal sessions must use the same `PI_CODING_AGENT_DIR`. Supported connection and model-setting changes apply to subsequent requests; already-running requests are not interrupted or replayed.
 
