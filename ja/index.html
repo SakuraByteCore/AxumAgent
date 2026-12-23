@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=2d532a3b6390" defer></script>
+  <script src="../i18n.js?v=d0065909cc8c" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -676,7 +676,7 @@
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新の更新では、<code>axum code</code> の起動直後に入力が止まる問題を修正しました。起動時にファイル編集履歴のデータベース全体を走査せず、構文ハイライトの定義も少しずつ読み込みます。ファイルの検証、元に戻す操作、ハイライトは維持します。<code>axum update</code> を実行してからセッションを開き直してください。キャッシュの削除や再設定は不要です。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 では圧縮前の使用量表示を修正済みです。最新の開発ビルドでは、空のセッションは Codex で残り <code>100%</code>、Classic で使用済み <code>0%</code> から始まります。<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次の応答で数値に戻ります。</p>
       <p class="start-footnote" data-i18n="start.providerSaveNote">最新の開発ビルドでは、デフォルトのプロバイダーを編集した後の起動設定を修正しました。保存した思考レベルは次の axum code に反映されます。モデルの選択は維持し、削除した場合はプロバイダー内のデフォルトを使います。</p>
-      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>axum code</code> は不明な <code>— t/s</code> を省き、実測速度は維持します。Codex のコンパクト表示はモデル、残高の順、広い画面では残高が上段、モデルが下段です。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>
+      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>axum code</code> は不明な <code>— t/s</code> を省き、実測速度は維持します。Codex のコンパクト表示は1行目を水平方向に中央揃えにし、モデル、残高の順に表示します。広い画面では残高が上段、モデルが下段で、2行目の配置は維持します。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>試験的：ツール呼び出しをさらに Codex に近づけ、Shell の実行中・完了・失敗の見出しと、<code>└</code> で始まる4桁分字下げの結果を表示します。未登録のツールは引数をコンパクトに表示し、クリックで展開、もう一度クリックして閉じられます。タスクの要約とツールの結果は個別に開閉し、質問の全文と最終回答は表示したままです。失敗・中止・確認待ちの保護は変更しません。更新後に <code>axum code</code> または <code>npm run code</code> を開き直してください。実際の PTY で検証済みですが、物理画面とシステムのクリップボードは未検証です。</p>
       <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>試験的：<code>fullTools:true</code> で、主 Agent の有効なファイル、コマンド、Web、MCP、コード解析、メモリ、進捗ツールを利用し、現在の設定・指示・スキル説明も引き継ぎます。操作は親の承認経路を通り、会話履歴の継承と再帰的な派遣は行いません。派遣は標準で無効のため、起動前に <code>AXUM_SUBAGENT_DISPATCH=1</code> を設定してください。既定の scoped モードは維持します。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">モデルを設定するには </span><code>axum web</code><span data-i18n="start.note.after"> を実行し、Provider を追加。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md#クイックスタート" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">インストールガイド ↗</a></p>

@@ -95,7 +95,7 @@ Available in 0.1.33: after `/compact`, unknown context usage is shown as `—%` 
 
 In the latest development build, a new empty `axum code` session starts at `100%` context remaining in Codex and `0%` context used in Classic. Sessions with history and unknown usage still show `—%`.
 
-In the latest development build, `axum code` hides the unknown-rate placeholder `— t/s` while keeping measured token rates. The compact Codex status bar shows the model before the balance; wide layouts show the balance on the main row and the model below. Balance requires provider support. Reopen the session after updating.
+In the latest development build, `axum code` hides the unknown-rate placeholder `— t/s` while keeping measured token rates. The compact Codex status bar centers its first row horizontally and shows the model before the balance; wide layouts show the balance on the main row and the model below. The second row keeps its existing alignment. Balance requires provider support. Reopen the session after updating.
 
 In 0.1.33, the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
 
