@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=cddfdaa2583f" defer></script>
+  <script src="../i18n.js?v=0e8fb9dbadfa" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,17 @@
         <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">開発中</span></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-stopReasons">
+              <div class="update-meta">
+                <time datetime="2026-12-24T00:49:10+08:00">2026-12-24</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
+                <h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">タスクが止まった理由を確認</h4>
+                <p data-i18n="updates.stopReasons.description">異常停止時に元のエラーを保持し、再発や再描画でも理由を隠しません。続行の上限到達や送信失敗では原因を説明し、空の応答や出力上限にも通知します。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.stopReasons.note">更新後にセッションを開き直してください。回復通知を無効にしても最終警告は表示します。明示的な中止では自動続行せず、すべての障害が回復できるわけではありません。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-hookDispatch">
               <div class="update-meta">
                 <time datetime="2026-12-23T12:01:40+08:00">2026-12-23</time>

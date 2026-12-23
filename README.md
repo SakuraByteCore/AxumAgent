@@ -185,6 +185,8 @@ Automatic retry is **off by default**. Enable and configure it in the Retry page
 
 The bundled response guard is a separate, bounded fallback for interrupted replies. It matches only provider diagnostics, not partial reply text; numeric patterns must be HTTP statuses, not IDs or counts. Authentication, permission and hard quota failures are not auto-continued, even with legacy patterns. Transient recovery is quiet by default; retry exhaustion and delivery failures still warn. Existing explicit `notifyOnAutoContinue: true` remains supported. Guard configuration precedence is `.pi-response-guard.json`, `.pi/pi-response-guard.json`, then `~/.pi/agent/extensions/pi-response-guard/config.json`. Set `errorPatterns: []` to disable error-pattern continuation only, or `enabled: false` to disable the guard; this does not change native retry or compaction settings. Run `axum update` and reopen the terminal session.
 
+In the latest development build, when a task stops abnormally, the terminal retains the original provider error, including repeated failures, redraws and interrupted tool calls. Exhausted continuation reports the reason and retry limit; delivery failures show both the original stopping cause and the delivery error. Empty replies, thinking-only replies and output-length limits receive specific explanations. Disabling recovery notices does not suppress these final warnings. Normal completion stays quiet, and explicit cancellation does not auto-continue. Run `axum update` and reopen the session to apply the change; not every failure is recoverable.
+
 ## Edit the System Prompt
 
 Use **System Prompt** in `axum web` to edit global or project `SYSTEM.md` / `APPEND_SYSTEM.md`. The UI shows a diff and refuses to overwrite an externally changed file.
