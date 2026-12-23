@@ -20,6 +20,8 @@ Public packages include runtime files, user guides, skills and license notices, 
 
 Code analysis tools are selected by the model as needed; they do not run automatically in the background and are not slash commands such as `/code_search`. You can name a tool in your prompt, for example: “Use code_search to find invalidate cache in src”, or “Use ast_grep to find FunctionDeclaration nodes named loadConfig.”
 
+The development runtime reduces repeated filtering of disabled Hook commands and stops checking lower-priority configurations when all Hooks are disabled. Configuration changes still take effect on the next call, with permission checks and execution order unchanged. This improvement is available in the latest public development runtime; tagged packages retain the previous behavior. Restart terminal sessions after updating. It does not guarantee faster model responses or external commands.
+
 Text and AST directory searches scan up to 1000 files and 1000 directories, skip files larger than 128 KiB, and return at most 24 KiB of formatted JSON with explicit truncation. LSP uses existing language servers; Axum does not install them automatically.
 
 ## Requirements
