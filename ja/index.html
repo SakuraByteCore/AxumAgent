@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=0e8fb9dbadfa" defer></script>
+  <script src="../i18n.js?v=a1103001971e" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -672,12 +672,12 @@
       </div>
     </section>
     <section id="toolkit" class="toolkit-section wrap" aria-labelledby="toolkit-title"><div class="section-heading"><p class="eyebrow" data-i18n="toolkit.eyebrow">小さな道具、大きな可能性。</p><h2 id="toolkit-title"><span data-i18n="toolkit.first">便利なことは、</span><br><span data-i18n="toolkit.second">もう用意してあります。</span></h2></div><div class="toolkit-grid">
-      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">まず、道筋を考える</h3><p><span data-i18n="tool.plan.before"></span><code>/plan</code><span data-i18n="tool.plan.after"> で読み取り専用の計画を立て、承認後に実行。</span></p></article>
+      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">まず、道筋を考える</h3><p><span data-i18n="tool.plan.before"></span><code>/plan</code><span data-i18n="tool.plan.after"> で読み取り専用の計画を立て、承認後に実行。</span></p><p data-i18n="tool.plan.template">最新の開発ビルドでは、/plan は内蔵テンプレートのみを使い、ローカルの plan-prompt.md では上書きできません。更新後はセッションを開き直してください。</p></article>
       <article><span class="tool-symbol">✳</span><h3 data-i18n="tool.memory.title">文脈を覚えておく</h3><p><span data-i18n="tool.memory.before"></span><code>/memory</code><span data-i18n="tool.memory.after"> でプロジェクトの文脈を保存。次の会話にも。</span></p></article>
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">必要なときに、調べる</h3><p data-i18n="tool.web.description">検索、ページの読み取り、情報の整理。Web ツールはすぐそばに。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">いつもの道具とつながる</h3><p><span data-i18n="tool.mcp.before"></span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> で必要な MCP サービスに接続。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">進み具合が見える</h3><p data-i18n="tool.todo.description">最新の開発ビルドでは、Todo と Updated Plan の進捗はエディター上部に表示し、計画状態を重複表示しません。/todo で確認・編集でき、進捗の記録は実装の承認になりません。更新後はセッションを開き直してください。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">プロバイダー、リトライ、プロンプト、グローバル Hooks をローカルで管理。0.1.33 は詳細設定・ルール・一覧の操作を必要時に展開し、作業フォルダーの AGENTS.md 編集と個別の下書きにも対応します。Markdown ルールの編集と参照に対応し、Responses キャッシュのヒットは提供元が決めます。保存は実行中セッションの自動再読込を行いません。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">プロバイダー、リトライ、プロンプト、グローバル Hooks をローカルで管理。0.1.33 は詳細設定・ルール・一覧の操作を必要時に展開し、作業フォルダーの AGENTS.md 編集と個別の下書きにも対応します。Markdown ルールの編集と参照に対応し、Responses キャッシュのヒットは提供元が決めます。保存は実行中セッションの自動再読込を行いません。</p><p data-i18n="tool.config.history">最新の開発ビルドでは、グローバルのプロンプトをプロジェクト履歴やバックアップに重複させません。登録・インポート・エディター送信でもコピーを作らず、グローバルの削除は引き続き 1 件ずつ行います。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">コード検索、AST、LSP、Node デバッグはモデルが必要に応じて呼び出すツールです。プロンプトで指定できます。自動でバックグラウンド実行はせず、LSP には既存の言語サーバーが必要です。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum の相棒が待っています" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">次のおもしろいことは、ここから。</p><h2 id="start-title" data-i18n="start.title">さあ、作ろう。</h2><p class="start-description" data-i18n="start.description">相棒をインストールして、ターミナルを開こう。あとは、一緒に。</p>

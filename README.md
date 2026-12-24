@@ -157,6 +157,8 @@ Available in 0.1.33: terminal displays for `todo` and `update_plan` follow Codex
 
 Use `/plan <requirement>` to request a read-only proposal. When it is ready, review it and choose **Approve and implement**, or run `/plan approve`. `/plan review` reopens the review menu; `/plan cancel` exits without implementing the proposal.
 
+The latest development build uses only the bundled template for `/plan`; a local `~/.pi/agent/plan-prompt.md` no longer overrides it. `/build`, `/agent -P` and other custom prompt commands keep their existing template behavior. Run `axum update`, then reopen the session.
+
 Planning does not grant extra write or publishing permissions. Approving a proposal still uses the normal tool permissions.
 
 ## MCP Servers
@@ -178,6 +180,8 @@ In `axum web` → **Hooks**, create a managed Hook file, save it, and select it 
 `TaskCompleted` runs after successful final settlement. Prompt Hooks run serially in the current session; queued user input and recovery take priority. Reorder Hooks within a lifecycle with ↑ / ↓. An already-started chain retains its order; later tasks use the saved order.
 
 The Web UI manages global Hooks only. Defaults are `~/.axumAgent/agent/hooks.json` and its `hooks/` directory; `PI_CODING_AGENT_DIR` overrides them. Trusted project Hooks remain available to the runtime. Deleting a definition retains its file, and referenced prompt files cannot be deleted until references are removed.
+
+In the latest development build, the **Prompt History** page and backups show a prompt only under global history if it is already global, not again under projects. **Set as global** removes project copies across projects; imports and later editor submissions do not recreate them. Read-only listing and export leave old files unchanged. Global prompts still require individual deletion, and project-only prompts remain independent.
 
 ## Retry Settings
 
