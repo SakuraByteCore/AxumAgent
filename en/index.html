@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=310ff6fbcc46" defer></script>
+  <script src="../i18n.js?v=325c36ca627a" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -132,10 +132,11 @@
                 <time datetime="2026-12-24T00:49:10+08:00">2026-12-24</time>
               </div>
               <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">See why a task stopped</h4>
-                <p data-i18n="updates.stopReasons.description">Abnormal stops retain original errors, including repeated failures and redraws. Exhausted continuation and delivery failures explain the cause; empty replies and output limits also receive notices.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.stopReasons.note">Reopen the session after updating. Final warnings remain visible when recovery notices are disabled. Explicit cancellation does not auto-continue; not every failure is recoverable.</span></p>
+                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
+                <span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span>
+                <h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">More reliable recovery, clearer stop reasons</h4>
+                <p data-i18n="updates.stopReasons.description">Interrupted tasks show original errors and avoid needless retries. Transient failures recover within retry limits; rejected prior reasoning retries once, preserving instructions, tool results and history.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.stopReasons.note">Reopen the session after updating. Recovery notices are off by default and can be explicitly enabled; final warnings remain, including retry exhaustion, delivery failures, empty replies and output limits. Prior-reasoning recovery supports Responses HTTP / WebSocket with one retry and no conversation reset. Resolve authentication, permission or quota issues before continuing; explicit cancellation stays stopped, and native retry and compaction settings are unchanged.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-hookDispatch">
@@ -144,20 +145,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-hookDispatch" data-i18n="updates.hookDispatch.title">Less work for disabled automation</h4>
-                <p data-i18n="updates.hookDispatch.description">Tool calls skip repeated filtering of disabled automation and stop checking project settings when all automation is off. Permission checks and execution order are unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.hookDispatch.note">Restart terminal sessions after updating. Re-enabling or editing configuration still takes effect immediately. This mainly reduces overhead from disabled automation; it does not guarantee faster model responses or external commands.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-responseGuard">
-              <div class="update-meta">
-                <time datetime="2026-12-22T23:37:11+08:00">2026-12-22</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-responseGuard" data-i18n="updates.responseGuard.title">Fix false continuations and reduce recovery notices</h4>
-                <p data-i18n="updates.responseGuard.description">Fixes replies, IDs and counts being mistaken for errors. Authentication, permission and quota failures no longer repeat; transient failures still recover within a retry limit.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.responseGuard.note">Reopen the terminal session after updating. Recovery notices are off by default. Explicitly enabled notices remain active; exhaustion and delivery failures still warn. Native retry and compaction settings are unchanged.</span></p>
+                <h4 id="update-hookDispatch" data-i18n="updates.hookDispatch.title">Less overhead from optional automation</h4>
+                <p data-i18n="updates.hookDispatch.description">Disabled automation skips unnecessary work, while re-enabling or editing settings still takes effect immediately. Permission checks and execution order are unchanged, reducing overhead between tool calls.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.hookDispatch.note">Reopen terminal sessions after updating. The improvement targets tool dispatch with automation disabled; model wait time and external commands depend on the network and runtime environment.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-promptInteraction">
@@ -167,19 +157,8 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.performance">Performance</p>
                 <h4 id="update-promptInteraction" data-i18n="updates.promptInteraction.title">Smoother prompt optimization</h4>
-                <p data-i18n="updates.promptInteraction.description">Reduces repeated refreshes during prompt optimization and keeps cancellation responsive during response bursts. Success replaces the draft without sending it; cancellation and single-step undo are unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptInteraction.note">Reopen the terminal session after updating. Supports Codex and classic appearances; model network latency is unchanged.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-reasoningRecovery">
-              <div class="update-meta">
-                <time datetime="2026-12-22T22:23:36+08:00">2026-12-22</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-reasoningRecovery" data-i18n="updates.reasoningRecovery.title">Fix resuming interrupted work</h4>
-                <p data-i18n="updates.reasoningRecovery.description">When a service rejects earlier encrypted reasoning, removes it from the current request and retries once. Instructions, tool results and session history stay intact.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.reasoningRecovery.note">Reopen the session after updating. Supports Responses over HTTP and WebSocket; no conversation reset is needed. Explicit cancellation is respected; other failures follow existing retry limits.</span></p>
+                <p data-i18n="updates.promptInteraction.description">Prompt optimization stays responsive, even during response bursts. Success replaces the draft without sending it; cancellation and single-step undo are unchanged.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptInteraction.note">Reopen the terminal session after updating; supports Codex and classic appearances. This improves UI responsiveness; model wait time still depends on the network and service.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-toolTree">
@@ -190,7 +169,7 @@
                 <p class="update-module" data-i18n="updates.module.tools">Tools</p>
                 <h4 id="update-toolTree" data-i18n="updates.toolTree.title">Clearer tool-call status</h4>
                 <p data-i18n="updates.toolTree.description">Command headings show running, completed and failed states, with results directly below in a tree layout. Unknown tools show compact arguments; click to expand.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolTree.note">Reopen the terminal session after updating. Diffs, images and full-output notices are unchanged. Automated checks passed; physical-screen and system-clipboard validation is pending.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolTree.note">Reopen the terminal session after updating; diffs, images and full-output notices stay available. Display and copying depend on terminal and system settings; check them on your device.</span></p>
               </div>
             </article>
           </div>
@@ -209,9 +188,10 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">Compact, independently expandable tools</h4>
-                <p data-i18n="updates.toolDisplay.description">Compact Codex-style tool calls make running and failed states clearer. Click summaries to fold intermediate work; the question and final reply stay visible, and tool results expand independently.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolDisplay.note">Reopen your terminal session after updating. Permissions and error protections are unchanged; real-terminal and system-clipboard validation is pending.</span></p>
+                <span id="update-taskVisibility"></span>
+                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">Fold tasks and tools separately, keep results visible</h4>
+                <p data-i18n="updates.toolDisplay.description">Compact Codex-style calls make tool status clearer. Click task summaries to fold intermediate work; the full question and final reply stay visible, and tool results expand independently.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolDisplay.note">Reopen your terminal session after updating. Only successful tasks with intermediate work auto-fold; failed, stopped or confirmation-waiting tasks stay open. Permissions and error protections are unchanged; check display and copying in your terminal.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-workspaceAgents">
@@ -222,7 +202,7 @@
                 <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-workspaceAgents" data-i18n="updates.workspaceAgents.title">Edit workspace rules in the web UI</h4>
                 <p data-i18n="updates.workspaceAgents.description" data-i18n-inline>In the System Prompt tab, switch to workspace <code>AGENTS.md</code> to edit and save the rules in the workspace root. Drafts stay separate when you switch, and external edits are protected from stale overwrites.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workspaceAgents.note">Saving does not reload running sessions.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workspaceAgents.note">Reopen the session as usual after saving to load new rules; running sessions keep their currently loaded content.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-webRedesign">
@@ -233,7 +213,7 @@
                 <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
                 <h4 id="update-webRedesign" data-i18n="updates.webRedesign.title">Clearer everyday web settings</h4>
                 <p data-i18n="updates.webRedesign.description">Open advanced settings, rules and list actions on demand, with immediate save feedback. Confirm deletion by keyboard; history delete buttons stay visible on touch screens.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.webRedesign.note">Physical touch devices and non-Chromium browsers still need testing.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.webRedesign.note">Start with Chromium; check compatibility with other browsers and physical touch screens on your device.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-inputPanel">
@@ -245,17 +225,6 @@
                 <h4 id="update-inputPanel" data-i18n="updates.inputPanel.title">A roomier gray input panel</h4>
                 <p data-i18n="updates.inputPanel.description">Codex input becomes a full-width gray panel with blank rows above and below, even when empty, and grows with multiline drafts. Optimizer, completions, shortcuts and classic borders are unchanged.</p>
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.inputPanel.note">Reopen your terminal session after updating.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-taskVisibility">
-              <div class="update-meta">
-                <time datetime="2026-12-20T16:01:55+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-taskVisibility" data-i18n="updates.taskVisibility.title">Keep questions and results visible when folding</h4>
-                <p data-i18n="updates.taskVisibility.description">Successful tasks fold only intermediate work; the full question and final reply stay visible. Click the summary to toggle; empty, failed, stopped or confirmation-waiting tasks never auto-fold.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskVisibility.note">Testing in a real terminal is pending.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-toolEfficiency">
@@ -277,25 +246,16 @@
             <time datetime="2026-12-20">2026-12-20</time>
           </summary>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-webClarity">
+            <article class="update-item" aria-labelledby="update-ruleEditor">
               <div class="update-meta">
                 <time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-webClarity" data-i18n="updates.webClarity.title">A cleaner web configuration page</h4>
-                <p data-i18n="updates.webClarity.description">Removes repeated instructions, placeholders and blank space from collapsed diff previews, keeping essential guidance and the Show diff button.</p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-ruleEditor">
-              <div class="update-meta">
-                <time datetime="2026-12-20T12:51:53+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-ruleEditor" data-i18n="updates.ruleEditor.title">Manage rule files directly in the web UI</h4>
-                <p data-i18n="updates.ruleEditor.description">Manage Markdown rules in the Prompt tab and insert the selected file path beside Content, then save to apply. Unchanged request prefixes are easier to cache.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.ruleEditor.note">The provider determines cache hits and billing.</span></p>
+                <span id="update-webClarity"></span>
+                <h4 id="update-ruleEditor" data-i18n="updates.ruleEditor.title">Clearer rule management in the web UI</h4>
+                <p data-i18n="updates.ruleEditor.description">Manage Markdown rules and insert paths beside Content in the Prompt tab. Removes duplicate guidance and fixes blank space in collapsed previews, keeping Show diff available.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.ruleEditor.note">Save after inserting the path. Unchanged request prefixes can reuse the cache; the provider determines cache hits and billing.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-updatedPlan">
@@ -315,8 +275,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.install">Install &amp; update</p>
-                <h4 id="update-updateRepair" data-i18n="updates.updateRepair.title">Updates no longer get stuck during installation</h4>
-                <p data-i18n="updates.updateRepair.description" data-i18n-inline>Fixes an installation failure when <code>axum update</code> reuses an existing cache and restores the bundled skill docs. Update as usual without clearing the cache or changing your settings.</p>
+                <h4 id="update-updateRepair" data-i18n="updates.updateRepair.title">More reliable update installation</h4>
+                <p data-i18n="updates.updateRepair.description" data-i18n-inline>Fixes an installation failure with an existing cache and restores bundled skill guides. Run <code>axum update</code> as usual without clearing the cache or changing your settings.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-taskOutput">
@@ -328,7 +288,7 @@
                 <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
                 <h4 id="update-taskOutput" data-i18n="updates.taskOutput.title">Completed tasks fold into one line</h4>
                 <p data-i18n="updates.taskOutput.description" data-i18n-inline>Successful tasks fold into one line with a title, status and duration; click to expand. Removes browser-based <code>axum chat</code>, keeping <code>axum web</code> settings, the desktop entry and existing sessions.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskOutput.note">Running, failed, stopped, confirmation-waiting and manually expanded tasks do not auto-fold. Testing in a real terminal is pending.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskOutput.note">Only successful tasks not manually expanded auto-fold; running, failed, stopped and confirmation-waiting tasks stay open. Check the display in your terminal.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-search">
@@ -337,8 +297,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-search" data-i18n="updates.search.title">Code search keeps the important matches</h4>
-                <p data-i18n="updates.search.description">Fixes cut-off phrase matches on long lines and incorrect positions for non-English characters. Large results clearly show what was omitted, helping the agent find where to make a change.</p>
+                <h4 id="update-search" data-i18n="updates.search.title">More complete code search results</h4>
+                <p data-i18n="updates.search.description">Phrase matches on long lines stay intact and non-English positions are accurate. Fixes truncation and positioning issues; large results mark omitted content so the agent can find where to change code.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-processes">
@@ -483,7 +443,7 @@
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
                 <h4 id="update-scheduled" data-i18n="updates.scheduled.title">Schedule reminders within your session</h4>
                 <p data-i18n="updates.scheduled.description" data-i18n-inline>Ask the agent to schedule one-off or recurring prompts with <code>CronCreate</code>, view them with <code>CronList</code> and cancel with <code>CronDelete</code>.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.scheduled.note">Scheduling requires a running Axum session; recurring tasks expire after seven days. It is not an external service that runs after Axum closes.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.scheduled.note">Keep the Axum session running to schedule prompts; recurring tasks expire after seven days, and closing Axum stops scheduling.</span></p>
               </div>
             </article>
           </div>
@@ -504,7 +464,7 @@
                 <p class="update-module" data-i18n="updates.module.desktop">Desktop</p>
                 <h4 id="update-desktop" data-i18n="updates.desktop.title">Bring terminal work into a window</h4>
                 <p data-i18n="updates.desktop.description">The MyGo desktop entry reuses terminal models, sessions and commands, with a Pi panel for interactive output.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.desktop.note">It currently requires a source build, is not a standalone desktop installer, and still needs native-window testing.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.desktop.note">Requires a source build; a standalone desktop installer is not provided. Check native-window compatibility in your target environment.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-workspace">
@@ -587,7 +547,7 @@
                 <p class="update-module" data-i18n="updates.module.remote">Remote</p>
                 <h4 id="update-remote" data-i18n="updates.remote.title">Optional: connect your current session to WeChat</h4>
                 <p data-i18n="updates.remote.description" data-i18n-inline>After configuring OpenClaw and its WeChat plugin, bind the current session with <code>/remote on</code> and unbind with <code>/remote off</code>.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.remote.note">No listener starts by default. Extra setup and authentication are required; real WeChat compatibility still needs verification.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.remote.note">Off by default; extra setup and authentication are required. Check compatibility with your WeChat channel before enabling it.</span></p>
               </div>
             </article>
           </div>
@@ -686,7 +646,7 @@
       <p class="update-guide"><span data-i18n="update.latest.before">Later, run </span><code>axum update</code><span data-i18n="update.latest.after"> to get updates from main.</span><br><span data-i18n="update.versions.before">Use </span><code>axum versions</code><span data-i18n="update.versions.after"> to list release tags, or axum update &lt;version&gt; to install a specific version.</span><br><span data-i18n="update.note">If an old updater fails, rerun the install command above.</span></p>
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>The latest updates fix initial typing stalls in <code>axum code</code>: startup no longer scans the entire file-edit history database, and syntax grammars load in small steps. File validation, undo and highlighting remain unchanged. Run <code>axum update</code>, then reopen your session; no cache clearing or configuration changes are needed.</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 fixes stale usage after compaction. In the latest development build, empty sessions start at <code>100%</code> remaining in Codex and <code>0%</code> used in Classic. Unknown usage after <code>/compact</code> still shows <code>—%</code> until the next response.</p>
-      <p class="start-footnote" data-i18n="start.providerSaveNote">The latest development build fixes startup settings after editing the default provider: the next axum code uses the selected model’s saved reasoning level. The selection stays unchanged unless that model is removed, when the provider’s default is used.</p>
+      <p class="start-footnote" data-i18n="start.providerSaveNote">The latest development build keeps Web selection and startup in sync: select a default model in the current default provider and save. The next axum code uses that model and its saved reasoning level, even when the old model remains in the list. Saving does not switch running sessions.</p>
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>In the latest development build, <code>npm run code</code> and <code>axum code</code> never display token throughput (<code>t/s</code>) in Codex or Classic. Compact Codex layouts center the first row and show the model before the balance; wide layouts show balance above and model below. Balance requires provider support. Reopen the session after updating.</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>The bottom status bar adapts to terminal columns on phones and computers: narrow layouts shorten long names and hide secondary fields as needed, prioritizing model and context remaining. Wide layouts keep cost and context aligned. Widening restores the full display; Classic keeps its layout without token throughput. Run <code>axum update</code>, then reopen <code>npm run code</code> or <code>axum code</code>.</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>Experimental: tool calls follow Codex more closely, with shell headings for running, completed and failed calls, a <code>└</code> result marker and four-column indentation. Unknown tools show compact arguments: click to expand, then click again to collapse. Task summaries and tool results expand independently; the full question and final reply stay visible, with failure, abort and confirmation-waiting protections unchanged. Reopen <code>axum code</code> or <code>npm run code</code> after updating. Real PTY checks passed; physical-screen and system-clipboard validation is pending.</p>

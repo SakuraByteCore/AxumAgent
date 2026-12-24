@@ -139,7 +139,7 @@ In 0.1.33, provider preferences, rule editing and list actions expand on demand.
 
 The first provider added to an empty list becomes the default. Saving another provider does not change the default or switch a running session; use **Set Default** for future sessions. `/usemodel` switches the current session temporarily.
 
-The latest development build fixes startup settings after editing the default provider: saving the selected model's reasoning level makes the next `axum code` use it without overwriting the configuration with the old level. The selected model stays selected while it exists; removing it selects the provider's marked default, or its first model if none is marked.
+The latest development build keeps Web model selection and startup in sync: select a default model within the current default provider and save, and the next `axum code` uses that model and its saved reasoning level—even when the previous model is still in the list. Removing the selected model falls back to the provider's marked default, or its first model if none is marked. Saving does not switch a running session.
 
 Web and terminal sessions must use the same `PI_CODING_AGENT_DIR`. Supported connection and model-setting changes apply to subsequent requests; already-running requests are not interrupted or replayed.
 
