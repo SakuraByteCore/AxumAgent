@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=325c36ca627a" defer></script>
+  <script src="../i18n.js?v=ed97db9aac96" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -645,6 +645,7 @@
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">ターミナルでインストール。Node.js ≥ 22.19.0 と npm ≥ 9 が必要です。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="インストールコマンドをコピー" title="インストールコマンドをコピー" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">次に実行：</span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">Node.js を入手 ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
       <p class="update-guide"><span data-i18n="update.latest.before">更新は </span><code>axum update</code><span data-i18n="update.latest.after"> で main ブランチから取得。</span><br><span data-i18n="update.versions.before"></span><code>axum versions</code><span data-i18n="update.versions.after"> でリリースタグを確認。特定のバージョンは axum update &lt;version&gt; でインストールできます。</span><br><span data-i18n="update.note">旧版で更新できない場合は、上のインストールコマンドを再実行してください。</span></p>
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新の更新では、<code>axum code</code> の起動直後に入力が止まる問題を修正しました。起動時にファイル編集履歴のデータベース全体を走査せず、構文ハイライトの定義も少しずつ読み込みます。ファイルの検証、元に戻す操作、ハイライトは維持します。<code>axum update</code> を実行してからセッションを開き直してください。キャッシュの削除や再設定は不要です。</p>
+      <p class="start-footnote" data-i18n="start.requestTimeoutNote" data-i18n-inline>最新の開発ビルドでは、長いリクエストの待機がより安定します。ヘッダーの待機は SDK のタイムアウトで制御し、中断した応答ごとに一度だけ自動続行。セッションの切替や終了で古い復旧処理を破棄します。連続続行は既定で最大 10 回のまま、中止・認証・権限・利用枠不足では停止を維持します。<code>axum update</code> 後にセッションを開き直してください。上流の障害には対処が必要な場合があります。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 では圧縮前の使用量表示を修正済みです。最新の開発ビルドでは、空のセッションは Codex で残り <code>100%</code>、Classic で使用済み <code>0%</code> から始まります。<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次の応答で数値に戻ります。</p>
       <p class="start-footnote" data-i18n="start.providerSaveNote">最新の開発ビルドでは、Web で選んだモデルと起動時のモデルが一致します。現在のデフォルトのプロバイダー内でデフォルトモデルを選んで保存すると、以前のモデルが一覧に残っていても、次の axum code は選んだモデルと保存した思考レベルを使います。実行中のセッションは切り替わりません。</p>
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>npm run code</code> と <code>axum code</code> は Codex・Classic ともにトークン速度（<code>t/s</code>）を常に表示しません。Codex のコンパクト表示は1行目を中央揃えにし、モデル、残高の順に表示。広い画面では残高が上段、モデルが下段です。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>

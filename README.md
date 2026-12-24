@@ -191,6 +191,8 @@ The bundled response guard is a separate, bounded fallback for interrupted repli
 
 In the latest development build, when a task stops abnormally, the terminal retains the original provider error, including repeated failures, redraws and interrupted tool calls. Exhausted continuation reports the reason and retry limit; delivery failures show both the original stopping cause and the delivery error. Empty replies, thinking-only replies and output-length limits receive specific explanations. Disabling recovery notices does not suppress these final warnings. Normal completion stays quiet, and explicit cancellation does not auto-continue. Run `axum update` and reopen the session to apply the change; not every failure is recoverable.
 
+The latest development build removes the competing 120-second HTTP headers cap: SDK request timeouts and cancellation bound the wait instead. Body-idle settings remain independent, and the bundled fetch and dispatcher use the same undici implementation; custom fetch overrides are preserved. The response guard sends at most one continuation per stopped reply after the session settles, rechecks queued input and native retry state before delivery, and discards old recovery when the session changes or closes. Its default limit remains 10 consecutive continuations, with no automatic continuation after explicit cancellation or authentication, permission or hard quota failures. Run `axum update`, then reopen the session; upstream timeouts and outages may still require intervention.
+
 ## Edit the System Prompt
 
 Use **System Prompt** in `axum web` to edit global or project `SYSTEM.md` / `APPEND_SYSTEM.md`. The UI shows a diff and refuses to overwrite an externally changed file.
