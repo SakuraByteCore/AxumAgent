@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=ed97db9aac96" defer></script>
+  <script src="../i18n.js?v=f449d00cf520" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -647,7 +647,7 @@
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新の更新では、<code>axum code</code> の起動直後に入力が止まる問題を修正しました。起動時にファイル編集履歴のデータベース全体を走査せず、構文ハイライトの定義も少しずつ読み込みます。ファイルの検証、元に戻す操作、ハイライトは維持します。<code>axum update</code> を実行してからセッションを開き直してください。キャッシュの削除や再設定は不要です。</p>
       <p class="start-footnote" data-i18n="start.requestTimeoutNote" data-i18n-inline>最新の開発ビルドでは、長いリクエストの待機がより安定します。ヘッダーの待機は SDK のタイムアウトで制御し、中断した応答ごとに一度だけ自動続行。セッションの切替や終了で古い復旧処理を破棄します。連続続行は既定で最大 10 回のまま、中止・認証・権限・利用枠不足では停止を維持します。<code>axum update</code> 後にセッションを開き直してください。上流の障害には対処が必要な場合があります。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 では圧縮前の使用量表示を修正済みです。最新の開発ビルドでは、空のセッションは Codex で残り <code>100%</code>、Classic で使用済み <code>0%</code> から始まります。<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次の応答で数値に戻ります。</p>
-      <p class="start-footnote" data-i18n="start.providerSaveNote">最新の開発ビルドでは、Web で選んだモデルと起動時のモデルが一致します。現在のデフォルトのプロバイダー内でデフォルトモデルを選んで保存すると、以前のモデルが一覧に残っていても、次の axum code は選んだモデルと保存した思考レベルを使います。実行中のセッションは切り替わりません。</p>
+      <p class="start-footnote" data-i18n="start.providerSaveNote">最新の開発ビルドでは、Web で保存したデフォルトモデルと思考レベルが axum code の起動、/new による新規セッション、/resume による再開に反映されます。以前のモデルの一覧や履歴は、新しい選択を上書きしません。明示的な --provider / --model / --thinking 引数が優先され、保存しても実行中のセッションは切り替わらず、履歴も書き換えません。</p>
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>npm run code</code> と <code>axum code</code> は Codex・Classic ともにトークン速度（<code>t/s</code>）を常に表示しません。Codex のコンパクト表示は1行目を中央揃えにし、モデル、残高の順に表示。広い画面では残高が上段、モデルが下段です。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>下部のステータスバーをスマートフォンとパソコンのターミナルの桁数に合わせて調整。狭い画面では長い名前や補助情報を省き、モデルと残りのコンテキストを優先します。広い画面では料金とコンテキストを整列し、画面を広げると全体の表示に戻ります。Classic は速度表示を除いて従来のレイアウトを維持します。<code>axum update</code> の後に <code>npm run code</code> または <code>axum code</code> を開き直してください。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>試験的：ツール呼び出しをさらに Codex に近づけ、Shell の実行中・完了・失敗の見出しと、<code>└</code> で始まる4桁分字下げの結果を表示します。未登録のツールは引数をコンパクトに表示し、クリックで展開、もう一度クリックして閉じられます。タスクの要約とツールの結果は個別に開閉し、質問の全文と最終回答は表示したままです。失敗・中止・確認待ちの保護は変更しません。更新後に <code>axum code</code> または <code>npm run code</code> を開き直してください。実際の PTY で検証済みですが、物理画面とシステムのクリップボードは未検証です。</p>
