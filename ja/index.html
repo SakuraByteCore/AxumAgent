@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=a1103001971e" defer></script>
+  <script src="../i18n.js?v=310ff6fbcc46" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -677,7 +677,7 @@
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">必要なときに、調べる</h3><p data-i18n="tool.web.description">検索、ページの読み取り、情報の整理。Web ツールはすぐそばに。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">いつもの道具とつながる</h3><p><span data-i18n="tool.mcp.before"></span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> で必要な MCP サービスに接続。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">進み具合が見える</h3><p data-i18n="tool.todo.description">最新の開発ビルドでは、Todo と Updated Plan の進捗はエディター上部に表示し、計画状態を重複表示しません。/todo で確認・編集でき、進捗の記録は実装の承認になりません。更新後はセッションを開き直してください。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">プロバイダー、リトライ、プロンプト、グローバル Hooks をローカルで管理。0.1.33 は詳細設定・ルール・一覧の操作を必要時に展開し、作業フォルダーの AGENTS.md 編集と個別の下書きにも対応します。Markdown ルールの編集と参照に対応し、Responses キャッシュのヒットは提供元が決めます。保存は実行中セッションの自動再読込を行いません。</p><p data-i18n="tool.config.history">最新の開発ビルドでは、グローバルのプロンプトをプロジェクト履歴やバックアップに重複させません。登録・インポート・エディター送信でもコピーを作らず、グローバルの削除は引き続き 1 件ずつ行います。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">プロバイダー、リトライ、プロンプト、グローバル Hooks をローカルで管理。0.1.33 は詳細設定・ルール・一覧の操作を必要時に展開し、作業フォルダーの AGENTS.md 編集と個別の下書きにも対応します。Markdown ルールの編集と参照に対応し、Responses キャッシュのヒットは提供元が決めます。保存は実行中セッションの自動再読込を行いません。</p><p data-i18n="tool.config.history">最新の開発ビルドでは、プロンプト履歴のその他の操作と各項目の操作を初めから表示し、手動で折りたためます。グローバルのプロンプトはプロジェクト履歴やバックアップに重複せず、引き続き 1 件ずつ削除します。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">コード検索、AST、LSP、Node デバッグはモデルが必要に応じて呼び出すツールです。プロンプトで指定できます。自動でバックグラウンド実行はせず、LSP には既存の言語サーバーが必要です。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum の相棒が待っています" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">次のおもしろいことは、ここから。</p><h2 id="start-title" data-i18n="start.title">さあ、作ろう。</h2><p class="start-description" data-i18n="start.description">相棒をインストールして、ターミナルを開こう。あとは、一緒に。</p>
@@ -687,8 +687,8 @@
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新の更新では、<code>axum code</code> の起動直後に入力が止まる問題を修正しました。起動時にファイル編集履歴のデータベース全体を走査せず、構文ハイライトの定義も少しずつ読み込みます。ファイルの検証、元に戻す操作、ハイライトは維持します。<code>axum update</code> を実行してからセッションを開き直してください。キャッシュの削除や再設定は不要です。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 では圧縮前の使用量表示を修正済みです。最新の開発ビルドでは、空のセッションは Codex で残り <code>100%</code>、Classic で使用済み <code>0%</code> から始まります。<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次の応答で数値に戻ります。</p>
       <p class="start-footnote" data-i18n="start.providerSaveNote">最新の開発ビルドでは、デフォルトのプロバイダーを編集した後の起動設定を修正しました。保存した思考レベルは次の axum code に反映されます。モデルの選択は維持し、削除した場合はプロバイダー内のデフォルトを使います。</p>
-      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>axum code</code> は不明な <code>— t/s</code> を省き、実測速度は維持します。Codex のコンパクト表示は1行目を水平方向に中央揃えにし、モデル、残高の順に表示します。広い画面では残高が上段、モデルが下段で、2行目の配置は維持します。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>
-      <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>下部のステータスバーをスマートフォンとパソコンのターミナルの桁数に合わせて調整。狭い画面では長い名前や補助情報を省き、モデルと残りのコンテキストを優先します。広い画面では長い名前があっても指標を整列し、画面を広げると全体の表示に戻ります。Classic は変更しません。<code>axum update</code> の後に <code>npm run code</code> または <code>axum code</code> を開き直してください。</p>
+      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>npm run code</code> と <code>axum code</code> は Codex・Classic ともにトークン速度（<code>t/s</code>）を常に表示しません。Codex のコンパクト表示は1行目を中央揃えにし、モデル、残高の順に表示。広い画面では残高が上段、モデルが下段です。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>
+      <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>下部のステータスバーをスマートフォンとパソコンのターミナルの桁数に合わせて調整。狭い画面では長い名前や補助情報を省き、モデルと残りのコンテキストを優先します。広い画面では料金とコンテキストを整列し、画面を広げると全体の表示に戻ります。Classic は速度表示を除いて従来のレイアウトを維持します。<code>axum update</code> の後に <code>npm run code</code> または <code>axum code</code> を開き直してください。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>試験的：ツール呼び出しをさらに Codex に近づけ、Shell の実行中・完了・失敗の見出しと、<code>└</code> で始まる4桁分字下げの結果を表示します。未登録のツールは引数をコンパクトに表示し、クリックで展開、もう一度クリックして閉じられます。タスクの要約とツールの結果は個別に開閉し、質問の全文と最終回答は表示したままです。失敗・中止・確認待ちの保護は変更しません。更新後に <code>axum code</code> または <code>npm run code</code> を開き直してください。実際の PTY で検証済みですが、物理画面とシステムのクリップボードは未検証です。</p>
       <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>試験的：<code>fullTools:true</code> で、主 Agent の有効なファイル、コマンド、Web、MCP、コード解析、メモリ、進捗ツールを利用し、現在の設定・指示・スキル説明も引き継ぎます。操作は親の承認経路を通り、会話履歴の継承と再帰的な派遣は行いません。派遣は標準で無効のため、起動前に <code>AXUM_SUBAGENT_DISPATCH=1</code> を設定してください。既定の scoped モードは維持します。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">モデルを設定するには </span><code>axum web</code><span data-i18n="start.note.after"> を実行し、Provider を追加。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md#クイックスタート" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">インストールガイド ↗</a></p>

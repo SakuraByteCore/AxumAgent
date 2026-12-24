@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=a1103001971e" defer></script>
+  <script src="../i18n.js?v=310ff6fbcc46" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -677,7 +677,7 @@
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">需要的时候，查一查</h3><p data-i18n="tool.web.description">搜索、网页提取与内容整理，Web 工具就在手边。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">和现有工具合拍</h3><p><span data-i18n="tool.mcp.before">用 </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> 接入项目需要的 MCP 服务。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">进度不用猜</h3><p data-i18n="tool.todo.description">最新开发构建中，Todo 与 Updated Plan 的进度只在编辑器上方显示，不重复输出计划状态；/todo 仍可查看或编辑，只读计划不会批准实施。更新后重开会话生效。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">在本地管理提供商、重试、提示词与全局 Hooks。0.1.33 已包含按需展开的高级设置、规则和列表操作，以及工作区 AGENTS.md 编辑与独立草稿。支持 Markdown 规则编辑与引用，Responses 缓存是否命中由提供商决定。保存不会自动重新加载运行中会话。</p><p data-i18n="tool.config.history">最新开发构建中，全局提示词不再重复列入项目历史或备份；设为全局、导入和编辑器提交均避免项目副本。全局记录仍须逐条删除。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">在本地管理提供商、重试、提示词与全局 Hooks。0.1.33 已包含按需展开的高级设置、规则和列表操作，以及工作区 AGENTS.md 编辑与独立草稿。支持 Markdown 规则编辑与引用，Responses 缓存是否命中由提供商决定。保存不会自动重新加载运行中会话。</p><p data-i18n="tool.config.history">最新开发构建中，提示词历史的更多操作默认展开，项目和全局条目的操作直接显示，仍可收起。全局提示词不重复列入项目历史或备份，仍须逐条删除。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">代码搜索、AST、LSP 与 Node 调试由模型按需调用，也可在提示词中点名；不是自动后台动作。LSP 需要已有语言服务器。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum 搭档在等你" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">下一件好玩的事，从这里开始</p><h2 id="start-title" data-i18n="start.title">好了，动手吧。</h2><p class="start-description" data-i18n="start.description">装好你的搭档。打开终端。剩下的，一起做。</p>
@@ -687,8 +687,8 @@
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新更新修复了 <code>axum code</code> 刚进入界面时的输入停顿：启动不再扫描全部文件编辑历史库，语法高亮分步加载。文件校验、撤销和高亮保持不变；执行 <code>axum update</code> 后重开会话即可，无需清空缓存或重新配置。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 已修复压缩后旧用量显示。最新开发构建中，空会话的 Codex 剩余上下文从 <code>100%</code> 开始，Classic 已用上下文从 <code>0%</code> 开始；<code>/compact</code> 后用量未知时仍显示 <code>—%</code>，下次回复后恢复数字。</p>
       <p class="start-footnote" data-i18n="start.providerSaveNote">最新开发构建修复了默认提供商编辑后的启动配置：保存当前默认模型的思考强度后，下次 axum code 使用新值；保留已有模型选择，删除它后使用该提供商的默认模型。</p>
-      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新开发构建中，<code>axum code</code> 隐藏未知速率的 <code>— t/s</code>，实测速率仍保留。Codex 紧凑状态栏第一排水平居中，先模型、后余额；宽屏余额在上、模型在下，第二排保持原有对齐。余额需提供商支持，更新后重开会话生效。</p>
-      <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>底部状态栏按终端列宽适配手机与电脑：窄屏缩短长名称、按需隐藏次要信息，优先保留模型和剩余上下文；宽屏保持指标对齐，长名称不再挤掉指标区。放宽窗口后恢复完整显示，Classic 不变。运行 <code>axum update</code> 后重开 <code>npm run code</code> 或 <code>axum code</code> 生效。</p>
+      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新开发构建中，<code>npm run code</code> 和 <code>axum code</code> 永久不显示 token 速率（<code>t/s</code>），Codex 与 Classic 均适用。Codex 紧凑状态栏第一排水平居中，先模型、后余额；宽屏余额在上、模型在下。余额需提供商支持，更新后重开会话生效。</p>
+      <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>底部状态栏按终端列宽适配手机与电脑：窄屏缩短长名称、按需隐藏次要信息，优先保留模型和剩余上下文；宽屏保持成本与上下文指标对齐。放宽窗口后恢复完整显示；Classic 保留原布局但不显示 token 速率。运行 <code>axum update</code> 后重开 <code>npm run code</code> 或 <code>axum code</code> 生效。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>实验性：工具调用更贴近 Codex，Shell 标题区分运行、完成和失败，结果以 <code>└</code> 引导并四列缩进。未知工具先显示紧凑参数，点击可展开，再次点击收起；任务摘要与工具结果独立开合，完整问题与最终回复始终可见，失败、中止和等待确认的保护不变。更新后重开 <code>axum code</code> 或 <code>npm run code</code> 即可。真实 PTY 已验证，物理屏幕和系统剪贴板仍待验收。</p>
       <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>实验性：子代理可用 <code>fullTools:true</code> 复用主代理已启用的工具，包括文件、命令、网页、MCP、代码分析、记忆和任务进度；当前设置、规则与技能说明一并继承。操作仍经父级审批，不继承会话历史，也不能递归派发。派发默认关闭，需在启动前设置 <code>AXUM_SUBAGENT_DISPATCH=1</code>；默认 scoped 模式保持不变。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">准备配置模型？运行 </span><code>axum web</code><span data-i18n="start.note.after">，添加你的 Provider。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.zh-CN.md#快速开始" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">完整安装指南 ↗</a></p>

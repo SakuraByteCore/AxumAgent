@@ -95,9 +95,9 @@ Available in 0.1.33: after `/compact`, unknown context usage is shown as `—%` 
 
 In the latest development build, a new empty `axum code` session starts at `100%` context remaining in Codex and `0%` context used in Classic. Sessions with history and unknown usage still show `—%`.
 
-In the latest development build, `axum code` hides the unknown-rate placeholder `— t/s` while keeping measured token rates. The compact Codex status bar centers its first row horizontally and shows the model before the balance; wide layouts show the balance on the main row and the model below. The second row keeps its existing alignment. Balance requires provider support. Reopen the session after updating.
+In the latest development build, `npm run code` and `axum code` never display token throughput (`t/s`), including measured rates, in Codex or Classic layouts. The compact Codex status bar centers its first row horizontally and shows the model before the balance; wide layouts show the balance on the main row and the model below. The second row keeps its existing alignment. Balance requires provider support. Reopen the session after updating.
 
-The bottom status bar adapts to terminal columns on phones and computers. Narrow layouts shorten long model and branch names before hiding secondary fields, prioritizing the model and context remaining. Wide layouts retain aligned cost, rate and context metrics even with long names. Widening the window restores the full display without changing model or session data. Applies to `npm run code` and `axum code`; Classic is unchanged.
+The bottom status bar adapts to terminal columns on phones and computers. Narrow layouts shorten long model and branch names before hiding secondary fields, prioritizing the model and context remaining. Wide layouts retain aligned cost and context metrics even with long names. Widening the window restores the full display without changing model or session data. Applies to `npm run code` and `axum code`; Classic keeps its layout without token throughput.
 
 In 0.1.33, the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
 
@@ -181,7 +181,7 @@ In `axum web` → **Hooks**, create a managed Hook file, save it, and select it 
 
 The Web UI manages global Hooks only. Defaults are `~/.axumAgent/agent/hooks.json` and its `hooks/` directory; `PI_CODING_AGENT_DIR` overrides them. Trusted project Hooks remain available to the runtime. Deleting a definition retains its file, and referenced prompt files cannot be deleted until references are removed.
 
-In the latest development build, the **Prompt History** page and backups show a prompt only under global history if it is already global, not again under projects. **Set as global** removes project copies across projects; imports and later editor submissions do not recreate them. Read-only listing and export leave old files unchanged. Global prompts still require individual deletion, and project-only prompts remain independent.
+In the latest development build, **More actions** on the **Prompt History** page opens by default, including project and global entry controls; you can still collapse it. Prompts already global appear only in global history, not again under projects or in project backups. **Set as global** removes project copies across projects; imports and later editor submissions do not recreate them. Read-only listing and export leave old files unchanged. Global prompts still require individual deletion, and project-only prompts remain independent.
 
 ## Retry Settings
 
