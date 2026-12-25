@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=b5a8835def8d" defer></script>
+  <script src="../i18n.js?v=3e25b663c8e0" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,17 @@
         <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">In development</span></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-promptDisambiguation">
+              <div class="update-meta">
+                <time datetime="2026-12-25T08:39:17+08:00">2026-12-25</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
+                <h4 id="update-promptDisambiguation" data-i18n="updates.promptDisambiguation.title">Resolve prompt ambiguity with one key</h4>
+                <p data-i18n="updates.promptDisambiguation.description">Prompt optimization rewrites clear drafts directly and offers two choices for material ambiguity. Switch with arrow keys, then use TAB or click to apply a choice to the draft without sending it.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptDisambiguation.note">Reopen the terminal session after updating; use Alt+O or ✦ in Codex or classic appearance. Esc or the stop button preserves the original; type to add details, and one undo restores it. Pending choices block submission and continuation. Ordinary typing and sending add no detection; missing information prompts you to add details, and model judgment and wait time depend on the service.</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-stopReasons">
               <div class="update-meta">
                 <time datetime="2026-12-24T00:49:10+08:00">2026-12-24</time>

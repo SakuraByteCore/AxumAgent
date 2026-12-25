@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=b5a8835def8d" defer></script>
+  <script src="../i18n.js?v=3e25b663c8e0" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,17 @@
         <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">開発中</span></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-promptDisambiguation">
+              <div class="update-meta">
+                <time datetime="2026-12-25T08:39:17+08:00">2026-12-25</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
+                <h4 id="update-promptDisambiguation" data-i18n="updates.promptDisambiguation.title">曖昧なプロンプトを一キーで選択</h4>
+                <p data-i18n="updates.promptDisambiguation.description">草稿の改善時、目的が明確なら直接改善し、重要な曖昧さには二つの選択肢を表示します。矢印キーで切り替え、TAB またはクリックで草稿に反映し、自動送信はしません。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.promptDisambiguation.note">更新後にセッションを開き直し、Codex または classic で Alt+O／✦ を使います。Esc または中止ボタンで元の文章を保持でき、入力で補足、一回の取り消しで元に戻せます。選択待ち中は送信・続行せず、通常の入力・送信では追加判定しません。情報不足は補足を促し、判断と待ち時間はサービスによって異なります。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-stopReasons">
               <div class="update-meta">
                 <time datetime="2026-12-24T00:49:10+08:00">2026-12-24</time>
