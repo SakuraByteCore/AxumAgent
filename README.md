@@ -163,6 +163,8 @@ The latest development build aligns `/plan` with Codex: inspect the environment,
 
 Planning does not grant extra write or publishing permissions. Approving a proposal still uses the normal tool permissions.
 
+The latest development build allows `web_search` and `fetch_content` during `/plan` for read-only web research, without approving implementation. Update and reopen the session to use this fix; the tools must already be available in the session.
+
 ## MCP Servers
 
 MCP support is built into the runtime; no extra MCP adapter is needed.
