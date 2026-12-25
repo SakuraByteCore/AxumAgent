@@ -226,7 +226,7 @@ If an old client still uses GitHub source-archive URLs, reinstall with the [Quic
 ## Optional Features
 
 - **Extra extensions:** `axum install <pkg>` and `axum uninstall <pkg>` manage user extensions. Registrations load on the next start; platform compatibility depends on the extension.
-- **Background agents:** dispatch is off by default. Explicitly set `AXUM_SUBAGENT_DISPATCH=1` before startup to use `/spawn`, `/scout` and `/blueprint`. For the same active tools as the main agent, request `dispatch_agent` with `fullTools:true`; file, shell, web, MCP, analysis, memory and custom tools use the live parent approval bridge. Children inherit current settings and instructions, not conversation history; recursive dispatch is unavailable. Scoped mode remains the default. See [subagent runtime](docs/subagent-runtime.md).
+- **Background agents:** dispatch is off by default. Explicitly set `AXUM_SUBAGENT_DISPATCH=1` before startup to use `/spawn`, `/scout` and `/blueprint`. Use `/agents` to see current-session progress without calling the model. The parent can collect the first finished task without waiting for the whole batch. Scoped mode is the default; `fullTools:true` reuses active parent tools through the live approval bridge. Children inherit current settings and instructions, not conversation history, and cannot dispatch other agents. See [subagent runtime](docs/subagent-runtime.md).
 - **Scheduled prompts:** `CronCreate`, `CronList` and `CronDelete` manage session-local schedules. Recurring tasks expire after seven days; this is not an external scheduler.
 - **Desktop pet:** `/pet` opens it in a supported interactive terminal. It is hidden by default; `AXUM_DESKTOP_PET=0` disables the command.
 

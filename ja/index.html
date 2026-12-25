@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=c3abc5b8ef7e" defer></script>
+  <script src="../i18n.js?v=d302358d44b3" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -663,7 +663,7 @@
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>npm run code</code> と <code>axum code</code> は Codex・Classic ともにトークン速度（<code>t/s</code>）を常に表示しません。Codex のコンパクト表示は1行目を中央揃えにし、モデル、残高の順に表示。広い画面では残高が上段、モデルが下段です。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>下部のステータスバーをスマートフォンとパソコンのターミナルの桁数に合わせて調整。狭い画面では長い名前や補助情報を省き、モデルと残りのコンテキストを優先します。広い画面では料金とコンテキストを整列し、画面を広げると全体の表示に戻ります。Classic は速度表示を除いて従来のレイアウトを維持します。<code>axum update</code> の後に <code>npm run code</code> または <code>axum code</code> を開き直してください。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>試験的：ツール呼び出しをさらに Codex に近づけ、Shell の実行中・完了・失敗の見出しと、<code>└</code> で始まる4桁分字下げの結果を表示します。未登録のツールは引数をコンパクトに表示し、クリックで展開、もう一度クリックして閉じられます。タスクの要約とツールの結果は個別に開閉し、質問の全文と最終回答は表示したままです。失敗・中止・確認待ちの保護は変更しません。更新後に <code>axum code</code> または <code>npm run code</code> を開き直してください。実際の PTY で検証済みですが、物理画面とシステムのクリップボードは未検証です。</p>
-      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>試験的：<code>fullTools:true</code> で、主 Agent の有効なファイル、コマンド、Web、MCP、コード解析、メモリ、進捗ツールを利用し、現在の設定・指示・スキル説明も引き継ぎます。操作は親の承認経路を通り、会話履歴の継承と再帰的な派遣は行いません。派遣は標準で無効のため、起動前に <code>AXUM_SUBAGENT_DISPATCH=1</code> を設定してください。既定の scoped モードは維持します。</p>
+      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline><code>/agents</code> で現在の端末セッションのバックグラウンドタスクを確認できます。モデルの呼び出しは不要です。独立したタスクの結果は全件の終了を待たずに取得できます。派遣は既定で無効です。起動前に <code>AXUM_SUBAGENT_DISPATCH=1</code> を設定してください。親の承認は引き続き適用されます。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">モデルを設定するには </span><code>axum web</code><span data-i18n="start.note.after"> を実行し、Provider を追加。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md#クイックスタート" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">インストールガイド ↗</a></p>
     </div></section>
   </main>

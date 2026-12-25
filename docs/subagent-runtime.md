@@ -30,6 +30,10 @@ These guards are **not an OS, shell or filesystem sandbox**. Approved test/repos
 
 `manage_agent` supports **history / status / wait / interrupt / close**. History queries persisted results in the current workspace; old unfinished records become `unknown_after_restart`, never resumed workers. Wait expiry observes state and never cancels work. Interrupt stops the current task; close explicitly tears down the child. New requirements require a new incremental dispatch after inspecting existing effects: no send/resume/rebase or automatic replay. Cancellation partial evidence is not successful completion; writes are not automatically rolled back.
 
+In the terminal, `/agents` shows up to 12 recent tasks from the current session, with IDs, states, elapsed time when available, and task previews. It does not call the model or start any work.
+
+`manage_agent` normally waits for every selected task. For independent results, use `{"action":"wait","batchId":"build","waitFor":"any"}` to return as soon as any target is terminal (including failure or cancellation). The response includes all selected records. Inspect the terminal records, then wait again on still-running IDs with `{"action":"wait","agentIds":["user-2","user-3"],"waitFor":"any"}`. Do not mix `agentIds` with `agentId` or `batchId`. This lets the parent use a finished result without waiting for unrelated work.
+
 Child tasks have no execution timeout. A wait timeout only ends observation. `/agent` is disabled and starts no task. `/dispatch` and `/quick` guide the parent to dispatch when enabled; `/quick` has no implicit time budget. Legacy slash contexts without a live bridge do not grant mutation or shell execution.
 
 Managed policy **v1–v6 migrates to v7**, replacing the managed policy while preserving surrounding custom text. Historical session data is neither deleted nor replayed. Legacy supervisor extension/package aliases remain blocked; no second model dispatch tool is introduced.
