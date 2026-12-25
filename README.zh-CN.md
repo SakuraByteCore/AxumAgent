@@ -241,6 +241,7 @@ axum update 0.1.33
 
 - **额外扩展：** `axum install <pkg>`、`axum uninstall <pkg>` 管理用户扩展，注册项在下次启动时加载；兼容性取决于扩展本身。
 - **后台 Agent：** 派发默认开启。Axum 可把独立工作连同结构化交接一起派发，等前置结果就绪后再启动依赖任务。用 `/agents` 查看进度，无需请求模型。主代理可以先使用已完成的结果，不必等整批跑完。`/agents` 和 `/dispatch` 是保留命令，同名 `*-prompt.md` 模板不会覆盖它们。用 `AXUM_SUBAGENT_DISPATCH=0 axum code` 启动即可关闭派发。子任务不继承对话历史，不能递归派发，写入和命令仍需父级审批。详见[子代理运行说明](docs/subagent-runtime.md)。
+  用 `/dispatch <任务>` 派发一批任务；结果卡上的 `/agent` 是标签，不是启动命令。任务执行期间请保持父会话打开；结果会区分本地取消和执行失败。
 - **定时提示：** `CronCreate`、`CronList`、`CronDelete` 管理会话内任务，循环任务七天后过期；不是外部调度服务。
 - **桌宠：** 在支持的交互终端用 `/pet` 打开，默认隐藏；`AXUM_DESKTOP_PET=0` 可禁用该命令。
 

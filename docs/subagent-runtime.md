@@ -30,6 +30,8 @@ These guards are **not an OS, shell or filesystem sandbox**. Approved test/repos
 
 `manage_agent` supports **history / status / wait / interrupt / close**. History queries persisted results in the current workspace; old unfinished records become `unknown_after_restart`, never resumed workers. Wait expiry observes state and never cancels work. Interrupt stops the current task; close explicitly tears down the child. New requirements require a new incremental dispatch after inspecting existing effects: no send/resume/rebase or automatic replay. Cancellation partial evidence is not successful completion; writes are not automatically rolled back.
 
+Cancellation is reported separately from provider or tool failure. `runtimeResult.cancellationReason` identifies a local stop (for example `interrupt`, `close`, or `session-reload`). Keep the originating session open while the worker runs: quitting, reloading, or replacing it stops its workers. Before redispatching, check the task record and any existing file changes.
+
 In the terminal, `/agents` shows up to 12 recent tasks from the current session, with IDs, states, elapsed time when available, and task previews. It does not call the model or start any work.
 
 `/agents` and `/dispatch` are reserved built-in commands. Matching custom `*-prompt.md` files in `~/.pi/agent/` are ignored for command registration, regardless of letter case; use a different filename for the custom command. The files are not edited or removed. With dispatch disabled, `/dispatch` still shows the disabled notice and does not run the template.
