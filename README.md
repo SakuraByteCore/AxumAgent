@@ -129,6 +129,10 @@ In the desktop app, open the existing **Pi panel** to view the immediate termina
 
 Identity checks currently support Linux and Android/Termux. Other platforms report unverified tasks and refuse termination. Old orphan processes, other Axum instances, restarted hosts and daemons that leave the tracked group are not adopted. The command is unavailable in `--safe` mode.
 
+### Review changes and artifacts in the terminal
+
+Run `/artifacts` to see staged, unstaged, and untracked files in the current Git working directory. Use `↑` / `↓` to select, `Enter` to preview, and `Esc` to go back. Staged and unstaged text diffs are separate; untracked text files show their contents. HTML, SVG, and reports are shown as plain text. Terminals with graphics support can preview PNG or JPEG (PNG only with the Kitty protocol); otherwise the panel shows image information. The panel does not execute files, change the Git index, or call the model.
+
 ## Configure a Provider
 
 Use **Provider** in `axum web`:

@@ -129,6 +129,10 @@ Responses 会话遇到 `invalid_encrypted_content` 时，会在请求中移除�
 
 身份核查目前支持 Linux 和 Android/Termux；其他平台显示无法核实并拒绝终止。不收养旧孤儿进程、其他 Axum 实例、宿主重启前的任务或脱离受管进程组的 daemon。`--safe` 模式不提供此命令。
 
+### 在终端查看变更与产物
+
+运行 `/artifacts`，查看当前 Git 工作目录下的暂存、未暂存与未跟踪文件。用 `↑` / `↓` 选文件、`Enter` 预览、`Esc` 返回。文本差异分开显示暂存与未暂存的改动，未跟踪的文本直接显示内容。HTML、SVG 和报告按纯文本预览；支持图形协议的终端可预览 PNG 或 JPEG（Kitty 协议仅显示 PNG），其他情况只显示图片信息。面板不会执行文件、修改 Git 暂存区或调用模型。
+
 ## 配置 Provider
 
 在 `axum web` 的 **Provider** 页面：
