@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=6833f13aa468">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=2933491aed95" defer></script>
+  <script src="./i18n.js?v=1b27adfb10e9" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,28 @@
         <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">开发中</span></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-subagentDelegation">
+              <div class="update-meta">
+                <time datetime="2026-12-25T21:27:11+08:00">2026-12-25</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.automation">自动化</p>
+                <h4 id="update-subagentDelegation" data-i18n="updates.subagentDelegation.title">后台任务按需并行，结果先完成先用</h4>
+                <p data-i18n="updates.subagentDelegation.description">后台派发默认开启，可并行的工作按交付物拆分，并交接目标、上下文和验收标准。所需结果一到，后续任务即可开始，不必等整批结束。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline>用 <code>/agents</code> 查看当前终端会话的任务进度，无需调用模型。用 <code>AXUM_SUBAGENT_DISPATCH=0 axum code</code> 启动可关闭派发；子任务的写入和命令执行仍受父级审批约束。</span></p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-replyHighlighting">
+              <div class="update-meta">
+                <time datetime="2026-12-25T20:06:46+08:00">2026-12-25</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">终端</p>
+                <h4 id="update-replyHighlighting" data-i18n="updates.replyHighlighting.title">终端回复的重点和代码更易辨认</h4>
+                <p data-i18n="updates.replyHighlighting.description" data-i18n-inline>回复中用 <code>&lt;mark&gt;…&lt;/mark&gt;</code> 标记的重点显示为浅琥珀色，行内代码有独立底色，代码块用柔和的颜色区分关键字、字符串、数字和注释。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.replyHighlighting.note" data-i18n-inline>运行 <code>axum update</code> 后重开 <code>axum code</code>。内置深色和浅色主题均支持；自定义主题保留自己的代码块配色。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-promptDisambiguation">
               <div class="update-meta">
                 <time datetime="2026-12-25T08:39:17+08:00">2026-12-25</time>
