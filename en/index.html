@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=1b27adfb10e9" defer></script>
+  <script src="../i18n.js?v=6299c3ededbf" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,13 +129,13 @@
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-subagentDelegation">
               <div class="update-meta">
-                <time datetime="2026-12-25T21:27:11+08:00">2026-12-25</time>
+                <time datetime="2026-12-25T22:11:59+08:00">2026-12-25</time>
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
                 <h4 id="update-subagentDelegation" data-i18n="updates.subagentDelegation.title">Run tasks in parallel and use results as they arrive</h4>
                 <p data-i18n="updates.subagentDelegation.description">Dispatch is on by default, with parallel work split by deliverable and handed off with goals, context and acceptance checks. Dependent tasks can start as soon as the results they need are ready.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline>Use <code>/agents</code> to check task progress in the current terminal session without calling the model. Start with <code>AXUM_SUBAGENT_DISPATCH=0 axum code</code> to turn off dispatch. Worker writes and commands still go through parent approval.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline>Use <code>/agents</code> to check task progress in the current terminal session without calling the model. Matching <code>*-prompt.md</code> files cannot override <code>/agents</code> or <code>/dispatch</code>. Start with <code>AXUM_SUBAGENT_DISPATCH=0 axum code</code> to turn off dispatch. Worker writes and commands still go through parent approval.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-replyHighlighting">

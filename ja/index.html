@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=1b27adfb10e9" defer></script>
+  <script src="../i18n.js?v=6299c3ededbf" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,13 +129,13 @@
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-subagentDelegation">
               <div class="update-meta">
-                <time datetime="2026-12-25T21:27:11+08:00">2026-12-25</time>
+                <time datetime="2026-12-25T22:11:59+08:00">2026-12-25</time>
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">自動化</p>
                 <h4 id="update-subagentDelegation" data-i18n="updates.subagentDelegation.title">バックグラウンド作業を並行し、終わった結果から活用</h4>
                 <p data-i18n="updates.subagentDelegation.description">バックグラウンドへの委任は既定で有効で、並行できる作業は成果物ごとに分け、目的・前提情報・確認条件を引き継ぎます。後続タスクは、すべての完了を待たずに必要な結果がそろった時点で始められます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline><code>/agents</code> で、モデルを呼び出さずに現在の端末セッションの進捗を確認できます。委任を無効にするには <code>AXUM_SUBAGENT_DISPATCH=0 axum code</code> で起動します。子エージェントの書き込みとコマンド実行には引き続き親の承認が適用されます。</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline><code>/agents</code> で、モデルを呼び出さずに現在の端末セッションの進捗を確認できます。<code>/agents</code> と <code>/dispatch</code> は同名の <code>*-prompt.md</code> では上書きできません。委任を無効にするには <code>AXUM_SUBAGENT_DISPATCH=0 axum code</code> で起動します。子エージェントの書き込みとコマンド実行には引き続き親の承認が適用されます。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-replyHighlighting">

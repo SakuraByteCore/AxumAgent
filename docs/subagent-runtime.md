@@ -32,6 +32,8 @@ These guards are **not an OS, shell or filesystem sandbox**. Approved test/repos
 
 In the terminal, `/agents` shows up to 12 recent tasks from the current session, with IDs, states, elapsed time when available, and task previews. It does not call the model or start any work.
 
+`/agents` and `/dispatch` are reserved built-in commands. Matching custom `*-prompt.md` files in `~/.pi/agent/` are ignored for command registration, regardless of letter case; use a different filename for the custom command. The files are not edited or removed. With dispatch disabled, `/dispatch` still shows the disabled notice and does not run the template.
+
 `manage_agent` normally waits for every selected task. For independent results, use `{"action":"wait","batchId":"build","waitFor":"any"}` to return as soon as any target is terminal (including failure or cancellation). The response includes all selected records. Inspect the terminal records, then wait again on still-running IDs with `{"action":"wait","agentIds":["user-2","user-3"],"waitFor":"any"}`. Do not mix `agentIds` with `agentId` or `batchId`. This lets the parent use a finished result without waiting for unrelated work.
 
 Child tasks have no execution timeout. A wait timeout only ends observation. `/agent` is disabled and starts no task. `/dispatch` and `/quick` guide the parent to dispatch when enabled; `/quick` has no implicit time budget. Legacy slash contexts without a live bridge do not grant mutation or shell execution.
