@@ -131,7 +131,7 @@ Identity checks currently support Linux and Android/Termux. Other platforms repo
 
 ### Review changes and artifacts in the terminal
 
-Run `/artifacts` to see staged, unstaged, and untracked files in the current Git working directory. Use `↑` / `↓` to select, `Enter` to preview, and `Esc` to go back. Staged and unstaged text diffs are separate; untracked text files show their contents. HTML, SVG, and reports are shown as plain text. Terminals with graphics support can preview PNG or JPEG (PNG only with the Kitty protocol); otherwise the panel shows image information. The panel does not execute files, change the Git index, or call the model.
+Run `/artifacts` from a Git working directory or an SVN working copy. Git shows staged and unstaged diffs separately; SVN compares local changes with the working-copy base and needs `svn` on your PATH. Use `↑` / `↓` to select, `Enter` to preview, and `Esc` to go back. Untracked text files, including HTML and SVG, are shown as plain text. Terminals with graphics support can preview PNG or JPEG (PNG only with the Kitty protocol); otherwise the panel shows image information. The panel is read-only and does not execute files, contact the SVN server, or call the model.
 
 ## Configure a Provider
 
