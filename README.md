@@ -131,13 +131,13 @@ Identity checks currently support Linux and Android/Termux. Other platforms repo
 
 ### Reuse prompt templates in the terminal
 
-In an idle `axum code` session, run `/templates` to create, edit, delete, or fill a local template. Use a name that starts with a lowercase letter and contains only lowercase letters, digits, hyphens or underscores (up to 40 characters).
+Open `axum web` → **System Prompt** → **Prompt templates** to create, edit, or delete templates. Names start with a lowercase letter and use only lowercase letters, digits, hyphens or underscores (up to 40 characters). Use the same agent directory for Web and the terminal.
 
 ```text
 Review {{module}} in {{mode|review|fix}} mode.
 ```
 
-Text fields can span multiple lines. Choice fields offer the listed options. Every field is required; repeat the same definition to reuse its value. The result returns to the composer as an editable draft: press `Enter` there to send it. `Esc` cancels without sending or saving unfinished edits. Template bodies are local and available across sessions. Run `axum update`, then reopen the terminal session.
+In an idle `axum code` session, run `/templates` to select a template. Text fields can span multiple lines, and choice fields offer the listed options. Every field is required; repeat the same definition to reuse its value. The result is an editable draft: press `Enter` in the composer to send, or `Esc` while filling to cancel. Web changes appear the next time you open `/templates`. After `axum update`, reopen Web settings and the terminal.
 
 ### Review changes and artifacts in the terminal
 
