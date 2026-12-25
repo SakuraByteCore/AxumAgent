@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=6833f13aa468">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=47681d6f56c2" defer></script>
+  <script src="./i18n.js?v=c3abc5b8ef7e" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -656,6 +656,7 @@
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">在终端中安装。需要 Node.js ≥ 22.19.0 和 npm ≥ 9。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="复制安装命令" title="复制安装命令" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">然后，运行 </span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">安装 Node.js ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
       <p class="update-guide"><span data-i18n="update.latest.before">后续运行 </span><code>axum update</code><span data-i18n="update.latest.after"> 获取 main 分支更新。</span><br><span data-i18n="update.versions.before">用 </span><code>axum versions</code><span data-i18n="update.versions.after"> 查看发行标签，或用 axum update &lt;version&gt; 安装指定版本。</span><br><span data-i18n="update.note">旧版更新失效时，重新运行上方安装命令。</span></p>
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新更新修复了 <code>axum code</code> 刚进入界面时的输入停顿：启动不再扫描全部文件编辑历史库，语法高亮分步加载。文件校验、撤销和高亮保持不变；执行 <code>axum update</code> 后重开会话即可，无需清空缓存或重新配置。</p>
+      <p class="start-footnote" data-i18n="start.replyHighlightNote" data-i18n-inline>最新开发构建中，终端回复采用 Alma 风格：重点文字可用 <code>&lt;mark&gt;…&lt;/mark&gt;</code> 标成浅琥珀色，行内代码有独立底色，代码块则使用低饱和的语法配色。自定义主题保留原代码块配色；运行 <code>axum update</code> 后重开 <code>axum code</code> 生效。</p>
       <p class="start-footnote" data-i18n="start.requestTimeoutNote" data-i18n-inline>最新开发构建让长请求等待更可靠：由 SDK 超时控制响应头等待，每个中断回复只发送一次自动继续，切换或关闭会话后清除旧恢复。默认最多连续续跑 10 次；主动取消、认证、权限和额度问题保持停止。运行 <code>axum update</code> 后重开会话生效，上游故障仍可能需要处理。</p>
       <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 已修复压缩后旧用量显示。最新开发构建中，空会话的 Codex 剩余上下文从 <code>100%</code> 开始，Classic 已用上下文从 <code>0%</code> 开始；<code>/compact</code> 后用量未知时仍显示 <code>—%</code>，下次回复后恢复数字。</p>
       <p class="start-footnote" data-i18n="start.providerSaveNote">最新开发构建中，Web 保存的默认模型及思考强度在 axum code 启动、/new 新建和 /resume 恢复会话时生效，旧模型的列表或历史记录不会覆盖新选择。显式 --provider / --model / --thinking 参数优先；保存不切换运行中会话，也不改写历史。</p>
