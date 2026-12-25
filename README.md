@@ -129,6 +129,16 @@ In the desktop app, open the existing **Pi panel** to view the immediate termina
 
 Identity checks currently support Linux and Android/Termux. Other platforms report unverified tasks and refuse termination. Old orphan processes, other Axum instances, restarted hosts and daemons that leave the tracked group are not adopted. The command is unavailable in `--safe` mode.
 
+### Reuse prompt templates in the terminal
+
+In an idle `axum code` session, run `/templates` to create, edit, delete, or fill a local template. Use a name that starts with a lowercase letter and contains only lowercase letters, digits, hyphens or underscores (up to 40 characters).
+
+```text
+Review {{module}} in {{mode|review|fix}} mode.
+```
+
+Text fields can span multiple lines. Choice fields offer the listed options. Every field is required; repeat the same definition to reuse its value. The result returns to the composer as an editable draft: press `Enter` there to send it. `Esc` cancels without sending or saving unfinished edits. Template bodies are local and available across sessions. Run `axum update`, then reopen the terminal session.
+
 ### Review changes and artifacts in the terminal
 
 Run `/artifacts` from a Git working directory or an SVN working copy. Git shows staged and unstaged diffs separately; SVN compares local changes with the working-copy base and needs `svn` on your PATH. Use `↑` / `↓` to select, `Enter` to preview, and `Esc` to go back. Untracked text files, including HTML and SVG, are shown as plain text. Terminals with graphics support can preview PNG or JPEG (PNG only with the Kitty protocol); otherwise the panel shows image information. The panel is read-only and does not execute files, contact the SVN server, or call the model.
