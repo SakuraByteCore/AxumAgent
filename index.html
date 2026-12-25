@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=6833f13aa468">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=d302358d44b3" defer></script>
+  <script src="./i18n.js?v=f6e6ababa1d8" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -443,7 +443,7 @@
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">自动化</p>
                 <h4 id="update-agents" data-i18n="updates.agents.title">后台 Agent 按需启用</h4>
-                <p data-i18n="updates.agents.description" data-i18n-inline>启动前启用后台 Agent 后，可用 <code>/spawn</code>、<code>/scout</code> 或 <code>/blueprint</code> 拆分任务；默认不会派发，子任务需明确上下文且不会获得额外权限。</p>
+                <p data-i18n="updates.agents.description" data-i18n-inline>启动前启用后台 Agent 后，可用 <code>/spawn</code>、<code>/scout</code> 或 <code>/blueprint</code> 拆分任务；当时默认不会派发，子任务需明确上下文且不会获得额外权限。</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-scheduled">
@@ -663,7 +663,7 @@
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新开发构建中，<code>npm run code</code> 和 <code>axum code</code> 永久不显示 token 速率（<code>t/s</code>），Codex 与 Classic 均适用。Codex 紧凑状态栏第一排水平居中，先模型、后余额；宽屏余额在上、模型在下。余额需提供商支持，更新后重开会话生效。</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>底部状态栏按终端列宽适配手机与电脑：窄屏缩短长名称、按需隐藏次要信息，优先保留模型和剩余上下文；宽屏保持成本与上下文指标对齐。放宽窗口后恢复完整显示；Classic 保留原布局但不显示 token 速率。运行 <code>axum update</code> 后重开 <code>npm run code</code> 或 <code>axum code</code> 生效。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>实验性：工具调用更贴近 Codex，Shell 标题区分运行、完成和失败，结果以 <code>└</code> 引导并四列缩进。未知工具先显示紧凑参数，点击可展开，再次点击收起；任务摘要与工具结果独立开合，完整问题与最终回复始终可见，失败、中止和等待确认的保护不变。更新后重开 <code>axum code</code> 或 <code>npm run code</code> 即可。真实 PTY 已验证，物理屏幕和系统剪贴板仍待验收。</p>
-      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>用 <code>/agents</code> 查看当前终端会话的后台任务，无需请求模型。独立任务可各自交付，无需等整批跑完。派发默认关闭，启动前设置 <code>AXUM_SUBAGENT_DISPATCH=1</code> 启用；子任务仍受父级审批约束。</p>
+      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>用 <code>/agents</code> 查看当前终端会话的后台任务，无需请求模型。可先使用已完成的结果，不必等整批结束。派发默认开启；用 <code>AXUM_SUBAGENT_DISPATCH=0 axum code</code> 启动可关闭。子任务仍受父级审批约束。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">准备配置模型？运行 </span><code>axum web</code><span data-i18n="start.note.after">，添加你的 Provider。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.zh-CN.md#快速开始" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">完整安装指南 ↗</a></p>
     </div></section>
   </main>

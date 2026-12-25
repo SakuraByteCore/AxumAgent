@@ -2,13 +2,13 @@
 
 ## Default: controlled-pi
 
-`dispatch_agent` is the only model-callable dispatch entry. Dispatch is off by default; enable it explicitly with `AXUM_SUBAGENT_DISPATCH=1` before startup. Omitted backend selects **controlled-pi**, using the bundled Pi SDK and the current main-agent model/provider authentication. No Docker, new API key, external CLI, separate login or deployment setup is required. Retired OAR/Codex/Claude backend requests fail rather than silently starting a different runtime.
+`dispatch_agent` is the only model-callable dispatch entry and is enabled by default. To disable it, start a new session with `AXUM_SUBAGENT_DISPATCH=0 axum code`. `AXUM_SUBAGENT_DISPATCH=1` is still accepted; explicit tool restrictions still apply. The default **controlled-pi** backend uses the bundled Pi SDK, the current main-agent model and its provider authentication. No Docker, separate login, external CLI or new API key is required. Retired OAR/Codex/Claude requests fail without falling back to another backend.
 
-Each dispatch is an independent one-shot context, not a fork of parent conversation history. Package the complete goal, necessary source/context, owned paths, non-goals, input/output interfaces and acceptance checks. Historical tasks are not automatically replayed.
+## Task decomposition and handoff
 
-## Delegation policy
+The parent splits work by deliverable and dependency, not by file count or a fixed roster. Simple or tightly coupled work stays inline; one bounded specialist can help while the parent advances something distinct. Start ready independent lanes in one `tasks` array. Carry verified prerequisite outputs forward before starting dependent lanes. Choose the narrowest useful role: `explorer` for local evidence, `librarian` for external sources, `oracle` for decisions or diagnosis, `designer` for UI, or `fixer` for implementation and verification.
 
-For worthwhile work with **two or more independent file/module/verification lanes**, dispatch early, then keep the parent on the critical path. Assign shared files to one owner, give each writable child explicit `writeScope`, and hold dependent consumers until prerequisite evidence is available. Simple or tightly coupled work stays inline; do not delegate merely to increase task count.
+Each child starts a one-shot context with no parent conversation history. Keep `task` as the task summary and use optional `handoff` to pass `goal`, `deliverable`, and a nonempty `acceptanceCriteria` list. Add `context` for interfaces and prerequisite results, `constraints` for non-goals, `references` for paths or URLs, and `reportFormat` when a report needs a particular shape. The child reports evidence for each check, blockers and unchecked items. Legacy free-text tasks still work; do not combine `handoff` with raw `agentArgs`. Use `outputSchema` separately when the response must be machine-readable. A handoff never grants tools, file access or shell authorization.
 
 The parent collects all required results, inspects scoped changes and failure/partial evidence, remediates conflicts or defects, and runs unified verification before claiming delivery. Child reports are evidence, not proof of integrated correctness. Parent coding remains available. This is advisory model policy, **not a deterministic scheduler** or a guarantee that a model will choose a particular decomposition. Recursive delegation and legacy supervisor bypasses are excluded.
 

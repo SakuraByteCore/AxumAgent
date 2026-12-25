@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=d302358d44b3" defer></script>
+  <script src="../i18n.js?v=f6e6ababa1d8" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -442,8 +442,8 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-agents" data-i18n="updates.agents.title">Background agents are optional, not automatic</h4>
-                <p data-i18n="updates.agents.description" data-i18n-inline>Enable background agents before startup to split work with <code>/spawn</code>, <code>/scout</code> or <code>/blueprint</code>. Dispatch is off by default; child tasks need clear context and receive no extra permissions.</p>
+                <h4 id="update-agents" data-i18n="updates.agents.title">Opt-in background agents</h4>
+                <p data-i18n="updates.agents.description" data-i18n-inline>Background agents were off by default: opt in at startup to split work with <code>/spawn</code>, <code>/scout</code> or <code>/blueprint</code>. Workers need clear context and receive no extra permissions.</p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-scheduled">
@@ -663,7 +663,7 @@
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>In the latest development build, <code>npm run code</code> and <code>axum code</code> never display token throughput (<code>t/s</code>) in Codex or Classic. Compact Codex layouts center the first row and show the model before the balance; wide layouts show balance above and model below. Balance requires provider support. Reopen the session after updating.</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>The bottom status bar adapts to terminal columns on phones and computers: narrow layouts shorten long names and hide secondary fields as needed, prioritizing model and context remaining. Wide layouts keep cost and context aligned. Widening restores the full display; Classic keeps its layout without token throughput. Run <code>axum update</code>, then reopen <code>npm run code</code> or <code>axum code</code>.</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>Experimental: tool calls follow Codex more closely, with shell headings for running, completed and failed calls, a <code>└</code> result marker and four-column indentation. Unknown tools show compact arguments: click to expand, then click again to collapse. Task summaries and tool results expand independently; the full question and final reply stay visible, with failure, abort and confirmation-waiting protections unchanged. Reopen <code>axum code</code> or <code>npm run code</code> after updating. Real PTY checks passed; physical-screen and system-clipboard validation is pending.</p>
-      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>Use <code>/agents</code> to see background work in the current terminal session without calling the model. Independent results are available without waiting for the whole batch. Dispatch is off by default; set <code>AXUM_SUBAGENT_DISPATCH=1</code> before startup. Parent approvals still apply.</p>
+      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>Use <code>/agents</code> to see background work in the current terminal session without calling the model. Use finished results without waiting for the whole batch. Dispatch is on by default; start with <code>AXUM_SUBAGENT_DISPATCH=0 axum code</code> to opt out. Parent approvals still apply.</p>
       <p class="start-footnote"><span data-i18n="start.note.before">Ready to choose a model? Run </span><code>axum web</code><span data-i18n="start.note.after"> and add your provider.</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md#quick-start" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">Full installation guide ↗</a></p>
     </div></section>
   </main>
