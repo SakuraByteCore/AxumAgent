@@ -143,6 +143,12 @@ In an idle `axum code` session, run `/templates` to select a template. Text fiel
 
 Run `/artifacts` from a Git working directory or an SVN working copy. Git shows staged and unstaged diffs separately; SVN compares local changes with the working-copy base and needs `svn` on your PATH. Use `↑` / `↓` to select, `Enter` to preview, and `Esc` to go back. Untracked text files, including HTML and SVG, are shown as plain text. Terminals with graphics support can preview PNG or JPEG (PNG only with the Kitty protocol); otherwise the panel shows image information. The panel is read-only and does not execute files, contact the SVN server, or call the model.
 
+### Review this turn and see what needs you
+
+After a reply, the terminal shows the file changes it can attribute to that turn. Click the summary and a file name to expand the diff, or run `/changes` when idle. Use `/changes 2` for the previous turn with changes. Only net edits by direct file tools in this session count; shell and subagent writes do not. The preview covers up to 16 files per turn and 48 KiB per file. The last 16 previews stay in the original terminal process; session history keeps the file count.
+
+Run `/attention` in an idle terminal to see local terminals using the same Axum configuration. Confirmations and questions come first, followed by unread failures and completions. Press `Enter` to locate the session: if another terminal still has it open, Axum shows where; otherwise it uses normal session switching. Results are marked read after successful navigation and appear for up to 24 hours. The panel does not answer or approve anything.
+
 ## Configure a Provider
 
 Use **Provider** in `axum web`:
