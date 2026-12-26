@@ -159,7 +159,7 @@ Linux、macOS 与 Android/Termux 将累计预览保存在工作区外的私有�
 
 在 `axum web` 的 **Provider** 页面：
 
-0.1.33 将提供商偏好、规则编辑与列表操作改为按需展开。点击「高级设置」「规则」或行尾「更多操作」即可使用。保存立即显示进度，删除仍需确认；实体触屏与非 Chromium 浏览器仍待验证。
+最新 Web 界面直接显示连接信息、服务档位、默认提供商选择、模型移除、会话复制和提示词模板。「连接选项」、模型上下文覆盖、「规则」、Hooks 路径及会话批量清理按需展开；提示词历史操作仍默认展开。系统字体、克制的蓝色强调和清晰分组适配深浅主题。保存立即显示进度，删除保留确认。运行 `axum update` 后重开 Web；实体触屏与非 Chromium 浏览器仍待验证。
 
 - 选择 API 协议，填写 **Base URL**、认证信息与 **Model**。端点不提供模型列表时，可手动填写模型 ID。
 - OpenAI 兼容端点使用 `openai-completions`。Anthropic 原生协议使用 `anthropic-messages`，Base URL 为不带 `/v1` 的 `https://api.anthropic.com`。
