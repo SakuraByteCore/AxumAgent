@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=6a1ca55e6394" defer></script>
+  <script src="../i18n.js?v=737118c4280b" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-planOutcomes">
+              <div class="update-meta"><time datetime="2026-12-26T14:03:53+08:00">2026-12-26</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.planning">计划与进度</p>
+                <h4 id="update-planOutcomes" data-i18n="updates.planOutcomes.title">计划只说做完后会怎样</h4>
+                <p data-i18n="updates.planOutcomes.description">/plan 只要求输出完整的大白话预期，不附标题、实现步骤或测试清单。逐项覆盖你的需求，不增加功能、范围或承诺；给出明确的预期原文时，要求逐字保留。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.planOutcomes.note" data-i18n-inline>运行 <code>axum update</code> 后重开会话。关键歧义先问清，回答不等于批准；只读调查、审查和显式批准方式不变。此调整约束模型的输出，实际文字仍由所选模型生成。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-sessionChanges">
               <div class="update-meta"><time datetime="2026-12-26T12:52:51+08:00">2026-12-26</time></div>
               <div class="update-card">
@@ -691,7 +700,7 @@
       </div>
     </section>
     <section id="toolkit" class="toolkit-section wrap" aria-labelledby="toolkit-title"><div class="section-heading"><p class="eyebrow" data-i18n="toolkit.eyebrow">小工具，大用途</p><h2 id="toolkit-title"><span data-i18n="toolkit.first">那些顺手的事，</span><br><span data-i18n="toolkit.second">已经替你想好了。</span></h2></div><div class="toolkit-grid">
-      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">先把路想清楚</h3><p><span data-i18n="tool.plan.before">用 </span><code>/plan</code><span data-i18n="tool.plan.after"> 只读梳理任务，方案批准后再实施。</span></p><p data-i18n="tool.plan.template">最新开发构建中，/plan 按 Codex 的方式先调查，再用选项或对话明确关键取舍，给出含测试与假设的精简计划。会话已提供 web_search、fetch_content 时，可只读搜索和读取网页。回答不等于批准；写入、测试、构建和委派仍需退出规划。只用内置模板，更新后重开会话生效。</p></article>
+      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">先把路想清楚</h3><p><span data-i18n="tool.plan.before">用 </span><code>/plan</code><span data-i18n="tool.plan.after"> 只读梳理任务，方案批准后再实施。</span></p><p data-i18n="tool.plan.template">/plan 只用内置模板，只要求输出完整的大白话预期，不附标题、实现步骤或测试清单，不漏需求、不增加范围；指定预期原文时要求逐字保留。关键歧义先问清，回答不等于批准；只读调查与显式批准方式不变。更新后重开会话生效。</p></article>
       <article><span class="tool-symbol">✳</span><h3 data-i18n="tool.memory.title">记得你在做什么</h3><p><span data-i18n="tool.memory.before">用 </span><code>/memory</code><span data-i18n="tool.memory.after"> 保存项目上下文，跨会话继续。</span></p></article>
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">需要的时候，查一查</h3><p data-i18n="tool.web.description">搜索、网页提取与内容整理，Web 工具就在手边。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">和现有工具合拍</h3><p><span data-i18n="tool.mcp.before">用 </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> 接入项目需要的 MCP 服务。</span></p></article>

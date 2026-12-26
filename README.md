@@ -187,7 +187,7 @@ Use `/plan <requirement>` to request a read-only proposal. When it is ready, rev
 
 The latest development build uses only the bundled template for `/plan`; a local `~/.pi/agent/plan-prompt.md` no longer overrides it. `/build`, `/agent -P` and other custom prompt commands keep their existing template behavior. Run `axum update`, then reopen the session.
 
-The latest development build aligns `/plan` with Codex: inspect the environment, clarify goals and key tradeoffs, then produce a concise, implementation-ready plan with tests, assumptions and defaults. Answer material questions through the choices menu or Other input, or in conversation when no interactive UI is available; cancellation never selects the recommendation for you. Answers do not approve implementation. Planning still blocks file writes, tests, builds and delegation while allowing Todo tracking. A text proposal must be the only `<proposed_plan>` block at the end of the response; code examples are not submissions. Reopen the session after updating.
+`/plan` now asks for only plain-language expected outcomes: what changes for you and what stays the same, without titles, implementation steps or test lists. Every requirement must be covered without adding functionality, scope or promises; exact outcome text supplied by you must be preserved character for character. Material ambiguity is clarified before submission, and unanswered questions never count as consent. Read-only planning, Todo tracking and explicit approval are unchanged. Run `axum update`, then reopen the session.
 
 Planning does not grant extra write or publishing permissions. Approving a proposal still uses the normal tool permissions.
 
