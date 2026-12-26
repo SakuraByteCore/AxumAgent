@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=0f6d6fd106fb" defer></script>
+  <script src="../i18n.js?v=35df1b2866ea" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,17 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-subagentDelegation">
+              <div class="update-meta">
+                <time datetime="2026-12-26T09:57:33+08:00">2026-12-26</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
+                <h4 id="update-subagentDelegation" data-i18n="updates.subagentDelegation.title">Handle tasks directly, without wasted dispatch</h4>
+                <p data-i18n="updates.subagentDelegation.description">Subagent dispatch is disabled; tasks stay with the primary agent to avoid wasted calls. Explicit-backend, default-backend and batch requests are blocked; dispatch commands only show a notice.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline>Run <code>axum update</code> and reopen the session. <code>AXUM_SUBAGENT_DISPATCH=1</code> no longer enables dispatch. <code>/quick</code> stays inline; <code>/agents</code> and <code>manage_agent</code> remain available for inspection and management. <code>/dispatch</code>, <code>/orchestrate</code>, <code>/agent</code> and agent presets do not start tasks; matching templates cannot override <code>/agents</code> or <code>/dispatch</code>.</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-siteTimeline">
               <div class="update-meta">
                 <time datetime="2026-12-26T08:59:50+08:00">2026-12-26</time>
@@ -135,17 +146,6 @@
                 <p class="update-module" data-i18n="updates.module.site">Website</p>
                 <h4 id="update-siteTimeline" data-i18n="updates.siteTimeline.title">A clearer timeline of updates</h4>
                 <p data-i18n="updates.siteTimeline.description">Updates follow the time of each change, with older entries folded by month. Feature and installation guidance is simpler, and existing links still lead to the right content.</p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-subagentDelegation">
-              <div class="update-meta">
-                <time datetime="2026-12-26T08:13:29+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-subagentDelegation" data-i18n="updates.subagentDelegation.title">Choose when to enable background work</h4>
-                <p data-i18n="updates.subagentDelegation.description">Subagent dispatch is off by default, so ordinary work stays with the primary agent. When enabled, independent deliverables run in parallel and dependent tasks can use results as soon as they arrive.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline>Opt in with <code>AXUM_SUBAGENT_DISPATCH=1 axum code</code> in a newly started session; the current session is unchanged. While disabled, <code>/quick</code> stays inline and <code>/agents</code> and task management remain available. When enabled, <code>/dispatch</code> starts work under parent approval for writes and commands. Matching templates cannot override <code>/agents</code> or <code>/dispatch</code>.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-turnReview">
@@ -167,7 +167,7 @@
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
                 <h4 id="update-subagentCancellation" data-i18n="updates.subagentCancellation.title">Background tasks distinguish cancellation from failure</h4>
                 <p data-i18n="updates.subagentCancellation.description">Results identify what triggered a local cancellation. Finished tasks are no longer marked cancelled during cleanup.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.subagentCancellation.note" data-i18n-inline>Use <code>/dispatch</code> to start work and <code>/agents</code> to check progress. Keep the parent session open: quitting, reloading, or switching sessions stops its workers.</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.subagentCancellation.note" data-i18n-inline>Dispatch is now disabled; <code>/dispatch</code> only shows a notice. Use <code>/agents</code> and <code>manage_agent</code> to inspect or manage retained task records. This entry describes earlier worker cancellation behavior.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-promptTemplates">
@@ -498,6 +498,7 @@
                 <p class="update-module" data-i18n="updates.module.automation">Automation</p>
                 <h4 id="update-agents" data-i18n="updates.agents.title">Opt-in background agents</h4>
                 <p data-i18n="updates.agents.description" data-i18n-inline>Background agents were off by default: opt in at startup to split work with <code>/spawn</code>, <code>/scout</code> or <code>/blueprint</code>. Workers need clear context and receive no extra permissions.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.agents.note" data-i18n-inline>This entry records historical capabilities. Dispatch is now disabled and agent presets only show a notice; <code>/quick</code> stays inline, while <code>/agents</code> and <code>manage_agent</code> remain available.</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-scheduled">
@@ -678,7 +679,7 @@
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>In the latest development build, <code>npm run code</code> and <code>axum code</code> never display token throughput (<code>t/s</code>) in Codex or Classic. Compact Codex layouts center the first row and show the model before the balance; wide layouts show balance above and model below. Balance requires provider support. Reopen the session after updating.</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>The bottom status bar adapts to terminal columns on phones and computers: narrow layouts shorten long names and hide secondary fields as needed, prioritizing model and context remaining. Wide layouts keep cost and context aligned. Widening restores the full display; Classic keeps its layout without token throughput. Run <code>axum update</code>, then reopen <code>npm run code</code> or <code>axum code</code>.</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>Experimental: tool calls follow Codex more closely, with shell headings for running, completed and failed calls, a <code>└</code> result marker and four-column indentation. Unknown tools show compact arguments: click to expand, then click again to collapse. Task summaries and tool results expand independently; the full question and final reply stay visible, with failure, abort and confirmation-waiting protections unchanged. Reopen <code>axum code</code> or <code>npm run code</code> after updating. Real PTY checks passed; physical-screen and system-clipboard validation is pending.</p>
-      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>Subagent dispatch is off by default. Opt in for a new session with <code>AXUM_SUBAGENT_DISPATCH=1 axum code</code>. While disabled, <code>/quick</code> stays inline and <code>/agents</code> and task management remain available. When enabled, use finished results without waiting for the whole batch; parent approvals still apply.</p>
+      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>Subagent dispatch is disabled; <code>AXUM_SUBAGENT_DISPATCH=1</code> no longer enables it. Run <code>axum update</code> and reopen the session. <code>/quick</code> stays inline; <code>/agents</code> and <code>manage_agent</code> remain available for inspection and management.</p>
       <p class="start-footnote"><span data-i18n="start.note.before">Ready to choose a model? Run </span><code>axum web</code><span data-i18n="start.note.after"> and add your provider.</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md#quick-start" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">Full installation guide ↗</a></p>
     </div></section>
   </main>

@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=0f6d6fd106fb" defer></script>
+  <script src="../i18n.js?v=35df1b2866ea" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,17 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-subagentDelegation">
+              <div class="update-meta">
+                <time datetime="2026-12-26T09:57:33+08:00">2026-12-26</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.automation">自動化</p>
+                <h4 id="update-subagentDelegation" data-i18n="updates.subagentDelegation.title">タスクを直接処理し、無駄な派遣を削減</h4>
+                <p data-i18n="updates.subagentDelegation.description">子エージェントへの派遣を禁止し、主エージェントが直接処理して無駄な呼び出しを減らします。バックエンドの明示指定・省略・一括要求を遮断し、派遣コマンドは通知のみです。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直すと反映されます。<code>AXUM_SUBAGENT_DISPATCH=1</code> でも派遣は有効になりません。<code>/quick</code> は直接処理し、<code>/agents</code> と <code>manage_agent</code> は照会・管理に使えます。<code>/dispatch</code>、<code>/orchestrate</code>、<code>/agent</code> とプリセットはタスクを開始せず、同名テンプレートで <code>/agents</code> や <code>/dispatch</code> は上書きできません。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-siteTimeline">
               <div class="update-meta">
                 <time datetime="2026-12-26T08:59:50+08:00">2026-12-26</time>
@@ -135,17 +146,6 @@
                 <p class="update-module" data-i18n="updates.module.site">公式サイト</p>
                 <h4 id="update-siteTimeline" data-i18n="updates.siteTimeline.title">更新を時系列で、わかりやすく</h4>
                 <p data-i18n="updates.siteTimeline.description">更新を機能変更の日時順に並べ、過去の項目は月ごとに折りたたみます。機能とインストールの案内を簡潔にし、以前のリンクも該当する内容に移動できます。</p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-subagentDelegation">
-              <div class="update-meta">
-                <time datetime="2026-12-26T08:13:29+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">自動化</p>
-                <h4 id="update-subagentDelegation" data-i18n="updates.subagentDelegation.title">バックグラウンド作業を必要な時に有効化</h4>
-                <p data-i18n="updates.subagentDelegation.description">子エージェントへの派遣は既定で無効で、通常の作業は主エージェントが直接処理します。有効時は成果物ごとに並行作業し、必要な結果がそろうと後続タスクを開始できます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.subagentDelegation.note" data-i18n-inline><code>AXUM_SUBAGENT_DISPATCH=1 axum code</code> で新しいセッションを起動すると有効になります。現在のセッションには影響しません。無効時は <code>/quick</code> を直接処理し、<code>/agents</code> とタスク管理は利用できます。有効時の <code>/dispatch</code> も書き込み・コマンドに親の承認が必要です。同名テンプレートで <code>/agents</code> や <code>/dispatch</code> は上書きできません。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-turnReview">
@@ -167,7 +167,7 @@
                 <p class="update-module" data-i18n="updates.module.automation">自動化</p>
                 <h4 id="update-subagentCancellation" data-i18n="updates.subagentCancellation.title">バックグラウンドタスクの中止と失敗を区別</h4>
                 <p data-i18n="updates.subagentCancellation.description">ローカルで中止した理由が結果に表示されます。完了したタスクが後処理中に中止扱いになることはありません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.subagentCancellation.note" data-i18n-inline><code>/dispatch</code> で派遣し、<code>/agents</code> で進捗を確認します。実行中は親セッションを開いたままにしてください。終了・再読み込み・切り替えで子タスクが停止します。</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.subagentCancellation.note" data-i18n-inline>現在は派遣が禁止され、<code>/dispatch</code> は通知のみです。<code>/agents</code> と <code>manage_agent</code> で保持されたタスク記録を照会・管理できます。この項目は以前の子タスクの中止動作を記録しています。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-promptTemplates">
@@ -498,6 +498,7 @@
                 <p class="update-module" data-i18n="updates.module.automation">自動化</p>
                 <h4 id="update-agents" data-i18n="updates.agents.title">バックグラウンド Agent の有効化</h4>
                 <p data-i18n="updates.agents.description" data-i18n-inline>当時は標準では派遣せず、起動前に有効にすると <code>/spawn</code>・<code>/scout</code>・<code>/blueprint</code> で作業を分割できました。子タスクには明確な文脈が必要で、権限も増えません。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.agents.note" data-i18n-inline>この項目は過去の機能を記録しています。現在は派遣が禁止され、プリセットは通知のみです。<code>/quick</code> は主エージェントが直接処理し、<code>/agents</code> と <code>manage_agent</code> は利用できます。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-scheduled">
@@ -678,7 +679,7 @@
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>npm run code</code> と <code>axum code</code> は Codex・Classic ともにトークン速度（<code>t/s</code>）を常に表示しません。Codex のコンパクト表示は1行目を中央揃えにし、モデル、残高の順に表示。広い画面では残高が上段、モデルが下段です。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>下部のステータスバーをスマートフォンとパソコンのターミナルの桁数に合わせて調整。狭い画面では長い名前や補助情報を省き、モデルと残りのコンテキストを優先します。広い画面では料金とコンテキストを整列し、画面を広げると全体の表示に戻ります。Classic は速度表示を除いて従来のレイアウトを維持します。<code>axum update</code> の後に <code>npm run code</code> または <code>axum code</code> を開き直してください。</p>
       <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>試験的：ツール呼び出しをさらに Codex に近づけ、Shell の実行中・完了・失敗の見出しと、<code>└</code> で始まる4桁分字下げの結果を表示します。未登録のツールは引数をコンパクトに表示し、クリックで展開、もう一度クリックして閉じられます。タスクの要約とツールの結果は個別に開閉し、質問の全文と最終回答は表示したままです。失敗・中止・確認待ちの保護は変更しません。更新後に <code>axum code</code> または <code>npm run code</code> を開き直してください。実際の PTY で検証済みですが、物理画面とシステムのクリップボードは未検証です。</p>
-      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>子エージェントへの派遣は既定で無効です。新しいセッションを <code>AXUM_SUBAGENT_DISPATCH=1 axum code</code> で起動すると有効になります。無効時は <code>/quick</code> を主エージェントが直接処理し、<code>/agents</code> とタスク管理は利用できます。有効時は全件の終了を待たずに結果を利用でき、親の承認は引き続き必要です。</p>
+      <p class="start-footnote" data-i18n="start.subagentNote" data-i18n-inline>子エージェントへの派遣は禁止され、<code>AXUM_SUBAGENT_DISPATCH=1</code> でも有効になりません。<code>axum update</code> 後にセッションを開き直してください。<code>/quick</code> は主エージェントが直接処理し、<code>/agents</code> と <code>manage_agent</code> は照会・管理に使えます。</p>
       <p class="start-footnote"><span data-i18n="start.note.before">モデルを設定するには </span><code>axum web</code><span data-i18n="start.note.after"> を実行し、Provider を追加。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md#クイックスタート" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">インストールガイド ↗</a></p>
     </div></section>
   </main>
