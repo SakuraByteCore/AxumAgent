@@ -191,7 +191,7 @@ The latest development build uses only the bundled template for `/plan`; a local
 
 Planning does not grant extra write or publishing permissions. Approving a proposal still uses the normal tool permissions.
 
-The latest development build allows `web_search` and `fetch_content` during `/plan` for read-only web research, without approving implementation. Update and reopen the session to use this fix; the tools must already be available in the session.
+The latest development build allows available non-writing inspection tools during `/plan`: `code_search`, `ast_grep`, `lsp`, web research and content retrieval, plus `ast query/preview` and `debugger status/stack/scopes`. Queries do not approve implementation. File writes, edits, deletions and potentially writing actions stay blocked; arbitrary tests, builds and scripts cannot be judged safe by name alone. Update and reopen the session; LSP requires an existing language server.
 
 ## MCP Servers
 
