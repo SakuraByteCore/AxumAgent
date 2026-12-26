@@ -86,6 +86,8 @@ Enter `/web` inside an `axum code` session to start settings without a model req
 | `axum code --safe` | Start Pi without bundled extensions |
 | `axum --help` | Show CLI options |
 
+Session Tree (`/tree`) defaults to user inputs only, preserving branches without listing tool results or assistant replies. Use arrow keys and `Enter` to navigate; `Ctrl+A` temporarily shows all records and `Ctrl+U` returns to user inputs. Filtering never deletes messages, and explicit filter preferences remain unchanged. If you previously saved another view, select `user-only` for the tree filter in `/settings`. Run `axum update`, then reopen the session.
+
 Global installation also registers `code` and `pi`. `pi` uses the same entry as `axum code`; `pi --version` reports Pi's version, while `axum --version` reports Axum's. Keep npm's global executable directory on `PATH`.
 
 The latest updates fix initial typing stalls in `axum code`: startup no longer opens and scans the entire file-edit history database, and syntax grammars load in small steps. File validation, undo and highlighting remain available. Run `axum update`, then reopen `axum code`; no cache clearing or configuration changes are needed.

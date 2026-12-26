@@ -86,6 +86,8 @@ axum
 | `axum code --safe` | 不加载打包扩展，仅启动 Pi |
 | `axum --help` | 查看 CLI 参数 |
 
+Session Tree（`/tree`）默认只显示用户输入，保留分支，工具结果和助手回复不再占用列表。方向键选择、`Enter` 切换；`Ctrl+A` 临时查看全部记录，`Ctrl+U` 返回仅用户视图。筛选不删除消息，已有显式筛选设置保留；如以前保存了其他视图，在 `/settings` 的树筛选中选择 `user-only`。运行 `axum update` 后重开会话生效。
+
 全局安装也会注册 `code` 与 `pi`。`pi` 和 `axum code` 使用同一入口；`pi --version` 显示 Pi 版本，`axum --version` 显示 Axum 版本。请将 npm 全局命令目录加入 `PATH`。
 
 最新更新修复了 `axum code` 刚进入界面时的输入停顿：启动不再打开并扫描全部文件编辑历史库，语法高亮分步加载。文件校验、撤销与高亮仍保留。执行 `axum update` 后重开 `axum code` 即可，无需清空缓存或重新配置。
