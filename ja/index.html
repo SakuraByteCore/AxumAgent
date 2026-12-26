@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=f58fdf9e4579" defer></script>
+  <script src="../i18n.js?v=6a1ca55e6394" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-sessionChanges">
+              <div class="update-meta"><time datetime="2026-12-26T12:52:51+08:00">2026-12-26</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
+                <h4 id="update-sessionChanges" data-i18n="updates.sessionChanges.title">セッションの変更をファイルで絞り込む</h4>
+                <p data-i18n="updates.sessionChanges.description">端末の「このセッションの変更」で、同じファイルの編集をまとめ、元に戻した差分を一覧から除きます。Web の会話詳細ではパス検索とファイル選択で表示を絞り込めます。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.sessionChanges.note" data-i18n-inline>更新後に端末と Web を開き直し、<code>/changes</code> で累積差分を確認、<code>axum web</code> の会話詳細で絞り込めます。Web は同じ設定と作業フォルダーの保存済み TUI 記録を読みます。最大 16 ファイル、各 48 KiB、履歴は最大 16 件、合計 8 MiB です。範囲は最初に確認できた直接のファイル編集から始まり、旧ターン記録は元の範囲を保ちます。絞り込みは表示のみを変更し、ファイルには影響しません。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-editAnchors">
               <div class="update-meta">
                 <time datetime="2026-12-26T10:50:54+08:00">2026-12-26</time>
@@ -177,9 +186,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-turnReview" data-i18n="updates.turnReview.title">ターンの変更と対応待ちを確認</h4>
+                <h4 id="update-turnReview" data-i18n="updates.turnReview.title">ファイルの変更と対応待ちを確認</h4>
                 <p data-i18n="updates.turnReview.description">保存された差分は端末を開き直したりセッションを再開したりした後も確認できます。対応待ち一覧では確認や回答が必要なセッションを先に表示します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.turnReview.note" data-i18n-inline><code>/changes [番号]</code> で確認済み変更を、<code>/attention</code> でローカル端末の場所を確認できます。Linux、macOS、Android/Termux では同じ設定と作業フォルダーで開き直せます。元のセッションごとに最大 16 回、合計 4 MiB まで保持し、上限を超えると古いプレビューから除きます。古い概要の差分は復元できません。閲覧は読み取り専用で、承認は元の端末で行います。</span></p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.turnReview.note" data-i18n-inline><code>/changes [番号]</code> で利用可能な変更記録を、<code>/attention</code> でローカル端末の場所を確認できます。Linux、macOS、Android/Termux では同じ設定と作業フォルダーで開き直せます。旧ターンのプレビューは元のセッションごとに最大 16 回、合計 4 MiB まで保持し、上限を超えると古いものから除きます。古い概要の差分は復元できません。閲覧は読み取り専用で、承認は元の端末で行います。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-subagentCancellation">

@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=185e17a753f4">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=f58fdf9e4579" defer></script>
+  <script src="./i18n.js?v=6a1ca55e6394" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-sessionChanges">
+              <div class="update-meta"><time datetime="2026-12-26T12:52:51+08:00">2026-12-26</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">终端</p>
+                <h4 id="update-sessionChanges" data-i18n="updates.sessionChanges.title">查看本会话改动，按文件筛选</h4>
+                <p data-i18n="updates.sessionChanges.description">终端显示整个会话已记录的累计净变化，同一文件的编辑合并，还原后的差异从列表移除。Web 会话详情可搜索路径、选择显示的文件，方便聚焦需要查看的改动。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.sessionChanges.note" data-i18n-inline>更新后重开终端和 Web，用 <code>/changes</code> 查看累计结果，在 <code>axum web</code> 的会话详情中筛选文件。Web 读取同一配置和工作区中已保存的 TUI 记录；最多 16 个被跟踪文件、每文件 48 KiB，历史最多 16 个快照、合计 8 MiB。累计范围从首次可靠编辑开始，仅含直接文件工具的可确认改动；旧回合记录保留原有范围。筛选只改变显示，不修改文件。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-editAnchors">
               <div class="update-meta">
                 <time datetime="2026-12-26T10:50:54+08:00">2026-12-26</time>
@@ -177,9 +186,9 @@
               </div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">终端</p>
-                <h4 id="update-turnReview" data-i18n="updates.turnReview.title">查看回合改动和待处理会话</h4>
-                <p data-i18n="updates.turnReview.description">回合差异会保留，重开终端或恢复会话后仍可展开查看。待处理列表优先显示等待确认或回答的会话。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.turnReview.note" data-i18n-inline>用 <code>/changes [序号]</code> 查看本会话确认的文件改动，用 <code>/attention</code> 定位本机终端。Linux、macOS 和 Android/Termux 使用同一配置与工作区时可重开查看；每个来源会话最多保留 16 轮、合计 4 MiB，超额时移除最旧预览。旧摘要无法补回。查看只读，确认仍在原终端进行。</span></p>
+                <h4 id="update-turnReview" data-i18n="updates.turnReview.title">查看文件改动和待处理会话</h4>
+                <p data-i18n="updates.turnReview.description">保存的文件差异可在重开终端或恢复会话后展开查看。待处理列表优先显示等待确认或回答的会话。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.turnReview.note" data-i18n-inline>用 <code>/changes [序号]</code> 查看可用的文件改动记录，用 <code>/attention</code> 定位本机终端。Linux、macOS 和 Android/Termux 使用同一配置与工作区时可重开查看；旧回合预览按每个来源会话最多 16 轮、合计 4 MiB 保留，超额时移除最旧预览。旧摘要无法补回。查看只读，确认仍在原终端进行。</span></p>
               </div>
             </article>
             <article class="update-item" aria-labelledby="update-subagentCancellation">
