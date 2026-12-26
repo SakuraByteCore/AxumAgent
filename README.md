@@ -18,7 +18,7 @@ Public packages include runtime files, user guides, skills and license notices, 
 - **Keep useful context.** Persistent memory, session history and session-local scheduled prompts help you pick up work later.
 - **Use the tools you need.** MCP, web search, code search, AST inspection, LSP and Node debugging are available through the runtime. Extensions load according to platform support.
 
-Code analysis tools are selected by the model as needed: keyword or function discovery favors `code_search`, JS/TS structural searches use `ast_grep`, node edits start with `ast` query and preview, and definitions, references and types favor LSP; exact text still uses `grep`. Ordinary requests, `/quick` and custom prompts receive matching guidance without requiring tool names. Tools do not run automatically in the background and are not slash commands such as `/code_search`. When a language server is unavailable, the guidance explains the limitation and continues with text or supported AST queries without automatic installation. Run `axum update` and reopen the session to load the change.
+Code analysis tools are selected by the model as needed: keyword or function discovery favors `code_search`, JS/TS structural searches use `ast_grep`, node edits start with `ast` query and preview, and definitions, references and types favor LSP; exact text still uses `grep`. Ordinary requests and custom prompts receive matching guidance without requiring tool names. Tools do not run automatically in the background and are not slash commands such as `/code_search`. When a language server is unavailable, the guidance explains the limitation and continues with text or supported AST queries without automatic installation. Run `axum update` and reopen the session to load the change.
 
 The development runtime reduces repeated filtering of disabled Hook commands and stops checking lower-priority configurations when all Hooks are disabled. Configuration changes still take effect on the next call, with permission checks and execution order unchanged. This improvement is available in the latest public development runtime; tagged packages retain the previous behavior. Restart terminal sessions after updating. It does not guarantee faster model responses or external commands.
 
@@ -185,7 +185,7 @@ Available in 0.1.33: terminal displays for `todo` and `update_plan` follow Codex
 
 Use `/plan <requirement>` to request a read-only proposal. When it is ready, review it and choose **Approve and implement**, or run `/plan approve`. `/plan review` reopens the review menu; `/plan cancel` exits without implementing the proposal.
 
-The latest development build uses only the bundled template for `/plan`; a local `~/.pi/agent/plan-prompt.md` no longer overrides it. `/build`, `/agent -P` and other custom prompt commands keep their existing template behavior. Run `axum update`, then reopen the session.
+The latest development build uses only the bundled template for `/plan`; a local `~/.pi/agent/plan-prompt.md` no longer overrides it. `/build` and other custom prompt commands keep their existing template behavior. Run `axum update`, then reopen the session.
 
 `/plan` now asks for only plain-language expected outcomes: what changes for you and what stays the same, without titles, implementation steps or test lists. Every requirement must be covered without adding functionality, scope or promises; exact outcome text supplied by you must be preserved character for character. Material ambiguity is clarified before submission, and unanswered questions never count as consent. Read-only planning, Todo tracking and explicit approval are unchanged. Run `axum update`, then reopen the session.
 
@@ -252,7 +252,7 @@ If an old client still uses GitHub source-archive URLs, reinstall with the [Quic
 ## Optional Features
 
 - **Extra extensions:** `axum install <pkg>` and `axum uninstall <pkg>` manage user extensions. Registrations load on the next start; platform compatibility depends on the extension.
-- **Concise delivery:** `/quick [duration] <requirement>` handles work directly with available tools. An optional duration is a progress-report target, not an automatic cancellation deadline. Reopen the session after `axum update`.
+- **Direct task delivery:** Describe your task directly in `axum code` and use available tools. Code analysis, planning and custom prompt templates remain; reopen the session after updating.
 - **Scheduled prompts:** `CronCreate`, `CronList` and `CronDelete` manage session-local schedules. Recurring tasks expire after seven days; this is not an external scheduler.
 - **Desktop pet:** `/pet` opens it in a supported interactive terminal. It is hidden by default; `AXUM_DESKTOP_PET=0` disables the command.
 
