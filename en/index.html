@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=17bbebdcbd17" defer></script>
+  <script src="../i18n.js?v=dd0e7aed4fdc" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-codeGuidance">
+              <div class="update-meta"><time datetime="2026-12-26T20:06:05+08:00">2026-12-26</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
+                <h4 id="update-codeGuidance" data-i18n="updates.codeGuidance.title">Better tool choices when exploring code</h4>
+                <p data-i18n="updates.codeGuidance.description">Requests and custom prompts get tool guidance: code search for keywords, AST for JS/TS structure, LSP for definitions and references, grep for exact text. No tool names to memorize.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.codeGuidance.note" data-i18n-inline>Run <code>axum update</code> and reopen the session. The model selects tools as needed, not in the background. LSP needs an existing language server; use text or supported AST queries when unavailable. Guidance leaves approvals and plan mode unchanged.</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-directTools">
               <div class="update-meta"><time datetime="2026-12-26T19:16:19+08:00">2026-12-26</time></div>
               <div class="update-card">
@@ -694,7 +703,7 @@
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">Connect your tools</h3><p><span data-i18n="tool.mcp.before">Use </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> to connect the MCP services your project needs.</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">See what is happening</h3><p data-i18n="tool.todo.description">In the latest development build, Todo and Updated Plan show progress above the editor without duplicate plan-status output. /todo still views or edits the list; tracking does not approve implementation. Reopen the session after updating.</p></article>
       <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">Configure without digging</h3><p data-i18n="tool.config.description">Manage providers, retries, prompts and global Hooks locally. Advanced settings, rules and list actions expand on demand, with workspace AGENTS.md editing and separate drafts. Markdown rule editing and references are supported; Responses cache hits remain provider-controlled. Saving does not automatically reload running sessions.</p><p data-i18n="tool.config.history">In the latest development build, More actions in Prompt History opens by default, including project and global entry controls; it can still be collapsed. Global prompts do not repeat in project history or backups and still require individual deletion.</p></article>
-      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">Find where to make the change</h3><p data-i18n="tool.code.description">Code search, AST, LSP and Node debugging are model-selected tools; name one in your prompt when needed. They do not run automatically in the background. LSP requires an existing language server.</p></article>
+      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">Find where to make the change</h3><p data-i18n="tool.code.description">Keyword discovery, JS/TS structure, definitions and references have matching code-search, AST and LSP guidance without naming tools. Node debugging remains available as needed. Tools do not run automatically in the background; LSP uses an existing server, with text or supported AST queries when unavailable.</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Your Axum partner is ready" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">Your next good idea starts here</p><h2 id="start-title" data-i18n="start.title">All right. Let’s make.</h2><p class="start-description" data-i18n="start.description">Install your partner. Open a terminal. We’ll do the rest together.</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="Choose your platform" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>

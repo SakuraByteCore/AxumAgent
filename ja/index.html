@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=17bbebdcbd17" defer></script>
+  <script src="../i18n.js?v=dd0e7aed4fdc" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-codeGuidance">
+              <div class="update-meta"><time datetime="2026-12-26T20:06:05+08:00">2026-12-26</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
+                <h4 id="update-codeGuidance" data-i18n="updates.codeGuidance.title">コード調査で、目的に合うツールを選びやすく</h4>
+                <p data-i18n="updates.codeGuidance.description">通常の依頼や独自プロンプトに、語句はコード検索、JS/TS の構造は AST、定義・参照は LSP、厳密なテキストは grep を使うよう案内します。ツール名を覚える必要はありません。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.codeGuidance.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直してください。モデルが必要に応じて選び、自動でバックグラウンド実行はしません。LSP は既存の言語サーバーを使い、利用できない場合はテキストや対応する AST で続けます。承認と計画モードは変わりません。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-directTools">
               <div class="update-meta"><time datetime="2026-12-26T19:16:19+08:00">2026-12-26</time></div>
               <div class="update-card">
@@ -694,7 +703,7 @@
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">いつもの道具とつながる</h3><p><span data-i18n="tool.mcp.before"></span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> で必要な MCP サービスに接続。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">進み具合が見える</h3><p data-i18n="tool.todo.description">最新の開発ビルドでは、Todo と Updated Plan の進捗はエディター上部に表示し、計画状態を重複表示しません。/todo で確認・編集でき、進捗の記録は実装の承認になりません。更新後はセッションを開き直してください。</p></article>
       <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">プロバイダー、リトライ、プロンプト、グローバル Hooks をローカルで管理。詳細設定・ルール・一覧の操作を必要時に展開し、作業フォルダーの AGENTS.md 編集と個別の下書きにも対応します。Markdown ルールの編集と参照に対応し、Responses キャッシュのヒットは提供元が決めます。保存は実行中セッションの自動再読込を行いません。</p><p data-i18n="tool.config.history">最新の開発ビルドでは、プロンプト履歴のその他の操作と各項目の操作を初めから表示し、手動で折りたためます。グローバルのプロンプトはプロジェクト履歴やバックアップに重複せず、引き続き 1 件ずつ削除します。</p></article>
-      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">コード検索、AST、LSP、Node デバッグはモデルが必要に応じて呼び出すツールです。プロンプトで指定できます。自動でバックグラウンド実行はせず、LSP には既存の言語サーバーが必要です。</p></article>
+      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">語句の検索、JS/TS の構造、定義・参照に応じてコード検索・AST・LSP を案内し、通常の依頼でツール名を指定する必要はありません。Node デバッグも必要に応じて使えます。自動でバックグラウンド実行はせず、LSP は既存のサーバーを使い、利用できない場合はテキストや対応する AST で続けます。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum の相棒が待っています" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">次のおもしろいことは、ここから。</p><h2 id="start-title" data-i18n="start.title">さあ、作ろう。</h2><p class="start-description" data-i18n="start.description">相棒をインストールして、ターミナルを開こう。あとは、一緒に。</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="インストール先を選択" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>

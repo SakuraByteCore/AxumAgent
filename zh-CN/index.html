@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=17bbebdcbd17" defer></script>
+  <script src="../i18n.js?v=dd0e7aed4fdc" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-codeGuidance">
+              <div class="update-meta"><time datetime="2026-12-26T20:06:05+08:00">2026-12-26</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.tools">工具</p>
+                <h4 id="update-codeGuidance" data-i18n="updates.codeGuidance.title">找代码时，更会选对工具</h4>
+                <p data-i18n="updates.codeGuidance.description">为普通需求和自定义提示词补齐工具选择指引：关键词定位优先考虑代码搜索，JS/TS 结构查询使用 AST，定义与引用查询优先考虑 LSP；精确文本仍用 grep，无需记住工具名。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.codeGuidance.note" data-i18n-inline>运行 <code>axum update</code> 后重开会话。工具由模型按需选择，不在后台自行运行；LSP 需要已有语言服务器，不可用时继续文本或适用的 AST 查询。选择指引不改变审批与计划模式。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-directTools">
               <div class="update-meta"><time datetime="2026-12-26T19:16:19+08:00">2026-12-26</time></div>
               <div class="update-card">
@@ -694,7 +703,7 @@
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">和现有工具合拍</h3><p><span data-i18n="tool.mcp.before">用 </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> 接入项目需要的 MCP 服务。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">进度不用猜</h3><p data-i18n="tool.todo.description">最新开发构建中，Todo 与 Updated Plan 的进度只在编辑器上方显示，不重复输出计划状态；/todo 仍可查看或编辑，只读计划不会批准实施。更新后重开会话生效。</p></article>
       <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">在本地管理提供商、重试、提示词与全局 Hooks。高级设置、规则和列表操作按需展开，支持工作区 AGENTS.md 编辑与独立草稿。支持 Markdown 规则编辑与引用，Responses 缓存是否命中由提供商决定。保存不会自动重新加载运行中会话。</p><p data-i18n="tool.config.history">最新开发构建中，提示词历史的更多操作默认展开，项目和全局条目的操作直接显示，仍可收起。全局提示词不重复列入项目历史或备份，仍须逐条删除。</p></article>
-      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">代码搜索、AST、LSP 与 Node 调试由模型按需调用，也可在提示词中点名；不是自动后台动作。LSP 需要已有语言服务器。</p></article>
+      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">关键词定位、JS/TS 结构查询、定义与引用分别有代码搜索、AST 和 LSP 选择指引，普通需求无需点名工具。Node 调试仍可按需使用。工具不在后台自行运行；LSP 使用已有语言服务器，不可用时继续文本或适用的 AST 查询。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum 搭档在等你" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">下一件好玩的事，从这里开始</p><h2 id="start-title" data-i18n="start.title">好了，动手吧。</h2><p class="start-description" data-i18n="start.description">装好你的搭档。打开终端。剩下的，一起做。</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="选择安装平台" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
