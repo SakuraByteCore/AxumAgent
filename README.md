@@ -72,11 +72,14 @@ The runtime uses a user cache; reinstalling Axum normally preserves that cache a
 
 ## Commands
 
+Enter `/web` inside an `axum code` session to start settings without a model request. It defaults to `127.0.0.1` and a random free port, and attempts to open your browser. Repeating the command reuses the service; run `/web stop` before selecting another port. Reloading resources or exiting the session closes this command's service without affecting a separate `axum web`. Reopen the session after updating; `--safe` does not load this command. Same-name `*-prompt.md` dynamic commands in `~/.pi/agent/` cannot override built-in commands; non-conflicting custom commands remain available.
+
 | Command | Purpose |
 | --- | --- |
 | `axum` / `axum code` | Start the terminal coding agent |
 | `axum resume` | Open the previous-session picker |
 | `axum web` | Manage local providers, prompts, retries and Hooks |
+| `/web [--port <port>]` | Start the same Web service inside a session; `/web stop` stops the service created by that session |
 | `axum versions` | List publicly distributed versions |
 | `axum update [version]` | Install main, or switch to a specific published version |
 | `axum doctor` | Check runtime, extension and MCP configuration health |
