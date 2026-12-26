@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=d61f61aff682" defer></script>
+  <script src="../i18n.js?v=ff08fc05c57f" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-quotaRecovery">
+              <div class="update-meta"><time datetime="2026-12-26T23:43:54+08:00">2026-12-26</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
+                <h4 id="update-quotaRecovery" data-i18n="updates.quotaRecovery.title">利用枠のリセット後にタスクを続行</h4>
+                <p data-i18n="updates.quotaRecovery.description">端末で利用枠の待機を有効にすると、サービスが明示したリセット時刻に一度だけ続行し、会話と完了したツール結果を保持します。利用枠不足で即時リトライを繰り返しません。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.quotaRecovery.note" data-i18n-inline>更新後に端末を開き直し、<code>/quota on</code> で有効化、<code>/quota</code> で状態表示、<kbd>Esc</kbd> または <code>/quota off</code> で取消できます。既定で無効です。端末を起動したままにし、サービスのエラー JSON に今後七日以内の一致した明示的リセット時刻が必要です。自動試行はタスクごとに一回。新しい入力やモデル・会話の切替で取消し、指定時刻に下書き、入力キュー、処理中、計画モードがあれば送信しません。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-sessionTree">
               <div class="update-meta"><time datetime="2026-12-26T22:31:03+08:00">2026-12-26</time></div>
               <div class="update-card">

@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=d61f61aff682" defer></script>
+  <script src="../i18n.js?v=ff08fc05c57f" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-quotaRecovery">
+              <div class="update-meta"><time datetime="2026-12-26T23:43:54+08:00">2026-12-26</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
+                <h4 id="update-quotaRecovery" data-i18n="updates.quotaRecovery.title">Continue after a quota reset</h4>
+                <p data-i18n="updates.quotaRecovery.description">Enable quota waiting to continue once at the provider’s declared reset time, retaining the conversation and completed tool results. Hard quota failures no longer retry immediately.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.quotaRecovery.note" data-i18n-inline>Update and reopen the terminal, then use <code>/quota on</code> to enable, <code>/quota</code> for status, and <kbd>Esc</kbd> or <code>/quota off</code> to cancel. Off by default; keep the terminal running and require consistent explicit reset metadata in provider error JSON within the next seven days. One automatic attempt per task; new input and model or session changes cancel waiting. Drafts, queued input, busy sessions and plan mode prevent delivery at expiry.</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-sessionTree">
               <div class="update-meta"><time datetime="2026-12-26T22:31:03+08:00">2026-12-26</time></div>
               <div class="update-card">
