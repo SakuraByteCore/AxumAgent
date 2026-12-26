@@ -156,7 +156,7 @@ h3 { margin-top: 12px; font-size: 28px; line-height: 1.5; letter-spacing: -.03em
   min-width: 0;
 }
 .update-release:nth-child(even of .update-release) { --rail-x: calc(var(--rail-start) + var(--lane-shift)); }
-.update-release[data-release="v0.1.32"] { --rail-tone: color-mix(in oklch, var(--success) 48%, var(--line)); }
+.update-release[data-period="2026-12"] { --rail-tone: color-mix(in oklch, var(--success) 48%, var(--line)); }
 .update-release::before {
   content: '';
   position: absolute;
@@ -194,8 +194,8 @@ h3 { margin-top: 12px; font-size: 28px; line-height: 1.5; letter-spacing: -.03em
   touch-action: manipulation;
 }
 .update-summary::-webkit-details-marker { display: none; }
-.update-summary-version { font: 650 15px/1.5 ui-monospace, monospace; }
-.update-summary time { grid-column: 1; grid-row: 2; }
+.update-summary time { grid-column: 1; grid-row: 1; font-weight: 650; }
+.update-summary > span { grid-column: 1; grid-row: 2; color: var(--muted); font: 12px/20px system-ui, sans-serif; }
 .update-summary::after {
   content: '';
   grid-column: 2;
@@ -214,7 +214,7 @@ h3 { margin-top: 12px; font-size: 28px; line-height: 1.5; letter-spacing: -.03em
 @media (hover: hover) and (pointer: fine) {
   .update-summary:hover { color: var(--accent); }
 }
-.update-release-badge, .update-status {
+.update-status {
   display: inline-block;
   padding: 2px 8px;
   border-radius: 999px;
@@ -222,7 +222,6 @@ h3 { margin-top: 12px; font-size: 28px; line-height: 1.5; letter-spacing: -.03em
   color: var(--muted);
   font: 600 11px/18px system-ui, sans-serif;
 }
-.update-release[data-release="v0.1.32"] .update-release-badge { color: var(--success); }
 .update-entries { display: grid; gap: 12px; }
 .update-item { position: relative; min-width: 0; }
 .update-item::before {
@@ -239,6 +238,7 @@ h3 { margin-top: 12px; font-size: 28px; line-height: 1.5; letter-spacing: -.03em
 }
 .update-item:first-child::before { background: var(--rail-tone); }
 .update-meta { display: grid; justify-items: end; gap: 4px; padding-block-start: 16px; }
+.update-meta > span[id] { position: absolute; inset-block-start: 0; }
 .update-meta time, .update-release-heading time { color: var(--muted); font: 12px/20px ui-monospace, monospace; }
 .update-card {
   min-width: 0;
@@ -333,12 +333,12 @@ h3 { margin-top: 12px; font-size: 28px; line-height: 1.5; letter-spacing: -.03em
   .updates-list { --rail-start: 3.5px; --lane-shift: 8px; --dot-top: 12px; --entry-inset: 24px; margin-top: 32px; }
   .update-release-heading { padding-inline-start: var(--entry-inset); text-align: start; }
   .update-release-heading h3 { display: inline-block; }
-  .update-release-badge { margin-inline-start: 8px; }
   .update-entries { gap: 16px; padding-inline-start: var(--entry-inset); }
   .update-item::before { inset-inline-start: calc(var(--rail-x) - var(--entry-inset) - 3.5px); }
   .update-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 2px 0 8px; }
-  .update-summary { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .update-summary time { grid-column: 2; grid-row: 1; }
+  .update-summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .update-summary time { grid-column: 1; grid-row: 1; }
+  .update-summary > span { grid-column: 2; grid-row: 1; }
   .update-summary::after { grid-column: 3; }
   .update-card { padding: 14px 16px 16px; }
   .update-card h4 { font-size: 16px; }

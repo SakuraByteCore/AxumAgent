@@ -31,9 +31,9 @@
   <title data-i18n="meta.title">Axum Agent | 电脑与 Android 编码代理工具箱</title>
   <script id="site-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurabytecore.github.io/AxumAgent/#website","name":"Axum Agent","url":"https://sakurabytecore.github.io/AxumAgent/","inLanguage":["zh-CN","en","ja"]},{"@type":"WebPage","@id":"https://sakurabytecore.github.io/AxumAgent/zh-CN/#webpage","url":"https://sakurabytecore.github.io/AxumAgent/zh-CN/","name":"Axum Agent | 电脑与 Android 编码代理工具箱","description":"Axum Agent 基于 Pi，集成只读计划、代码分析、持久记忆、MCP 与 Web Hooks。支持电脑及 Android/Termux，一条命令安装与更新。","inLanguage":"zh-CN","isPartOf":{"@id":"https://sakurabytecore.github.io/AxumAgent/#website"},"about":{"@id":"https://sakurabytecore.github.io/AxumAgent/#software"}},{"@type":"SoftwareApplication","@id":"https://sakurabytecore.github.io/AxumAgent/#software","name":"Axum Agent","description":"Axum Agent 基于 Pi，集成只读计划、代码分析、持久记忆、MCP 与 Web Hooks。支持电脑及 Android/Termux，一条命令安装与更新。","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux, Android","runtimePlatform":"Node.js >= 22.19.0","license":"https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE"}]}</script>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
+  <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=0e9013a1ac16" defer></script>
+  <script src="../i18n.js?v=0f6d6fd106fb" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -124,9 +124,19 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近的进步，都在这里</p><h2 id="updates-title" data-i18n="updates.title">更顺手，也更清楚。</h2><p class="updates-intro" data-i18n="updates.intro">看看新增了什么、修好了什么，以及这些变化对使用有什么影响。</p></div>
       <div class="updates-list" id="updates-list">
-        <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
-          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">开发中</span></header>
+        <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
+          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-siteTimeline">
+              <div class="update-meta">
+                <time datetime="2026-12-26T08:59:50+08:00">2026-12-26</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.site">官网</p>
+                <h4 id="update-siteTimeline" data-i18n="updates.siteTimeline.title">按时间查看更新，更清楚</h4>
+                <p data-i18n="updates.siteTimeline.description">最近更新按功能时间排序，较早条目按月收起；功能说明和安装提示更简洁，旧链接仍可定位到对应内容。</p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-subagentDelegation">
               <div class="update-meta">
                 <time datetime="2026-12-26T08:13:29+08:00">2026-12-26</time>
@@ -252,15 +262,11 @@
           </div>
         </div>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-33" data-release="v0.1.33">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.33</span>
-            <span class="update-release-badge" data-i18n="updates.stable">最新稳定版</span>
-            <time datetime="2026-12-22">2026-12-22</time>
-          </summary>
+        <details class="update-release" id="updates-2026-12" data-period="2026-12">
+          <summary class="update-release-heading update-summary"><time datetime="2026-12">2026-12</time><span data-i18n="updates.history">较早更新</span></summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-toolDisplay">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-33"></span>
                 <time datetime="2026-12-21T21:35:41+08:00">2026-12-21</time>
               </div>
               <div class="update-card">
@@ -314,17 +320,8 @@
                 <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>减少工具重复处理，Todo 与 Updated Plan 统一采用 Codex 风格，突出当前步骤、淡化完成项；长清单可用 <code>/todo</code> 查看完整内容，权限检查不变。</p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-32" data-release="v0.1.32">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.32</span>
-            <time datetime="2026-12-20">2026-12-20</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-ruleEditor">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-32"></span>
                 <time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
@@ -483,17 +480,8 @@
                 <p data-i18n="updates.performance.description">复用没变的扩展，减少文件重复扫描，并复用支持的 WebSocket 连接，无需重新配置。</p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-31" data-release="v0.1.31">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.31</span>
-            <time datetime="2026-12-09">2026-12-09</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-status">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-31"></span>
                 <time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time>
               </div>
               <div class="update-card">
@@ -523,17 +511,8 @@
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.scheduled.note">保持 Axum 会话运行即可调度；循环任务七天后过期，关闭程序会停止调度。</span></p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-30" data-release="v0.1.30">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.30</span>
-            <time datetime="2026-12-05">2026-12-05</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-desktop">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-30"></span>
                 <time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time>
                 <span class="update-status" data-i18n="updates.development">开发中</span>
               </div>
@@ -566,6 +545,12 @@
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.backup.note">导入会覆盖匹配记录；备份可能包含 API 密钥，请勿公开。</span></p>
               </div>
             </article>
+          </div>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-2026-11" data-period="2026-11">
+          <summary class="update-release-heading update-summary"><time datetime="2026-11">2026-11</time><span data-i18n="updates.history">较早更新</span></summary>
+          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-pet">
               <div class="update-meta">
                 <time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time>
@@ -577,17 +562,8 @@
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.pet.note">是否可用取决于平台和窗口环境。</span></p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-29" data-release="v0.1.29">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.29</span>
-            <time datetime="2026-11-18">2026-11-18</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-extensions">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-29"></span>
                 <time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time>
               </div>
               <div class="update-card">
@@ -610,14 +586,11 @@
           </div>
         </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-28" data-release="v0.1.28">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.28</span>
-            <time datetime="2026-10-27">2026-10-27</time>
-          </summary>
+        <details class="update-release" id="updates-2026-10" data-period="2026-10">
+          <summary class="update-release-heading update-summary"><time datetime="2026-10">2026-10</time><span data-i18n="updates.history">较早更新</span></summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-remote">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-28"></span>
                 <time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time>
               </div>
               <div class="update-card">
@@ -627,17 +600,8 @@
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.remote.note">默认关闭；需要额外配置与认证，请先确认所用微信渠道的兼容性再启用。</span></p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-25" data-release="v0.1.25">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.25</span>
-            <time datetime="2026-10-02">2026-10-02</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-mcp">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-25"></span>
                 <time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time>
               </div>
               <div class="update-card">
@@ -649,14 +613,11 @@
           </div>
         </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-13" data-release="v0.1.13">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.13</span>
-            <time datetime="2026-09-13">2026-09-13</time>
-          </summary>
+        <details class="update-release" id="updates-2026-09" data-period="2026-09">
+          <summary class="update-release-heading update-summary"><time datetime="2026-09">2026-09</time><span data-i18n="updates.history">较早更新</span></summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-memory">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-13"></span>
                 <time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time>
               </div>
               <div class="update-card">
@@ -665,17 +626,8 @@
                 <p data-i18n="updates.memory.description" data-i18n-inline><code>/memory save</code> 保存约定或偏好、<code>/memory find</code> 查找、<code>/memory recall</code> 带入对话；本地记忆跨会话保留，支持 Android/Termux。</p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-12" data-release="v0.1.12">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.12</span>
-            <time datetime="2026-09-08">2026-09-08</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-todo">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-12"></span>
                 <time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time>
               </div>
               <div class="update-card">
@@ -687,14 +639,11 @@
           </div>
         </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-7" data-release="v0.1.7">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.7</span>
-            <time datetime="2026-08-25">2026-08-25</time>
-          </summary>
+        <details class="update-release" id="updates-2026-08" data-period="2026-08">
+          <summary class="update-release-heading update-summary"><time datetime="2026-08">2026-08</time><span data-i18n="updates.history">较早更新</span></summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-webtools">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-7"></span>
                 <time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time>
               </div>
               <div class="update-card">
@@ -714,17 +663,17 @@
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">需要的时候，查一查</h3><p data-i18n="tool.web.description">搜索、网页提取与内容整理，Web 工具就在手边。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">和现有工具合拍</h3><p><span data-i18n="tool.mcp.before">用 </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> 接入项目需要的 MCP 服务。</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">进度不用猜</h3><p data-i18n="tool.todo.description">最新开发构建中，Todo 与 Updated Plan 的进度只在编辑器上方显示，不重复输出计划状态；/todo 仍可查看或编辑，只读计划不会批准实施。更新后重开会话生效。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">在本地管理提供商、重试、提示词与全局 Hooks。0.1.33 已包含按需展开的高级设置、规则和列表操作，以及工作区 AGENTS.md 编辑与独立草稿。支持 Markdown 规则编辑与引用，Responses 缓存是否命中由提供商决定。保存不会自动重新加载运行中会话。</p><p data-i18n="tool.config.history">最新开发构建中，提示词历史的更多操作默认展开，项目和全局条目的操作直接显示，仍可收起。全局提示词不重复列入项目历史或备份，仍须逐条删除。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">配置，不用翻文件</h3><p data-i18n="tool.config.description">在本地管理提供商、重试、提示词与全局 Hooks。高级设置、规则和列表操作按需展开，支持工作区 AGENTS.md 编辑与独立草稿。支持 Markdown 规则编辑与引用，Responses 缓存是否命中由提供商决定。保存不会自动重新加载运行中会话。</p><p data-i18n="tool.config.history">最新开发构建中，提示词历史的更多操作默认展开，项目和全局条目的操作直接显示，仍可收起。全局提示词不重复列入项目历史或备份，仍须逐条删除。</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">找到该改的代码</h3><p data-i18n="tool.code.description">代码搜索、AST、LSP 与 Node 调试由模型按需调用，也可在提示词中点名；不是自动后台动作。LSP 需要已有语言服务器。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum 搭档在等你" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">下一件好玩的事，从这里开始</p><h2 id="start-title" data-i18n="start.title">好了，动手吧。</h2><p class="start-description" data-i18n="start.description">装好你的搭档。打开终端。剩下的，一起做。</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="选择安装平台" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">在终端中安装。需要 Node.js ≥ 22.19.0 和 npm ≥ 9。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="复制安装命令" title="复制安装命令" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">然后，运行 </span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">安装 Node.js ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
-      <p class="update-guide"><span data-i18n="update.latest.before">后续运行 </span><code>axum update</code><span data-i18n="update.latest.after"> 获取 main 分支更新。</span><br><span data-i18n="update.versions.before">用 </span><code>axum versions</code><span data-i18n="update.versions.after"> 查看发行标签，或用 axum update &lt;version&gt; 安装指定版本。</span><br><span data-i18n="update.note">旧版更新失效时，重新运行上方安装命令。</span></p>
+      <p class="update-guide"><span data-i18n="update.latest.before">后续运行 </span><code>axum update</code><span data-i18n="update.latest.after"> 获取最新更新。</span><br><span data-i18n="update.note">旧版更新失效时，重新运行上方安装命令。</span></p>
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新更新修复了 <code>axum code</code> 刚进入界面时的输入停顿：启动不再扫描全部文件编辑历史库，语法高亮分步加载。文件校验、撤销和高亮保持不变；执行 <code>axum update</code> 后重开会话即可，无需清空缓存或重新配置。</p>
       <p class="start-footnote" data-i18n="start.replyHighlightNote" data-i18n-inline>最新开发构建中，终端回复支持重点高亮和代码配色：重点文字可用 <code>&lt;mark&gt;…&lt;/mark&gt;</code> 标成浅琥珀色，行内代码有独立底色，代码块则使用低饱和的语法配色。自定义主题保留原代码块配色；运行 <code>axum update</code> 后重开 <code>axum code</code> 生效。</p>
       <p class="start-footnote" data-i18n="start.requestTimeoutNote" data-i18n-inline>最新开发构建让长请求等待更可靠：由 SDK 超时控制响应头等待，每个中断回复只发送一次自动继续，切换或关闭会话后清除旧恢复。默认最多连续续跑 10 次；主动取消、认证、权限和额度问题保持停止。运行 <code>axum update</code> 后重开会话生效，上游故障仍可能需要处理。</p>
-      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 已修复压缩后旧用量显示。最新开发构建中，空会话的 Codex 剩余上下文从 <code>100%</code> 开始，Classic 已用上下文从 <code>0%</code> 开始；<code>/compact</code> 后用量未知时仍显示 <code>—%</code>，下次回复后恢复数字。</p>
+      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>压缩后不再显示旧用量。最新开发构建中，空会话的 Codex 剩余上下文从 <code>100%</code> 开始，Classic 已用上下文从 <code>0%</code> 开始；<code>/compact</code> 后用量未知时仍显示 <code>—%</code>，下次回复后恢复数字。</p>
       <p class="start-footnote" data-i18n="start.providerSaveNote">最新开发构建中，Web 保存的默认模型及思考强度在 axum code 启动、/new 新建和 /resume 恢复会话时生效，旧模型的列表或历史记录不会覆盖新选择。显式 --provider / --model / --thinking 参数优先；保存不切换运行中会话，也不改写历史。</p>
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新开发构建中，<code>npm run code</code> 和 <code>axum code</code> 永久不显示 token 速率（<code>t/s</code>），Codex 与 Classic 均适用。Codex 紧凑状态栏第一排水平居中，先模型、后余额；宽屏余额在上、模型在下。余额需提供商支持，更新后重开会话生效。</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>底部状态栏按终端列宽适配手机与电脑：窄屏缩短长名称、按需隐藏次要信息，优先保留模型和剩余上下文；宽屏保持成本与上下文指标对齐。放宽窗口后恢复完整显示；Classic 保留原布局但不显示 token 速率。运行 <code>axum update</code> 后重开 <code>npm run code</code> 或 <code>axum code</code> 生效。</p>

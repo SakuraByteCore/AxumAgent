@@ -31,9 +31,9 @@
   <title data-i18n="meta.title">Axum Agent | Coding agent for desktop and Android</title>
   <script id="site-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sakurabytecore.github.io/AxumAgent/#website","name":"Axum Agent","url":"https://sakurabytecore.github.io/AxumAgent/","inLanguage":["zh-CN","en","ja"]},{"@type":"WebPage","@id":"https://sakurabytecore.github.io/AxumAgent/en/#webpage","url":"https://sakurabytecore.github.io/AxumAgent/en/","name":"Axum Agent | Coding agent for desktop and Android","description":"A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update on desktop or Android/Termux.","inLanguage":"en","isPartOf":{"@id":"https://sakurabytecore.github.io/AxumAgent/#website"},"about":{"@id":"https://sakurabytecore.github.io/AxumAgent/#software"}},{"@type":"SoftwareApplication","@id":"https://sakurabytecore.github.io/AxumAgent/#software","name":"Axum Agent","description":"A Pi-powered coding agent with read-only planning, code analysis, persistent memory, MCP and web-managed Hooks. Install and update on desktop or Android/Termux.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux, Android","runtimePlatform":"Node.js >= 22.19.0","license":"https://github.com/SakuraByteCore/AxumAgent/blob/main/LICENSE"}]}</script>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=6833f13aa468">
+  <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=0e9013a1ac16" defer></script>
+  <script src="../i18n.js?v=0f6d6fd106fb" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -124,9 +124,19 @@
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">A few steps forward</p><h2 id="updates-title" data-i18n="updates.title">Less friction. More clarity.</h2><p class="updates-intro" data-i18n="updates.intro">See what’s new, what’s fixed, and what changes for you.</p></div>
       <div class="updates-list" id="updates-list">
-        <div class="update-release" id="updates-main" data-release="main" role="group" aria-labelledby="updates-main-label">
-          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main">main</a></h3><span class="update-release-badge" data-i18n="updates.development">In development</span></header>
+        <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
+          <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-siteTimeline">
+              <div class="update-meta">
+                <time datetime="2026-12-26T08:59:50+08:00">2026-12-26</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.site">Website</p>
+                <h4 id="update-siteTimeline" data-i18n="updates.siteTimeline.title">A clearer timeline of updates</h4>
+                <p data-i18n="updates.siteTimeline.description">Updates follow the time of each change, with older entries folded by month. Feature and installation guidance is simpler, and existing links still lead to the right content.</p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-subagentDelegation">
               <div class="update-meta">
                 <time datetime="2026-12-26T08:13:29+08:00">2026-12-26</time>
@@ -252,15 +262,11 @@
           </div>
         </div>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-33" data-release="v0.1.33">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.33</span>
-            <span class="update-release-badge" data-i18n="updates.stable">Latest stable</span>
-            <time datetime="2026-12-22">2026-12-22</time>
-          </summary>
+        <details class="update-release" id="updates-2026-12" data-period="2026-12">
+          <summary class="update-release-heading update-summary"><time datetime="2026-12">2026-12</time><span data-i18n="updates.history">Earlier updates</span></summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-toolDisplay">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-33"></span>
                 <time datetime="2026-12-21T21:35:41+08:00">2026-12-21</time>
               </div>
               <div class="update-card">
@@ -314,17 +320,8 @@
                 <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>Reduces repeated tool work. Todo and Updated Plan share a Codex-style display emphasizing active steps and dimming completed ones; <code>/todo</code> shows the full list, with permission checks unchanged.</p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-32" data-release="v0.1.32">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.32</span>
-            <time datetime="2026-12-20">2026-12-20</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-ruleEditor">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-32"></span>
                 <time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time>
               </div>
               <div class="update-card">
@@ -483,17 +480,8 @@
                 <p data-i18n="updates.performance.description">Reuses unchanged extensions and supported WebSocket connections, and avoids repeated file scans, without reconfiguration.</p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-31" data-release="v0.1.31">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.31</span>
-            <time datetime="2026-12-09">2026-12-09</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-status">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-31"></span>
                 <time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time>
               </div>
               <div class="update-card">
@@ -523,17 +511,8 @@
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.scheduled.note">Keep the Axum session running to schedule prompts; recurring tasks expire after seven days, and closing Axum stops scheduling.</span></p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-30" data-release="v0.1.30">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.30</span>
-            <time datetime="2026-12-05">2026-12-05</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-desktop">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-30"></span>
                 <time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time>
                 <span class="update-status" data-i18n="updates.development">In development</span>
               </div>
@@ -566,6 +545,12 @@
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.backup.note">Import replaces matching records. Backups may contain API keys, so do not share them publicly.</span></p>
               </div>
             </article>
+          </div>
+        </details>
+        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
+        <details class="update-release" id="updates-2026-11" data-period="2026-11">
+          <summary class="update-release-heading update-summary"><time datetime="2026-11">2026-11</time><span data-i18n="updates.history">Earlier updates</span></summary>
+          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-pet">
               <div class="update-meta">
                 <time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time>
@@ -577,17 +562,8 @@
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.pet.note">Availability depends on your platform and window environment.</span></p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-29" data-release="v0.1.29">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.29</span>
-            <time datetime="2026-11-18">2026-11-18</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-extensions">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-29"></span>
                 <time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time>
               </div>
               <div class="update-card">
@@ -610,14 +586,11 @@
           </div>
         </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-28" data-release="v0.1.28">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.28</span>
-            <time datetime="2026-10-27">2026-10-27</time>
-          </summary>
+        <details class="update-release" id="updates-2026-10" data-period="2026-10">
+          <summary class="update-release-heading update-summary"><time datetime="2026-10">2026-10</time><span data-i18n="updates.history">Earlier updates</span></summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-remote">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-28"></span>
                 <time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time>
               </div>
               <div class="update-card">
@@ -627,17 +600,8 @@
                 <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.remote.note">Off by default; extra setup and authentication are required. Check compatibility with your WeChat channel before enabling it.</span></p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-25" data-release="v0.1.25">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.25</span>
-            <time datetime="2026-10-02">2026-10-02</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-mcp">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-25"></span>
                 <time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time>
               </div>
               <div class="update-card">
@@ -649,14 +613,11 @@
           </div>
         </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-13" data-release="v0.1.13">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.13</span>
-            <time datetime="2026-09-13">2026-09-13</time>
-          </summary>
+        <details class="update-release" id="updates-2026-09" data-period="2026-09">
+          <summary class="update-release-heading update-summary"><time datetime="2026-09">2026-09</time><span data-i18n="updates.history">Earlier updates</span></summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-memory">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-13"></span>
                 <time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time>
               </div>
               <div class="update-card">
@@ -665,17 +626,8 @@
                 <p data-i18n="updates.memory.description" data-i18n-inline>Save rules or preferences with <code>/memory save</code>, find with <code>/memory find</code> and recall with <code>/memory recall</code>. Local memories persist across sessions, including on Android/Termux.</p>
               </div>
             </article>
-          </div>
-        </details>
-        <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-12" data-release="v0.1.12">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.12</span>
-            <time datetime="2026-09-08">2026-09-08</time>
-          </summary>
-          <div class="update-entries">
             <article class="update-item" aria-labelledby="update-todo">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-12"></span>
                 <time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time>
               </div>
               <div class="update-card">
@@ -687,14 +639,11 @@
           </div>
         </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-0-1-7" data-release="v0.1.7">
-          <summary class="update-release-heading update-summary">
-            <span class="update-summary-version">v0.1.7</span>
-            <time datetime="2026-08-25">2026-08-25</time>
-          </summary>
+        <details class="update-release" id="updates-2026-08" data-period="2026-08">
+          <summary class="update-release-heading update-summary"><time datetime="2026-08">2026-08</time><span data-i18n="updates.history">Earlier updates</span></summary>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-webtools">
-              <div class="update-meta">
+              <div class="update-meta"><span id="updates-0-1-7"></span>
                 <time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time>
               </div>
               <div class="update-card">
@@ -714,17 +663,17 @@
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">Look it up</h3><p data-i18n="tool.web.description">Search, extract pages and organize findings. Web tools are right at hand.</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">Connect your tools</h3><p><span data-i18n="tool.mcp.before">Use </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> to connect the MCP services your project needs.</span></p></article>
       <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">See what is happening</h3><p data-i18n="tool.todo.description">In the latest development build, Todo and Updated Plan show progress above the editor without duplicate plan-status output. /todo still views or edits the list; tracking does not approve implementation. Reopen the session after updating.</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">Configure without digging</h3><p data-i18n="tool.config.description">Manage providers, retries, prompts and global Hooks locally. 0.1.33 includes on-demand advanced settings, rules and list actions, plus workspace AGENTS.md editing with separate drafts. Markdown rule editing and references are supported; Responses cache hits remain provider-controlled. Saving does not automatically reload running sessions.</p><p data-i18n="tool.config.history">In the latest development build, More actions in Prompt History opens by default, including project and global entry controls; it can still be collapsed. Global prompts do not repeat in project history or backups and still require individual deletion.</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">Configure without digging</h3><p data-i18n="tool.config.description">Manage providers, retries, prompts and global Hooks locally. Advanced settings, rules and list actions expand on demand, with workspace AGENTS.md editing and separate drafts. Markdown rule editing and references are supported; Responses cache hits remain provider-controlled. Saving does not automatically reload running sessions.</p><p data-i18n="tool.config.history">In the latest development build, More actions in Prompt History opens by default, including project and global entry controls; it can still be collapsed. Global prompts do not repeat in project history or backups and still require individual deletion.</p></article>
       <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">Find where to make the change</h3><p data-i18n="tool.code.description">Code search, AST, LSP and Node debugging are model-selected tools; name one in your prompt when needed. They do not run automatically in the background. LSP requires an existing language server.</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Your Axum partner is ready" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">Your next good idea starts here</p><h2 id="start-title" data-i18n="start.title">All right. Let’s make.</h2><p class="start-description" data-i18n="start.description">Install your partner. Open a terminal. We’ll do the rest together.</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="Choose your platform" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">Install in your terminal. Requires Node.js ≥ 22.19.0 and npm ≥ 9.</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="Copy installation command" title="Copy installation command" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">Then run </span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">Get Node.js ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
-      <p class="update-guide"><span data-i18n="update.latest.before">Later, run </span><code>axum update</code><span data-i18n="update.latest.after"> to get updates from main.</span><br><span data-i18n="update.versions.before">Use </span><code>axum versions</code><span data-i18n="update.versions.after"> to list release tags, or axum update &lt;version&gt; to install a specific version.</span><br><span data-i18n="update.note">If an old updater fails, rerun the install command above.</span></p>
+      <p class="update-guide"><span data-i18n="update.latest.before">Later, run </span><code>axum update</code><span data-i18n="update.latest.after"> to get the latest updates.</span><br><span data-i18n="update.note">If an old updater fails, rerun the install command above.</span></p>
       <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>The latest updates fix initial typing stalls in <code>axum code</code>: startup no longer scans the entire file-edit history database, and syntax grammars load in small steps. File validation, undo and highlighting remain unchanged. Run <code>axum update</code>, then reopen your session; no cache clearing or configuration changes are needed.</p>
       <p class="start-footnote" data-i18n="start.replyHighlightNote" data-i18n-inline>In the latest development build, terminal replies support richer highlighting: <code>&lt;mark&gt;…&lt;/mark&gt;</code> adds an amber tint, inline code has its own background, and fenced code uses muted syntax colors. Custom themes keep their code-block colors; run <code>axum update</code>, then reopen <code>axum code</code>.</p>
       <p class="start-footnote" data-i18n="start.requestTimeoutNote" data-i18n-inline>The latest development build makes long requests more reliable: SDK timeouts bound the wait for headers, each interrupted reply gets one automatic continuation, and switching or closing sessions discards old recovery. The default limit remains 10 consecutive continuations; cancellation, authentication, permission and hard quota failures stay stopped. Run <code>axum update</code> and reopen the session. Upstream outages may still need intervention.</p>
-      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>0.1.33 fixes stale usage after compaction. In the latest development build, empty sessions start at <code>100%</code> remaining in Codex and <code>0%</code> used in Classic. Unknown usage after <code>/compact</code> still shows <code>—%</code> until the next response.</p>
+      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>Compaction no longer leaves stale usage on screen. In the latest development build, empty sessions start at <code>100%</code> remaining in Codex and <code>0%</code> used in Classic. Unknown usage after <code>/compact</code> still shows <code>—%</code> until the next response.</p>
       <p class="start-footnote" data-i18n="start.providerSaveNote">In the latest development build, the saved Web default model and reasoning level apply when axum code starts or you open a session with /new or /resume. Old model listings or history do not override the new selection. Explicit --provider / --model / --thinking arguments take priority; saving does not switch running sessions or rewrite history.</p>
       <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>In the latest development build, <code>npm run code</code> and <code>axum code</code> never display token throughput (<code>t/s</code>) in Codex or Classic. Compact Codex layouts center the first row and show the model before the balance; wide layouts show balance above and model below. Balance requires provider support. Reopen the session after updating.</p>
       <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>The bottom status bar adapts to terminal columns on phones and computers: narrow layouts shorten long names and hide secondary fields as needed, prioritizing model and context remaining. Wide layouts keep cost and context aligned. Widening restores the full display; Classic keeps its layout without token throughput. Run <code>axum update</code>, then reopen <code>npm run code</code> or <code>axum code</code>.</p>
