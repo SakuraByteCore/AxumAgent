@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=185e17a753f4">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=35df1b2866ea" defer></script>
+  <script src="./i18n.js?v=f58fdf9e4579" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,29 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-editAnchors">
+              <div class="update-meta">
+                <time datetime="2026-12-26T10:50:54+08:00">2026-12-26</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">终端</p>
+                <h4 id="update-editAnchors" data-i18n="updates.editAnchors.title">连续编辑文件更稳定</h4>
+                <p data-i18n="updates.editAnchors.description">文件编辑成功写入后才保存新锚点，避免未完成或取消的编辑让后续插入误报锚点过期。默认编辑指引要求遇到过期或歧义锚点时，先重新读取并核对位置，再使用新锚点重试。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.editAnchors.note" data-i18n-inline>运行 <code>axum update</code> 后重开会话。同一文件依次编辑；文件被其他操作修改后，以重新读取的内容和锚点为准，保留原有校验与撤销保护。</span></p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-staticArtifacts">
+              <div class="update-meta">
+                <time datetime="2026-12-26T10:48:29+08:00">2026-12-26</time>
+                <span class="update-status" data-i18n="updates.development">开发中</span>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">终端</p>
+                <h4 id="update-staticArtifacts" data-i18n="updates.staticArtifacts.title">在终端查看网页和图形的静态效果</h4>
+                <p data-i18n="updates.staticArtifacts.description">HTML、SVG 与基础 Mermaid 流程图可在终端切换源码与静态效果。按需读取和渲染，重复查看复用结果，原有差异预览保持不变。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.staticArtifacts.note" data-i18n-inline>运行 <code>axum update</code> 后重开终端，用 <code>/artifacts</code> 选文件、<code>Tab</code> 切换、<code>r</code> 刷新、<kbd>Esc</kbd> 返回。图片快照需要已有 Chromium 和 Kitty/iTerm2 图片协议；其他场景保留可读内容。快照为 800 × 600 首屏，禁用脚本及外部资源；Mermaid 支持基础 flowchart/graph TD、TB、LR，最多 16 个节点、32 条箭头。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-subagentDelegation">
               <div class="update-meta">
                 <time datetime="2026-12-26T09:57:33+08:00">2026-12-26</time>

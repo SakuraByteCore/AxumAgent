@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=35df1b2866ea" defer></script>
+  <script src="../i18n.js?v=f58fdf9e4579" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,29 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-editAnchors">
+              <div class="update-meta">
+                <time datetime="2026-12-26T10:50:54+08:00">2026-12-26</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
+                <h4 id="update-editAnchors" data-i18n="updates.editAnchors.title">ファイルの連続編集をより安定して</h4>
+                <p data-i18n="updates.editAnchors.description">書き込みに成功してからアンカーを保存し、未完了や中止した編集で後の挿入が誤って期限切れ扱いになる問題を修正。期限切れや曖昧なアンカーでは、再読込と位置の確認後に新しいアンカーで再試行するようエージェントに指示します。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.editAnchors.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直してください。同じファイルは順番に編集し、別の操作で変更された後は再読込した内容とアンカーを使用します。既存の検証と元に戻す保護は維持します。</span></p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-staticArtifacts">
+              <div class="update-meta">
+                <time datetime="2026-12-26T10:48:29+08:00">2026-12-26</time>
+                <span class="update-status" data-i18n="updates.development">開発中</span>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
+                <h4 id="update-staticArtifacts" data-i18n="updates.staticArtifacts.title">Web ページや図の静的プレビューを端末で確認</h4>
+                <p data-i18n="updates.staticArtifacts.description">HTML、SVG、基本的な Mermaid フローチャートのソースと静的プレビューを切り替えられます。操作時のみ読み込みと描画を行って再表示では結果を再利用し、既存の差分表示は変わりません。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.staticArtifacts.note" data-i18n-inline><code>axum update</code> 後に端末を開き直し、<code>/artifacts</code> で選択、<code>Tab</code> で切り替え、<code>r</code> で更新、<kbd>Esc</kbd> で戻ります。画像にはインストール済み Chromium と Kitty/iTerm2 の画像表示が必要で、それ以外でも内容をテキストで確認できます。800 × 600 の表示領域を撮影し、スクリプトと外部リソースは無効です。Mermaid は基本的な flowchart/graph TD、TB、LR に対応し、最大 16 ノード、32 本の矢印を扱います。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-subagentDelegation">
               <div class="update-meta">
                 <time datetime="2026-12-26T09:57:33+08:00">2026-12-26</time>

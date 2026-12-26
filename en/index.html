@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=35df1b2866ea" defer></script>
+  <script src="../i18n.js?v=f58fdf9e4579" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,29 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-editAnchors">
+              <div class="update-meta">
+                <time datetime="2026-12-26T10:50:54+08:00">2026-12-26</time>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
+                <h4 id="update-editAnchors" data-i18n="updates.editAnchors.title">More reliable consecutive file edits</h4>
+                <p data-i18n="updates.editAnchors.description">Anchors are saved after successful writes, so unfinished edits no longer cause false stale-anchor errors. Agent guidance requires a fresh read and location check before retrying stale or ambiguous anchors.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.editAnchors.note" data-i18n-inline>Run <code>axum update</code> and reopen the session. Edit the same file sequentially; after other operations change it, use freshly read content and anchors. Validation and undo protections remain in place.</span></p>
+              </div>
+            </article>
+            <article class="update-item" aria-labelledby="update-staticArtifacts">
+              <div class="update-meta">
+                <time datetime="2026-12-26T10:48:29+08:00">2026-12-26</time>
+                <span class="update-status" data-i18n="updates.development">In development</span>
+              </div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
+                <h4 id="update-staticArtifacts" data-i18n="updates.staticArtifacts.title">Preview static pages and diagrams in the terminal</h4>
+                <p data-i18n="updates.staticArtifacts.description">Switch between source and static previews of HTML, SVG and basic Mermaid flowcharts. Reading and rendering happen on demand, repeated views reuse results, and existing diff previews stay unchanged.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.staticArtifacts.note" data-i18n-inline>Run <code>axum update</code> and reopen the terminal. Use <code>/artifacts</code> to select, <code>Tab</code> to switch, <code>r</code> to refresh and <kbd>Esc</kbd> to return. Image snapshots require installed Chromium and Kitty/iTerm2 image support; readable content remains available otherwise. Snapshots cover an 800 × 600 viewport with scripts and external resources disabled. Mermaid covers basic flowchart/graph TD, TB and LR, up to 16 nodes and 32 arrows.</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-subagentDelegation">
               <div class="update-meta">
                 <time datetime="2026-12-26T09:57:33+08:00">2026-12-26</time>

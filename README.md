@@ -141,7 +141,11 @@ In an idle `axum code` session, run `/templates` to select a template. Text fiel
 
 ### Review changes and artifacts in the terminal
 
-Run `/artifacts` from a Git working directory or an SVN working copy. Git shows staged and unstaged diffs separately; SVN compares local changes with the working-copy base and needs `svn` on your PATH. Use `↑` / `↓` to select, `Enter` to preview, and `Esc` to go back. Untracked text files, including HTML and SVG, are shown as plain text. Terminals with graphics support can preview PNG or JPEG (PNG only with the Kitty protocol); otherwise the panel shows image information. The panel is read-only and does not execute files, contact the SVN server, or call the model.
+Run `/artifacts` from a Git working directory or an SVN working copy. Git separates staged and unstaged diffs; SVN compares local changes with the working-copy base and requires `svn` on your PATH. Use `↑` / `↓` to select, `Enter` to preview and `Esc` to return. PNG/JPEG previews depend on the terminal's image protocol; Kitty displays PNG. The panel does not modify files, contact the SVN server or call the model.
+
+For HTML/HTM, SVG and `.mmd` / `.mermaid` files, press `Tab` to switch between the current working file's source and static effect, `r` to refresh and `d` to return to the diff. With installed Chromium and Kitty/iTerm2 image support, the effect is an 800 × 600 PNG snapshot; other terminals retain readable content. Scripts and external file/network resources are disabled. Mermaid covers basic `flowchart` / `graph TD`, `TB` and `LR`, up to 16 nodes and 32 arrows; other syntax remains available as source. It does not run interactive apps.
+
+Reading and rendering happen only when requested. Repeated source/effect switches reuse a per-panel cache with a three-file, 2 MiB budget; redraws do not reread or rerender files. Refresh or reopening the panel reloads content. Source input is limited to 96 KiB and snapshots to 768 KiB, with a 10-second rendering timeout. `Esc` cancels pending previews. Run `axum update` and reopen the terminal to load this behavior.
 
 ### Review this turn and see what needs you
 
