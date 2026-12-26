@@ -2,7 +2,7 @@
 
 ## Default: controlled-pi
 
-`dispatch_agent` is the only model-callable dispatch entry and is enabled by default. To disable it, start a new session with `AXUM_SUBAGENT_DISPATCH=0 axum code`. `AXUM_SUBAGENT_DISPATCH=1` is still accepted; explicit tool restrictions still apply. The default **controlled-pi** backend uses the bundled Pi SDK, the current main-agent model and its provider authentication. No Docker, separate login, external CLI or new API key is required. Retired OAR/Codex/Claude requests fail without falling back to another backend.
+`dispatch_agent` is the only model-callable dispatch entry and is disabled by default in the latest development runtime. Opt in by starting `AXUM_SUBAGENT_DISPATCH=1 axum code`; only the exact value `1` enables registration. An unset, empty, invalid or `0` setting leaves the tool unregistered, including when restoring old tool selections. `/quick` stays inline; `/agents` and `manage_agent` remain available. The setting applies at startup and does not interrupt running sessions. Explicit tool restrictions still apply when enabled. The default **controlled-pi** backend uses the bundled Pi SDK, the current main-agent model and its provider authentication. No Docker, separate login, external CLI or new API key is required. Retired OAR/Codex/Claude requests fail without falling back to another backend.
 
 ## Task decomposition and handoff
 
