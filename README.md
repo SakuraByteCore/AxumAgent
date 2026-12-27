@@ -106,7 +106,7 @@ In the latest development build, `npm run code` and `axum code` never display to
 
 The bottom status bar adapts to terminal columns on phones and computers. Narrow layouts shorten long model and branch names before hiding secondary fields, prioritizing the model and context remaining. Wide layouts retain aligned cost and context metrics even with long names. Widening the window restores the full display without changing model or session data. Applies to `npm run code` and `axum code`; Classic keeps its layout without token throughput.
 
-In 0.1.33, the default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The optimizer stays beside the text, and classic borders, completions and shortcuts are unchanged. Reopen `axum code` after updating to load the new appearance.
+The default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The `✦` prompt optimizer sits in the bottom-right corner, three terminal character cells from the right edge, and becomes a stop icon while optimizing. Text, completions and shortcuts are unchanged; classic keeps its borders and UA label. Run `axum update` and reopen `axum code` to apply the change.
 
 ### Task output (experimental)
 
