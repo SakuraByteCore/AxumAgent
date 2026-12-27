@@ -148,6 +148,8 @@ In an idle `axum code` session, run `/templates` to select a template. Text fiel
 
 ### Review changes and artifacts in the terminal
 
+`/artifacts` is off by default and absent from command suggestions. In `axum web` → Settings, enable the artifacts switch and save, then run `/reload` or reopen the terminal session. Turning it off blocks new panel openings immediately; `/reload` or a new session also removes the command from suggestions. An already open panel is not closed automatically.
+
 Run `/artifacts` from a Git working directory or an SVN working copy. Git separates staged and unstaged diffs; SVN compares local changes with the working-copy base and requires `svn` on your PATH. Use `↑` / `↓` to select, `Enter` to preview and `Esc` to return. PNG/JPEG previews depend on the terminal's image protocol; Kitty displays PNG. The panel does not modify files, contact the SVN server or call the model.
 
 For HTML/HTM, SVG and `.mmd` / `.mermaid` files, press `Tab` to switch between the current working file's source and static effect, `r` to refresh and `d` to return to the diff. With installed Chromium and Kitty/iTerm2 image support, the effect is an 800 × 600 PNG snapshot; other terminals retain readable content. Scripts and external file/network resources are disabled. Mermaid covers basic `flowchart` / `graph TD`, `TB` and `LR`, up to 16 nodes and 32 arrows; other syntax remains available as source. It does not run interactive apps.

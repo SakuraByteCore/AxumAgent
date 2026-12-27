@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=8d124c5eb213" defer></script>
+  <script src="../i18n.js?v=022f78be4e9e" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,6 +129,9 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-artifactsSwitch"><div class="update-meta"><time datetime="2026-12-27T21:46:04+08:00">2026-12-27</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p><h4 id="update-artifactsSwitch" data-i18n="updates.artifactsSwitch.title">成果物プレビューを必要なときに</h4><p data-i18n="updates.artifactsSwitch.description">Web 設定に成果物プレビューのスイッチを追加しました。初期状態では無効で、コマンド候補にも表示されません。有効にすると差分・レポート・画像を確認でき、無効にすると新たにパネルを開けなくなります。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.artifactsSwitch.note" data-i18n-inline><code>axum web</code> の設定で保存し、<code>/reload</code> でコマンド候補を更新します。</span></p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T21:11:08+08:00">2026-12-27</time></div>
               <div class="update-card"><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">子タスクの連携と進捗をわかりやすく</h4><p data-i18n="updates.dynamicAgents.description">子タスクで独立した修正や資料整理を分担できます。全タスクと失敗理由を確認でき、キューと予算の判断も改善しました。未確認の成果を後続が上書きせず、長い結果の省略も示します。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>対話型の <code>axum code</code> で <code>/subagents</code> を入力し、全タスクと停止理由を確認できます。</span></p></div>
             </article>
@@ -145,7 +148,7 @@
               <div class="update-card"><span id="update-planReadTools"></span><span id="update-retiredCommands"></span><span id="update-codeGuidance"></span><span id="update-directTools"></span><span id="update-webEveryday"></span><span id="update-planOutcomes"></span><span id="update-editAnchors"></span><span id="update-siteTimeline"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-workflow" data-i18n="updates.workflow.title">計画・ツール・設定を使いやすく</h4><p data-i18n="updates.workflow.description" data-i18n-inline>計画は完成後の結果を平易に伝え、読取り専用の調査に使えるツールを増やしました。<code>/quick</code> を含む旧コマンドを整理し、要件を直接入力できます。コード調査と連続編集を安定させ、Web の常用操作を表示します。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.workflow.note" data-i18n-inline><code>/plan</code> で計画、<code>/plan approve</code> で承認、<code>axum web</code> で設定を管理します。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-artifacts"><div class="update-meta"><time datetime="2026-12-25T23:27:26+08:00">2026-12-25</time></div>
-              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-artifacts" data-i18n="updates.artifacts.title">変更と成果物を端末で確認</h4><p data-i18n="updates.artifacts.description">Git のステージ済み・未ステージ差分を分け、SVN のローカル変更も確認できます。新しいレポートや画像もプレビューできます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.artifacts.note" data-i18n-inline>作業ディレクトリで <code>/artifacts</code> を実行します。</span></p></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-artifacts" data-i18n="updates.artifacts.title">変更と成果物を端末で確認</h4><p data-i18n="updates.artifacts.description">Git のステージ済み・未ステージ差分を分け、SVN のローカル変更も確認できます。新しいレポートや画像もプレビューできます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.artifacts.note" data-i18n-inline>成果物プレビューを有効にして、作業ディレクトリで <code>/artifacts</code> を実行します。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-promptExperience"><div class="update-meta"><time datetime="2026-12-25T20:06:46+08:00">2026-12-25</time></div>
               <div class="update-card"><span id="update-replyHighlighting"></span><span id="update-promptDisambiguation"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-promptExperience" data-i18n="updates.promptExperience.title">入力と読みやすさを改善</h4><p data-i18n="updates.promptExperience.description">草稿の改善で明確な表現を選べ、自動送信せず入力欄に反映します。応答の要点、インラインコード、コードブロックも見分けやすくなります。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.promptExperience.note" data-i18n-inline><kbd>Alt+O</kbd> で改善、矢印キーで選択、<code>Tab</code> で採用、<kbd>Esc</kbd> で取消。</span></p></div>

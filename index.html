@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=185e17a753f4">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=8d124c5eb213" defer></script>
+  <script src="./i18n.js?v=022f78be4e9e" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,6 +129,9 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-artifactsSwitch"><div class="update-meta"><time datetime="2026-12-27T21:46:04+08:00">2026-12-27</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 配置</p><h4 id="update-artifactsSwitch" data-i18n="updates.artifactsSwitch.title">产物预览，按需开启</h4><p data-i18n="updates.artifactsSwitch.description">Web 设置新增产物预览开关。默认关闭并隐藏命令提示，开启后可使用原有差异、报告和图片预览；关闭后阻止再次打开面板。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.artifactsSwitch.note" data-i18n-inline>在 <code>axum web</code> 的设置页保存开关，用 <code>/reload</code> 刷新命令提示。</span></p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T21:11:08+08:00">2026-12-27</time></div>
               <div class="update-card"><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">子任务协作更稳，进度更清楚</h4><p data-i18n="updates.dynamicAgents.description">子任务继续分担独立修改和资料整理。现在可查看全部任务与失败原因，排队和预算判断更准确；未确认的成果不会被后续子任务覆盖，长结果会提示截断。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>在交互式 <code>axum code</code> 中输入 <code>/subagents</code> 查看全部任务及原因。</span></p></div>
             </article>
@@ -145,7 +148,7 @@
               <div class="update-card"><span id="update-planReadTools"></span><span id="update-retiredCommands"></span><span id="update-codeGuidance"></span><span id="update-directTools"></span><span id="update-webEveryday"></span><span id="update-planOutcomes"></span><span id="update-editAnchors"></span><span id="update-siteTimeline"></span><p class="update-module" data-i18n="updates.module.tools">工具</p><h4 id="update-workflow" data-i18n="updates.workflow.title">计划、工具与设置更顺手</h4><p data-i18n="updates.workflow.description" data-i18n-inline>计划用大白话说明完成后的结果，只读调查可用更多工具。移除旧任务命令（含 <code>/quick</code>），直接说需求即可；代码查找和连续编辑更稳定。Web 常用操作直接显示。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.workflow.note" data-i18n-inline>用 <code>/plan</code> 梳理任务，<code>/plan approve</code> 批准；用 <code>axum web</code> 管理设置。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-artifacts"><div class="update-meta"><time datetime="2026-12-25T23:27:26+08:00">2026-12-25</time></div>
-              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-artifacts" data-i18n="updates.artifacts.title">在终端查看变更与产物</h4><p data-i18n="updates.artifacts.description">Git 的暂存和未暂存差异分开显示，SVN 可查看本地改动；新建报告和图片也能一起预览。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.artifacts.note" data-i18n-inline>在工作目录运行 <code>/artifacts</code>。</span></p></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-artifacts" data-i18n="updates.artifacts.title">在终端查看变更与产物</h4><p data-i18n="updates.artifacts.description">Git 的暂存和未暂存差异分开显示，SVN 可查看本地改动；新建报告和图片也能一起预览。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.artifacts.note" data-i18n-inline>开启产物预览后，在工作目录运行 <code>/artifacts</code>。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-promptExperience"><div class="update-meta"><time datetime="2026-12-25T20:06:46+08:00">2026-12-25</time></div>
               <div class="update-card"><span id="update-replyHighlighting"></span><span id="update-promptDisambiguation"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-promptExperience" data-i18n="updates.promptExperience.title">输入与阅读体验优化</h4><p data-i18n="updates.promptExperience.description">润色草稿时可选择更明确的表达，只回填草稿、不自动发送；回复的重点、行内代码和代码块更易辨认。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.promptExperience.note" data-i18n-inline>用 <kbd>Alt+O</kbd> 润色，方向键选择，<code>Tab</code> 采纳，<kbd>Esc</kbd> 取消。</span></p></div>

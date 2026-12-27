@@ -148,6 +148,8 @@ Responses 会话遇到 `invalid_encrypted_content` 时，会在请求中移除�
 
 ### 在终端查看变更与产物
 
+`/artifacts` 默认关闭，不出现在命令提示中。在 `axum web` → 设置中开启产物预览开关并保存，然后运行 `/reload` 或重开终端会话。关闭后立即阻止再次打开面板；运行 `/reload` 或重开会话后，命令提示也会隐藏。已打开的面板不会自动关闭。
+
 在 Git 工作目录或 SVN 工作副本中运行 `/artifacts`。Git 分开显示暂存和未暂存差异；SVN 与工作副本基线比较，需要 PATH 中有 `svn`。用 `↑` / `↓` 选文件、`Enter` 预览、`Esc` 返回。PNG/JPEG 图片显示取决于终端协议，Kitty 显示 PNG。面板不修改文件、不连接 SVN 服务器，也不调用模型。
 
 HTML/HTM、SVG 和 `.mmd` / `.mermaid` 文件可用 `Tab` 切换当前工作文件的源码与静态效果，`r` 刷新、`d` 返回差异。已安装 Chromium 且终端支持 Kitty/iTerm2 图片协议时，显示 800 × 600 的 PNG 快照；其他终端保留可读内容。页面脚本及外部文件、网络资源均禁用。Mermaid 覆盖基础 `flowchart` / `graph TD`、`TB`、`LR`，最多 16 个节点和 32 条箭头；其他语法可查看源码，不运行交互应用。
