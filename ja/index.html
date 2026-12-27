@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=a9a0bbd6ed0e" defer></script>
+  <script src="../i18n.js?v=d0693bdb3562" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -122,253 +122,45 @@
       </div>
     </section>
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
-      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近、できるようになったこと</p><h2 id="updates-title" data-i18n="updates.title">使いやすく、わかりやすく。</h2><p class="updates-intro" data-i18n="updates.intro">追加・修正された機能と、使い方の変化を紹介します。</p></div>
+      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">最近、できるようになったこと</p><h2 id="updates-title" data-i18n="updates.title">使いやすく、わかりやすく。</h2><p class="updates-intro" data-i18n="updates.intro">追加や改善を、日付順に紹介します。</p></div>
+      <p class="updates-intro" data-i18n="updates.apply" data-i18n-inline><code>axum update</code> で最新の配布物を取得し、端末のセッションや Web ページを開き直してください。利用条件と安全上の注意はドキュメントをご覧ください。</p>
+      <p><a data-doc-link="readme" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md" target="_blank" rel="noopener noreferrer" data-i18n="updates.docs">ドキュメント：使い方 ↗</a></p>
       <div class="updates-list" id="updates-list">
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-dynamicAgents">
-              <div class="update-meta"><time datetime="2026-12-27T12:16:21+08:00">2026-12-27</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">作業に応じて並列処理を選ぶ</h4>
-                <p data-i18n="updates.dynamicAgents.description">会話内の実測時間と使用量から、作業を分けるか、分割粒度と並列数を選びます。小さな作業は親で処理し、効果のある独立作業は選んだ並列数で進め、結果を自動で返します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline><code>axum update</code> 後に設定済みモデル・プロバイダーで <code>axum code</code> を開き直してください。親の承認、排他的な書込み範囲、完全一致のチェックコマンドを維持し、依存作業は親の確認・受入れ後に開始します。観測不足や利益のない提案は親で処理し、将来の時間と費用は推定です。待機のタイムアウトは観測だけを終了します。中断、新しい入力、モデル・会話の切替、終了で所有する作業を取り消し、副作用を再実行しません。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-uiToday"><div class="update-meta"><time datetime="2026-12-27T13:43:43+08:00">2026-12-27</time></div>
+              <div class="update-card"><span id="update-promptCorner"></span><span id="update-searchPaths"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-uiToday" data-i18n="updates.uiToday.title">画面とコード調査をわかりやすく</h4><p data-i18n="updates.uiToday.description">公式サイトの機能紹介、導入、日付別の更新を分けました。プロジェクト外の既知ファイルは適切な読取りツールを案内し、無効な検索を減らします。入力欄の常時表示アイコンを削除し、改善のショートカットと中止ボタンは維持します。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.uiToday.note" data-i18n-inline><kbd>Alt+O</kbd> で改善し、<kbd>Esc</kbd> で取り消します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-promptCorner">
-              <div class="update-meta"><time datetime="2026-12-27T10:21:44+08:00">2026-12-27</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-promptCorner" data-i18n="updates.promptCorner.title">入力欄をすっきり表示</h4>
-                <p data-i18n="updates.promptCorner.description">常時表示の改善アイコンを削除し、プロンプト改善とショートカットは維持します。改善中は右下で停止でき、本文と補完は変わりません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.promptCorner.note" data-i18n-inline><code>axum update</code> 後に <code>axum code</code> を開き直してください。Codex と classic に対応。<kbd>Alt+O</kbd> で改善し、<kbd>Esc</kbd> で取り消せます。マウス対応端末では停止アイコンも使えます。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T12:16:21+08:00">2026-12-27</time></div>
+              <div class="update-card"><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">作業に応じて並列処理を選ぶ</h4><p data-i18n="updates.dynamicAgents.description">目標を伝えるだけで、簡単な作業は直接処理し、分ける効果のある独立作業は並列で進めて結果を返します。手動で割り振る手間を減らします。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline><code>axum code</code> に要件をそのまま入力してください。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-quotaRecovery">
-              <div class="update-meta"><time datetime="2026-12-26T23:43:54+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-quotaRecovery" data-i18n="updates.quotaRecovery.title">利用枠のリセット後にタスクを続行</h4>
-                <p data-i18n="updates.quotaRecovery.description">端末で利用枠の待機を有効にすると、サービスが明示したリセット時刻に一度だけ続行し、会話と完了したツール結果を保持します。利用枠不足で即時リトライを繰り返しません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.quotaRecovery.note" data-i18n-inline>更新後に端末を開き直し、<code>/quota on</code> で有効化、<code>/quota</code> で状態表示、<kbd>Esc</kbd> または <code>/quota off</code> で取消できます。既定で無効です。端末を起動したままにし、サービスのエラー JSON に今後七日以内の一致した明示的リセット時刻が必要です。自動試行はタスクごとに一回。新しい入力やモデル・会話の切替で取消し、指定時刻に下書き、入力キュー、処理中、計画モードがあれば送信しません。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-quotaRecovery"><div class="update-meta"><time datetime="2026-12-26T23:43:54+08:00">2026-12-26</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-quotaRecovery" data-i18n="updates.quotaRecovery.title">利用枠のリセット後にタスクを続行</h4><p data-i18n="updates.quotaRecovery.description">利用枠の待機を有効にすると、サービスが示したリセット時刻に一度だけ続行します。会話と完了した結果を保持し、繰り返すリトライを減らします。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.quotaRecovery.note" data-i18n-inline><code>/quota on</code> で有効化、<code>/quota</code> で確認、<kbd>Esc</kbd> または <code>/quota off</code> で取り消します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-sessionTree">
-              <div class="update-meta"><time datetime="2026-12-26T22:31:03+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-sessionTree" data-i18n="updates.sessionTree.title">過去の入力から会話へすばやく移動</h4>
-                <p data-i18n="updates.sessionTree.description">Session Tree は既定でユーザー入力だけを表示し、ツリー構造を保持します。ツール結果や応答で一覧が埋まらず、続けたい質問を探しやすくなります。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.sessionTree.note" data-i18n-inline><code>axum update</code> 後に端末を開き直し、<code>/tree</code>、矢印キーと <code>Enter</code> で移動します。<code>Ctrl+A</code> は一時的に全記録を表示、<code>Ctrl+U</code> はユーザー入力に戻します。メッセージと保存済みの表示設定は保持し、別の表示を保存した場合は <code>/settings</code> で <code>user-only</code> を選べます。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-sessionReview"><div class="update-meta"><time datetime="2026-12-26T22:31:03+08:00">2026-12-26</time><span class="update-status" data-i18n="updates.previewStatus">静的プレビュー · 開発中</span></div>
+              <div class="update-card"><span id="update-sessionTree"></span><span id="update-sessionWeb"></span><span id="update-sessionChanges"></span><span id="update-turnReview"></span><span id="update-promptTemplates"></span><span id="update-staticArtifacts"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-sessionReview" data-i18n="updates.sessionReview.title">会話とファイルの変更をまとめて確認</h4><p data-i18n="updates.sessionReview.description">会話ツリーは過去の入力を優先し、続けたい質問を探しやすくします。Web 設定を直接開き、テンプレートも再利用できます。累積差分を確認し、Web でパスを絞り込み、対応待ちの会話を見つけられます。</p><p data-i18n="updates.sessionReview.preview">端末で Web ページや図のソースと静的プレビューを切り替え、出力を確認できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.sessionReview.note" data-i18n-inline>会話には <code>/tree</code>、<code>/web</code>、<code>/templates</code>、結果には <code>/changes</code>、<code>/attention</code>、<code>/artifacts</code> を使います。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-sessionWeb">
-              <div class="update-meta"><time datetime="2026-12-26T22:01:20+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <h4 id="update-sessionWeb" data-i18n="updates.sessionWeb.title">セッションから Web 設定を開く</h4>
-                <p data-i18n="updates.sessionWeb.description" data-i18n-inline><code>/web</code> でモデルを呼び出さず、<code>axum web</code> と同じローカルサービスを起動します。再実行は同じサービスを使用し、同名の動的プロンプトは内蔵コマンドを上書きしません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.sessionWeb.note" data-i18n-inline>更新後に <code>axum code</code> を開き直してください。既定はループバックと空いているランダムポートで、<code>/web --port 8080</code> で指定できます。<code>/web stop</code>、リソース再読み込み、セッション終了でこのサービスを閉じ、独立した Web サービスには影響しません。<code>--safe</code> ではこのコマンドは読み込まれません。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-workflow"><div class="update-meta"><time datetime="2026-12-26T21:31:25+08:00">2026-12-26</time></div>
+              <div class="update-card"><span id="update-planReadTools"></span><span id="update-retiredCommands"></span><span id="update-codeGuidance"></span><span id="update-directTools"></span><span id="update-webEveryday"></span><span id="update-planOutcomes"></span><span id="update-editAnchors"></span><span id="update-siteTimeline"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-workflow" data-i18n="updates.workflow.title">計画・ツール・設定を使いやすく</h4><p data-i18n="updates.workflow.description" data-i18n-inline>計画は完成後の結果を平易に伝え、読取り専用の調査に使えるツールを増やしました。<code>/quick</code> を含む旧コマンドを整理し、要件を直接入力できます。コード調査と連続編集を安定させ、Web の常用操作を表示し、サイトの更新を時系列にまとめます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.workflow.note" data-i18n-inline><code>/plan</code> で計画、<code>/plan approve</code> で承認、<code>axum web</code> で設定を管理します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-planReadTools">
-              <div class="update-meta"><time datetime="2026-12-26T21:31:25+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">計画と進捗</p>
-                <h4 id="update-planReadTools" data-i18n="updates.planReadTools.title">計画の調査に使えるツールを拡充</h4>
-                <p data-i18n="updates.planReadTools.description" data-i18n-inline><code>/plan</code> が読み取り専用のコード検索を制限する問題を修正し、構造検索・言語サービス・情報源の確認・内容取得も使えます。照会とメモリ内プレビューは可能で、書き込みには承認が必要です。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.planReadTools.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直してください。利用可能な読み取り専用ツールを使い、LSP には既存の言語サーバーが必要です。書き込む可能性のあるスクリプト・テスト・ビルド・デバッグ実行は引き続き制限され、調査は実装の承認にはなりません。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-artifacts"><div class="update-meta"><time datetime="2026-12-25T23:27:26+08:00">2026-12-25</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-artifacts" data-i18n="updates.artifacts.title">変更と成果物を端末で確認</h4><p data-i18n="updates.artifacts.description">Git のステージ済み・未ステージ差分を分け、SVN のローカル変更も確認できます。新しいレポートや画像もプレビューできます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.artifacts.note" data-i18n-inline>作業ディレクトリで <code>/artifacts</code> を実行します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-retiredCommands">
-              <div class="update-meta"><time datetime="2026-12-26T20:55:35+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-retiredCommands" data-i18n="updates.retiredCommands.title">旧タスクコマンドを削除し、要件を直接入力</h4>
-                <p data-i18n="updates.retiredCommands.description" data-i18n-inline>旧子タスク関連のコマンドと、残っていた <code>/quick</code> を削除しました。要件をそのまま入力でき、コード解析や独立した計画・実装の入口は引き続き使えます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.retiredCommands.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直してください。<code>/plan</code>、<code>/build</code>、<code>/claude</code>、<code>/processes</code> と独自テンプレートは引き続き使えます。設定や会話は削除せず、過去のパッケージは元の動作を維持します。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-promptExperience"><div class="update-meta"><time datetime="2026-12-25T20:06:46+08:00">2026-12-25</time></div>
+              <div class="update-card"><span id="update-replyHighlighting"></span><span id="update-promptDisambiguation"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-promptExperience" data-i18n="updates.promptExperience.title">入力と読みやすさを改善</h4><p data-i18n="updates.promptExperience.description">草稿の改善で明確な表現を選べ、自動送信せず入力欄に反映します。応答の要点、インラインコード、コードブロックも見分けやすくなります。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.promptExperience.note" data-i18n-inline><kbd>Alt+O</kbd> で改善、矢印キーで選択、<code>Tab</code> で採用、<kbd>Esc</kbd> で取消。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-codeGuidance">
-              <div class="update-meta"><time datetime="2026-12-26T20:06:05+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-codeGuidance" data-i18n="updates.codeGuidance.title">コード調査で、目的に合うツールを選びやすく</h4>
-                <p data-i18n="updates.codeGuidance.description">通常の依頼や独自プロンプトに、語句はコード検索、JS/TS の構造は AST、定義・参照は LSP、厳密なテキストは grep を使うよう案内します。ツール名を覚える必要はありません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.codeGuidance.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直してください。モデルが必要に応じて選び、自動でバックグラウンド実行はしません。LSP は既存の言語サーバーを使い、利用できない場合はテキストや対応する AST で続けます。承認と計画モードは変わりません。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-stopReasons"><div class="update-meta"><time datetime="2026-12-24T20:16:38+08:00">2026-12-24</time></div>
+              <div class="update-card"><span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span><span id="update-requestTimeout"></span><p class="update-module" data-i18n="updates.module.automation">自動化</p><h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">回復を安定させ、停止理由を明確に</h4><p data-i18n="updates.stopReasons.description">長いリクエストや中断からの回復を安定させ、重複する続行を減らしました。過去の推論が拒否されても会話を保持して回復し、停止時は元の理由を示します。明示的な中止は維持します。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-directTools">
-              <div class="update-meta"><time datetime="2026-12-26T19:16:19+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-directTools" data-i18n="updates.directTools.title">内蔵ツールを整理して、タスクを直接実行</h4>
-                <p data-i18n="updates.directTools.description">停止済みのタスク振り分け入口、管理パネルと関連する案内を整理しました。コード検索、AST 編集、LSP、Node デバッグとデスクトップの相棒は引き続き使え、通常の依頼は利用可能なツールで直接処理します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.directTools.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直し、要件をそのまま入力してください。独自プロンプト、ツールの承認と計画モードは変わりません。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-ui24"><div class="update-meta"><time datetime="2026-12-24T09:14:29+08:00">2026-12-24</time></div>
+              <div class="update-card"><span id="update-promptHistory"></span><span id="update-planProgress"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-ui24" data-i18n="updates.ui24.title">よく使う操作と進捗を見やすく</h4><p data-i18n="updates.ui24.description">プロンプト履歴の操作を表示し、プロジェクトと全体の記録を別々に管理します。進捗をエディター上部にまとめ、速度表示を省いて重複を減らしました。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.ui24.note" data-i18n-inline><code>/todo</code> で進捗を確認・編集します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-webEveryday">
-              <div class="update-meta"><time datetime="2026-12-26T15:14:05+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <h4 id="update-webEveryday" data-i18n="updates.webEveryday.title">Web のよく使う操作を、そのまま使える</h4>
-                <p data-i18n="updates.webEveryday.description">接続情報、サービス階層、既定プロバイダーの選択、モデルの削除、会話のコピー、プロンプトテンプレートを直接表示します。システムフォントと明確な区分を明るい・暗いテーマに合わせます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.webEveryday.note" data-i18n-inline><code>axum update</code> 後に Web を開き直してください。接続オプション、モデルのコンテキスト上書き、ルールファイル、Hooks のパス、会話の一括削除は必要時に展開し、保存と削除確認は変わりません。まず Chromium で利用し、他のブラウザーや実機のタッチ操作は使用する機器で確認してください。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-ui23"><div class="update-meta"><time datetime="2026-12-23T22:36:57+08:00">2026-12-23</time></div>
+              <div class="update-card"><span id="update-hookDispatch"></span><span id="update-responsiveStatus"></span><span id="update-providerSave"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-ui23" data-i18n="updates.ui23.title">画面サイズに合わせて使いやすく</h4><p data-i18n="updates.ui23.description">端末の幅に合わせて大切な情報を表示し、モデルと残高を見やすくしました。保存した既定モデルを新規・再開した会話に正しく反映し、無効な自動処理の待ち時間も減らします。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-planOutcomes">
-              <div class="update-meta"><time datetime="2026-12-26T14:03:53+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">計画と進捗</p>
-                <h4 id="update-planOutcomes" data-i18n="updates.planOutcomes.title">計画は完成後にどうなるかだけを説明</h4>
-                <p data-i18n="updates.planOutcomes.description">/plan は期待結果だけを平易な言葉で漏れなく示すよう求め、見出し・実装手順・テスト一覧は付けません。要件をすべて含め、機能・範囲・約束を追加せず、指定した期待結果の原文は一字一句保持するよう求めます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.planOutcomes.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直してください。重要な曖昧さは先に確認し、回答は承認ではありません。読み取り専用の調査・確認・明示的な承認方法は変わりません。この変更は出力への指示であり、実際の文章は選択したモデルが生成します。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-sessionChanges">
-              <div class="update-meta"><time datetime="2026-12-26T12:52:51+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-sessionChanges" data-i18n="updates.sessionChanges.title">セッションの変更をファイルで絞り込む</h4>
-                <p data-i18n="updates.sessionChanges.description">端末の「このセッションの変更」で、同じファイルの編集をまとめ、元に戻した差分を一覧から除きます。Web の会話詳細ではパス検索とファイル選択で表示を絞り込めます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.sessionChanges.note" data-i18n-inline>更新後に端末と Web を開き直し、<code>/changes</code> で累積差分を確認、<code>axum web</code> の会話詳細で絞り込めます。Web は同じ設定と作業フォルダーの保存済み TUI 記録を読みます。最大 16 ファイル、各 48 KiB、履歴は最大 16 件、合計 8 MiB です。範囲は最初に確認できた直接のファイル編集から始まり、旧ターン記録は元の範囲を保ちます。絞り込みは表示のみを変更し、ファイルには影響しません。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-editAnchors">
-              <div class="update-meta">
-                <time datetime="2026-12-26T10:50:54+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-editAnchors" data-i18n="updates.editAnchors.title">ファイルの連続編集をより安定して</h4>
-                <p data-i18n="updates.editAnchors.description">書き込みに成功してからアンカーを保存し、未完了や中止した編集で後の挿入が誤って期限切れ扱いになる問題を修正。期限切れや曖昧なアンカーでは、再読込と位置の確認後に新しいアンカーで再試行するようエージェントに指示します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.editAnchors.note" data-i18n-inline><code>axum update</code> 後にセッションを開き直してください。同じファイルは順番に編集し、別の操作で変更された後は再読込した内容とアンカーを使用します。既存の検証と元に戻す保護は維持します。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-staticArtifacts">
-              <div class="update-meta">
-                <time datetime="2026-12-26T10:48:29+08:00">2026-12-26</time>
-                <span class="update-status" data-i18n="updates.development">開発中</span>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-staticArtifacts" data-i18n="updates.staticArtifacts.title">Web ページや図の静的プレビューを端末で確認</h4>
-                <p data-i18n="updates.staticArtifacts.description">HTML、SVG、基本的な Mermaid フローチャートのソースと静的プレビューを切り替えられます。操作時のみ読み込みと描画を行って再表示では結果を再利用し、既存の差分表示は変わりません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.staticArtifacts.note" data-i18n-inline><code>axum update</code> 後に端末を開き直し、<code>/artifacts</code> で選択、<code>Tab</code> で切り替え、<code>r</code> で更新、<kbd>Esc</kbd> で戻ります。画像にはインストール済み Chromium と Kitty/iTerm2 の画像表示が必要で、それ以外でも内容をテキストで確認できます。800 × 600 の表示領域を撮影し、スクリプトと外部リソースは無効です。Mermaid は基本的な flowchart/graph TD、TB、LR に対応し、最大 16 ノード、32 本の矢印を扱います。</span></p>
-              </div>
-            </article>
-            <span id="update-subagentDelegation" hidden></span>
-            <article class="update-item" aria-labelledby="update-siteTimeline">
-              <div class="update-meta">
-                <time datetime="2026-12-26T08:59:50+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.site">公式サイト</p>
-                <h4 id="update-siteTimeline" data-i18n="updates.siteTimeline.title">更新を時系列で、わかりやすく</h4>
-                <p data-i18n="updates.siteTimeline.description">更新を機能変更の日時順に並べ、過去の項目は月ごとに折りたたみます。機能とインストールの案内を簡潔にし、以前のリンクも該当する内容に移動できます。</p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-turnReview">
-              <div class="update-meta">
-                <time datetime="2026-12-26T08:01:21+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-turnReview" data-i18n="updates.turnReview.title">ファイルの変更と対応待ちを確認</h4>
-                <p data-i18n="updates.turnReview.description">保存された差分は端末を開き直したりセッションを再開したりした後も確認できます。対応待ち一覧では確認や回答が必要なセッションを先に表示します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.turnReview.note" data-i18n-inline><code>/changes [番号]</code> で利用可能な変更記録を、<code>/attention</code> でローカル端末の場所を確認できます。Linux、macOS、Android/Termux では同じ設定と作業フォルダーで開き直せます。旧ターンのプレビューは元のセッションごとに最大 16 回、合計 4 MiB まで保持し、上限を超えると古いものから除きます。古い概要の差分は復元できません。閲覧は読み取り専用で、承認は元の端末で行います。</span></p>
-              </div>
-            </article>
-            <span id="update-subagentCancellation" hidden></span>
-            <article class="update-item" aria-labelledby="update-promptTemplates">
-              <div class="update-meta">
-                <time datetime="2026-12-26T00:03:50+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-promptTemplates" data-i18n="updates.promptTemplates.title">端末でプロンプトテンプレートを再利用</h4>
-                <p data-i18n="updates.promptTemplates.description">Web 設定でテンプレートを作成・編集・削除し、端末で選んで項目を入力します。送信前に下書きを確認できます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.promptTemplates.note" data-i18n-inline>更新後は Web 設定と端末を開き直します。<code>axum web</code> のシステムプロンプト画面で管理し、端末の待機中に <code>/templates</code> を実行します。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-artifacts">
-              <div class="update-meta">
-                <time datetime="2026-12-25T23:27:26+08:00">2026-12-25</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-artifacts" data-i18n="updates.artifacts.title">Git と SVN の変更や成果物を端末で確認</h4>
-                <p data-i18n="updates.artifacts.description">Git ではステージ済みと未ステージの差分を分けて表示し、SVN ではローカルの変更を表示します。どちらでも新しいレポートや画像をプレビューできます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.artifacts.note" data-i18n-inline>作業ディレクトリで <code>/artifacts</code> を実行します。SVN の作業コピーでは <code>svn</code> コマンドが必要です。パネルは読み取り専用で、画像の表示は端末によって異なります。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-replyHighlighting">
-              <div class="update-meta">
-                <time datetime="2026-12-25T20:06:46+08:00">2026-12-25</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-replyHighlighting" data-i18n="updates.replyHighlighting.title">端末の応答で要点とコードが見分けやすく</h4>
-                <p data-i18n="updates.replyHighlighting.description" data-i18n-inline>応答で <code>&lt;mark&gt;…&lt;/mark&gt;</code> で囲んだ要点を淡い琥珀色で強調します。インラインコードには専用の背景色が付き、コードブロックではキーワード・文字列・数値・コメントを落ち着いた色で区別します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.replyHighlighting.note" data-i18n-inline><code>axum update</code> を実行し、<code>axum code</code> を開き直してください。内蔵のライト・ダーク両テーマに対応し、カスタムテーマのコードブロック配色は維持されます。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-promptDisambiguation">
-              <div class="update-meta">
-                <time datetime="2026-12-25T08:39:17+08:00">2026-12-25</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-promptDisambiguation" data-i18n="updates.promptDisambiguation.title">曖昧なプロンプトを一キーで選択</h4>
-                <p data-i18n="updates.promptDisambiguation.description">草稿の改善時、目的が明確なら直接改善し、重要な曖昧さには二つの選択肢を表示します。矢印キーで切り替え、TAB またはクリックで草稿に反映し、自動送信はしません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.promptDisambiguation.note">更新後にセッションを開き直し、Codex または classic で Alt+O／✦ を使います。Esc または中止ボタンで元の文章を保持でき、入力で補足、一回の取り消しで元に戻せます。選択待ち中は送信・続行せず、通常の入力・送信では追加判定しません。情報不足は補足を促し、判断と待ち時間はサービスによって異なります。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-stopReasons">
-              <div class="update-meta">
-                <time datetime="2026-12-24T00:49:10+08:00">2026-12-24</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">自動化</p>
-                <span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span>
-                <h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">タスクの回復を安定させ、停止理由を明確に</h4>
-                <p data-i18n="updates.stopReasons.description">中断時に元のエラーと理由を示し、不要な続行を減らします。一時的な障害は回数制限内で回復し、過去の推論が拒否された場合の続行を修正し、指示・ツール結果・会話履歴は保持します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.stopReasons.note">更新後にセッションを開き直してください。回復通知は標準で無効ですが、明示的に有効にできます。回数上限・送信失敗・空の応答・出力上限の最終警告は表示します。過去の推論の回復は Responses の HTTP / WebSocket で一度だけ再試行し、履歴の削除は不要です。認証・権限・利用枠の問題は解消後に続行してください。明示的な中止は維持し、標準の再試行・圧縮設定は変わりません。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-hookDispatch">
-              <div class="update-meta">
-                <time datetime="2026-12-23T12:01:40+08:00">2026-12-23</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-hookDispatch" data-i18n="updates.hookDispatch.title">必要な自動処理だけで、ツールをスムーズに</h4>
-                <p data-i18n="updates.hookDispatch.description">無効な自動処理の余分な作業を省き、再有効化や設定変更は引き続き即座に反映。権限チェックと実行順序を維持し、連続したツール呼び出しの負荷を減らします。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.hookDispatch.note">更新後はセッションを開き直してください。無効な自動処理の呼び出し負荷を減らす改善で、モデルの待ち時間と外部コマンドの所要時間はネットワークや実行環境に依存します。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-promptInteraction">
-              <div class="update-meta">
-                <time datetime="2026-12-22T22:52:41+08:00">2026-12-22</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.performance">パフォーマンス</p>
-                <h4 id="update-promptInteraction" data-i18n="updates.promptInteraction.title">プロンプト改善をスムーズに</h4>
-                <p data-i18n="updates.promptInteraction.description">プロンプト改善中の画面をスムーズにし、大量の応答中も中止できます。成功時は草稿の置き換えのみで、自動送信はせず、中止と一回で元に戻す操作も維持します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.promptInteraction.note">更新後はセッションを開き直してください。Codex と classic に対応し、画面の反応を改善します。モデルの待ち時間はネットワークとサービスに依存します。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-toolTree">
-              <div class="update-meta">
-                <time datetime="2026-12-22T20:02:53+08:00">2026-12-22</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-toolTree" data-i18n="updates.toolTree.title">ツール呼び出しの状態を明確に</h4>
-                <p data-i18n="updates.toolTree.description">見出しで実行中・完了・失敗を区別し、直下に結果をツリー形式で表示。未登録のツールは引数を簡潔に表示し、クリックで展開できます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.toolTree.note">更新後にセッションを開き直してください。差分・画像・出力全体への案内は維持します。表示とコピーは端末やシステム設定に依存するため、使用する機器で確認してください。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-ui22"><div class="update-meta"><time datetime="2026-12-22T22:52:41+08:00">2026-12-22</time></div>
+              <div class="update-card"><span id="update-promptInteraction"></span><span id="update-toolTree"></span><span id="update-startup"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-ui22" data-i18n="updates.ui22.title">起動と連続操作をスムーズに</h4><p data-i18n="updates.ui22.description">端末に入った直後の入力停止を改善し、草稿の改善中もすばやく中止できます。ツールの状態と結果を整理し、進捗マーカーで現在の作業を追いやすくしました。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.ui22.note" data-i18n-inline><kbd>Alt+O</kbd> で改善、<kbd>Esc</kbd> で取消。</span></p></div>
             </article>
           </div>
         </div>
@@ -376,411 +168,122 @@
         <details class="update-release" id="updates-2026-12" data-period="2026-12">
           <summary class="update-release-heading update-summary"><time datetime="2026-12">2026-12</time><span data-i18n="updates.history">過去の更新</span></summary>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-toolDisplay">
-              <div class="update-meta"><span id="updates-0-1-33"></span>
-                <time datetime="2026-12-21T21:35:41+08:00">2026-12-21</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <span id="update-taskVisibility"></span>
-                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">タスクとツールを個別に開閉し、結果は表示</h4>
-                <p data-i18n="updates.toolDisplay.description">コンパクトな Codex スタイルでツールの状態を明確に表示。要約で途中の作業を開閉し、質問の全文と最終回答は表示したまま、ツール結果は個別に開閉できます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.toolDisplay.note">更新後にセッションを開き直してください。途中の作業がある成功タスクのみ自動で閉じ、失敗・中止・確認待ちは開いたままです。権限と異常時の保護は維持し、表示とコピーは使用する端末で確認してください。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-toolDisplay"><div class="update-meta"><span id="updates-0-1-33"></span><time datetime="2026-12-21T21:35:41+08:00">2026-12-21</time></div>
+              <div class="update-card"><span id="update-taskVisibility"></span><span id="update-context"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">タスクとツールを個別に開閉</h4><p data-i18n="updates.toolDisplay.description">タスクの要約で途中の作業を閉じても、質問の全文と最終回答は表示します。ツール結果は個別に展開でき、圧縮後のコンテキスト使用量も正しく表示します。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-workspaceAgents">
-              <div class="update-meta">
-                <time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <h4 id="update-workspaceAgents" data-i18n="updates.workspaceAgents.title">作業フォルダーのルールを Web で編集</h4>
-                <p data-i18n="updates.workspaceAgents.description" data-i18n-inline>System Prompt で作業フォルダーの <code>AGENTS.md</code> に切り替えると、直下のルールを編集・保存できます。切り替えても下書きは別々に保持され、外部で変更された内容を古い下書きで上書きしません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.workspaceAgents.note">保存後は通常どおりセッションを開き直すと新しいルールを読み込みます。実行中は現在の内容を保持します。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-workspaceAgents"><div class="update-meta"><time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p><h4 id="update-workspaceAgents" data-i18n="updates.workspaceAgents.title">Web でプロジェクトのルールを編集</h4><p data-i18n="updates.workspaceAgents.description">システムプロンプト画面で作業フォルダーのルールを編集できます。切替時に各下書きを保持し、外部の変更を古い下書きで上書きしません。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.workspaceAgents.note" data-i18n-inline><code>axum web</code> を実行し、システムプロンプト画面の <code>AGENTS.md</code> を開きます。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-webRedesign">
-              <div class="update-meta">
-                <time datetime="2026-12-20T21:10:41+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <h4 id="update-webRedesign" data-i18n="updates.webRedesign.title">Web 設定を、日々使いやすく</h4>
-                <p data-i18n="updates.webRedesign.description">詳細設定・ルール・一覧の操作は必要時だけ展開し、保存中の状態をすぐに表示。削除はキーボードで確認でき、タッチ画面では履歴の削除ボタンを常に表示します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.webRedesign.note">まず Chromium での利用をおすすめします。他のブラウザーや実機のタッチ操作は使用する機器で互換性を確認してください。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-ui20"><div class="update-meta"><span id="updates-0-1-32"></span><time datetime="2026-12-20T21:10:41+08:00">2026-12-20</time><span class="update-status" data-i18n="updates.taskStatus">タスクの折りたたみ · 開発中</span></div>
+              <div class="update-card"><span id="update-webRedesign"></span><span id="update-inputPanel"></span><span id="update-toolEfficiency"></span><span id="update-ruleEditor"></span><span id="update-webClarity"></span><span id="update-taskOutput"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-ui20" data-i18n="updates.ui20.title">画面と操作性を改善</h4><p data-i18n="updates.ui20.description">Web 設定の区分、保存、削除をわかりやすくしました。入力欄を広げ、ルールと差分を読みやすくし、ツールの進捗を強調します。完了タスクを閉じられ、ブラウザーのチャット入口を削除し、設定と既存の会話は維持します。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-inputPanel">
-              <div class="update-meta">
-                <time datetime="2026-12-20T18:43:48+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-inputPanel" data-i18n="updates.inputPanel.title">入力欄をゆったりしたグレーパネルに</h4>
-                <p data-i18n="updates.inputPanel.description">Codex の入力欄を全幅グレーパネルにし、空欄でも上下に一行ずつ余白を確保し、複数行に合わせて拡張。改善ボタン・補完・ショートカット・classic の枠線は維持します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.inputPanel.note">更新後はターミナルのセッションを開き直してください。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-updatedPlan"><div class="update-meta"><time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.planning">計画と進捗</p><h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">再開時に進捗を復元する一覧</h4><p data-i18n="updates.updatedPlan.description">未着手・進行中・完了を一覧に表示し、会話を開き直すと進捗を復元します。再インストール後も計画ツールを正しく読み込みます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.updatedPlan.note" data-i18n-inline><code>/todo</code> で一覧を確認・編集します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-toolEfficiency">
-              <div class="update-meta">
-                <time datetime="2026-12-20T14:54:03+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-toolEfficiency" data-i18n="updates.toolEfficiency.title">ツールの重複処理を減らし、進捗を明確に</h4>
-                <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>ツールの重複処理を減らし、Todo と Updated Plan を Codex スタイルに統一。進行中を強調し、完了項目は控えめに表示し、<code>/todo</code> で全項目を確認でき、権限チェックは変わりません。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-updateRepair"><div class="update-meta"><time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.install">インストールと更新</p><h4 id="update-updateRepair" data-i18n="updates.updateRepair.title">更新時のインストールがより安定</h4><p data-i18n="updates.updateRepair.description">既存キャッシュがある場合のインストール失敗を修正し、同梱スキルのガイドを補いました。設定は保持します。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-ruleEditor">
-              <div class="update-meta"><span id="updates-0-1-32"></span>
-                <time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <span id="update-webClarity"></span>
-                <h4 id="update-ruleEditor" data-i18n="updates.ruleEditor.title">Web でのルール管理をわかりやすく</h4>
-                <p data-i18n="updates.ruleEditor.description">プロンプト画面で Markdown ルールを管理し、Content の右からパスを挿入。重複する説明と閉じたプレビューの空白を解消し、「差分を表示」は維持します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.ruleEditor.note">パスを挿入して保存してください。同じリクエストの先頭はキャッシュを再利用でき、ヒットと課金は提供元が決めます。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-search"><div class="update-meta"><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-search" data-i18n="updates.search.title">コード検索の大切な一致をより正確に</h4><p data-i18n="updates.search.description">長い行の一致を保持し、英語以外の文字位置を正確に示し、省略した結果も明示します。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-updatedPlan">
-              <div class="update-meta">
-                <time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">計画と進捗</p>
-                <h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">再開時に進捗を復元するタスク一覧</h4>
-                <p data-i18n="updates.updatedPlan.description" data-i18n-inline>Updated Plan で未着手・進行中・完了を表示し、<code>/todo</code> で確認・編集、会話の再開時に復元。再インストール後の計画ツール読み込み失敗も修正しました。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.updatedPlan.note">一覧は進捗を記録するだけで、タスクの自動実行や計画の承認は行いません。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-processes"><div class="update-meta"><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><span class="update-status" data-i18n="updates.development">開発中</span></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-processes" data-i18n="updates.processes.title">バックグラウンドタスクを確認・停止</h4><p data-i18n="updates.processes.description">現在のインスタンスがプロジェクトで起動した作業を一覧で確認し、ほかの作業に影響せず対象を停止できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.processes.note" data-i18n-inline><code>/processes</code> で確認、<code>/processes stop &lt;id&gt;</code> で停止します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-updateRepair">
-              <div class="update-meta">
-                <time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.install">インストールと更新</p>
-                <h4 id="update-updateRepair" data-i18n="updates.updateRepair.title">更新時のインストールがより安定</h4>
-                <p data-i18n="updates.updateRepair.description" data-i18n-inline>既存のキャッシュがある場合のインストール失敗を修正し、同梱スキルのガイドを補いました。キャッシュの削除や再設定は不要で、いつもどおり <code>axum update</code> を実行できます。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-notifications"><div class="update-meta"><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-notifications" data-i18n="updates.notifications.title">完了時や判断が必要なときに通知</h4><p data-i18n="updates.notifications.description">長い作業の完了時にベルで知らせ、確認や入力が必要なときも通知します。勝手に承認はしません。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-taskOutput">
-              <div class="update-meta">
-                <time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time>
-                <span class="update-status" data-i18n="updates.development">開発中</span>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-taskOutput" data-i18n="updates.taskOutput.title">完了したタスクを一行に集約</h4>
-                <p data-i18n="updates.taskOutput.description" data-i18n-inline>成功したタスクをタイトル・状態・所要時間の一行にまとめ、クリックで展開。ブラウザー版 <code>axum chat</code> を削除し、<code>axum web</code> 管理・デスクトップ入口・既存のセッションは維持します。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.taskOutput.note">成功し手動で展開していないタスクのみ自動で閉じます。実行中・失敗・中止・確認待ちは開いたままです。表示は使用する端末で確認してください。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-calls"><div class="update-meta"><time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-calls" data-i18n="updates.calls.title">ツールの連続操作をスムーズに</h4><p data-i18n="updates.calls.description">ツール実行前後の重複処理を減らし、権限チェックと設定済み自動処理は維持します。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-search">
-              <div class="update-meta">
-                <time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-search" data-i18n="updates.search.title">コード検索の大切な一致をより正確に</h4>
-                <p data-i18n="updates.search.description">長い行の検索フレーズを保ち、英語以外の文字も正確に位置を示します。切り詰めと位置ずれを修正し、多い結果は省略を明示して、変更すべき場所を探しやすくしました。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-providers"><div class="update-meta"><time datetime="2026-12-16T00:48:58+08:00">2026-12-16</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p><h4 id="update-providers" data-i18n="updates.providers.title">モデル設定を保存して、そのまま続ける</h4><p data-i18n="updates.providers.description">接続・思考レベル・出力上限の変更を、通常の端末の次のリクエストに反映し、処理中の作業は中断しません。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.providers.note" data-i18n-inline><code>axum web</code> でモデルを管理します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-processes">
-              <div class="update-meta">
-                <time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time>
-                <span class="update-status" data-i18n="updates.development">開発中</span>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-processes" data-i18n="updates.processes.title">バックグラウンドタスクの確認と停止</h4>
-                <p data-i18n="updates.processes.description" data-i18n-inline>新しく起動した Axum で <code>/processes</code> を使うと、現在のプロジェクトで起動したバックグラウンドタスクを確認できます。停止は <code>/processes stop &lt;id&gt;</code>。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.processes.note">Linux と Android/Termux に対応し、別のインスタンスや以前の残留プロセスは対象外です。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-editor"><div class="update-meta"><time datetime="2026-12-15T14:23:52+08:00">2026-12-15</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-editor" data-i18n="updates.editor.title">草稿を改善し、作業を続ける</h4><p data-i18n="updates.editor.description">作業中も草稿を改善でき、自動送信はしません。草稿を残して作業を続け、所要時間と最近使ったプロンプトを会話で確認できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.editor.note" data-i18n-inline><kbd>Alt+O</kbd> で改善、<kbd>Esc</kbd> で取消、<kbd>Alt+C</kbd> で続行します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-notifications">
-              <div class="update-meta">
-                <time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-notifications" data-i18n="updates.notifications.title">完了時や判断が必要なときに通知</h4>
-                <p data-i18n="updates.notifications.description">ターミナルでは、30 秒以上のタスクが終わるとベルで通知。確認や入力が必要なときはすぐ知らせますが、勝手に承認はしません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.notifications.note">システム通知は端末と OS の設定に依存し、デスクトップ WebView は対象外です。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-hooks"><div class="update-meta"><time datetime="2026-12-14T23:46:21+08:00">2026-12-14</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.automation">自動化</p><h4 id="update-hooks" data-i18n="updates.hooks.title">自動処理の順番を変更</h4><p data-i18n="updates.hooks.description">Web で全体の自動処理を並べ替え、後続タスクに反映します。開始済みの処理は中断しません。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.hooks.note" data-i18n-inline><code>axum web</code> の Hooks 画面で <kbd>↑</kbd> / <kbd>↓</kbd> を使います。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-calls">
-              <div class="update-meta">
-                <time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-calls" data-i18n="updates.calls.title">ツール実行の余計な待ち時間を減らす</h4>
-                <p data-i18n="updates.calls.description">ツール実行前後の重複チェックやデータコピーを減らし、連続した作業をスムーズに。権限チェックと設定済みの自動処理は維持し、追加設定は不要です。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-plan"><div class="update-meta"><time datetime="2026-12-14T20:32:06+08:00">2026-12-14</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.planning">計画と進捗</p><h4 id="update-plan" data-i18n="updates.plan.title">計画を見て、承認してから実行</h4><p data-i18n="updates.plan.description">読取り専用で作業を調べ、計画を確認してから実装を承認できます。計画はいつでも終了できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.plan.note" data-i18n-inline><code>/plan</code> で開始、<code>/plan approve</code> で承認、<code>/plan cancel</code> で終了します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-providers">
-              <div class="update-meta">
-                <time datetime="2026-12-16T00:48:58+08:00">2026-12-16</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <h4 id="update-providers" data-i18n="updates.providers.title">モデル設定を保存して、そのまま続ける</h4>
-                <p data-i18n="updates.providers.description" data-i18n-inline><code>axum web</code> でモデルの接続・思考レベル・出力上限を保存すると、通常のターミナルの次のリクエストから反映。既存の処理は中断せず、別のプロバイダーを保存してもモデルは切り替わりません。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-code"><div class="update-meta"><time datetime="2026-12-14T00:05:48+08:00">2026-12-14</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-code" data-i18n="updates.code.title">関数検索から参照確認、デバッグまで</h4><p data-i18n="updates.code.description">コードや構造を検索し、定義・参照をたどり、Node をデバッグして、変更箇所をすばやく探せます。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-editor">
-              <div class="update-meta">
-                <time datetime="2026-12-15T14:23:52+08:00">2026-12-15</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-editor" data-i18n="updates.editor.title">草稿を改善して、作業を続ける</h4>
-                <p data-i18n="updates.editor.description" data-i18n-inline><kbd>Alt+O</kbd> で草稿を改善し、タスク実行中も使え、自動送信はせず、<kbd>Esc</kbd> で原文を残して中止。<kbd>Alt+C</kbd> は草稿を残して作業を続行し、待機中・入力待ちなし・計画モードでない場合のみ使えます。</p>
-                <p data-i18n="updates.editor.history">総所要時間は再開後も保持。プロンプト履歴は最近使った順に重複を除き、最大 100 件を保存します。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-distribution"><div class="update-meta"><time datetime="2026-12-13T12:58:53+08:00">2026-12-13</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.install">インストールと更新</p><h4 id="update-distribution" data-i18n="updates.distribution.title">コマンドひとつで導入・更新</h4><p data-i18n="updates.distribution.description">導入と更新の入口を統一し、設定の手間を減らして最新の配布物を取得できます。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-hooks">
-              <div class="update-meta">
-                <time datetime="2026-12-14T23:46:21+08:00">2026-12-14</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">自動化</p>
-                <h4 id="update-hooks" data-i18n="updates.hooks.title">自動処理の順番を変更</h4>
-                <p data-i18n="updates.hooks.description" data-i18n-inline><code>axum web</code> の Hooks で <kbd>↑</kbd> / <kbd>↓</kbd> を使い全体の自動処理を並べ替えると、即保存して次のタスクから反映。開始済みの処理とプロジェクト設定は変更しません。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-performance"><div class="update-meta"><time datetime="2026-12-13T00:14:22+08:00">2026-12-13</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-performance" data-i18n="updates.performance.title">起動と接続の待ち時間を削減</h4><p data-i18n="updates.performance.description">重複走査を減らし、変更のない拡張と接続を再利用して、連続作業をスムーズにします。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-plan">
-              <div class="update-meta">
-                <time datetime="2026-12-14T20:32:06+08:00">2026-12-14</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">計画と進捗</p>
-                <h4 id="update-plan" data-i18n="updates.plan.title">計画を見て、承認してから実行</h4>
-                <p data-i18n="updates.plan.description" data-i18n-inline><code>/plan</code> で読み取り専用の調査を行い、確認メニューか <code>/plan approve</code> で承認、<code>/plan cancel</code> で終了。承認しても権限は増えません。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-status"><div class="update-meta"><span id="updates-0-1-31"></span><time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-status" data-i18n="updates.status.title">モデルと接続状態をひと目で確認</h4><p data-i18n="updates.status.description">モデル・コンテキスト・接続をまとめて表示し、対応するサービスでは階層や残高も確認できます。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-code">
-              <div class="update-meta">
-                <time datetime="2026-12-14T00:05:48+08:00">2026-12-14</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-code" data-i18n="updates.code.title">関数の検索から参照確認、デバッグまで</h4>
-                <p data-i18n="updates.code.description" data-i18n-inline><code>code_search</code> で語句や関数、<code>ast_grep</code> でコード構造を検索し、定義・参照の確認や Node のデバッグもできます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.code.note">LSP 解析には既存の言語サーバーが必要で、自動インストールや自動のバックグラウンド実行はしません。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-scheduled"><div class="update-meta"><time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time></div>
+              <div class="update-card"><span id="update-agents"></span><p class="update-module" data-i18n="updates.module.automation">自動化</p><h4 id="update-scheduled" data-i18n="updates.scheduled.title">現在の会話にリマインダーを設定</h4><p data-i18n="updates.scheduled.description">一度だけ、または繰り返す提示を予約し、必要なときに確認や取消ができます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.scheduled.note" data-i18n-inline><code>CronCreate</code> で予約、<code>CronList</code> で確認、<code>CronDelete</code> で取消。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-distribution">
-              <div class="update-meta">
-                <time datetime="2026-12-13T12:58:53+08:00">2026-12-13</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.install">インストールと更新</p>
-                <h4 id="update-distribution" data-i18n="updates.distribution.title">コマンドひとつで、導入も更新も</h4>
-                <p data-i18n="updates.distribution.description" data-i18n-inline><code>npm</code> で Axum を導入し、<code>axum update</code> で最新の改善を取り込めます。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-desktop"><div class="update-meta"><span id="updates-0-1-30"></span><time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time><span class="update-status" data-i18n="updates.development">開発中</span></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.desktop">デスクトップ</p><h4 id="update-desktop" data-i18n="updates.desktop.title">端末の作業をデスクトップへ</h4><p data-i18n="updates.desktop.description">端末のモデル、会話、コマンドを再利用し、ウィンドウで対話出力を確認できます。</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-performance">
-              <div class="update-meta">
-                <time datetime="2026-12-13T00:14:22+08:00">2026-12-13</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.performance">パフォーマンス</p>
-                <h4 id="update-performance" data-i18n="updates.performance.title">起動時と作業中の重複処理を削減</h4>
-                <p data-i18n="updates.performance.description">変更のない拡張と対応する WebSocket 接続を再利用し、ファイルの重複走査を削減。再設定は不要です。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-workspace"><div class="update-meta"><time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p><h4 id="update-workspace" data-i18n="updates.workspace.title">ブラウザーで履歴を管理</h4><p data-i18n="updates.workspace.description">ローカルの Web 画面で履歴を検索・閲覧・管理し、リトライを設定できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.workspace.note" data-i18n-inline><code>axum web</code> で履歴を管理します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-status">
-              <div class="update-meta"><span id="updates-0-1-31"></span>
-                <time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
-                <h4 id="update-status" data-i18n="updates.status.title">モデルと接続状態をひと目で確認</h4>
-                <p data-i18n="updates.status.description" data-i18n-inline>ステータスバーにモデル・文脈使用量・接続を表示。Responses は標準でストリーミングを使い、対応時は <code>axum web</code> で WebSocket を選択でき、Fast と残高は提供元の対応が必要です。</p>
-              </div>
-            </article>
-            <span id="update-agents" hidden></span>
-            <article class="update-item" aria-labelledby="update-scheduled">
-              <div class="update-meta">
-                <time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">自動化</p>
-                <h4 id="update-scheduled" data-i18n="updates.scheduled.title">今のセッションに、定期的なリマインダー</h4>
-                <p data-i18n="updates.scheduled.description" data-i18n-inline><code>CronCreate</code> で一度だけ、または繰り返す提示を予約し、<code>CronList</code> で確認、<code>CronDelete</code> で取消。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.scheduled.note">Axum セッションの稼働中に予定を実行します。繰り返しは七日で期限切れになり、Axum を終了すると予定の実行も止まります。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-desktop">
-              <div class="update-meta"><span id="updates-0-1-30"></span>
-                <time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time>
-                <span class="update-status" data-i18n="updates.development">開発中</span>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.desktop">デスクトップ</p>
-                <h4 id="update-desktop" data-i18n="updates.desktop.title">ターミナルの作業をデスクトップへ</h4>
-                <p data-i18n="updates.desktop.description">MyGo のデスクトップ入口は、ターミナルのモデル、セッション、コマンドを再利用し、Pi パネルで対話出力を確認できます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.desktop.note">ソースからのビルドが必要で、独立したデスクトップ用インストーラーは提供していません。ネイティブ画面の互換性は対象の環境で確認してください。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-workspace">
-              <div class="update-meta">
-                <time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <h4 id="update-workspace" data-i18n="updates.workspace.title">ブラウザーで履歴を探して管理</h4>
-                <p data-i18n="updates.workspace.description" data-i18n-inline><code>axum web</code> で履歴を検索・閲覧・管理し、リトライを設定できます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.workspace.note">自動リトライは標準で無効です。</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-backup">
-              <div class="update-meta">
-                <time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <h4 id="update-backup" data-i18n="updates.backup.title">設定と履歴を、バックアップして持ち運ぶ</h4>
-                <p data-i18n="updates.backup.description" data-i18n-inline><code>axum web</code> の「インポート / エクスポート」でプロバイダーとプロンプト履歴を保存。選択したセッションも含められます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.backup.note">読込時は一致する記録を上書きします。API キーを含む場合があるため、公開しないでください。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-backup"><div class="update-meta"><time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p><h4 id="update-backup" data-i18n="updates.backup.title">設定と履歴をバックアップ</h4><p data-i18n="updates.backup.description">インポート / エクスポートでプロバイダー、プロンプト履歴、選択した会話を保存し、移行に役立てられます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.backup.note" data-i18n-inline><code>axum web</code> を実行し、インポート / エクスポートを開きます。</span></p></div>
             </article>
           </div>
         </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-2026-11" data-period="2026-11">
-          <summary class="update-release-heading update-summary"><time datetime="2026-11">2026-11</time><span data-i18n="updates.history">過去の更新</span></summary>
-          <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-pet">
-              <div class="update-meta">
-                <time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.desktop">デスクトップ</p>
-                <h4 id="update-pet" data-i18n="updates.pet.title">デスクトップペットは、使いたいときだけ</h4>
-                <p data-i18n="updates.pet.description" data-i18n-inline>対応する対話型ターミナルで <code>/pet</code> を入力するとペットを表示。標準では非表示で、通常のコーディングには影響しません。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.pet.note">利用可否はプラットフォームと画面環境によります。</span></p>
-              </div>
+        <details class="update-release" id="updates-2026-11" data-period="2026-11"><summary class="update-release-heading update-summary"><time datetime="2026-11">2026-11</time><span data-i18n="updates.history">過去の更新</span></summary><div class="update-entries">
+            <article class="update-item" aria-labelledby="update-pet"><div class="update-meta"><time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.desktop">デスクトップ</p><h4 id="update-pet" data-i18n="updates.pet.title">使いたいときだけペットを表示</h4><p data-i18n="updates.pet.description">任意のペットは最初は非表示で、必要なときだけ開き、通常の作業を妨げません。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.pet.note" data-i18n-inline><code>/pet</code> で開きます。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-extensions">
-              <div class="update-meta"><span id="updates-0-1-29"></span>
-                <time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.extensions">拡張</p>
-                <h4 id="update-extensions" data-i18n="updates.extensions.title">必要な道具は、拡張で追加</h4>
-                <p data-i18n="updates.extensions.description" data-i18n-inline><code>axum install &lt;pkg&gt;</code> でユーザー拡張を追加し、<code>axum uninstall &lt;pkg&gt;</code> で削除。更新した一覧は次回起動時に読み込みます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.extensions.note">互換性は各拡張が対応する実行環境によります。</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-extensions"><div class="update-meta"><span id="updates-0-1-29"></span><time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-extensions" data-i18n="updates.extensions.title">必要な道具は拡張で追加</h4><p data-i18n="updates.extensions.description">プロジェクトに合わせて拡張を追加・削除し、使う道具を選べます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.extensions.note" data-i18n-inline><code>axum install &lt;pkg&gt;</code> で追加、<code>axum uninstall &lt;pkg&gt;</code> で削除します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-rules">
-              <div class="update-meta">
-                <time datetime="2026-11-17T21:38:20+08:00">2026-11-17</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p>
-                <h4 id="update-rules" data-i18n="updates.rules.title">作業ルールの変更に、再起動は不要</h4>
-                <p data-i18n="updates.rules.description" data-i18n-inline><code>axum web</code> で <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code> を保存すると、同会話の次のモデルリクエストとツール実行後の継続リクエストに反映。送信済みのリクエストは変更せず、信頼と優先順位を維持します。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-rules"><div class="update-meta"><time datetime="2026-11-17T21:38:20+08:00">2026-11-17</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p><h4 id="update-rules" data-i18n="updates.rules.title">ルールを変更して、そのまま続ける</h4><p data-i18n="updates.rules.description">保存したシステムルールを次のリクエストに反映し、送信済みのリクエストは変更しません。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.rules.note" data-i18n-inline><code>axum web</code> で <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code> を保存します。</span></p></div>
             </article>
-          </div>
-        </details>
+        </div></details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-2026-10" data-period="2026-10">
-          <summary class="update-release-heading update-summary"><time datetime="2026-10">2026-10</time><span data-i18n="updates.history">過去の更新</span></summary>
-          <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-remote">
-              <div class="update-meta"><span id="updates-0-1-28"></span>
-                <time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.remote">リモート接続</p>
-                <h4 id="update-remote" data-i18n="updates.remote.title">オプション：今のセッションを WeChat につなぐ</h4>
-                <p data-i18n="updates.remote.description" data-i18n-inline>OpenClaw と WeChat プラグインを設定後、<code>/remote on</code> で現在のセッションを接続し、<code>/remote off</code> で解除できます。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.remote.note">標準では無効で、追加設定と認証が必要です。有効にする前に、使用する WeChat チャネルとの互換性を確認してください。</span></p>
-              </div>
+        <details class="update-release" id="updates-2026-10" data-period="2026-10"><summary class="update-release-heading update-summary"><time datetime="2026-10">2026-10</time><span data-i18n="updates.history">過去の更新</span></summary><div class="update-entries">
+            <article class="update-item" aria-labelledby="update-remote"><div class="update-meta"><span id="updates-0-1-28"></span><time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.remote">リモート接続</p><h4 id="update-remote" data-i18n="updates.remote.title">任意で会話を WeChat に接続</h4><p data-i18n="updates.remote.description">チャネルの設定後、現在の会話を WeChat に接続し、必要に応じて解除できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.remote.note" data-i18n-inline><code>/remote on</code> で接続、<code>/remote off</code> で解除します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-mcp">
-              <div class="update-meta"><span id="updates-0-1-25"></span>
-                <time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.mcp">MCP</p>
-                <h4 id="update-mcp" data-i18n="updates.mcp.title">いつもの外部ツールを接続</h4>
-                <p data-i18n="updates.mcp.description" data-i18n-inline><code>axum mcp add</code> で外部ツールを接続し、<code>axum mcp list</code> で確認、<code>axum mcp remove &lt;name&gt;</code> で削除。会話中は <code>/mcp</code> で接続確認でき、追加の拡張は不要です。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-mcp"><div class="update-meta"><span id="updates-0-1-25"></span><time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-mcp" data-i18n="updates.mcp.title">いつもの外部ツールを接続</h4><p data-i18n="updates.mcp.description">必要な外部ツールを接続し、会話内で状態を確認して、設定の手間を減らします。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.mcp.note" data-i18n-inline><code>axum mcp add</code> で接続、<code>/mcp</code> で確認します。</span></p></div>
             </article>
-          </div>
-        </details>
+        </div></details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-2026-09" data-period="2026-09">
-          <summary class="update-release-heading update-summary"><time datetime="2026-09">2026-09</time><span data-i18n="updates.history">過去の更新</span></summary>
-          <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-memory">
-              <div class="update-meta"><span id="updates-0-1-13"></span>
-                <time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.memory">メモリ</p>
-                <h4 id="update-memory" data-i18n="updates.memory.title">プロジェクトの約束を次の会話にも</h4>
-                <p data-i18n="updates.memory.description" data-i18n-inline><code>/memory save</code> で約束や好みを保存し、<code>/memory find</code> で検索、<code>/memory recall</code> で会話に反映。ローカルで次の会話にも残り、Android/Termux にも対応します。</p>
-              </div>
+        <details class="update-release" id="updates-2026-09" data-period="2026-09"><summary class="update-release-heading update-summary"><time datetime="2026-09">2026-09</time><span data-i18n="updates.history">過去の更新</span></summary><div class="update-entries">
+            <article class="update-item" aria-labelledby="update-memory"><div class="update-meta"><span id="updates-0-1-13"></span><time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.memory">メモリ</p><h4 id="update-memory" data-i18n="updates.memory.title">次の会話にもプロジェクトの約束を</h4><p data-i18n="updates.memory.description">プロジェクトの約束や好みを保存し、次の会話で呼び出せるため、毎回説明する必要がありません。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.memory.note" data-i18n-inline><code>/memory save</code> で保存、<code>/memory find</code> で検索、<code>/memory recall</code> で呼び出します。</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-todo">
-              <div class="update-meta"><span id="updates-0-1-12"></span>
-                <time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">計画と進捗</p>
-                <h4 id="update-todo" data-i18n="updates.todo.title">タスクの進捗をリアルタイムに確認</h4>
-                <p data-i18n="updates.todo.description">Todo に未着手・進行中・完了を記録し、ターミナルの進捗パネルに表示。一覧は進捗を示すだけで、タスクを自動実行しません。</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-todo"><div class="update-meta"><span id="updates-0-1-12"></span><time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.planning">計画と進捗</p><h4 id="update-todo" data-i18n="updates.todo.title">タスクの進捗をリアルタイムに確認</h4><p data-i18n="updates.todo.description">記録した未着手・進行中・完了を端末のパネルに表示し、進み具合がわかります。</p></div>
             </article>
-          </div>
-        </details>
+        </div></details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-2026-08" data-period="2026-08">
-          <summary class="update-release-heading update-summary"><time datetime="2026-08">2026-08</time><span data-i18n="updates.history">過去の更新</span></summary>
-          <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-webtools">
-              <div class="update-meta"><span id="updates-0-1-7"></span>
-                <time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">ツール</p>
-                <h4 id="update-webtools" data-i18n="updates.webtools.title">作業を続けながら、Web の資料を調べる</h4>
-                <p data-i18n="updates.webtools.description">必要に応じて Web を検索し、ページを読んで出典付きの資料に整理できます。プロンプトで検索や出典確認を依頼してください。</p>
-                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.webtools.note">利用できる検索サービスとネットワークが必要で、ページを常時監視する機能ではありません。</span></p>
-              </div>
+        <details class="update-release" id="updates-2026-08" data-period="2026-08"><summary class="update-release-heading update-summary"><time datetime="2026-08">2026-08</time><span data-i18n="updates.history">過去の更新</span></summary><div class="update-entries">
+            <article class="update-item" aria-labelledby="update-webtools"><div class="update-meta"><span id="updates-0-1-7"></span><time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-webtools" data-i18n="updates.webtools.title">作業を続けながら Web の資料を調べる</h4><p data-i18n="updates.webtools.description">必要に応じて Web を検索し、内容を読み、出典付きに整理して事実確認に役立てます。</p></div>
             </article>
-          </div>
-        </details>
+        </div></details>
       </div>
     </section>
     <section id="toolkit" class="toolkit-section wrap" aria-labelledby="toolkit-title"><div class="section-heading"><p class="eyebrow" data-i18n="toolkit.eyebrow">小さな道具、大きな可能性。</p><h2 id="toolkit-title"><span data-i18n="toolkit.first">便利なことは、</span><br><span data-i18n="toolkit.second">もう用意してあります。</span></h2></div><div class="toolkit-grid">
-      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">まず、道筋を考える</h3><p><span data-i18n="tool.plan.before"></span><code>/plan</code><span data-i18n="tool.plan.after"> で読み取り専用の計画を立て、承認後に実行。</span></p><p data-i18n="tool.plan.template">/plan は内蔵テンプレートのみを使い、期待結果だけを平易な言葉で漏れなく示すよう求めます。見出し・実装手順・テスト一覧は付けず、範囲を追加せず、指定された期待結果の原文は一字一句保持するよう求めます。重要な曖昧さは先に確認し、回答は承認ではありません。読み取り専用の調査と明示的な承認方法は変わりません。更新後にセッションを開き直してください。</p><p data-i18n="tool.plan.readonly">計画中は読み取り専用のコード検索、AST の照会とメモリ内プレビュー、LSP、資料検索を使え、照会を実装と誤判定しません。書き込みや書き込む可能性のある操作には承認が必要です。既存のツールを使い、更新後にセッションを開き直してください。</p></article>
+      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">まず、道筋を考える</h3><p><span data-i18n="tool.plan.before"></span><code>/plan</code><span data-i18n="tool.plan.after"> で読み取り専用の計画を立て、承認後に実行。</span></p></article>
       <article><span class="tool-symbol">✳</span><h3 data-i18n="tool.memory.title">文脈を覚えておく</h3><p><span data-i18n="tool.memory.before"></span><code>/memory</code><span data-i18n="tool.memory.after"> でプロジェクトの文脈を保存。次の会話にも。</span></p></article>
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">必要なときに、調べる</h3><p data-i18n="tool.web.description">検索、ページの読み取り、情報の整理。Web ツールはすぐそばに。</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">いつもの道具とつながる</h3><p><span data-i18n="tool.mcp.before"></span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> で必要な MCP サービスに接続。</span></p></article>
-      <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">進み具合が見える</h3><p data-i18n="tool.todo.description">最新の開発ビルドでは、Todo と Updated Plan の進捗はエディター上部に表示し、計画状態を重複表示しません。/todo で確認・編集でき、進捗の記録は実装の承認になりません。更新後はセッションを開き直してください。</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">プロバイダー、リトライ、プロンプト、グローバル Hooks をローカルで管理。詳細設定・ルール・一覧の操作を必要時に展開し、作業フォルダーの AGENTS.md 編集と個別の下書きにも対応します。Markdown ルールの編集と参照に対応し、Responses キャッシュのヒットは提供元が決めます。保存は実行中セッションの自動再読込を行いません。</p><p data-i18n="tool.config.history">最新の開発ビルドでは、プロンプト履歴のその他の操作と各項目の操作を初めから表示し、手動で折りたためます。グローバルのプロンプトはプロジェクト履歴やバックアップに重複せず、引き続き 1 件ずつ削除します。</p></article>
-      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">語句の検索、JS/TS の構造、定義・参照に応じてコード検索・AST・LSP を案内し、通常の依頼でツール名を指定する必要はありません。Node デバッグも必要に応じて使えます。自動でバックグラウンド実行はせず、LSP は既存のサーバーを使い、利用できない場合はテキストや対応する AST で続けます。</p></article>
+      <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">進み具合が見える</h3><p data-i18n="tool.todo.description">未着手・進行中・完了がひと目でわかり、作業の進み具合を確認できます。</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">ファイルを探さず、設定</h3><p data-i18n="tool.config.description">ローカルの Web 画面でモデル、プロンプト、プロジェクトのルール、自動処理を管理し、自分に合った進め方に整えます。</p></article>
+      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">変更すべきコードを見つける</h3><p data-i18n="tool.code.description">語句から関数を探し、参照をたどってコードを理解し、ブレークポイントで問題を見つけます。</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Axum の相棒が待っています" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">次のおもしろいことは、ここから。</p><h2 id="start-title" data-i18n="start.title">さあ、作ろう。</h2><p class="start-description" data-i18n="start.description">相棒をインストールして、ターミナルを開こう。あとは、一緒に。</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="インストール先を選択" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">ターミナルでインストール。Node.js ≥ 22.19.0 と npm ≥ 9 が必要です。</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="インストールコマンドをコピー" title="インストールコマンドをコピー" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">次に実行：</span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">Node.js を入手 ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
-      <p class="update-guide"><span data-i18n="update.latest.before">更新は </span><code>axum update</code><span data-i18n="update.latest.after"> で最新の更新を取得。</span><br><span data-i18n="update.note">旧版で更新できない場合は、上のインストールコマンドを再実行してください。</span></p>
-      <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>最新の更新では、<code>axum code</code> の起動直後に入力が止まる問題を修正しました。起動時にファイル編集履歴のデータベース全体を走査せず、構文ハイライトの定義も少しずつ読み込みます。ファイルの検証、元に戻す操作、ハイライトは維持します。<code>axum update</code> を実行してからセッションを開き直してください。キャッシュの削除や再設定は不要です。</p>
-      <p class="start-footnote" data-i18n="start.replyHighlightNote" data-i18n-inline>最新の開発ビルドでは、ターミナルの回答で要点の強調とコードの色分けが使えます。<code>&lt;mark&gt;…&lt;/mark&gt;</code> で囲んだ要点は淡い琥珀色になり、インラインコードには背景色が付き、コードブロックは落ち着いた色で表示されます。カスタムテーマのコードブロック配色は維持します。<code>axum update</code> を実行し、<code>axum code</code> を開き直してください。</p>
-      <p class="start-footnote" data-i18n="start.requestTimeoutNote" data-i18n-inline>最新の開発ビルドでは、長いリクエストの待機がより安定します。ヘッダーの待機は SDK のタイムアウトで制御し、中断した応答ごとに一度だけ自動続行。セッションの切替や終了で古い復旧処理を破棄します。連続続行は既定で最大 10 回のまま、中止・認証・権限・利用枠不足では停止を維持します。<code>axum update</code> 後にセッションを開き直してください。上流の障害には対処が必要な場合があります。</p>
-      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>圧縮後に古い使用量が残る問題を修正しました。最新の開発ビルドでは、空のセッションは Codex で残り <code>100%</code>、Classic で使用済み <code>0%</code> から始まります。<code>/compact</code> 後に使用量が不明な間は <code>—%</code> を表示し、次の応答で数値に戻ります。</p>
-      <p class="start-footnote" data-i18n="start.providerSaveNote">最新の開発ビルドでは、Web で保存したデフォルトモデルと思考レベルが axum code の起動、/new による新規セッション、/resume による再開に反映されます。以前のモデルの一覧や履歴は、新しい選択を上書きしません。明示的な --provider / --model / --thinking 引数が優先され、保存しても実行中のセッションは切り替わらず、履歴も書き換えません。</p>
-      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>最新の開発ビルドでは、<code>npm run code</code> と <code>axum code</code> は Codex・Classic ともにトークン速度（<code>t/s</code>）を常に表示しません。Codex のコンパクト表示は1行目を中央揃えにし、モデル、残高の順に表示。広い画面では残高が上段、モデルが下段です。残高は提供元の対応が必要です。更新後にセッションを開き直してください。</p>
-      <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>下部のステータスバーをスマートフォンとパソコンのターミナルの桁数に合わせて調整。狭い画面では長い名前や補助情報を省き、モデルと残りのコンテキストを優先します。広い画面では料金とコンテキストを整列し、画面を広げると全体の表示に戻ります。Classic は速度表示を除いて従来のレイアウトを維持します。<code>axum update</code> の後に <code>npm run code</code> または <code>axum code</code> を開き直してください。</p>
-      <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>試験的：ツール呼び出しをさらに Codex に近づけ、Shell の実行中・完了・失敗の見出しと、<code>└</code> で始まる4桁分字下げの結果を表示します。未登録のツールは引数をコンパクトに表示し、クリックで展開、もう一度クリックして閉じられます。タスクの要約とツールの結果は個別に開閉し、質問の全文と最終回答は表示したままです。失敗・中止・確認待ちの保護は変更しません。更新後に <code>axum code</code> または <code>npm run code</code> を開き直してください。実際の PTY で検証済みですが、物理画面とシステムのクリップボードは未検証です。</p>
-      <p class="start-footnote" data-i18n="start.directToolsNote" data-i18n-inline><code>axum code</code> に要件をそのまま入力して、利用可能なツールで処理します。コード解析、計画と独自プロンプトは引き続き使えます。<code>axum update</code> 後にセッションを開き直してください。</p>
+      <p class="update-guide"><span data-i18n="update.latest.before">更新は </span><code>axum update</code><span data-i18n="update.latest.after"> で最新の配布物を取得。</span></p>
       <p class="start-footnote"><span data-i18n="start.note.before">モデルを設定するには </span><code>axum web</code><span data-i18n="start.note.after"> を実行し、Provider を追加。</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.ja.md#クイックスタート" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">インストールガイド ↗</a></p>
     </div></section>
   </main>

@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=a9a0bbd6ed0e" defer></script>
+  <script src="../i18n.js?v=d0693bdb3562" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -122,253 +122,45 @@
       </div>
     </section>
     <section id="updates" class="updates-section wrap" aria-labelledby="updates-title">
-      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">A few steps forward</p><h2 id="updates-title" data-i18n="updates.title">Less friction. More clarity.</h2><p class="updates-intro" data-i18n="updates.intro">See what’s new, what’s fixed, and what changes for you.</p></div>
+      <div class="section-heading"><p class="eyebrow" data-i18n="updates.eyebrow">A few steps forward</p><h2 id="updates-title" data-i18n="updates.title">Less friction. More clarity.</h2><p class="updates-intro" data-i18n="updates.intro">See what changed and what improved, day by day.</p></div>
+      <p class="updates-intro" data-i18n="updates.apply" data-i18n-inline>Run <code>axum update</code> for the latest artifacts, then reopen your terminal session or Web page. See Docs for feature requirements and safety guidance.</p>
+      <p><a data-doc-link="readme" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md" target="_blank" rel="noopener noreferrer" data-i18n="updates.docs">Docs: usage guide ↗</a></p>
       <div class="updates-list" id="updates-list">
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-dynamicAgents">
-              <div class="update-meta"><time datetime="2026-12-27T12:16:21+08:00">2026-12-27</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">Parallel work when it earns its cost</h4>
-                <p data-i18n="updates.dynamicAgents.description">Session timing and usage guide task splitting and concurrency. Small tasks stay in the parent; independent work follows the chosen parallel schedule and returns results automatically.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>Run <code>axum update</code> and reopen <code>axum code</code> with the configured model/provider. Children retain parent approvals, exclusive write scopes and exact check commands; dependencies start after parent verification and acceptance. Cold or unprofitable proposals stay in the parent, and future time/costs are estimates. Wait timeouts only end observation; interruption, new input, model/session changes and exit cancel owned work without replaying effects.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-uiToday"><div class="update-meta"><time datetime="2026-12-27T13:43:43+08:00">2026-12-27</time></div>
+              <div class="update-card"><span id="update-promptCorner"></span><span id="update-searchPaths"></span><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-uiToday" data-i18n="updates.uiToday.title">Clearer interfaces and code discovery</h4><p data-i18n="updates.uiToday.description">The website separates features, installation and daily updates. Code discovery guides known external files to the right reading tool, reducing invalid searches. Prompt input drops the idle polishing icon while keeping the shortcut and stop control.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.uiToday.note" data-i18n-inline>Use <kbd>Alt+O</kbd> to polish and <kbd>Esc</kbd> to cancel.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-promptCorner">
-              <div class="update-meta"><time datetime="2026-12-27T10:21:44+08:00">2026-12-27</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-promptCorner" data-i18n="updates.promptCorner.title">A cleaner prompt input</h4>
-                <p data-i18n="updates.promptCorner.description">The always-visible polishing icon is removed; prompt polishing and its shortcut remain available. The bottom-right stop control still appears while optimizing, with text and completions unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptCorner.note" data-i18n-inline>Run <code>axum update</code> and reopen <code>axum code</code>. Applies to Codex and classic; use <kbd>Alt+O</kbd> to polish and <kbd>Esc</kbd> to cancel, or click the stop icon in mouse-enabled terminals.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T12:16:21+08:00">2026-12-27</time></div>
+              <div class="update-card"><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">Parallel work when it helps</h4><p data-i18n="updates.dynamicAgents.description">Describe your goal. Simple tasks run directly; suitable independent work can run in parallel and return results automatically, with less manual coordination.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>Describe your task directly in <code>axum code</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-quotaRecovery">
-              <div class="update-meta"><time datetime="2026-12-26T23:43:54+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-quotaRecovery" data-i18n="updates.quotaRecovery.title">Continue after a quota reset</h4>
-                <p data-i18n="updates.quotaRecovery.description">Enable quota waiting to continue once at the provider’s declared reset time, retaining the conversation and completed tool results. Hard quota failures no longer retry immediately.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.quotaRecovery.note" data-i18n-inline>Update and reopen the terminal, then use <code>/quota on</code> to enable, <code>/quota</code> for status, and <kbd>Esc</kbd> or <code>/quota off</code> to cancel. Off by default; keep the terminal running and require consistent explicit reset metadata in provider error JSON within the next seven days. One automatic attempt per task; new input and model or session changes cancel waiting. Drafts, queued input, busy sessions and plan mode prevent delivery at expiry.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-quotaRecovery"><div class="update-meta"><time datetime="2026-12-26T23:43:54+08:00">2026-12-26</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-quotaRecovery" data-i18n="updates.quotaRecovery.title">Continue after a quota reset</h4><p data-i18n="updates.quotaRecovery.description">Opt in to quota waiting to continue once at the provider’s declared reset time, retaining your conversation and completed tool results instead of retrying repeatedly.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.quotaRecovery.note" data-i18n-inline>Enable with <code>/quota on</code>, check with <code>/quota</code>, and cancel with <kbd>Esc</kbd> or <code>/quota off</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-sessionTree">
-              <div class="update-meta"><time datetime="2026-12-26T22:31:03+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-sessionTree" data-i18n="updates.sessionTree.title">Navigate sessions by past inputs</h4>
-                <p data-i18n="updates.sessionTree.description">Session Tree defaults to user inputs while keeping the tree structure. Tool results and assistant replies no longer crowd the list, making questions easier to find.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.sessionTree.note" data-i18n-inline>Run <code>axum update</code>, reopen the terminal and use <code>/tree</code>, arrow keys and <code>Enter</code>. <code>Ctrl+A</code> temporarily shows all entries; <code>Ctrl+U</code> returns to user inputs. Messages and explicit filter preferences remain; choose <code>user-only</code> in <code>/settings</code> if another view was saved.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-sessionReview"><div class="update-meta"><time datetime="2026-12-26T22:31:03+08:00">2026-12-26</time><span class="update-status" data-i18n="updates.previewStatus">Static previews · In development</span></div>
+              <div class="update-card"><span id="update-sessionTree"></span><span id="update-sessionWeb"></span><span id="update-sessionChanges"></span><span id="update-turnReview"></span><span id="update-promptTemplates"></span><span id="update-staticArtifacts"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-sessionReview" data-i18n="updates.sessionReview.title">Review sessions and file changes together</h4><p data-i18n="updates.sessionReview.description">Session trees focus on past inputs, making work easier to resume. Open Web settings and reuse prompt templates directly. Review cumulative file changes, filter paths in Web, and find sessions needing your attention.</p><p data-i18n="updates.sessionReview.preview">Switch between source and static previews of pages and diagrams in the terminal to review output.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.sessionReview.note" data-i18n-inline>Use <code>/tree</code>, <code>/web</code> and <code>/templates</code> for sessions; <code>/changes</code>, <code>/attention</code> and <code>/artifacts</code> for results.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-sessionWeb">
-              <div class="update-meta"><time datetime="2026-12-26T22:01:20+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-sessionWeb" data-i18n="updates.sessionWeb.title">Open Web settings from your session</h4>
-                <p data-i18n="updates.sessionWeb.description" data-i18n-inline>Enter <code>/web</code> to start the same local service as <code>axum web</code>, without a model request. Repeating it reuses the service; same-name dynamic prompts cannot override built-in commands.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.sessionWeb.note" data-i18n-inline>Reopen <code>axum code</code> after updating. Uses loopback and a random free port by default; <code>/web --port 8080</code> selects a port. <code>/web stop</code>, resource reload or session exit closes this command’s service without affecting separate Web services. <code>--safe</code> does not load this command.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-workflow"><div class="update-meta"><time datetime="2026-12-26T21:31:25+08:00">2026-12-26</time></div>
+              <div class="update-card"><span id="update-planReadTools"></span><span id="update-retiredCommands"></span><span id="update-codeGuidance"></span><span id="update-directTools"></span><span id="update-webEveryday"></span><span id="update-planOutcomes"></span><span id="update-editAnchors"></span><span id="update-siteTimeline"></span><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-workflow" data-i18n="updates.workflow.title">Smoother planning, tools and settings</h4><p data-i18n="updates.workflow.description" data-i18n-inline>Plans explain outcomes plainly and allow more read-only research tools. Retired task commands, including <code>/quick</code>, give way to direct requests. Code discovery and consecutive edits are more reliable; everyday Web controls stay visible, and website updates follow a timeline.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workflow.note" data-i18n-inline>Plan with <code>/plan</code>, approve with <code>/plan approve</code>, and manage settings with <code>axum web</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-planReadTools">
-              <div class="update-meta"><time datetime="2026-12-26T21:31:25+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">Planning</p>
-                <h4 id="update-planReadTools" data-i18n="updates.planReadTools.title">More tools for planning research</h4>
-                <p data-i18n="updates.planReadTools.description" data-i18n-inline>Fix <code>/plan</code> blocking read-only code search; code structure, language services, source checks and content retrieval also work. Queries and in-memory previews are allowed; writes still require approval.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.planReadTools.note" data-i18n-inline>Run <code>axum update</code> and reopen the session. Use available read-only tools; LSP needs an existing language server. Potentially writing scripts, tests, builds and debugger execution remain gated. Research does not approve implementation.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-artifacts"><div class="update-meta"><time datetime="2026-12-25T23:27:26+08:00">2026-12-25</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-artifacts" data-i18n="updates.artifacts.title">Review changes and artifacts in the terminal</h4><p data-i18n="updates.artifacts.description">View staged and unstaged Git diffs separately, review local SVN changes, and preview new reports and images.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.artifacts.note" data-i18n-inline>Run <code>/artifacts</code> in your working directory.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-retiredCommands">
-              <div class="update-meta"><time datetime="2026-12-26T20:55:35+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-retiredCommands" data-i18n="updates.retiredCommands.title">Describe tasks directly, without retired commands</h4>
-                <p data-i18n="updates.retiredCommands.description" data-i18n-inline>Retired child-task commands, including the remaining <code>/quick</code> wrapper, are removed. Describe tasks directly; code analysis, planning and implementation entry points stay available.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.retiredCommands.note" data-i18n-inline>Run <code>axum update</code> and reopen the session. <code>/plan</code>, <code>/build</code>, <code>/claude</code>, <code>/processes</code> and custom templates remain. User settings and sessions are preserved; historical packages keep their original behavior.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-promptExperience"><div class="update-meta"><time datetime="2026-12-25T20:06:46+08:00">2026-12-25</time></div>
+              <div class="update-card"><span id="update-replyHighlighting"></span><span id="update-promptDisambiguation"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-promptExperience" data-i18n="updates.promptExperience.title">Better prompts and easier reading</h4><p data-i18n="updates.promptExperience.description">Choose a clearer phrasing while polishing a draft, without sending it automatically. Key points, inline code and code blocks are easier to distinguish in replies.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptExperience.note" data-i18n-inline>Use <kbd>Alt+O</kbd> to polish, arrows to choose, <code>Tab</code> to apply and <kbd>Esc</kbd> to cancel.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-codeGuidance">
-              <div class="update-meta"><time datetime="2026-12-26T20:06:05+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-codeGuidance" data-i18n="updates.codeGuidance.title">Better tool choices when exploring code</h4>
-                <p data-i18n="updates.codeGuidance.description">Requests and custom prompts get tool guidance: code search for keywords, AST for JS/TS structure, LSP for definitions and references, grep for exact text. No tool names to memorize.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.codeGuidance.note" data-i18n-inline>Run <code>axum update</code> and reopen the session. The model selects tools as needed, not in the background. LSP needs an existing language server; use text or supported AST queries when unavailable. Guidance leaves approvals and plan mode unchanged.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-stopReasons"><div class="update-meta"><time datetime="2026-12-24T20:16:38+08:00">2026-12-24</time></div>
+              <div class="update-card"><span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span><span id="update-requestTimeout"></span><p class="update-module" data-i18n="updates.module.automation">Automation</p><h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">More reliable recovery, clearer stop reasons</h4><p data-i18n="updates.stopReasons.description">Long requests and interrupted tasks recover more reliably without duplicate continuations. Rejected prior reasoning can recover with the conversation intact. Stops show their original cause, and explicit cancellation stays stopped.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-directTools">
-              <div class="update-meta"><time datetime="2026-12-26T19:16:19+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-directTools" data-i18n="updates.directTools.title">A leaner toolbox for direct task delivery</h4>
-                <p data-i18n="updates.directTools.description">Retired task-dispatch entry points, management panels and prompts are removed. Code search, AST editing, LSP, Node debugging and the desktop pet remain; ordinary requests use available tools directly.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.directTools.note" data-i18n-inline>Run <code>axum update</code>, reopen the session and describe your task directly. Custom prompt templates, tool approvals and plan mode are unchanged.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-ui24"><div class="update-meta"><time datetime="2026-12-24T09:14:29+08:00">2026-12-24</time></div>
+              <div class="update-card"><span id="update-promptHistory"></span><span id="update-planProgress"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-ui24" data-i18n="updates.ui24.title">Clearer everyday controls and progress</h4><p data-i18n="updates.ui24.description">Prompt-history controls stay visible, with project and global entries managed separately. Progress stays above the editor, and the status bar drops throughput information to reduce repetition.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.ui24.note" data-i18n-inline>Use <code>/todo</code> to view or edit progress.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-webEveryday">
-              <div class="update-meta"><time datetime="2026-12-26T15:14:05+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-webEveryday" data-i18n="updates.webEveryday.title">Everyday Web controls, ready to use</h4>
-                <p data-i18n="updates.webEveryday.description">Connection, service tier, default provider, model removal, session copy and prompt templates stay visible. System fonts and clear grouping suit light and dark themes.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.webEveryday.note" data-i18n-inline>Run <code>axum update</code> and reopen Web settings. Connection options, model context overrides, rule files, Hook paths and session bulk cleanup expand on demand; saving and deletion confirmations are unchanged. Start with Chromium and check other browsers and physical touch screens on your device.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-ui23"><div class="update-meta"><time datetime="2026-12-23T22:36:57+08:00">2026-12-23</time></div>
+              <div class="update-card"><span id="update-hookDispatch"></span><span id="update-responsiveStatus"></span><span id="update-providerSave"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-ui23" data-i18n="updates.ui23.title">Smoother work across screen sizes</h4><p data-i18n="updates.ui23.description">The status bar prioritizes important information at each terminal width. Saved model defaults apply correctly when opening and resuming sessions, and disabled automation adds less waiting.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-planOutcomes">
-              <div class="update-meta"><time datetime="2026-12-26T14:03:53+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">Planning</p>
-                <h4 id="update-planOutcomes" data-i18n="updates.planOutcomes.title">Plans focus on what you will get</h4>
-                <p data-i18n="updates.planOutcomes.description">/plan asks only for plain outcomes, with no titles, steps or test lists. Cover every requirement, add no features, scope or promises, and preserve exact outcome text when supplied.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.planOutcomes.note" data-i18n-inline>Run <code>axum update</code>, then reopen the session. Clarify material ambiguity first; answers do not approve implementation. Read-only research, review and explicit approval are unchanged. These instructions guide output; the selected model still generates the wording.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-sessionChanges">
-              <div class="update-meta"><time datetime="2026-12-26T12:52:51+08:00">2026-12-26</time></div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-sessionChanges" data-i18n="updates.sessionChanges.title">Review session changes and filter files</h4>
-                <p data-i18n="updates.sessionChanges.description">The terminal shows cumulative Session changes, combining edits to the same file and removing restored changes. Web session details can search paths and choose which files to display.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.sessionChanges.note" data-i18n-inline>After updating, reopen the terminal and Web settings. Use <code>/changes</code> for cumulative results and session details in <code>axum web</code> to filter files. Web reads saved TUI records from the same configuration and workspace: up to 16 tracked files, 48 KiB per file, and 16 historical snapshots within 8 MiB. Scope starts with the first verified direct file-tool edit; legacy turn records keep their original scope. Filters only change the view, not files.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-editAnchors">
-              <div class="update-meta">
-                <time datetime="2026-12-26T10:50:54+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-editAnchors" data-i18n="updates.editAnchors.title">More reliable consecutive file edits</h4>
-                <p data-i18n="updates.editAnchors.description">Anchors are saved after successful writes, so unfinished edits no longer cause false stale-anchor errors. Agent guidance requires a fresh read and location check before retrying stale or ambiguous anchors.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.editAnchors.note" data-i18n-inline>Run <code>axum update</code> and reopen the session. Edit the same file sequentially; after other operations change it, use freshly read content and anchors. Validation and undo protections remain in place.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-staticArtifacts">
-              <div class="update-meta">
-                <time datetime="2026-12-26T10:48:29+08:00">2026-12-26</time>
-                <span class="update-status" data-i18n="updates.development">In development</span>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-staticArtifacts" data-i18n="updates.staticArtifacts.title">Preview static pages and diagrams in the terminal</h4>
-                <p data-i18n="updates.staticArtifacts.description">Switch between source and static previews of HTML, SVG and basic Mermaid flowcharts. Reading and rendering happen on demand, repeated views reuse results, and existing diff previews stay unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.staticArtifacts.note" data-i18n-inline>Run <code>axum update</code> and reopen the terminal. Use <code>/artifacts</code> to select, <code>Tab</code> to switch, <code>r</code> to refresh and <kbd>Esc</kbd> to return. Image snapshots require installed Chromium and Kitty/iTerm2 image support; readable content remains available otherwise. Snapshots cover an 800 × 600 viewport with scripts and external resources disabled. Mermaid covers basic flowchart/graph TD, TB and LR, up to 16 nodes and 32 arrows.</span></p>
-              </div>
-            </article>
-            <span id="update-subagentDelegation" hidden></span>
-            <article class="update-item" aria-labelledby="update-siteTimeline">
-              <div class="update-meta">
-                <time datetime="2026-12-26T08:59:50+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.site">Website</p>
-                <h4 id="update-siteTimeline" data-i18n="updates.siteTimeline.title">A clearer timeline of updates</h4>
-                <p data-i18n="updates.siteTimeline.description">Updates follow the time of each change, with older entries folded by month. Feature and installation guidance is simpler, and existing links still lead to the right content.</p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-turnReview">
-              <div class="update-meta">
-                <time datetime="2026-12-26T08:01:21+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-turnReview" data-i18n="updates.turnReview.title">Review file changes and sessions needing you</h4>
-                <p data-i18n="updates.turnReview.description">Saved file diffs remain available after reopening the terminal or resuming a session. The attention list puts confirmations and questions first.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.turnReview.note" data-i18n-inline>Use <code>/changes [number]</code> for available file-change records and <code>/attention</code> to locate local terminals. On Linux, macOS and Android/Termux, reopen using the same configuration and workspace. Legacy turn previews keep up to 16 turns within 4 MiB per source session, evicting the oldest as needed. Old summaries cannot be reconstructed. Review is read-only; approvals stay in the original terminal.</span></p>
-              </div>
-            </article>
-            <span id="update-subagentCancellation" hidden></span>
-            <article class="update-item" aria-labelledby="update-promptTemplates">
-              <div class="update-meta">
-                <time datetime="2026-12-26T00:03:50+08:00">2026-12-26</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-promptTemplates" data-i18n="updates.promptTemplates.title">Reuse prompt templates in the terminal</h4>
-                <p data-i18n="updates.promptTemplates.description">Create, edit, and delete templates in Web settings. Select and fill them in the terminal, then review the draft before sending.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptTemplates.note" data-i18n-inline>After updating, reopen Web settings and the terminal. Manage templates on the System Prompt page in <code>axum web</code> and run <code>/templates</code> when the terminal is idle.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-artifacts">
-              <div class="update-meta">
-                <time datetime="2026-12-25T23:27:26+08:00">2026-12-25</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-artifacts" data-i18n="updates.artifacts.title">Review Git and SVN changes and artifacts in the terminal</h4>
-                <p data-i18n="updates.artifacts.description">See staged and unstaged Git diffs separately, or review local SVN changes. Preview new reports and images in either.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.artifacts.note" data-i18n-inline>Run <code>/artifacts</code> from your working directory. SVN working copies require the <code>svn</code> command. The panel is read-only; inline images depend on the terminal.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-replyHighlighting">
-              <div class="update-meta">
-                <time datetime="2026-12-25T20:06:46+08:00">2026-12-25</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-replyHighlighting" data-i18n="updates.replyHighlighting.title">Key points and code are easier to read in terminal replies</h4>
-                <p data-i18n="updates.replyHighlighting.description" data-i18n-inline>Key points marked with <code>&lt;mark&gt;…&lt;/mark&gt;</code> get a soft amber highlight. Inline code has its own background, and code blocks use muted colors to distinguish keywords, strings, numbers and comments.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.replyHighlighting.note" data-i18n-inline>Run <code>axum update</code>, then reopen <code>axum code</code>. Both built-in light and dark themes support this; custom themes keep their own code-block colors.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-promptDisambiguation">
-              <div class="update-meta">
-                <time datetime="2026-12-25T08:39:17+08:00">2026-12-25</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-promptDisambiguation" data-i18n="updates.promptDisambiguation.title">Resolve prompt ambiguity with one key</h4>
-                <p data-i18n="updates.promptDisambiguation.description">Prompt optimization rewrites clear drafts directly and offers two choices for material ambiguity. Switch with arrow keys, then use TAB or click to apply a choice to the draft without sending it.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptDisambiguation.note">Reopen the terminal session after updating; use Alt+O or ✦ in Codex or classic appearance. Esc or the stop button preserves the original; type to add details, and one undo restores it. Pending choices block submission and continuation. Ordinary typing and sending add no detection; missing information prompts you to add details, and model judgment and wait time depend on the service.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-stopReasons">
-              <div class="update-meta">
-                <time datetime="2026-12-24T00:49:10+08:00">2026-12-24</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span>
-                <h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">More reliable recovery, clearer stop reasons</h4>
-                <p data-i18n="updates.stopReasons.description">Interrupted tasks show original errors and avoid needless retries. Transient failures recover within retry limits; rejected prior reasoning retries once, preserving instructions, tool results and history.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.stopReasons.note">Reopen the session after updating. Recovery notices are off by default and can be explicitly enabled; final warnings remain, including retry exhaustion, delivery failures, empty replies and output limits. Prior-reasoning recovery supports Responses HTTP / WebSocket with one retry and no conversation reset. Resolve authentication, permission or quota issues before continuing; explicit cancellation stays stopped, and native retry and compaction settings are unchanged.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-hookDispatch">
-              <div class="update-meta">
-                <time datetime="2026-12-23T12:01:40+08:00">2026-12-23</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-hookDispatch" data-i18n="updates.hookDispatch.title">Less overhead from optional automation</h4>
-                <p data-i18n="updates.hookDispatch.description">Disabled automation skips unnecessary work, while re-enabling or editing settings still takes effect immediately. Permission checks and execution order are unchanged, reducing overhead between tool calls.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.hookDispatch.note">Reopen terminal sessions after updating. The improvement targets tool dispatch with automation disabled; model wait time and external commands depend on the network and runtime environment.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-promptInteraction">
-              <div class="update-meta">
-                <time datetime="2026-12-22T22:52:41+08:00">2026-12-22</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.performance">Performance</p>
-                <h4 id="update-promptInteraction" data-i18n="updates.promptInteraction.title">Smoother prompt optimization</h4>
-                <p data-i18n="updates.promptInteraction.description">Prompt optimization stays responsive, even during response bursts. Success replaces the draft without sending it; cancellation and single-step undo are unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptInteraction.note">Reopen the terminal session after updating; supports Codex and classic appearances. This improves UI responsiveness; model wait time still depends on the network and service.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-toolTree">
-              <div class="update-meta">
-                <time datetime="2026-12-22T20:02:53+08:00">2026-12-22</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-toolTree" data-i18n="updates.toolTree.title">Clearer tool-call status</h4>
-                <p data-i18n="updates.toolTree.description">Command headings show running, completed and failed states, with results directly below in a tree layout. Unknown tools show compact arguments; click to expand.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolTree.note">Reopen the terminal session after updating; diffs, images and full-output notices stay available. Display and copying depend on terminal and system settings; check them on your device.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-ui22"><div class="update-meta"><time datetime="2026-12-22T22:52:41+08:00">2026-12-22</time></div>
+              <div class="update-card"><span id="update-promptInteraction"></span><span id="update-toolTree"></span><span id="update-startup"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-ui22" data-i18n="updates.ui22.title">Smoother startup and consecutive actions</h4><p data-i18n="updates.ui22.description">Reduces typing stalls on entering the terminal and keeps prompt polishing responsive to cancellation. Tool states and results are clearer, with progress markers that make current work easier to follow.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.ui22.note" data-i18n-inline>Use <kbd>Alt+O</kbd> to polish and <kbd>Esc</kbd> to cancel.</span></p></div>
             </article>
           </div>
         </div>
@@ -376,411 +168,122 @@
         <details class="update-release" id="updates-2026-12" data-period="2026-12">
           <summary class="update-release-heading update-summary"><time datetime="2026-12">2026-12</time><span data-i18n="updates.history">Earlier updates</span></summary>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-toolDisplay">
-              <div class="update-meta"><span id="updates-0-1-33"></span>
-                <time datetime="2026-12-21T21:35:41+08:00">2026-12-21</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <span id="update-taskVisibility"></span>
-                <h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">Fold tasks and tools separately, keep results visible</h4>
-                <p data-i18n="updates.toolDisplay.description">Compact Codex-style calls make tool status clearer. Click task summaries to fold intermediate work; the full question and final reply stay visible, and tool results expand independently.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.toolDisplay.note">Reopen your terminal session after updating. Only successful tasks with intermediate work auto-fold; failed, stopped or confirmation-waiting tasks stay open. Permissions and error protections are unchanged; check display and copying in your terminal.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-toolDisplay"><div class="update-meta"><span id="updates-0-1-33"></span><time datetime="2026-12-21T21:35:41+08:00">2026-12-21</time></div>
+              <div class="update-card"><span id="update-taskVisibility"></span><span id="update-context"></span><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-toolDisplay" data-i18n="updates.toolDisplay.title">Fold tasks and tools separately, keep results visible</h4><p data-i18n="updates.toolDisplay.description">Fold intermediate work from the task summary while keeping the full question and final reply visible. Tool results expand separately, and context usage after compaction is more accurate.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-workspaceAgents">
-              <div class="update-meta">
-                <time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-workspaceAgents" data-i18n="updates.workspaceAgents.title">Edit workspace rules in the web UI</h4>
-                <p data-i18n="updates.workspaceAgents.description" data-i18n-inline>In the System Prompt tab, switch to workspace <code>AGENTS.md</code> to edit and save the rules in the workspace root. Drafts stay separate when you switch, and external edits are protected from stale overwrites.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workspaceAgents.note">Reopen the session as usual after saving to load new rules; running sessions keep their currently loaded content.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-workspaceAgents"><div class="update-meta"><time datetime="2026-12-21T13:04:50+08:00">2026-12-21</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web settings</p><h4 id="update-workspaceAgents" data-i18n="updates.workspaceAgents.title">Edit project rules in Web settings</h4><p data-i18n="updates.workspaceAgents.description">Edit workspace rules on the System Prompt page. Switching keeps separate drafts, and stale drafts cannot overwrite external changes.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workspaceAgents.note" data-i18n-inline>Run <code>axum web</code> and open <code>AGENTS.md</code> on the System Prompt page.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-webRedesign">
-              <div class="update-meta">
-                <time datetime="2026-12-20T21:10:41+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-webRedesign" data-i18n="updates.webRedesign.title">Clearer everyday web settings</h4>
-                <p data-i18n="updates.webRedesign.description">Open advanced settings, rules and list actions on demand, with immediate save feedback. Confirm deletion by keyboard; history delete buttons stay visible on touch screens.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.webRedesign.note">Start with Chromium; check compatibility with other browsers and physical touch screens on your device.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-ui20"><div class="update-meta"><span id="updates-0-1-32"></span><time datetime="2026-12-20T21:10:41+08:00">2026-12-20</time><span class="update-status" data-i18n="updates.taskStatus">Task folding · In development</span></div>
+              <div class="update-card"><span id="update-webRedesign"></span><span id="update-inputPanel"></span><span id="update-toolEfficiency"></span><span id="update-ruleEditor"></span><span id="update-webClarity"></span><span id="update-taskOutput"></span><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-ui20" data-i18n="updates.ui20.title">Interface and interaction improvements</h4><p data-i18n="updates.ui20.description">Web settings have clearer groups and easier saving and deletion. A roomier input, readable rule and diff previews, and clearer tool progress reduce clutter. Completed tasks can fold; browser chat is removed while settings and existing sessions remain.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-inputPanel">
-              <div class="update-meta">
-                <time datetime="2026-12-20T18:43:48+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-inputPanel" data-i18n="updates.inputPanel.title">A roomier gray input panel</h4>
-                <p data-i18n="updates.inputPanel.description">Codex input becomes a full-width gray panel with blank rows above and below, even when empty, and grows with multiline drafts. Optimizer, completions, shortcuts and classic borders are unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.inputPanel.note">Reopen your terminal session after updating.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-updatedPlan"><div class="update-meta"><time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.planning">Planning</p><h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">A checklist that restores progress</h4><p data-i18n="updates.updatedPlan.description">Checklists show pending, active and completed steps and restore progress on reopening. Plan tools load correctly after reinstalling.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.updatedPlan.note" data-i18n-inline>Use <code>/todo</code> to view or edit the checklist.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-toolEfficiency">
-              <div class="update-meta">
-                <time datetime="2026-12-20T14:54:03+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-toolEfficiency" data-i18n="updates.toolEfficiency.title">Smoother tools, clearer progress</h4>
-                <p data-i18n="updates.toolEfficiency.description" data-i18n-inline>Reduces repeated tool work. Todo and Updated Plan share a Codex-style display emphasizing active steps and dimming completed ones; <code>/todo</code> shows the full list, with permission checks unchanged.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-updateRepair"><div class="update-meta"><time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.install">Install &amp; update</p><h4 id="update-updateRepair" data-i18n="updates.updateRepair.title">More reliable update installation</h4><p data-i18n="updates.updateRepair.description">Fixes installation failures with an existing cache and restores bundled skill guides while keeping your settings.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-ruleEditor">
-              <div class="update-meta"><span id="updates-0-1-32"></span>
-                <time datetime="2026-12-20T13:52:25+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <span id="update-webClarity"></span>
-                <h4 id="update-ruleEditor" data-i18n="updates.ruleEditor.title">Clearer rule management in the web UI</h4>
-                <p data-i18n="updates.ruleEditor.description">Manage Markdown rules and insert paths beside Content in the Prompt tab. Removes duplicate guidance and fixes blank space in collapsed previews, keeping Show diff available.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.ruleEditor.note">Save after inserting the path. Unchanged request prefixes can reuse the cache; the provider determines cache hits and billing.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-search"><div class="update-meta"><time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-search" data-i18n="updates.search.title">More complete code search results</h4><p data-i18n="updates.search.description">Long-line matches stay intact, non-English positions are more accurate, and omitted results are clearly marked.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-updatedPlan">
-              <div class="update-meta">
-                <time datetime="2026-12-20T12:02:58+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">Planning</p>
-                <h4 id="update-updatedPlan" data-i18n="updates.updatedPlan.title">A task checklist that restores progress</h4>
-                <p data-i18n="updates.updatedPlan.description" data-i18n-inline>Adds Updated Plan with pending, active and completed steps; <code>/todo</code> views or edits the list, with progress restored on reopening. Fixes plan-tool loading after reinstalling.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.updatedPlan.note">The list only records progress; it does not execute tasks or approve plans.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-processes"><div class="update-meta"><time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time><span class="update-status" data-i18n="updates.development">In development</span></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-processes" data-i18n="updates.processes.title">View and stop background tasks</h4><p data-i18n="updates.processes.description">View background tasks started by the current instance in your project and stop a selected task without disturbing other work.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.processes.note" data-i18n-inline>List with <code>/processes</code> and stop with <code>/processes stop &lt;id&gt;</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-updateRepair">
-              <div class="update-meta">
-                <time datetime="2026-12-20T10:55:45+08:00">2026-12-20</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.install">Install &amp; update</p>
-                <h4 id="update-updateRepair" data-i18n="updates.updateRepair.title">More reliable update installation</h4>
-                <p data-i18n="updates.updateRepair.description" data-i18n-inline>Fixes an installation failure with an existing cache and restores bundled skill guides. Run <code>axum update</code> as usual without clearing the cache or changing your settings.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-notifications"><div class="update-meta"><time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-notifications" data-i18n="updates.notifications.title">Know when work finishes or needs you</h4><p data-i18n="updates.notifications.description">Longer tasks ring the bell when finished; confirmations and questions notify promptly without approving anything for you.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-taskOutput">
-              <div class="update-meta">
-                <time datetime="2026-12-20T04:35:18+08:00">2026-12-20</time>
-                <span class="update-status" data-i18n="updates.development">In development</span>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-taskOutput" data-i18n="updates.taskOutput.title">Completed tasks fold into one line</h4>
-                <p data-i18n="updates.taskOutput.description" data-i18n-inline>Successful tasks fold into one line with a title, status and duration; click to expand. Removes browser-based <code>axum chat</code>, keeping <code>axum web</code> settings, the desktop entry and existing sessions.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.taskOutput.note">Only successful tasks not manually expanded auto-fold; running, failed, stopped and confirmation-waiting tasks stay open. Check the display in your terminal.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-calls"><div class="update-meta"><time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-calls" data-i18n="updates.calls.title">Smoother consecutive tool actions</h4><p data-i18n="updates.calls.description">Reduces repeated work around tool calls while preserving permission checks and configured automation.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-search">
-              <div class="update-meta">
-                <time datetime="2026-12-19T18:47:24+08:00">2026-12-19</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-search" data-i18n="updates.search.title">More complete code search results</h4>
-                <p data-i18n="updates.search.description">Phrase matches on long lines stay intact and non-English positions are accurate. Fixes truncation and positioning issues; large results mark omitted content so the agent can find where to change code.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-providers"><div class="update-meta"><time datetime="2026-12-16T00:48:58+08:00">2026-12-16</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web settings</p><h4 id="update-providers" data-i18n="updates.providers.title">Save model settings and keep working</h4><p data-i18n="updates.providers.description">Connection, reasoning and output settings apply to regular terminal sessions on the next request without interrupting work already underway.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.providers.note" data-i18n-inline>Manage models with <code>axum web</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-processes">
-              <div class="update-meta">
-                <time datetime="2026-12-19T09:13:26+08:00">2026-12-19</time>
-                <span class="update-status" data-i18n="updates.development">In development</span>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-processes" data-i18n="updates.processes.title">View and stop background tasks</h4>
-                <p data-i18n="updates.processes.description" data-i18n-inline>In a newly started Axum instance, use <code>/processes</code> to list its background tasks in the current project and <code>/processes stop &lt;id&gt;</code> to stop one.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.processes.note">Supported on Linux and Android/Termux; other instances and old orphaned processes are not adopted.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-editor"><div class="update-meta"><time datetime="2026-12-15T14:23:52+08:00">2026-12-15</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-editor" data-i18n="updates.editor.title">Improve drafts and continue work</h4><p data-i18n="updates.editor.description">Polish drafts even while work runs, without automatic sending. Continue work with your draft intact, and review task duration and recently used prompts with the session.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.editor.note" data-i18n-inline>Use <kbd>Alt+O</kbd> to polish, <kbd>Esc</kbd> to cancel and <kbd>Alt+C</kbd> to continue.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-notifications">
-              <div class="update-meta">
-                <time datetime="2026-12-18T13:29:40+08:00">2026-12-18</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-notifications" data-i18n="updates.notifications.title">Know when a task finishes or needs you</h4>
-                <p data-i18n="updates.notifications.description">In the terminal, tasks lasting at least 30 seconds ring the bell when finished. Confirmations and input prompts notify immediately, without approving anything for you.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.notifications.note">System notifications depend on terminal and OS settings; desktop WebView is not covered.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-hooks"><div class="update-meta"><time datetime="2026-12-14T23:46:21+08:00">2026-12-14</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.automation">Automation</p><h4 id="update-hooks" data-i18n="updates.hooks.title">Reorder follow-up automation</h4><p data-i18n="updates.hooks.description">Reorder global automation in Web settings for later tasks without disturbing steps already running.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.hooks.note" data-i18n-inline>Use <kbd>↑</kbd> / <kbd>↓</kbd> on the Hooks page of <code>axum web</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-calls">
-              <div class="update-meta">
-                <time datetime="2026-12-18T00:39:08+08:00">2026-12-18</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-calls" data-i18n="updates.calls.title">Less unnecessary waiting between tools</h4>
-                <p data-i18n="updates.calls.description">Reduces repeated checks and data copying around tool calls, making consecutive tasks smoother. Permission checks and configured automation still run as before, with no extra setup.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-plan"><div class="update-meta"><time datetime="2026-12-14T20:32:06+08:00">2026-12-14</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.planning">Planning</p><h4 id="update-plan" data-i18n="updates.plan.title">Review the plan before changes</h4><p data-i18n="updates.plan.description">Explore tasks read-only, review outcomes before approving implementation, and leave planning at any time.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.plan.note" data-i18n-inline>Start with <code>/plan</code>, approve with <code>/plan approve</code> and leave with <code>/plan cancel</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-providers">
-              <div class="update-meta">
-                <time datetime="2026-12-16T00:48:58+08:00">2026-12-16</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-providers" data-i18n="updates.providers.title">Save model settings and keep working</h4>
-                <p data-i18n="updates.providers.description" data-i18n-inline>Model connection, reasoning and output settings in <code>axum web</code> apply to regular terminal sessions on the next request, without interrupting requests or switching models when you save another provider.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-code"><div class="update-meta"><time datetime="2026-12-14T00:05:48+08:00">2026-12-14</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-code" data-i18n="updates.code.title">Find functions, follow references and debug</h4><p data-i18n="updates.code.description">The agent can search code and structure, follow definitions and references, and debug Node programs to locate changes faster.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-editor">
-              <div class="update-meta">
-                <time datetime="2026-12-15T14:23:52+08:00">2026-12-15</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-editor" data-i18n="updates.editor.title">Improve drafts and continue existing tasks</h4>
-                <p data-i18n="updates.editor.description" data-i18n-inline><kbd>Alt+O</kbd> improves drafts, even while a task runs, without sending; <kbd>Esc</kbd> cancels and keeps the original. <kbd>Alt+C</kbd> continues work with your draft intact, only when idle, with no queued input and plan mode off.</p>
-                <p data-i18n="updates.editor.history">Total task time survives session reopening; prompt history keeps up to 100 unique entries in latest-use order.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-distribution"><div class="update-meta"><time datetime="2026-12-13T12:58:53+08:00">2026-12-13</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.install">Install &amp; update</p><h4 id="update-distribution" data-i18n="updates.distribution.title">One command to install and update</h4><p data-i18n="updates.distribution.description">Unified installation and update entry points reduce setup work and provide the latest artifacts directly.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-hooks">
-              <div class="update-meta">
-                <time datetime="2026-12-14T23:46:21+08:00">2026-12-14</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-hooks" data-i18n="updates.hooks.title">Reorder follow-up automation</h4>
-                <p data-i18n="updates.hooks.description" data-i18n-inline>Reorder global automation with <kbd>↑</kbd> / <kbd>↓</kbd> in the Hooks page of <code>axum web</code>; changes save immediately for later tasks. Running steps and project configuration are unchanged.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-performance"><div class="update-meta"><time datetime="2026-12-13T00:14:22+08:00">2026-12-13</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-performance" data-i18n="updates.performance.title">Less waiting at startup and between requests</h4><p data-i18n="updates.performance.description">Avoids repeated scans and reuses unchanged extensions and connections for smoother consecutive tasks.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-plan">
-              <div class="update-meta">
-                <time datetime="2026-12-14T20:32:06+08:00">2026-12-14</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">Planning</p>
-                <h4 id="update-plan" data-i18n="updates.plan.title">Review the plan before anything changes</h4>
-                <p data-i18n="updates.plan.description" data-i18n-inline><code>/plan</code> explores tasks read-only. Approve through the review menu or <code>/plan approve</code>, or leave with <code>/plan cancel</code>; approval grants no extra permissions.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-status"><div class="update-meta"><span id="updates-0-1-31"></span><time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-status" data-i18n="updates.status.title">See your model and connection at a glance</h4><p data-i18n="updates.status.description">The status bar brings model, context and connection information together, with service tier and balance where available.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-code">
-              <div class="update-meta">
-                <time datetime="2026-12-14T00:05:48+08:00">2026-12-14</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-code" data-i18n="updates.code.title">Find functions, follow references and debug</h4>
-                <p data-i18n="updates.code.description" data-i18n-inline>The agent can search keywords and functions with <code>code_search</code>, find code structure with <code>ast_grep</code>, query definitions and references, and debug Node programs.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.code.note">LSP code analysis requires an existing language server; tools are not installed or run automatically in the background.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-scheduled"><div class="update-meta"><time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time></div>
+              <div class="update-card"><span id="update-agents"></span><p class="update-module" data-i18n="updates.module.automation">Automation</p><h4 id="update-scheduled" data-i18n="updates.scheduled.title">Schedule reminders in your session</h4><p data-i18n="updates.scheduled.description">Ask the agent to schedule one-off or recurring prompts, and view or cancel them as needed.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.scheduled.note" data-i18n-inline>Schedule with <code>CronCreate</code>, view with <code>CronList</code> and cancel with <code>CronDelete</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-distribution">
-              <div class="update-meta">
-                <time datetime="2026-12-13T12:58:53+08:00">2026-12-13</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.install">Install &amp; update</p>
-                <h4 id="update-distribution" data-i18n="updates.distribution.title">Install and update with one command</h4>
-                <p data-i18n="updates.distribution.description" data-i18n-inline>Install Axum with <code>npm</code>, then run <code>axum update</code> to get the latest improvements.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-desktop"><div class="update-meta"><span id="updates-0-1-30"></span><time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time><span class="update-status" data-i18n="updates.development">In development</span></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.desktop">Desktop</p><h4 id="update-desktop" data-i18n="updates.desktop.title">Bring terminal work into a window</h4><p data-i18n="updates.desktop.description">The desktop entry reuses terminal models, sessions and commands, with interactive output in a window.</p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-performance">
-              <div class="update-meta">
-                <time datetime="2026-12-13T00:14:22+08:00">2026-12-13</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.performance">Performance</p>
-                <h4 id="update-performance" data-i18n="updates.performance.title">Less repeated work at startup and between tasks</h4>
-                <p data-i18n="updates.performance.description">Reuses unchanged extensions and supported WebSocket connections, and avoids repeated file scans, without reconfiguration.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-workspace"><div class="update-meta"><time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web settings</p><h4 id="update-workspace" data-i18n="updates.workspace.title">Manage past work in the browser</h4><p data-i18n="updates.workspace.description">Search, read and manage history in a local web page, and configure retry behavior.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workspace.note" data-i18n-inline>Manage history with <code>axum web</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-status">
-              <div class="update-meta"><span id="updates-0-1-31"></span>
-                <time datetime="2026-12-09T13:24:21+08:00">2026-12-09</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
-                <h4 id="update-status" data-i18n="updates.status.title">See your model and connection at a glance</h4>
-                <p data-i18n="updates.status.description" data-i18n-inline>The status bar shows model, context usage and connection. Responses streams by default; choose WebSocket in <code>axum web</code> if supported, with Fast and balance shown only for supported providers.</p>
-              </div>
-            </article>
-            <span id="update-agents" hidden></span>
-            <article class="update-item" aria-labelledby="update-scheduled">
-              <div class="update-meta">
-                <time datetime="2026-12-05T21:45:15+08:00">2026-12-05</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.automation">Automation</p>
-                <h4 id="update-scheduled" data-i18n="updates.scheduled.title">Schedule reminders within your session</h4>
-                <p data-i18n="updates.scheduled.description" data-i18n-inline>Ask the agent to schedule one-off or recurring prompts with <code>CronCreate</code>, view them with <code>CronList</code> and cancel with <code>CronDelete</code>.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.scheduled.note">Keep the Axum session running to schedule prompts; recurring tasks expire after seven days, and closing Axum stops scheduling.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-desktop">
-              <div class="update-meta"><span id="updates-0-1-30"></span>
-                <time datetime="2026-12-05T13:22:28+08:00">2026-12-05</time>
-                <span class="update-status" data-i18n="updates.development">In development</span>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.desktop">Desktop</p>
-                <h4 id="update-desktop" data-i18n="updates.desktop.title">Bring terminal work into a window</h4>
-                <p data-i18n="updates.desktop.description">The MyGo desktop entry reuses terminal models, sessions and commands, with a Pi panel for interactive output.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.desktop.note">Requires a source build; a standalone desktop installer is not provided. Check native-window compatibility in your target environment.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-workspace">
-              <div class="update-meta">
-                <time datetime="2026-12-04T18:20:51+08:00">2026-12-04</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-workspace" data-i18n="updates.workspace.title">Find and manage past work in the browser</h4>
-                <p data-i18n="updates.workspace.description" data-i18n-inline>In <code>axum web</code>, search, read and manage history or configure retry behavior.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.workspace.note">Automatic retries are off by default.</span></p>
-              </div>
-            </article>
-            <article class="update-item" aria-labelledby="update-backup">
-              <div class="update-meta">
-                <time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-backup" data-i18n="updates.backup.title">Back up your settings and history</h4>
-                <p data-i18n="updates.backup.description" data-i18n-inline>Use Import / Export in <code>axum web</code> to back up providers and prompt history; selected sessions can be included too.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.backup.note">Import replaces matching records. Backups may contain API keys, so do not share them publicly.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-backup"><div class="update-meta"><time datetime="2026-12-04T08:05:20+08:00">2026-12-04</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web settings</p><h4 id="update-backup" data-i18n="updates.backup.title">Back up settings and history</h4><p data-i18n="updates.backup.description">Back up providers, prompt history and selected sessions from Import / Export to make migration easier.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.backup.note" data-i18n-inline>Run <code>axum web</code> and open Import / Export.</span></p></div>
             </article>
           </div>
         </details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-2026-11" data-period="2026-11">
-          <summary class="update-release-heading update-summary"><time datetime="2026-11">2026-11</time><span data-i18n="updates.history">Earlier updates</span></summary>
-          <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-pet">
-              <div class="update-meta">
-                <time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.desktop">Desktop</p>
-                <h4 id="update-pet" data-i18n="updates.pet.title">A companion only when you want one</h4>
-                <p data-i18n="updates.pet.description" data-i18n-inline>Open the companion with <code>/pet</code> in a supported interactive terminal. It is hidden by default and optional, leaving normal coding unchanged.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.pet.note">Availability depends on your platform and window environment.</span></p>
-              </div>
+        <details class="update-release" id="updates-2026-11" data-period="2026-11"><summary class="update-release-heading update-summary"><time datetime="2026-11">2026-11</time><span data-i18n="updates.history">Earlier updates</span></summary><div class="update-entries">
+            <article class="update-item" aria-labelledby="update-pet"><div class="update-meta"><time datetime="2026-11-19T11:37:21+08:00">2026-11-19</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.desktop">Desktop</p><h4 id="update-pet" data-i18n="updates.pet.title">A companion when you want one</h4><p data-i18n="updates.pet.description">The optional companion starts hidden and opens on demand without interrupting coding.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.pet.note" data-i18n-inline>Open with <code>/pet</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-extensions">
-              <div class="update-meta"><span id="updates-0-1-29"></span>
-                <time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.extensions">Extensions</p>
-                <h4 id="update-extensions" data-i18n="updates.extensions.title">Add extensions when you need more tools</h4>
-                <p data-i18n="updates.extensions.description" data-i18n-inline>Add user extensions with <code>axum install &lt;pkg&gt;</code> and remove them with <code>axum uninstall &lt;pkg&gt;</code>. The updated list loads on the next startup.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.extensions.note">Compatibility depends on each extension’s runtime support.</span></p>
-              </div>
+            <article class="update-item" aria-labelledby="update-extensions"><div class="update-meta"><span id="updates-0-1-29"></span><time datetime="2026-11-18T08:15:04+08:00">2026-11-18</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-extensions" data-i18n="updates.extensions.title">Add extensions when needed</h4><p data-i18n="updates.extensions.description">Add or remove user extensions to fit your project and keep control over your tools.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.extensions.note" data-i18n-inline>Add with <code>axum install &lt;pkg&gt;</code> and remove with <code>axum uninstall &lt;pkg&gt;</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-rules">
-              <div class="update-meta">
-                <time datetime="2026-11-17T21:38:20+08:00">2026-11-17</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.webConfig">Web settings</p>
-                <h4 id="update-rules" data-i18n="updates.rules.title">Change your rules without restarting</h4>
-                <p data-i18n="updates.rules.description" data-i18n-inline>Save <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code> in <code>axum web</code>; the next model request, including continuations after tools, reads the new rules. Requests already sent are unchanged; trust and priority remain.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-rules"><div class="update-meta"><time datetime="2026-11-17T21:38:20+08:00">2026-11-17</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web settings</p><h4 id="update-rules" data-i18n="updates.rules.title">Change rules and keep working</h4><p data-i18n="updates.rules.description">Saved system rules apply to the next request without rewriting requests already sent.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.rules.note" data-i18n-inline>Save <code>SYSTEM.md</code> / <code>APPEND_SYSTEM.md</code> in <code>axum web</code>.</span></p></div>
             </article>
-          </div>
-        </details>
+        </div></details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-2026-10" data-period="2026-10">
-          <summary class="update-release-heading update-summary"><time datetime="2026-10">2026-10</time><span data-i18n="updates.history">Earlier updates</span></summary>
-          <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-remote">
-              <div class="update-meta"><span id="updates-0-1-28"></span>
-                <time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.remote">Remote</p>
-                <h4 id="update-remote" data-i18n="updates.remote.title">Optional: connect your current session to WeChat</h4>
-                <p data-i18n="updates.remote.description" data-i18n-inline>After configuring OpenClaw and its WeChat plugin, bind the current session with <code>/remote on</code> and unbind with <code>/remote off</code>.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.remote.note">Off by default; extra setup and authentication are required. Check compatibility with your WeChat channel before enabling it.</span></p>
-              </div>
+        <details class="update-release" id="updates-2026-10" data-period="2026-10"><summary class="update-release-heading update-summary"><time datetime="2026-10">2026-10</time><span data-i18n="updates.history">Earlier updates</span></summary><div class="update-entries">
+            <article class="update-item" aria-labelledby="update-remote"><div class="update-meta"><span id="updates-0-1-28"></span><time datetime="2026-10-27T08:44:38+08:00">2026-10-27</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.remote">Remote</p><h4 id="update-remote" data-i18n="updates.remote.title">Optional: connect your session to WeChat</h4><p data-i18n="updates.remote.description">After channel setup, bind the current session to WeChat and disconnect when needed.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.remote.note" data-i18n-inline>Bind with <code>/remote on</code> and unbind with <code>/remote off</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-mcp">
-              <div class="update-meta"><span id="updates-0-1-25"></span>
-                <time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.mcp">MCP</p>
-                <h4 id="update-mcp" data-i18n="updates.mcp.title">Connect the tools you already use</h4>
-                <p data-i18n="updates.mcp.description" data-i18n-inline>Connect external tools with <code>axum mcp add</code>, list with <code>axum mcp list</code>, remove with <code>axum mcp remove &lt;name&gt;</code> and check connections with <code>/mcp</code> in a session; no adapter extension is needed.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-mcp"><div class="update-meta"><span id="updates-0-1-25"></span><time datetime="2026-10-02T01:22:00+08:00">2026-10-02</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-mcp" data-i18n="updates.mcp.title">Connect your existing tools</h4><p data-i18n="updates.mcp.description">Connect the external tools your project needs and check them in-session with less setup.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.mcp.note" data-i18n-inline>Connect with <code>axum mcp add</code> and check with <code>/mcp</code>.</span></p></div>
             </article>
-          </div>
-        </details>
+        </div></details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-2026-09" data-period="2026-09">
-          <summary class="update-release-heading update-summary"><time datetime="2026-09">2026-09</time><span data-i18n="updates.history">Earlier updates</span></summary>
-          <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-memory">
-              <div class="update-meta"><span id="updates-0-1-13"></span>
-                <time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.memory">Memory</p>
-                <h4 id="update-memory" data-i18n="updates.memory.title">Keep project context between conversations</h4>
-                <p data-i18n="updates.memory.description" data-i18n-inline>Save rules or preferences with <code>/memory save</code>, find with <code>/memory find</code> and recall with <code>/memory recall</code>. Local memories persist across sessions, including on Android/Termux.</p>
-              </div>
+        <details class="update-release" id="updates-2026-09" data-period="2026-09"><summary class="update-release-heading update-summary"><time datetime="2026-09">2026-09</time><span data-i18n="updates.history">Earlier updates</span></summary><div class="update-entries">
+            <article class="update-item" aria-labelledby="update-memory"><div class="update-meta"><span id="updates-0-1-13"></span><time datetime="2026-09-13T03:42:36+08:00">2026-09-13</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.memory">Memory</p><h4 id="update-memory" data-i18n="updates.memory.title">Keep project context between sessions</h4><p data-i18n="updates.memory.description">Save project rules and preferences to recall in later conversations without repeating yourself.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.memory.note" data-i18n-inline>Save with <code>/memory save</code>, find with <code>/memory find</code> and recall with <code>/memory recall</code>.</span></p></div>
             </article>
-            <article class="update-item" aria-labelledby="update-todo">
-              <div class="update-meta"><span id="updates-0-1-12"></span>
-                <time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.planning">Planning</p>
-                <h4 id="update-todo" data-i18n="updates.todo.title">See which step your task has reached</h4>
-                <p data-i18n="updates.todo.description">The agent records pending, active and completed items with Todo in the terminal progress panel; the list shows recorded progress without executing tasks itself.</p>
-              </div>
+            <article class="update-item" aria-labelledby="update-todo"><div class="update-meta"><span id="updates-0-1-12"></span><time datetime="2026-09-08T22:14:46+08:00">2026-09-08</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.planning">Planning</p><h4 id="update-todo" data-i18n="updates.todo.title">See task progress as it happens</h4><p data-i18n="updates.todo.description">The terminal panel shows recorded pending, active and completed work so you can follow progress.</p></div>
             </article>
-          </div>
-        </details>
+        </div></details>
         <svg class="update-turn" viewBox="0 0 16 32" preserveAspectRatio="none" aria-hidden="true"><use href="#updates-rail-bend"/></svg>
-        <details class="update-release" id="updates-2026-08" data-period="2026-08">
-          <summary class="update-release-heading update-summary"><time datetime="2026-08">2026-08</time><span data-i18n="updates.history">Earlier updates</span></summary>
-          <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-webtools">
-              <div class="update-meta"><span id="updates-0-1-7"></span>
-                <time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time>
-              </div>
-              <div class="update-card">
-                <p class="update-module" data-i18n="updates.module.tools">Tools</p>
-                <h4 id="update-webtools" data-i18n="updates.webtools.title">Look up sources without leaving your task</h4>
-                <p data-i18n="updates.webtools.description">The agent can search the web, read pages and organize findings with sources when needed. Ask for a search or source check in your prompt.</p>
-                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.webtools.note">Access depends on available search services and connectivity; it does not continuously monitor pages.</span></p>
-              </div>
+        <details class="update-release" id="updates-2026-08" data-period="2026-08"><summary class="update-release-heading update-summary"><time datetime="2026-08">2026-08</time><span data-i18n="updates.history">Earlier updates</span></summary><div class="update-entries">
+            <article class="update-item" aria-labelledby="update-webtools"><div class="update-meta"><span id="updates-0-1-7"></span><time datetime="2026-08-25T10:13:58+08:00">2026-08-25</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-webtools" data-i18n="updates.webtools.title">Find sources without leaving your task</h4><p data-i18n="updates.webtools.description">Search the web, read pages and organize findings with sources to check facts as needed.</p></div>
             </article>
-          </div>
-        </details>
+        </div></details>
       </div>
     </section>
     <section id="toolkit" class="toolkit-section wrap" aria-labelledby="toolkit-title"><div class="section-heading"><p class="eyebrow" data-i18n="toolkit.eyebrow">Little tools. Big possibilities.</p><h2 id="toolkit-title"><span data-i18n="toolkit.first">The handy things,</span><br><span data-i18n="toolkit.second">already thought through.</span></h2></div><div class="toolkit-grid">
-      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">Find your next step</h3><p><span data-i18n="tool.plan.before">Use </span><code>/plan</code><span data-i18n="tool.plan.after"> to plan read-only, then implement after approval.</span></p><p data-i18n="tool.plan.template">/plan uses only the bundled template and asks for complete, plain-language expected outcomes, without titles, implementation steps or test lists. Omit no requirement, add no scope, and preserve exact outcome text when supplied. Clarify material ambiguity first; answers do not approve implementation. Read-only research and explicit approval are unchanged. Reopen after updating.</p><p data-i18n="tool.plan.readonly">Planning allows read-only code search, AST queries and in-memory previews, LSP and research without mistaking queries for implementation. Writes and potentially writing actions still need approval. Use existing tools and reopen after updating.</p></article>
+      <article><span class="tool-symbol">↗</span><h3 data-i18n="tool.plan.title">Find your next step</h3><p><span data-i18n="tool.plan.before">Use </span><code>/plan</code><span data-i18n="tool.plan.after"> to plan read-only, then implement after approval.</span></p></article>
       <article><span class="tool-symbol">✳</span><h3 data-i18n="tool.memory.title">Keep the context</h3><p><span data-i18n="tool.memory.before">Use </span><code>/memory</code><span data-i18n="tool.memory.after"> to carry project context across sessions.</span></p></article>
       <article><span class="tool-symbol">⌕</span><h3 data-i18n="tool.web.title">Look it up</h3><p data-i18n="tool.web.description">Search, extract pages and organize findings. Web tools are right at hand.</p></article>
       <article><span class="tool-symbol">⌘</span><h3 data-i18n="tool.mcp.title">Connect your tools</h3><p><span data-i18n="tool.mcp.before">Use </span><code>axum mcp add</code><span data-i18n="tool.mcp.after"> to connect the MCP services your project needs.</span></p></article>
-      <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">See what is happening</h3><p data-i18n="tool.todo.description">In the latest development build, Todo and Updated Plan show progress above the editor without duplicate plan-status output. /todo still views or edits the list; tracking does not approve implementation. Reopen the session after updating.</p></article>
-      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">Configure without digging</h3><p data-i18n="tool.config.description">Manage providers, retries, prompts and global Hooks locally. Advanced settings, rules and list actions expand on demand, with workspace AGENTS.md editing and separate drafts. Markdown rule editing and references are supported; Responses cache hits remain provider-controlled. Saving does not automatically reload running sessions.</p><p data-i18n="tool.config.history">In the latest development build, More actions in Prompt History opens by default, including project and global entry controls; it can still be collapsed. Global prompts do not repeat in project history or backups and still require individual deletion.</p></article>
-      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">Find where to make the change</h3><p data-i18n="tool.code.description">Keyword discovery, JS/TS structure, definitions and references have matching code-search, AST and LSP guidance without naming tools. Node debugging remains available as needed. Tools do not run automatically in the background; LSP uses an existing server, with text or supported AST queries when unavailable.</p></article>
+      <article><span class="tool-symbol">☷</span><h3 data-i18n="tool.todo.title">See what is happening</h3><p data-i18n="tool.todo.description">See pending, active and completed work at a glance, and know where your task stands.</p></article>
+      <article><span class="tool-symbol">⌁</span><h3 data-i18n="tool.config.title">Configure without digging</h3><p data-i18n="tool.config.description">Manage models, prompts, project rules and automation in a local web page, and make the workflow your own.</p></article>
+      <article><span class="tool-symbol">⌗</span><h3 data-i18n="tool.code.title">Find where to make the change</h3><p data-i18n="tool.code.description">Find functions by keyword, follow references to understand the code, and use breakpoints to track down problems.</p></article>
     </div></section>
     <section id="start" class="start-section" aria-labelledby="start-title"><div class="wrap start-inner"><img class="start-buddy" src="../assets/buddy.svg" width="100" height="110" alt="Your Axum partner is ready" data-i18n-alt="start.buddy"><p class="eyebrow" data-i18n="start.eyebrow">Your next good idea starts here</p><h2 id="start-title" data-i18n="start.title">All right. Let’s make.</h2><p class="start-description" data-i18n="start.description">Install your partner. Open a terminal. We’ll do the rest together.</p>
       <div class="install-box"><div class="install-tabs" role="tablist" aria-label="Choose your platform" data-i18n-aria-label="install.label" data-tablist><button type="button" id="install-desktop" role="tab" aria-selected="true" aria-controls="install-panel" data-platform="desktop">macOS / Linux</button><button type="button" id="install-windows" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="windows">Windows</button><button type="button" id="install-android" role="tab" aria-selected="false" aria-controls="install-panel" tabindex="-1" data-platform="android">Android</button></div>
       <div id="install-panel" role="tabpanel" aria-labelledby="install-desktop" tabindex="0"><p id="platform-guide" class="install-guide">Install in your terminal. Requires Node.js ≥ 22.19.0 and npm ≥ 9.</p><div class="install-command"><span class="command-dollar" aria-hidden="true">$</span><code id="install-command">npm install -g https://sakurabytecore.github.io/AxumAgent/downloads/axum-latest.tgz</code><button type="button" id="copy-install" class="icon-button" aria-label="Copy installation command" title="Copy installation command" hidden><svg class="icon"><use href="#icon-copy"/></svg></button></div><div class="install-next"><span><span data-i18n="install.next">Then run </span><code>axum</code></span><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" id="platform-help">Get Node.js ↗</a></div><p id="copy-status" class="copy-status" role="status"></p></div></div>
-      <p class="update-guide"><span data-i18n="update.latest.before">Later, run </span><code>axum update</code><span data-i18n="update.latest.after"> to get the latest updates.</span><br><span data-i18n="update.note">If an old updater fails, rerun the install command above.</span></p>
-      <p class="start-footnote" data-i18n="start.startupNote" data-i18n-inline>The latest updates fix initial typing stalls in <code>axum code</code>: startup no longer scans the entire file-edit history database, and syntax grammars load in small steps. File validation, undo and highlighting remain unchanged. Run <code>axum update</code>, then reopen your session; no cache clearing or configuration changes are needed.</p>
-      <p class="start-footnote" data-i18n="start.replyHighlightNote" data-i18n-inline>In the latest development build, terminal replies support richer highlighting: <code>&lt;mark&gt;…&lt;/mark&gt;</code> adds an amber tint, inline code has its own background, and fenced code uses muted syntax colors. Custom themes keep their code-block colors; run <code>axum update</code>, then reopen <code>axum code</code>.</p>
-      <p class="start-footnote" data-i18n="start.requestTimeoutNote" data-i18n-inline>The latest development build makes long requests more reliable: SDK timeouts bound the wait for headers, each interrupted reply gets one automatic continuation, and switching or closing sessions discards old recovery. The default limit remains 10 consecutive continuations; cancellation, authentication, permission and hard quota failures stay stopped. Run <code>axum update</code> and reopen the session. Upstream outages may still need intervention.</p>
-      <p class="start-footnote" data-i18n="start.contextNote" data-i18n-inline>Compaction no longer leaves stale usage on screen. In the latest development build, empty sessions start at <code>100%</code> remaining in Codex and <code>0%</code> used in Classic. Unknown usage after <code>/compact</code> still shows <code>—%</code> until the next response.</p>
-      <p class="start-footnote" data-i18n="start.providerSaveNote">In the latest development build, the saved Web default model and reasoning level apply when axum code starts or you open a session with /new or /resume. Old model listings or history do not override the new selection. Explicit --provider / --model / --thinking arguments take priority; saving does not switch running sessions or rewrite history.</p>
-      <p class="start-footnote" data-i18n="start.statusNote" data-i18n-inline>In the latest development build, <code>npm run code</code> and <code>axum code</code> never display token throughput (<code>t/s</code>) in Codex or Classic. Compact Codex layouts center the first row and show the model before the balance; wide layouts show balance above and model below. Balance requires provider support. Reopen the session after updating.</p>
-      <p class="start-footnote" data-i18n="start.responsiveStatusNote" data-i18n-inline>The bottom status bar adapts to terminal columns on phones and computers: narrow layouts shorten long names and hide secondary fields as needed, prioritizing model and context remaining. Wide layouts keep cost and context aligned. Widening restores the full display; Classic keeps its layout without token throughput. Run <code>axum update</code>, then reopen <code>npm run code</code> or <code>axum code</code>.</p>
-      <p class="start-footnote" data-i18n="start.toolCallNote" data-i18n-inline>Experimental: tool calls follow Codex more closely, with shell headings for running, completed and failed calls, a <code>└</code> result marker and four-column indentation. Unknown tools show compact arguments: click to expand, then click again to collapse. Task summaries and tool results expand independently; the full question and final reply stay visible, with failure, abort and confirmation-waiting protections unchanged. Reopen <code>axum code</code> or <code>npm run code</code> after updating. Real PTY checks passed; physical-screen and system-clipboard validation is pending.</p>
-      <p class="start-footnote" data-i18n="start.directToolsNote" data-i18n-inline>Describe your task directly in <code>axum code</code> and use available tools. Code analysis, planning and custom prompt templates remain. Run <code>axum update</code> and reopen the session.</p>
+      <p class="update-guide"><span data-i18n="update.latest.before">Later, run </span><code>axum update</code><span data-i18n="update.latest.after"> to get the latest artifacts.</span></p>
       <p class="start-footnote"><span data-i18n="start.note.before">Ready to choose a model? Run </span><code>axum web</code><span data-i18n="start.note.after"> and add your provider.</span><br><a data-doc-link="start" href="https://github.com/SakuraByteCore/AxumAgent/blob/main/README.md#quick-start" target="_blank" rel="noopener noreferrer" data-i18n="start.guide">Full installation guide ↗</a></p>
     </div></section>
   </main>
