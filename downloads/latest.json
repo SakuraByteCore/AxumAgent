@@ -2,8 +2,8 @@
   "name": "main",
   "file": "axum-latest.tgz",
   "version": "0.1.33",
-  "commit": "eec563592f0a81f857a5f1a66ab2fd82654f9af7",
-  "sha256": "45b71479d5c8dd9c7e72f051dc4b5bfe274a4675ad682488a6a2740cb3b74a20",
-  "bytes": 4033367,
+  "commit": "a4bef59135dd1134907b0cf7ea8d99761658760b",
+  "sha256": "c6f4f1ff7b575762cce568ec0fd41f8b56a56b5996f87375a4c8b98fa7875a19",
+  "bytes": 4033446,
   "format": "axum-built-v1"
 }

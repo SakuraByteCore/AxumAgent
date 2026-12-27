@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=185e17a753f4">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=dece297d26e5" defer></script>
+  <script src="./i18n.js?v=a9a0bbd6ed0e" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -128,11 +128,11 @@
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
             <article class="update-item" aria-labelledby="update-dynamicAgents">
-              <div class="update-meta"><time datetime="2026-12-27T11:28:09+08:00">2026-12-27</time></div>
+              <div class="update-meta"><time datetime="2026-12-27T12:16:21+08:00">2026-12-27</time></div>
               <div class="update-card">
                 <p class="update-module" data-i18n="updates.module.terminal">终端</p>
                 <h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">按任务需要决定并行</h4>
-                <p data-i18n="updates.dynamicAgents.description">直接描述目标，系统结合会话中的实际耗时与用量，选择是否拆分、拆多细、并行多少。短任务留在主线程，独立工作按需并行，结果自动返回。</p>
+                <p data-i18n="updates.dynamicAgents.description">直接描述目标，系统结合会话中的实际耗时与用量，选择是否拆分、拆多细、并行多少。短任务留在主线程，独立工作按选定的并行数量执行，结果自动返回。</p>
                 <p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>运行 <code>axum update</code> 后重开 <code>axum code</code>，使用已配置的模型与提供商。子代理沿用父线程审批，写入需独占范围，检查命令逐字匹配；依赖工作经父线程核查并接受后开始。缺少样本或无净收益时留在主线程，未来耗时和费用是估算。等待超时仅结束观察；中断、新输入、模型或会话切换及退出取消所拥有工作，不重放副作用。</span></p>
               </div>
             </article>
