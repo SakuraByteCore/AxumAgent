@@ -107,23 +107,23 @@ In the terminal editor, `Alt+O` improves the unsent draft. Clear intent is rewri
 
 When a Responses session encounters `invalid_encrypted_content`, it removes the rejected encrypted reasoning items from the request and retries once, preserving user instructions and completed tool results without rewriting session history. Both HTTP and WebSocket are supported; explicit cancellation never triggers recovery. Other timeouts, rate limits and service failures still follow the existing retry settings and are not guaranteed to recover automatically.
 
-Available in 0.1.33: after `/compact`, unknown context usage is shown as `—%` until the next model response supplies usage. Codex shows context remaining; Classic shows context used. The old percentage is cleared immediately.
+After `/compact`, the context indicator shows `—%` until the next model response supplies usage. The default layout shows context remaining; Classic shows context used.
 
-In the latest development build, a new empty `axum code` session starts at `100%` context remaining in Codex and `0%` context used in Classic. Sessions with history and unknown usage still show `—%`.
+A new empty `axum code` session starts at `100%` context remaining in the default layout and `0%` context used in Classic. Sessions with history and unknown usage show `—%`.
 
-In the latest development build, `npm run code` and `axum code` never display token throughput (`t/s`), including measured rates, in Codex or Classic layouts. The compact Codex status bar centers its first row horizontally and shows the model before the balance; wide layouts show the balance on the main row and the model below. The second row keeps its existing alignment. Balance requires provider support. Reopen the session after updating.
+Neither layout shows token throughput (`t/s`). The compact default status bar centers its first row and shows the model before the balance. Wide layouts show the balance on the main row and the model below. Balance requires provider support.
 
 The bottom status bar adapts to terminal columns on phones and computers. Narrow layouts shorten long model and branch names before hiding secondary fields, prioritizing the model and context remaining. Wide layouts retain aligned cost and context metrics even with long names. Widening the window restores the full display without changing model or session data. Applies to `npm run code` and `axum code`; Classic keeps its layout without token throughput.
 
-The default Codex-style input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. The always-visible prompt polishing icon is removed; `Alt+O` still polishes the draft, and the bottom-right stop icon remains while optimizing. Text, completions and shortcuts are unchanged; classic keeps its borders and UA label. Run `axum update` and reopen `axum code` to apply the change.
+The default input is a full-width gray panel with one blank row above and below the draft. Empty or single-line input fills three rows; multiline input grows with the draft. `Alt+O` polishes the draft, and the bottom-right stop icon appears while polishing. The Classic layout retains its borders and UA label.
 
 ### Task output (experimental)
 
 Successful terminal tasks fold only the intermediate work, keeping the full question and final reply visible. Click the summary between them to expand or hide the work; it retains status and duration. Tasks without intermediate content or an identifiable final reply do not auto-fold. Running, failed, aborted and confirmation-waiting work stays expanded; manually expanded tasks stay open across later updates and same-process session re-entry. Legacy records without reliable completion metadata stay expanded. No output or model context is deleted.
 
-Tool calls now follow Codex more closely: shell headings use `Running` / `Ran`, with `Failed` for errors. The first result line starts with `└`, with four-column continuation indentation, without stacked status labels or a blank line before output. Unknown tools show compact arguments by default; expanding retains the full arguments and result. Specialized diffs, self-rendered tools, images, timing and full-output notices remain available. Click a task summary to expand intermediate work, then click the same summary again to collapse it. Clicking a tool result only toggles that tool, not the whole task. The full question, final reply and failure/abort/confirmation protections are unchanged. Isolated SDK and real PTY checks passed; physical-screen and system-clipboard validation is pending. Run `axum update`, then reopen `axum code` or `npm run code` to load the display; running sessions do not hot-reload it.
+Shell calls show `Running` and `Ran` in the terminal. While a command runs, its output is available in expanded tool details; successful output appears when the command finishes. Failed calls do not clutter the default transcript. Press `Ctrl+O` to inspect the original failure details, and again to hide them. A failed call does not by itself mark the whole task as failed. The assistant handles routine tool errors and tells you what remains blocked and whether you need to act. Questions, final replies, confirmation prompts and abort notices remain visible. Click a task summary to show or hide intermediate work; clicking a tool only toggles that tool.
 
-0.1.33 includes these experimental task-output improvements. The browser `axum chat` command remains removed. Use `axum update` to update, `axum code` for tasks and `axum web` for workspace settings; existing sessions and configuration are preserved. Real-terminal validation is still pending.
+Run `axum update`, then reopen `axum code` to load display changes. Existing sessions and configuration are preserved.
 
 ### Task reminders
 
@@ -195,7 +195,7 @@ In the latest development build, `todo` and `update_plan` show progress only in 
 
 This records progress only: it does not execute tasks or approve a proposal. It does not add model requests by itself.
 
-Available in 0.1.33: terminal displays for `todo` and `update_plan` follow Codex, with □ for pending steps, a bold active step, and dimmed, struck-through ✔ completed steps. Wrapped lines stay aligned; long lists prioritize current work, and `/todo` still shows the full list. Tool calls also avoid repeated parsing and data copies while retaining permission checks and live configuration changes.
+Terminal checklists show □ for pending steps, a bold active step, and dimmed, struck-through ✔ completed steps. Wrapped lines stay aligned; long lists prioritize current work, and `/todo` still shows the full list. Tool calls avoid repeated parsing and data copies while retaining permission checks and live configuration changes.
 
 ## Plan Mode
 

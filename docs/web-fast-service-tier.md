@@ -4,7 +4,7 @@ Run `axum web`, open **Provider → Preferences → Fast service tier**, and sav
 
 ## Terminal status
 
-The built-in `/fast` command has been removed. Use the Web settings to change the tier. In the wide Codex status layout, the active model's `Off`, `Fast`, or `Ultrafast` label appears under `SPEED`. In the compact layout, the User-Agent and tier share the main status row when all fields fit. Otherwise, the User-Agent moves to the left of the second row and the tier moves to the right. The tier is hidden if it cannot fit beside the full User-Agent. The label follows the active model even if the thinking level is hidden. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle.
+The built-in `/fast` command has been removed. Use the Web settings to change the tier. In the wide status layout, the active model's `Off`, `Fast`, or `Ultrafast` label appears under `SPEED`. In the compact layout, the User-Agent and tier share the main status row when all fields fit. Otherwise, the User-Agent moves to the left of the second row and the tier moves to the right. The tier is hidden if it cannot fit beside the full User-Agent. The label follows the active model even if the thinking level is hidden. When the Web settings and terminal share an agent directory, a saved tier updates the status bar automatically, even while the terminal is idle.
 
 ## Implementation
 
@@ -30,7 +30,7 @@ Follow-up: the uncommitted status-bar change prefixed the Off label with `Fast:`
 
 ### Automatic refresh while idle
 
-The uncommitted terminal status implementation only reread the tier during rendering. The earlier check resized the window, so it missed that an idle terminal could stay on the old tier after a successful Web save. The Codex bar now watches `axum.json` in the shared agent directory and queues a redraw. Watching the directory survives atomic replacement; if the watch cannot start, a 250 ms file poll takes over. The session releases the watch on shutdown.
+The uncommitted terminal status implementation only reread the tier during rendering. The earlier check resized the window, so it missed that an idle terminal could stay on the old tier after a successful Web save. The status bar now watches `axum.json` in the shared agent directory and queues a redraw. Watching the directory survives atomic replacement; if the watch cannot start, a 250 ms file poll takes over. The session releases the watch on shutdown.
 
 On Termux, the baseline stayed on `Off` for the full 1.2-second observation after a Web save to `Fast`; resizing showed the saved tier. With the fix, the same idle terminal updated after each Web save (`Off` → `Fast` → `Ultrafast` → `Off`) and after file replacement and subsequent writes, without input or resize. The six redraws were observed 33–39 ms after saving, with quota and UA columns unchanged. The 81 targeted checks passed, covering watcher cleanup, fallback when the directory is absent at startup, and SDK tier injection. The full suite and live providers were not tested.
 
@@ -42,9 +42,9 @@ The status bar uses the active Pi theme's `muted`, `success`, and `accent` color
 
 ### Previous tier placement beside thinking
 
-The Codex renderer adds the tier only after the existing status labels have been fitted. The tier goes beside the thinking level without changing the metrics row or the saved settings.
+The status renderer adds the tier only after the existing status labels have been fitted. The tier goes beside the thinking level without changing the metrics row or the saved settings.
 
-On Termux, an isolated `axum code` session with a local quota fixture showed `high · Off`, `high · Fast`, and `high · Ultrafast` after config changes while idle. At 30 columns it kept the model and context labels; restoring 100 columns restored the tier. All 89 targeted status-bar, quota, history, and Fast tier tests passed. No live provider or other platform was tested. To roll back the placement, revert the Codex renderer and its layout assertions; no configuration migration is needed.
+On Termux, an isolated `axum code` session with a local quota fixture showed `high · Off`, `high · Fast`, and `high · Ultrafast` after config changes while idle. At 30 columns it kept the model and context labels; restoring 100 columns restored the tier. All 89 targeted status-bar, quota, history, and Fast tier tests passed. No live provider or other platform was tested. To roll back the placement, revert the status renderer change and its layout assertions; no configuration migration is needed.
 
 To roll back only this terminal change, revert the command removal, read-only bridge, and status-bar changes together. No configuration migration is required.
 
