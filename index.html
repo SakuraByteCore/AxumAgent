@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=185e17a753f4">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=a1cbaba6fbd8" defer></script>
+  <script src="./i18n.js?v=0e5b322ecfa8" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,8 +129,8 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T23:07:57+08:00">2026-12-27</time></div>
-              <div class="update-card"><span id="update-resultDelivery"></span><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">子任务协作更稳，收尾更简洁</h4><p data-i18n="updates.dynamicAgents.description">子任务分担独立修改和资料整理，全任务与失败原因可查。已领取、接受或关闭的结果不再重复触发回复，未领取结果集中回传；排队和预算判断更准确，未确认成果有覆盖保护，长结果提示截断。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>在交互式 <code>axum code</code> 中输入 <code>/subagents</code> 查看全部任务及原因。</span></p></div>
+            <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T23:37:08+08:00">2026-12-27</time></div>
+              <div class="update-card"><span id="update-resultDelivery"></span><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><span id="update-subagentsSwitch"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">子任务按需开启，协作收尾更清楚</h4><p data-i18n="updates.dynamicAgents.description">Web 设置新增子代理开关，默认关闭；普通编码与分析照常使用。开启后可分担独立修改和资料整理，查看全部任务与失败原因；已领取结果不再重复触发回复，未领取结果集中回传，未确认成果避免被后续子任务覆盖。关闭后阻止新委派，过期结果不自动回复；取消保留已完成改动。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>在 <code>axum web</code> 设置中开启并保存，用 <code>/reload</code> 加载；<code>/subagents</code> 查看任务。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-uiToday"><div class="update-meta"><time datetime="2026-12-27T22:32:34+08:00">2026-12-27</time></div>
               <div class="update-card"><span id="update-readInsert"></span><span id="update-promptCorner"></span><span id="update-searchPaths"></span><p class="update-module" data-i18n="updates.module.tools">工具</p><h4 id="update-uiToday" data-i18n="updates.uiToday.title">读取、编辑与任务状态更清楚</h4><p data-i18n="updates.uiToday.description">项目外的已知文件选用合适的读取工具，空文件提示与长行翻页更准确。插入保留原文和重复行，显示位置、方向与新增行数；外部改动或状态保存失败时给出重试提示并保留文件。输入框移除常驻润色图标；任务结束、失败或停止时，待办图标立即停转并保留清单，继续执行后再恢复。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.uiToday.note" data-i18n-inline>用 <kbd>Alt+O</kbd> 润色，<kbd>Esc</kbd> 取消。</span></p></div>
