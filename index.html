@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=185e17a753f4">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=0e5b322ecfa8" defer></script>
+  <script src="./i18n.js?v=c6c2784cc13c" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,6 +129,9 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-grepRecovery"><div class="update-meta"><time datetime="2026-12-28T00:12:03+08:00">2026-12-28</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">工具</p><h4 id="update-grepRecovery" data-i18n="updates.grepRecovery.title">搜索不再被空筛选条件挡住</h4><p data-i18n="updates.grepRecovery.description">文件筛选条件留空时，仍在原来选定的范围内搜索。路径有误或表达式无效时，提示如何核对路径或按原文搜索。</p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T23:37:08+08:00">2026-12-27</time></div>
               <div class="update-card"><span id="update-resultDelivery"></span><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><span id="update-subagentsSwitch"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">子任务按需开启，协作收尾更清楚</h4><p data-i18n="updates.dynamicAgents.description">Web 设置新增子代理开关，默认关闭；普通编码与分析照常使用。开启后可分担独立修改和资料整理，查看全部任务与失败原因；已领取结果不再重复触发回复，未领取结果集中回传，未确认成果避免被后续子任务覆盖。关闭后阻止新委派，过期结果不自动回复；取消保留已完成改动。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>在 <code>axum web</code> 设置中开启并保存，用 <code>/reload</code> 加载；<code>/subagents</code> 查看任务。</span></p></div>
             </article>

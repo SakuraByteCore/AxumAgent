@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=0e5b322ecfa8" defer></script>
+  <script src="../i18n.js?v=c6c2784cc13c" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,6 +129,9 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-grepRecovery"><div class="update-meta"><time datetime="2026-12-28T00:12:03+08:00">2026-12-28</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-grepRecovery" data-i18n="updates.grepRecovery.title">Empty filters no longer hide search matches</h4><p data-i18n="updates.grepRecovery.description">An empty file filter still searches the selected scope. If a path is missing or the search expression is invalid, the error explains how to check the path or search for exact text.</p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T23:37:08+08:00">2026-12-27</time></div>
               <div class="update-card"><span id="update-resultDelivery"></span><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><span id="update-subagentsSwitch"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">Optional child tasks, clearer collaboration</h4><p data-i18n="updates.dynamicAgents.description">A new Web switch keeps subagents off by default; ordinary coding and analysis remain available. Enable it to share independent changes and research, and inspect all tasks and failure reasons. Collected results avoid repeated replies, uncollected results return together, and later child tasks cannot overwrite unreviewed work. Turning it off blocks new delegation and automatic replies from stale results; cancellation retains completed edits.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>Enable and save in <code>axum web</code> Settings, then load with <code>/reload</code>; use <code>/subagents</code> to view tasks.</span></p></div>
             </article>

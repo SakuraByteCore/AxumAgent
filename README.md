@@ -22,6 +22,8 @@ Code analysis tools are selected by the model as needed: keyword or function dis
 
 Both text and symbol modes of `code_search` accept only paths inside the current workspace, including symbolic-link targets. Use `read` for known external skill, installed-package or cache files, and authorized `grep` for exact text. Rejection means the search did not run, not zero matches; do not retry the same path, escape through links or omit the path to search a different location. For consecutive edits with stale or ambiguous anchors, read again and check the location before using fresh anchors; validation and undo protections remain.
 
+For `grep`, omit `glob` if no file filter is needed; `glob: ""` also means no filter. A nonempty glob still restricts the search. For a regex error, correct the pattern or set `literal: true` to search exact text. If a path is missing, verify it before retrying.
+
 **Reading and inserting safely.**
 - `read` no longer treats a literal `U+FFFD` character as a decoding error. Empty-file results explain how to use `insert` or `replace`; when an oversized-line preview returns no rows, `nextOffset` still advances or EOF is reported. Failure to record the displayed range for anchor validation is reported as an error.
 - Pass only the three-character hash in `insert`'s `anchor`. Its `lines` are literal text: `abc│`, `+abc│`, `-abc│` and duplicate lines are preserved. Embedded LF or CR in an array entry is still split into separate lines, with a warning naming the `lines` field. The call shows direction and anchor; success feedback shows the added-line count, with zero removed lines.
