@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=e3a57de3160c" defer></script>
+  <script src="../i18n.js?v=dece297d26e5" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-dynamicAgents">
+              <div class="update-meta"><time datetime="2026-12-27T11:28:09+08:00">2026-12-27</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">Terminal</p>
+                <h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">Parallel work when it earns its cost</h4>
+                <p data-i18n="updates.dynamicAgents.description">Session timing and usage guide task splitting and concurrency. Small tasks stay in the parent; worthwhile independent work runs in parallel and returns results automatically.</p>
+                <p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>Run <code>axum update</code> and reopen <code>axum code</code> with the configured model/provider. Children retain parent approvals, exclusive write scopes and exact check commands; dependencies start after parent verification and acceptance. Cold or unprofitable proposals stay in the parent, and future time/costs are estimates. Wait timeouts only end observation; interruption, new input, model/session changes and exit cancel owned work without replaying effects.</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-promptCorner">
               <div class="update-meta"><time datetime="2026-12-27T10:21:44+08:00">2026-12-27</time></div>
               <div class="update-card">

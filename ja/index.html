@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=e3a57de3160c" defer></script>
+  <script src="../i18n.js?v=dece297d26e5" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -127,6 +127,15 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-dynamicAgents">
+              <div class="update-meta"><time datetime="2026-12-27T11:28:09+08:00">2026-12-27</time></div>
+              <div class="update-card">
+                <p class="update-module" data-i18n="updates.module.terminal">ターミナル</p>
+                <h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">作業に応じて並列処理を選ぶ</h4>
+                <p data-i18n="updates.dynamicAgents.description">会話内の実測時間と使用量から、作業を分けるか、分割粒度と並列数を選びます。小さな作業は親で処理し、効果のある独立作業は並行して進め、結果を自動で返します。</p>
+                <p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline><code>axum update</code> 後に設定済みモデル・プロバイダーで <code>axum code</code> を開き直してください。親の承認、排他的な書込み範囲、完全一致のチェックコマンドを維持し、依存作業は親の確認・受入れ後に開始します。観測不足や利益のない提案は親で処理し、将来の時間と費用は推定です。待機のタイムアウトは観測だけを終了します。中断、新しい入力、モデル・会話の切替、終了で所有する作業を取り消し、副作用を再実行しません。</span></p>
+              </div>
+            </article>
             <article class="update-item" aria-labelledby="update-promptCorner">
               <div class="update-meta"><time datetime="2026-12-27T10:21:44+08:00">2026-12-27</time></div>
               <div class="update-card">

@@ -265,7 +265,7 @@ If an old client still uses GitHub source-archive URLs, reinstall with the [Quic
 ## Optional Features
 
 - **Extra extensions:** `axum install <pkg>` and `axum uninstall <pkg>` manage user extensions. Registrations load on the next start; platform compatibility depends on the extension.
-- **Direct task delivery:** Describe your task directly in `axum code` and use available tools. Code analysis, planning and custom prompt templates remain; reopen the session after updating.
+- **Dynamic child tasks:** Describe the goal in `axum code`; the model proposes independent work and the runtime compares measured generation/tool time, startup, handoff and integration costs before choosing inline execution, a decomposition and concurrency. Cold or unprofitable proposals stay in the parent; future workload and configured-price costs remain estimates, not a speed or billing guarantee. Children use the current model/provider, independent memory contexts and parent approvals; writes need exclusive explicit scopes and shell commands must exactly match the supplied checks. Results return automatically, with dependent work released only after parent verification and acceptance. There are no new slash commands or fixed roles. Waiting times out only the observation; interrupt/close, new input, model/session changes or exit cancel owned work without replaying effects. Run `axum update` and reopen the session; safe mode omits the tools.
 - **Scheduled prompts:** `CronCreate`, `CronList` and `CronDelete` manage session-local schedules. Recurring tasks expire after seven days; this is not an external scheduler.
 - **Desktop pet:** `/pet` opens it in a supported interactive terminal. It is hidden by default; `AXUM_DESKTOP_PET=0` disables the command.
 
