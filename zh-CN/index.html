@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=022f78be4e9e" defer></script>
+  <script src="../i18n.js?v=23788fcf38b8" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,14 +129,14 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-uiToday"><div class="update-meta"><time datetime="2026-12-27T22:32:34+08:00">2026-12-27</time></div>
+              <div class="update-card"><span id="update-readInsert"></span><span id="update-promptCorner"></span><span id="update-searchPaths"></span><p class="update-module" data-i18n="updates.module.tools">工具</p><h4 id="update-uiToday" data-i18n="updates.uiToday.title">读取、编辑与任务状态更清楚</h4><p data-i18n="updates.uiToday.description">项目外的已知文件选用合适的读取工具，空文件提示与长行翻页更准确。插入保留原文和重复行，显示位置、方向与新增行数；外部改动或状态保存失败时给出重试提示并保留文件。输入框移除常驻润色图标；任务结束、失败或停止时，待办图标立即停转并保留清单，继续执行后再恢复。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.uiToday.note" data-i18n-inline>用 <kbd>Alt+O</kbd> 润色，<kbd>Esc</kbd> 取消。</span></p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-artifactsSwitch"><div class="update-meta"><time datetime="2026-12-27T21:46:04+08:00">2026-12-27</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 配置</p><h4 id="update-artifactsSwitch" data-i18n="updates.artifactsSwitch.title">产物预览，按需开启</h4><p data-i18n="updates.artifactsSwitch.description">Web 设置新增产物预览开关。默认关闭并隐藏命令提示，开启后可使用原有差异、报告和图片预览；关闭后阻止再次打开面板。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.artifactsSwitch.note" data-i18n-inline>在 <code>axum web</code> 的设置页保存开关，用 <code>/reload</code> 刷新命令提示。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T21:11:08+08:00">2026-12-27</time></div>
               <div class="update-card"><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">子任务协作更稳，进度更清楚</h4><p data-i18n="updates.dynamicAgents.description">子任务继续分担独立修改和资料整理。现在可查看全部任务与失败原因，排队和预算判断更准确；未确认的成果不会被后续子任务覆盖，长结果会提示截断。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>在交互式 <code>axum code</code> 中输入 <code>/subagents</code> 查看全部任务及原因。</span></p></div>
-            </article>
-            <article class="update-item" aria-labelledby="update-uiToday"><div class="update-meta"><time datetime="2026-12-27T20:27:42+08:00">2026-12-27</time></div>
-              <div class="update-card"><span id="update-promptCorner"></span><span id="update-searchPaths"></span><p class="update-module" data-i18n="updates.module.tools">工具</p><h4 id="update-uiToday" data-i18n="updates.uiToday.title">界面与查找体验更清楚</h4><p data-i18n="updates.uiToday.description">查找项目外的已知文件时会选用合适的读取工具，输入框移除常驻润色图标。任务结束、失败或停止时，待办图标立即停止旋转，清单照常保留；实际继续执行后再恢复动态。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.uiToday.note" data-i18n-inline>用 <kbd>Alt+O</kbd> 润色，<kbd>Esc</kbd> 取消。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-quotaRecovery"><div class="update-meta"><time datetime="2026-12-26T23:43:54+08:00">2026-12-26</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-quotaRecovery" data-i18n="updates.quotaRecovery.title">额度重置后继续任务</h4><p data-i18n="updates.quotaRecovery.description">手动启用额度等待后，可按服务声明的重置时间继续一次，保留已有对话和完成的工具结果，减少反复重试。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.quotaRecovery.note" data-i18n-inline>用 <code>/quota on</code> 启用，<code>/quota</code> 查看，<kbd>Esc</kbd> 或 <code>/quota off</code> 取消。</span></p></div>
