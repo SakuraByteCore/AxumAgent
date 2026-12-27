@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=f4ed8d92acce" defer></script>
+  <script src="../i18n.js?v=4c568daeb88d" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,11 +129,11 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T19:30:13+08:00">2026-12-27</time></div>
+              <div class="update-card"><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">使う成果が明確な作業だけを委任</h4><p data-i18n="updates.dynamicAgents.description">簡単な作業は親が直接行います。委任前に成果物と用途を明確にし、受け入れ時には採用した成果を記録します。進捗は引き続き入力欄の上に表示されます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>対話型の <code>axum code</code> で <code>/subagents</code> を入力して状態を確認できます。</span></p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-uiToday"><div class="update-meta"><time datetime="2026-12-27T16:55:10+08:00">2026-12-27</time></div>
               <div class="update-card"><span id="update-promptCorner"></span><span id="update-searchPaths"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-uiToday" data-i18n="updates.uiToday.title">画面とコード調査をわかりやすく</h4><p data-i18n="updates.uiToday.description">公式サイトの機能紹介、導入、日付別の更新を分けました。プロジェクト外の既知ファイルは適切なツールで読み取ります。入力欄の改善アイコンは常時表示せず、実行の終了・中断後は一覧を残したままタスクのマークの回転が止まります。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.uiToday.note" data-i18n-inline><kbd>Alt+O</kbd> で改善し、<kbd>Esc</kbd> で取り消します。</span></p></div>
-            </article>
-            <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T16:24:26+08:00">2026-12-27</time></div>
-              <div class="update-card"><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">子エージェントの進捗がひと目で分かる</h4><p data-i18n="updates.dynamicAgents.description">子タスクが割り当てられると、入力欄の上に実行中・待機中・終了の状態が表示されます。次の入力でも直近の結果が残り、モデルに問い合わせずに現在の状態を確認できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline>対話型の <code>axum code</code> で <code>/subagents</code> を入力して状態を確認できます。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-quotaRecovery"><div class="update-meta"><time datetime="2026-12-26T23:43:54+08:00">2026-12-26</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-quotaRecovery" data-i18n="updates.quotaRecovery.title">利用枠のリセット後にタスクを続行</h4><p data-i18n="updates.quotaRecovery.description">利用枠の待機を有効にすると、サービスが示したリセット時刻に一度だけ続行します。会話と完了した結果を保持し、繰り返すリトライを減らします。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.quotaRecovery.note" data-i18n-inline><code>/quota on</code> で有効化、<code>/quota</code> で確認、<kbd>Esc</kbd> または <code>/quota off</code> で取り消します。</span></p></div>
