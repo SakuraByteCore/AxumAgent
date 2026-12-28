@@ -81,6 +81,8 @@ The eight settings pages use a text-only sidebar, with a horizontal tab bar on n
 axum
 ```
 
+Not sure which tool to use? Ask in plain language, for example, “Is there a skill that can help me write my first tests?” You can also enter `/skill:find-skill` followed by your task. The built-in guide checks skills and tools you already have before looking online, and never installs anything without your approval. If nothing fits, Axum can still help with the task directly.
+
 The runtime uses a user cache; reinstalling Axum normally preserves that cache and your configuration. No source checkout or local build is needed.
 
 ## Commands
