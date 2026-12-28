@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=db22638406e4" defer></script>
+  <script src="../i18n.js?v=480fb2d7714f" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,6 +129,9 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-networkErrors"><div class="update-meta"><time datetime="2026-12-28T12:09:11+08:00">2026-12-28</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-networkErrors" data-i18n="updates.networkErrors.title">Clearer messages when a connection fails</h4><p data-i18n="updates.networkErrors.description">When a model request times out, cannot resolve an address, or loses its connection, the message tells you what to check without showing internal codes or connection addresses.</p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-sessionActions"><div class="update-meta"><time datetime="2026-12-28T08:34:55+08:00">2026-12-28</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web settings</p><h4 id="update-sessionActions" data-i18n="updates.sessionActions.title">Session actions, ready when you open</h4><p data-i18n="updates.sessionActions.description">More actions at the top of Sessions opens by default, so bulk cleanup is ready without opening a menu. Click the heading to collapse it; deletion still asks for confirmation.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.sessionActions.note" data-i18n-inline>Run <code>axum web</code> and open Sessions.</span></p></div>
             </article>
@@ -160,7 +163,7 @@
               <div class="update-card"><span id="update-replyHighlighting"></span><span id="update-promptDisambiguation"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-promptExperience" data-i18n="updates.promptExperience.title">Better prompts and easier reading</h4><p data-i18n="updates.promptExperience.description">Choose a clearer phrasing while polishing a draft, without sending it automatically. Key points, inline code and code blocks are easier to distinguish in replies.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.promptExperience.note" data-i18n-inline>Use <kbd>Alt+O</kbd> to polish, arrows to choose, <code>Tab</code> to apply and <kbd>Esc</kbd> to cancel.</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-stopReasons"><div class="update-meta"><time datetime="2026-12-24T20:16:38+08:00">2026-12-24</time></div>
-              <div class="update-card"><span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span><span id="update-requestTimeout"></span><p class="update-module" data-i18n="updates.module.automation">Automation</p><h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">More reliable recovery, clearer stop reasons</h4><p data-i18n="updates.stopReasons.description">Long requests and interrupted tasks recover more reliably without duplicate continuations. Rejected prior reasoning can recover with the conversation intact. Stops show their original cause, and explicit cancellation stays stopped.</p></div>
+              <div class="update-card"><span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span><span id="update-requestTimeout"></span><p class="update-module" data-i18n="updates.module.automation">Automation</p><h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">More reliable recovery, clearer stop reasons</h4><p data-i18n="updates.stopReasons.description">Long requests and interrupted tasks recover more reliably without duplicate continuations. Rejected prior reasoning can recover with the conversation intact. Stops explain why, and explicit cancellation stays stopped.</p></div>
             </article>
             <article class="update-item" aria-labelledby="update-ui24"><div class="update-meta"><time datetime="2026-12-24T09:14:29+08:00">2026-12-24</time></div>
               <div class="update-card"><span id="update-promptHistory"></span><span id="update-planProgress"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-ui24" data-i18n="updates.ui24.title">Clearer everyday controls and progress</h4><p data-i18n="updates.ui24.description">Prompt-history controls stay visible, with project and global entries managed separately. Progress stays above the editor, and the status bar drops throughput information to reduce repetition.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.ui24.note" data-i18n-inline>Use <code>/todo</code> to view or edit progress.</span></p></div>

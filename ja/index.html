@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=185e17a753f4">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=db22638406e4" defer></script>
+  <script src="../i18n.js?v=480fb2d7714f" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,6 +129,9 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-networkErrors"><div class="update-meta"><time datetime="2026-12-28T12:09:11+08:00">2026-12-28</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-networkErrors" data-i18n="updates.networkErrors.title">接続できないときの案内をわかりやすく</h4><p data-i18n="updates.networkErrors.description">モデルの接続タイムアウト、名前解決の失敗、通信の中断をわかりやすく伝えます。確認すべき点を案内し、内部コードや接続先アドレスは表示しません。</p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-sessionActions"><div class="update-meta"><time datetime="2026-12-28T08:34:55+08:00">2026-12-28</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p><h4 id="update-sessionActions" data-i18n="updates.sessionActions.title">会話の操作をすぐ使えるように</h4><p data-i18n="updates.sessionActions.description">セッション上部の「その他の操作」を初めから開き、一括削除をすぐ使えるようにしました。見出しで閉じることもでき、削除前の確認は維持します。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.sessionActions.note" data-i18n-inline><code>axum web</code> を実行し、セッションを開きます。</span></p></div>
             </article>
@@ -160,7 +163,7 @@
               <div class="update-card"><span id="update-replyHighlighting"></span><span id="update-promptDisambiguation"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-promptExperience" data-i18n="updates.promptExperience.title">入力と読みやすさを改善</h4><p data-i18n="updates.promptExperience.description">草稿の改善で明確な表現を選べ、自動送信せず入力欄に反映します。応答の要点、インラインコード、コードブロックも見分けやすくなります。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.promptExperience.note" data-i18n-inline><kbd>Alt+O</kbd> で改善、矢印キーで選択、<code>Tab</code> で採用、<kbd>Esc</kbd> で取消。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-stopReasons"><div class="update-meta"><time datetime="2026-12-24T20:16:38+08:00">2026-12-24</time></div>
-              <div class="update-card"><span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span><span id="update-requestTimeout"></span><p class="update-module" data-i18n="updates.module.automation">自動化</p><h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">回復を安定させ、停止理由を明確に</h4><p data-i18n="updates.stopReasons.description">長いリクエストや中断からの回復を安定させ、重複する続行を減らしました。過去の推論が拒否されても会話を保持して回復し、停止時は元の理由を示します。明示的な中止は維持します。</p></div>
+              <div class="update-card"><span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span><span id="update-requestTimeout"></span><p class="update-module" data-i18n="updates.module.automation">自動化</p><h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">回復を安定させ、停止理由を明確に</h4><p data-i18n="updates.stopReasons.description">長いリクエストや中断からの回復を安定させ、重複する続行を減らしました。過去の推論が拒否されても会話を保持して回復し、停止時は理由を示します。明示的な中止は維持します。</p></div>
             </article>
             <article class="update-item" aria-labelledby="update-ui24"><div class="update-meta"><time datetime="2026-12-24T09:14:29+08:00">2026-12-24</time></div>
               <div class="update-card"><span id="update-promptHistory"></span><span id="update-planProgress"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-ui24" data-i18n="updates.ui24.title">よく使う操作と進捗を見やすく</h4><p data-i18n="updates.ui24.description">プロンプト履歴の操作を表示し、プロジェクトと全体の記録を別々に管理します。進捗をエディター上部にまとめ、速度表示を省いて重複を減らしました。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.ui24.note" data-i18n-inline><code>/todo</code> で進捗を確認・編集します。</span></p></div>

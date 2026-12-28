@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=185e17a753f4">
   <script src="./theme.js?v=2bb9334c774d"></script>
-  <script src="./i18n.js?v=db22638406e4" defer></script>
+  <script src="./i18n.js?v=480fb2d7714f" defer></script>
   <script src="./app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,6 +129,9 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-networkErrors"><div class="update-meta"><time datetime="2026-12-28T12:09:11+08:00">2026-12-28</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-networkErrors" data-i18n="updates.networkErrors.title">连接失败时，知道该检查什么</h4><p data-i18n="updates.networkErrors.description">模型连接超时、地址解析失败或连接中断时，直接说明原因和下一步，不再显示内部错误码或连接地址。</p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-sessionActions"><div class="update-meta"><time datetime="2026-12-28T08:34:55+08:00">2026-12-28</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.webConfig">Web 配置</p><h4 id="update-sessionActions" data-i18n="updates.sessionActions.title">会话操作，打开就能用</h4><p data-i18n="updates.sessionActions.description">会话管理顶部的更多操作默认展开，批量清理无需先打开菜单；点击标题仍可收起，删除继续保留确认。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.sessionActions.note" data-i18n-inline>运行 <code>axum web</code>，打开会话管理。</span></p></div>
             </article>
@@ -160,7 +163,7 @@
               <div class="update-card"><span id="update-replyHighlighting"></span><span id="update-promptDisambiguation"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-promptExperience" data-i18n="updates.promptExperience.title">输入与阅读体验优化</h4><p data-i18n="updates.promptExperience.description">润色草稿时可选择更明确的表达，只回填草稿、不自动发送；回复的重点、行内代码和代码块更易辨认。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.promptExperience.note" data-i18n-inline>用 <kbd>Alt+O</kbd> 润色，方向键选择，<code>Tab</code> 采纳，<kbd>Esc</kbd> 取消。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-stopReasons"><div class="update-meta"><time datetime="2026-12-24T20:16:38+08:00">2026-12-24</time></div>
-              <div class="update-card"><span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span><span id="update-requestTimeout"></span><p class="update-module" data-i18n="updates.module.automation">自动化</p><h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">任务恢复更稳，停止原因更清楚</h4><p data-i18n="updates.stopReasons.description">长请求和中断后的恢复更可靠，减少重复继续；历史推理被拒绝时保留对话恢复。停止时说明原始原因，主动取消仍保持停止。</p></div>
+              <div class="update-card"><span id="update-responseGuard"></span><span id="update-reasoningRecovery"></span><span id="update-requestTimeout"></span><p class="update-module" data-i18n="updates.module.automation">自动化</p><h4 id="update-stopReasons" data-i18n="updates.stopReasons.title">任务恢复更稳，停止原因更清楚</h4><p data-i18n="updates.stopReasons.description">长请求和中断后的恢复更可靠，减少重复继续；历史推理被拒绝时保留对话恢复。停止时说明原因，主动取消仍保持停止。</p></div>
             </article>
             <article class="update-item" aria-labelledby="update-ui24"><div class="update-meta"><time datetime="2026-12-24T09:14:29+08:00">2026-12-24</time></div>
               <div class="update-card"><span id="update-promptHistory"></span><span id="update-planProgress"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-ui24" data-i18n="updates.ui24.title">常用操作和进度更直观</h4><p data-i18n="updates.ui24.description">提示词历史的操作直接显示，项目与全局记录各自管理；计划进度集中在编辑器上方，状态栏去掉速度信息，减少重复显示。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.ui24.note" data-i18n-inline>用 <code>/todo</code> 查看或编辑进度。</span></p></div>
