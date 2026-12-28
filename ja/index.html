@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=57b9ca67c1fb">
   <script src="../theme.js?v=2bb9334c774d"></script>
-  <script src="../i18n.js?v=a5e906b3810c" defer></script>
+  <script src="../i18n.js?v=ffdd781aa089" defer></script>
   <script src="../app.js?v=20f7a192dee5" defer></script>
 </head>
 <body>
@@ -129,14 +129,14 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-grepRecovery"><div class="update-meta"><time datetime="2026-12-28T18:55:09+08:00">2026-12-28</time></div>
+              <div class="update-card"><span id="update-quietStatus"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-grepRecovery" data-i18n="updates.grepRecovery.title">検索の見落としを防ぎ、端末表示をすっきり</h4><p data-i18n="updates.grepRecovery.description">ファイルの絞り込みが空でも、指定した範囲を検索します。バックグラウンドの待処理状態の保存エラーや空の予定一覧は端末表示を邪魔せず、個々のツールのエラーは詳細を確認できます。作業を続けられない場合は、影響とユーザーの操作が必要かどうかを知らせます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.grepRecovery.note" data-i18n-inline><code>Ctrl+O</code> でツールの詳細を開閉できます。</span></p></div>
+            </article>
             <article class="update-item" aria-labelledby="update-webWorkspace"><div class="update-meta"><time datetime="2026-12-28T12:48:48+08:00">2026-12-28</time></div>
               <div class="update-card"><span id="update-sessionActions"></span><p class="update-module" data-i18n="updates.module.webConfig">Web 設定</p><h4 id="update-webWorkspace" data-i18n="updates.webWorkspace.title">8 つの Web 設定ページを見やすく</h4><p data-i18n="updates.webWorkspace.description">テキストのタブと広いタップ領域で、スマートフォンでも設定が切り替えやすくなりました。セッションの一括操作は初めから開き、削除前の確認は維持します。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.webWorkspace.note" data-i18n-inline><code>axum web</code> で設定を開きます。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-networkErrors"><div class="update-meta"><time datetime="2026-12-28T12:09:11+08:00">2026-12-28</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-networkErrors" data-i18n="updates.networkErrors.title">接続できないときの案内をわかりやすく</h4><p data-i18n="updates.networkErrors.description">モデルの接続タイムアウト、名前解決の失敗、通信の中断をわかりやすく伝えます。確認すべき点を案内し、内部コードや接続先アドレスは表示しません。</p></div>
-            </article>
-            <article class="update-item" aria-labelledby="update-grepRecovery"><div class="update-meta"><time datetime="2026-12-28T00:30:44+08:00">2026-12-28</time></div>
-              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-grepRecovery" data-i18n="updates.grepRecovery.title">検索の見落としを防ぎ、端末表示をすっきり</h4><p data-i18n="updates.grepRecovery.description">ファイルの絞り込みが空でも、指定した範囲を検索します。個々のツールのエラーは端末の通常表示に出さず、詳細は引き続き確認できます。作業を続けられない場合は、影響とユーザーの操作が必要かどうかをアシスタントが伝えます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.grepRecovery.note" data-i18n-inline><code>Ctrl+O</code> でツールの詳細を開閉できます。</span></p></div>
             </article>
             <article class="update-item" aria-labelledby="update-dynamicAgents"><div class="update-meta"><time datetime="2026-12-27T23:37:08+08:00">2026-12-27</time></div>
               <div class="update-card"><span id="update-resultDelivery"></span><span id="update-subagentDelegation"></span><span id="update-subagentCancellation"></span><span id="update-subagentsSwitch"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-dynamicAgents" data-i18n="updates.dynamicAgents.title">子タスクを必要なときに、連携と終了を明確に</h4><p data-i18n="updates.dynamicAgents.description">Web 設定に子エージェントのスイッチを追加し、初期状態では無効にしました。通常のコーディングや分析はそのまま使えます。有効にすると独立した修正や資料整理を分担でき、全タスクと失敗理由を確認できます。取得済み結果では再応答せず、未取得の結果をまとめて返し、未確認の成果を後続の子タスクによる上書きから守ります。無効にすると新しい割り当てと古い結果による自動応答を止め、取り消しても完了した編集は残ります。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.dynamicAgents.note" data-i18n-inline><code>axum web</code> の設定で有効にして保存し、<code>/reload</code> で読み込みます。<code>/subagents</code> でタスクを確認できます。</span></p></div>
