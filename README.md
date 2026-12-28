@@ -175,7 +175,7 @@ Run `/attention` in an idle terminal to see local terminals using the same Axum 
 
 Use **Provider** in `axum web`:
 
-The latest Web interface keeps connection fields, service tier, default-provider selection, model removal, session copy and prompt templates directly available. **Connection options**, model context overrides, **Rules**, Hook paths and session bulk cleanup expand on demand; prompt-history actions stay open by default. System fonts, a restrained blue accent and clear grouping work in light and dark themes. Saves show progress immediately and deletion keeps its confirmation. After `axum update`, reopen Web settings. Physical touch devices and non-Chromium browsers still need testing.
+The latest Web interface keeps connection fields, service tier, default-provider selection, model removal, session copy and prompt templates directly available. **Connection options**, model context overrides, **Rules** and Hook paths expand on demand. **More actions** at the top of **Sessions** opens by default so selection and bulk cleanup are directly available; click the heading to collapse it. Prompt-history actions also stay open by default. System fonts, a restrained blue accent and clear grouping work in light and dark themes. Saves show progress immediately and deletion keeps its confirmation. After `axum update`, reopen Web settings. Physical touch devices and non-Chromium browsers still need testing.
 
 - Choose the API form and enter the **Base URL**, credentials and **Model**. If the endpoint has no model list, enter the model ID manually.
 - OpenAI-compatible endpoints use `openai-completions`. Anthropic's native form is `anthropic-messages`, with `https://api.anthropic.com` as its base URL, without `/v1`.
