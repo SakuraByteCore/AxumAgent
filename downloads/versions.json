@@ -4,8 +4,8 @@
     "file": "axum-0.1.33.tgz",
     "version": "0.1.33",
     "commit": "8b7f9bd0d1f0e9e4e8b0583a3b0c3acb6ef04ddb",
-    "sha256": "2e81038c040c2be1807ab204edcc2c4bc7d9c8767014ac32b99da9015ff5d6ba",
-    "bytes": 4234252,
+    "sha256": "6e1ed72db449357cec4e59e586184d8994c23c8e9d0d853f95ad2a75edadd1a7",
+    "bytes": 4229953,
     "format": "axum-built-v1"
   },
   {
@@ -13,8 +13,8 @@
     "file": "axum-0.1.32.tgz",
     "version": "0.1.32",
     "commit": "7e31247a2ac18d9f3d0f4794915480fb5f018c8e",
-    "sha256": "27e9763537934401a3e5edf0fad9c8eedaed815d3a523e23012e6629c32864df",
-    "bytes": 4229508,
+    "sha256": "8edc6f5713652402982d36c512de5d5415bcffc27cdaa034c8161ec467ef3151",
+    "bytes": 4223457,
     "format": "axum-built-v1"
   },
   {
@@ -22,8 +22,8 @@
     "file": "axum-0.1.31.tgz",
     "version": "0.1.31",
     "commit": "527e18702902e45904dacbdd6eaf33d5a6ab84f0",
-    "sha256": "52c4bd2ca41b3f56ec3c74b22c4ac407a46235ae6fa20c6bb0c9bca2351f04ec",
-    "bytes": 4218503,
+    "sha256": "da5dee7e39ba2af64d1ac952220956f5afd3066df677aba5b67703f4f5480636",
+    "bytes": 4210340,
     "format": "axum-built-v1"
   },
   {
@@ -31,8 +31,8 @@
     "file": "axum-0.1.30.tgz",
     "version": "0.1.30",
     "commit": "dbb6674b86638188169035e1b5669e8207144285",
-    "sha256": "ad21ff77711341f78d4d800757d8ac7fce0aa1f39748bcfe0bfe6d6edf874092",
-    "bytes": 4153012,
+    "sha256": "c54a9ee41f7880077701af989bd2c158ba2ec6c56aa559a79a53b3acc37b6bcd",
+    "bytes": 4145463,
     "format": "axum-built-v1"
   },
   {
@@ -40,8 +40,8 @@
     "file": "axum-0.1.29.tgz",
     "version": "0.1.29",
     "commit": "c1da79c0d8f68e214bfb3f643ea2acc87815adc0",
-    "sha256": "c364d52df2c97a2cf28acd04f04c968bcc7d0428abe3336ca08f3311b211990c",
-    "bytes": 4079696,
+    "sha256": "06406640376044222fc31bbfe22c10f3af771d67497921625720fb47f7206305",
+    "bytes": 4072878,
     "format": "axum-built-v1"
   },
   {
@@ -49,8 +49,8 @@
     "file": "axum-0.1.28.tgz",
     "version": "0.1.28",
     "commit": "656a8033d2966e380a03e3d88c26b96d86357515",
-    "sha256": "28d6050b3b5a4755ae4db083855ba90b801f15227a3bed9d1a08e4e1d9fcd62f",
-    "bytes": 4040603,
+    "sha256": "49c68df92238f36a58c6c60d2f56db53d2eee209a09deba23e8108146826fe5b",
+    "bytes": 4034206,
     "format": "axum-built-v1"
   },
   {
@@ -58,8 +58,8 @@
     "file": "axum-0.1.27.tgz",
     "version": "0.1.27",
     "commit": "90fd9af5c74d1e2ca8cc0e6a6dd385efa7f98648",
-    "sha256": "3c753f446db786b3ca50f13f4a2effa8e5e7888e154d940b0743381bc6dfa5b0",
-    "bytes": 440898,
+    "sha256": "c98c904e87c54348a2c39e836a731526d90c12a0750b4506e870b44de0eb9f8d",
+    "bytes": 439537,
     "format": "axum-built-v1"
   },
   {
@@ -67,8 +67,8 @@
     "file": "axum-0.1.26.tgz",
     "version": "0.1.26",
     "commit": "8afd44b6142016a50192cd7b4424393233e0e207",
-    "sha256": "68e102acd6b21ec52fc5441ade8f4f9f42c9d36511313872aa5361935341e7d6",
-    "bytes": 417844,
+    "sha256": "24827604a337a0b7c0a19e4ed5b474dacdfe83bf5f2cf34013d98a48b49e951d",
+    "bytes": 415971,
     "format": "axum-built-v1"
   },
   {
@@ -76,8 +76,8 @@
     "file": "axum-0.1.25.tgz",
     "version": "0.1.25",
     "commit": "864a99e4d06629bf3f905415615edc2ab2780af7",
-    "sha256": "b294f17c38d8181ec0b78344e8d7035894412090569e6ee6ac36b0e2f0be655f",
-    "bytes": 417482,
+    "sha256": "7460c42136df147cec044ad87328bdea9ebd557f9b654a12a658c137e5a45efc",
+    "bytes": 415662,
     "format": "axum-built-v1"
   },
   {
@@ -85,8 +85,8 @@
     "file": "axum-0.1.24.tgz",
     "version": "0.1.24",
     "commit": "0312ce0ad380c1178d59932238ac236371f110c6",
-    "sha256": "52173e0f11d3dc5f4400810cb3e0a4819bd769d99897948012feb5f710389367",
-    "bytes": 411985,
+    "sha256": "eddbe69ceef162eb8973b9b2d6f2385ff132836fc3455831edb6f649f4f50c4c",
+    "bytes": 410165,
     "format": "axum-built-v1"
   },
   {
@@ -94,8 +94,8 @@
     "file": "axum-0.1.23.tgz",
     "version": "0.1.23",
     "commit": "4eea38b2be4c99848fc221f1b9a724da2bb2def6",
-    "sha256": "cbdefdebb766d19ac58ab84a8556ce48cf7b907bc3c5c29ed901d5aa13bde52d",
-    "bytes": 411578,
+    "sha256": "e0541aef93d93b8dc1b10669fad42562883867742ccf0b69ed6557bf9b088dfd",
+    "bytes": 409789,
     "format": "axum-built-v1"
   },
   {
@@ -103,8 +103,8 @@
     "file": "axum-0.1.22.tgz",
     "version": "0.1.22",
     "commit": "31985b1430bd52bf02b31af7b15066fe78710148",
-    "sha256": "73106954259ef5c552b71da07c7d210e6798b72c7c8ff26f06b2b29569e9f78d",
-    "bytes": 411514,
+    "sha256": "a04c354bb9c7655c8cac65a0c89a885c7c564319cb21e1b85d56373a37ebeab1",
+    "bytes": 409736,
     "format": "axum-built-v1"
   },
   {
@@ -112,8 +112,8 @@
     "file": "axum-0.1.21.tgz",
     "version": "0.1.21",
     "commit": "21a9855a8fcba10e2ba543a57b28bd9ce00fe889",
-    "sha256": "25ea872c456f7b7dbcd788a56dd41e721f5dcef42fe33418eb5e2d4c1df60f51",
-    "bytes": 408369,
+    "sha256": "52de79cbcc6aa126833cc714a8a4897dff88e5354d6d1fb051aafc4b6f0362d2",
+    "bytes": 406258,
     "format": "axum-built-v1"
   },
   {
@@ -121,8 +121,8 @@
     "file": "axum-0.1.20.tgz",
     "version": "0.1.20",
     "commit": "f44bdfb0d00701b4798c8a82e4d64e74647ab2a2",
-    "sha256": "136f6ef293a8751449257ac32ffbfa042d3992e373bcb1ad05f78b9071e227e2",
-    "bytes": 404175,
+    "sha256": "1a6332c10296ef65e39bf4202d1070bcf3ae3d65c922dc249acc3ec6d0fb7d64",
+    "bytes": 401644,
     "format": "axum-built-v1"
   },
   {
@@ -130,8 +130,8 @@
     "file": "axum-0.1.19.tgz",
     "version": "0.1.19",
     "commit": "8349ea98dcac56f2c18f5b36850fc9b23c6ecbc7",
-    "sha256": "b60b16a617bf9d041fb5f467269674c17f5e39de65bd7030a691aadc0d14a5c6",
-    "bytes": 401743,
+    "sha256": "18ab694efff8f556097d2a1e6b49b10825f08e514ce0da032790aecfb28984ca",
+    "bytes": 398630,
     "format": "axum-built-v1"
   },
   {
@@ -139,8 +139,8 @@
     "file": "axum-0.1.18.tgz",
     "version": "0.1.18",
     "commit": "4a8ad620d274f6a38d70650a142374364f82b0b4",
-    "sha256": "2be368072948e423992c9e51206a35d9cd8bc41b4ff55420fd96f958167676cd",
-    "bytes": 398779,
+    "sha256": "a209e39a99f355da71370e1ec93e7e81fce0c56fec054fac1d4a7f594b9e8657",
+    "bytes": 396482,
     "format": "axum-built-v1"
   },
   {
@@ -148,8 +148,8 @@
     "file": "axum-0.1.17.tgz",
     "version": "0.1.17",
     "commit": "e3ded67f35f121f90dedd7315acf9869fb4d2ba9",
-    "sha256": "b55e56d0e38a8f97a07c803344c60f48f9496675321c74075841b65c0b87533a",
-    "bytes": 393193,
+    "sha256": "298f9c124e1a23d9e5d2ba4c5b6a8ce18953b5b93a8577f712c0a066ad82e61e",
+    "bytes": 389935,
     "format": "axum-built-v1"
   },
   {
@@ -157,8 +157,8 @@
     "file": "axum-0.1.16.tgz",
     "version": "0.1.15",
     "commit": "5c25d03f91128a3b13eca8f2869c017ffd200f50",
-    "sha256": "65d31636a5543eea8a619a0d8a23805fe3ab9e4430495ab51fdbc240e0ff5c8e",
-    "bytes": 389310,
+    "sha256": "2d29cdf51afafd440a7acfa3e30e14d2c6b7b2dee9365e3d6c99767570a5a21c",
+    "bytes": 386045,
     "format": "axum-built-v1"
   },
   {
@@ -166,8 +166,8 @@
     "file": "axum-0.1.15.tgz",
     "version": "0.1.15",
     "commit": "622fd149e06c7f7d6a3362d8027e5deeb11d469f",
-    "sha256": "ab213c9321bca1359b088d7fb35e3115d095d450b5f4beda4e20ef36cdc51e86",
-    "bytes": 383908,
+    "sha256": "06cf62d0cf3d0d62b2e22132bcccb97b67d2ff7c479845befc014faab8eff27b",
+    "bytes": 381986,
     "format": "axum-built-v1"
   },
   {
@@ -175,8 +175,8 @@
     "file": "axum-0.1.14.tgz",
     "version": "0.1.14",
     "commit": "dcf6c15dd1cfbe91705eac88a38514159e1b12cf",
-    "sha256": "4d21f2fdd68de5f5401165192805ce062da44bc9ee7329c5d8092da19821a042",
-    "bytes": 377679,
+    "sha256": "65c9300fe8d4d3f7f373446e5dba8f562edd13d94c8f2abc0026e37d5107e014",
+    "bytes": 376312,
     "format": "axum-built-v1"
   },
   {
@@ -184,8 +184,8 @@
     "file": "axum-0.1.13.tgz",
     "version": "0.1.13",
     "commit": "62c2af8939d6aa35f6135555a91e5e67b523c121",
-    "sha256": "e3d85fadaa8cb1b024844404e2387a34e41fe270030838b031cf99315f2115a5",
-    "bytes": 375698,
+    "sha256": "7f390477c7b867b759a75fd7c2a0730b0cf3e8337a21172b854b963bb73bc53a",
+    "bytes": 374432,
     "format": "axum-built-v1"
   },
   {
@@ -193,8 +193,8 @@
     "file": "axum-0.1.12.tgz",
     "version": "0.1.12",
     "commit": "9e7cea0122105817b0a1d9f46a14224acf8b8763",
-    "sha256": "90cc1e4dc911eb6d8289604e5b43fdc68ae00b2bb67bb48a3f7cc8703433c4d8",
-    "bytes": 369651,
+    "sha256": "6feb5128c26198bfed6867c495886cc4dffb24f0ee92f6fc06bea2636e13d170",
+    "bytes": 368954,
     "format": "axum-built-v1"
   },
   {
@@ -202,8 +202,8 @@
     "file": "axum-0.1.11.tgz",
     "version": "0.1.11",
     "commit": "3e173c0987ce6ce3df1bd7be8cfb0ac1ba1cc8d0",
-    "sha256": "1a3f7107e6e0e33babaa6c2d9c108d2b4b4a10dc445718ccb9a6d6f383ef49b6",
-    "bytes": 363533,
+    "sha256": "9618d713c18f856917c69e31cf48bb6f63de14de58125d24f2427a87ed6cdfe6",
+    "bytes": 363462,
     "format": "axum-built-v1"
   },
   {
@@ -211,8 +211,8 @@
     "file": "axum-0.1.10.tgz",
     "version": "0.1.10",
     "commit": "c46a42eb9ea012efd34fd3c357f26f5459c51b20",
-    "sha256": "0f609cd446ad466472ad3e81e109b6428fca966fb312da757521fa998ec0720a",
-    "bytes": 361597,
+    "sha256": "bce734cebf1929c6ae6f7afc41b3f417071541540962436d26510013f1f9b7fd",
+    "bytes": 361202,
     "format": "axum-built-v1"
   },
   {
@@ -220,8 +220,8 @@
     "file": "axum-0.1.9.tgz",
     "version": "0.1.9",
     "commit": "5282afe2230c651abf8929aa0ae84e4fd37249f0",
-    "sha256": "d6b33cdfd4cefc39efdc8bb1618b0c7c515809f5081292a2a74dd10c46245c3e",
-    "bytes": 327208,
+    "sha256": "67be1fa9b280cf28f3e0ab2102754381b5f965d4611dcbbabb097a2ef5bca796",
+    "bytes": 325450,
     "format": "axum-built-v1"
   },
   {
@@ -229,8 +229,8 @@
     "file": "axum-0.1.8.tgz",
     "version": "0.1.8",
     "commit": "616114552409f62279d031aae36106e03560e873",
-    "sha256": "05f0dbbd2e14e03193058e660be510318ddf2fd2558d117ac0d82b19be09b282",
-    "bytes": 92068,
+    "sha256": "36b394ca8ab684b323e8b2e30d6ddafd3c7fe1380ed3b56fca82c6fb77406e53",
+    "bytes": 90820,
     "format": "axum-built-v1"
   },
   {
@@ -238,8 +238,8 @@
     "file": "axum-0.1.7.tgz",
     "version": "0.1.7",
     "commit": "f987e9e19f59926846a0f82908456c42112774a9",
-    "sha256": "91847a7a58294cedf6d32e84f3421e41115583368ee9e6dcafa39504f265c84f",
-    "bytes": 87032,
+    "sha256": "294c6ca2040d4f811095fde5011f6bb171e048b84540e6c15ce9e941f754f92f",
+    "bytes": 85858,
     "format": "axum-built-v1"
   },
   {
@@ -247,8 +247,8 @@
     "file": "axum-0.1.6.tgz",
     "version": "0.1.6",
     "commit": "082ada9569e5c016c9fa2b30eb3f9017dccc129e",
-    "sha256": "0a8c8cc6b314a95851ce432f9d508191ebdc001cb2791e6af60d94fb0102dbc7",
-    "bytes": 76845,
+    "sha256": "b0b6d582d2c1aa60ecc226c627705f183f8796353d1667c25c3f40239b2ec535",
+    "bytes": 76254,
     "format": "axum-built-v1"
   },
   {
@@ -256,8 +256,8 @@
     "file": "axum-0.1.5.tgz",
     "version": "0.1.5",
     "commit": "4141dbf4ff3d0f0f8a3bfa59b69a8a5948147159",
-    "sha256": "b51282fa468651194ec135130ebdc9307fa7c768381477e46dfeb1f828481f4f",
-    "bytes": 78074,
+    "sha256": "0fbcb9207ba9309b930c342c8591e9270887d3bcdc59380a5d6358114199dd5a",
+    "bytes": 77385,
     "format": "axum-built-v1"
   },
   {
@@ -265,8 +265,8 @@
     "file": "axum-0.1.4.tgz",
     "version": "0.1.4",
     "commit": "e657274a3dee34d0a9150f03cd57c6ff414c42fb",
-    "sha256": "351450ecc330aa88d7db689039ac8f3e77fe4adabef4e99cbb34a2a8632d7131",
-    "bytes": 94791,
+    "sha256": "d8fb5d12982fd22a5fde7fbf293247d514b9a9657e3a52ddeefc0ca3627ef70b",
+    "bytes": 93518,
     "format": "axum-built-v1"
   },
   {
@@ -274,8 +274,8 @@
     "file": "axum-0.1.3.tgz",
     "version": "0.1.3",
     "commit": "a036ca4c822367fa52d83b40d86f90c6446bc066",
-    "sha256": "16fd424ab1a40364014991a2b650b6cf31118539c1e5c6a6679b1a8da8c86100",
-    "bytes": 89163,
+    "sha256": "85a1470950b803f700ecafb43a0e5a4d4d50dc1f08859a64fbfd87dca4f6dc58",
+    "bytes": 88760,
     "format": "axum-built-v1"
   },
   {
@@ -283,8 +283,8 @@
     "file": "axum-0.1.2.tgz",
     "version": "0.1.2",
     "commit": "199c4d72ec4393eae266e870eb827a5f67c11901",
-    "sha256": "42e175b693ff44a31e9a6f718f265ba9ac0c8cfe01ee5558808e34ffb110cf0f",
-    "bytes": 84316,
+    "sha256": "8bf3eb75853f5cade7e6912f2facd38610bdc81c9b106212e5b38808a2420208",
+    "bytes": 83537,
     "format": "axum-built-v1"
   },
   {
@@ -292,8 +292,8 @@
     "file": "axum-0.1.1.tgz",
     "version": "0.1.0",
     "commit": "7f08a1ae9f5f383b46d548a73ed15542eb6964be",
-    "sha256": "4b5b564607193eb93b2e3cacee4972c9d993450a6668944bba0bf6fdc2924cef",
-    "bytes": 68906,
+    "sha256": "7187ae5494757d50ac50214713bd460c21c6d0a79ea02faf9a92d384f49a373e",
+    "bytes": 68234,
     "format": "axum-built-v1"
   },
   {
@@ -301,8 +301,8 @@
     "file": "axum-0.1.0.tgz",
     "version": "0.1.0",
     "commit": "1eb89768955085d465d0c4148c98f9e954efa4c4",
-    "sha256": "b9ca19a9fc343b4425ba46109a40d8ef9c5a9fe4a2758a370c1176b575625756",
-    "bytes": 49982,
+    "sha256": "b5c26232eb7cb1336bb7032979f14712ac8fbe6e31d962e01a8b96567b6480cf",
+    "bytes": 49904,
     "format": "axum-built-v1"
   }
 ]
