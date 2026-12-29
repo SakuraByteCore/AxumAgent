@@ -133,7 +133,7 @@ Run `axum update`, then reopen `axum code` to load display changes. Existing ses
 
 ### Task reminders
 
-In an interactive terminal, Axum rings the terminal bell once when a task lasting at least 30 seconds finally settles. Retries, queued input and `TaskCompleted` prompt Hooks finish first. Blocking confirmation or input dialogs, including plan review, trigger an immediate reminder. A failed task is labelled as failed; pressing `Esc` to abort does not trigger an end reminder.
+In an interactive terminal, Axum rings the terminal bell once when a task lasting at least 30 seconds finally settles. Retries, queued input and `TaskCompleted` prompt Hooks finish first. Blocking confirmation or input dialogs, including plan review, trigger an immediate reminder. Pressing `Esc` cancels the task and returns you to the editor. Service and tool failures still show their cause.
 
 Set `AXUM_TASK_NOTIFY=0` before starting Axum to disable reminders. Set `AXUM_TASK_NOTIFY_MIN_MS` to a non-negative number of milliseconds to change the end threshold; `0` includes short tasks, and invalid values use 30000. Reminders never approve an operation.
 
@@ -171,7 +171,7 @@ Reading and rendering happen only when requested. Repeated source/effect switche
 
 ### Review session changes and see what needs you
 
-After a reply, **Session changes** shows cumulative net edits from the first verified edit in the current session branch through its latest state. Repeated edits to one file are combined; restoring its original contents removes it from the list. Click the summary and a file name to expand the diff, or run `/changes` when idle. `/changes 2` opens the previous cumulative snapshot, not an isolated turn. Only verified direct file-tool edits count; shell and unrelated workspace changes are excluded. The session preview covers up to 16 tracked files and 48 KiB per file, with an explicit notice when its scope is incomplete.
+Run `/changes` in an idle terminal to see every file with a confirmed edit by a direct file tool in the current session branch. Repeated edits appear once, and restored files stay in the list. Press Enter on a file to see its diff when available. The reply summary, Web view, and numbered snapshots such as `/changes 2` show net changes, with diff previews for up to 16 files of 48 KiB each. The list covers edits recorded by file tools. Shell and external edits, and older edits that were never recorded, are outside that scope.
 
 Tell the current AI “Generate a commit title from the current changes” or “Summarize this session’s edits.” It calls the read-only `changes` tool on demand for the same branch’s cumulative file list and diffs, without opening `/changes`, copying previews or starting another model request. Drafting a title does not automatically commit or rename the session.
 Omit `snapshot` to include this turn’s verified completed edits; `snapshot: 1` through `16` selects the settled history shown by `/changes`. `file` selects an existing listed file, `offset` is a zero-based preview-line offset and `limit` is 1–80 lines; paging requires a file. Each response has a 32 KiB budget and prioritizes file names; exceptionally long lists may still be truncated and are marked. Diffs are bounded previews: limited tracking, legacy turn-only records, unavailable records, zero net changes and in-flight edits are distinguished. Truncation never means the complete contents were shown. Non-interactive entry points only read existing reliable branch records, without enabling additional edit tracking. The tool is also readable in `/plan`, without approving writes.
@@ -213,6 +213,10 @@ In the latest development build, consecutive independent file reads and code sea
 ## Plan Mode
 
 Use `/plan <requirement>` to request a read-only proposal. When it is ready, review it and choose **Approve and implement**, or run `/plan approve`. `/plan review` reopens the review menu; `/plan cancel` exits without implementing the proposal.
+
+If there is no proposal to review, `/plan retry` asks the agent to submit one using the current conversation. Review and approve the result when it is ready.
+
+In the terminal, press `Alt+E` to leave idle plan mode and save the current proposal. Run `/plan` to return to the saved proposal, then `/plan review` to reopen the review menu.
 
 The latest development build uses only the bundled template for `/plan`; a local `~/.pi/agent/plan-prompt.md` no longer overrides it. `/build` and other custom prompt commands keep their existing template behavior. Run `axum update`, then reopen the session.
 
