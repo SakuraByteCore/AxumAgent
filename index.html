@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=1e49021c2f03">
   <script src="./theme.js?v=a673832c2cd1"></script>
-  <script src="./i18n.js?v=c186d67bfc32" defer></script>
+  <script src="./i18n.js?v=e0d10ae9aab6" defer></script>
   <script src="./app.js?v=abe5410ed5e1" defer></script>
 </head>
 <body>
@@ -125,6 +125,12 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-searchRanking"><div class="update-meta"><time datetime="2026-12-30T00:12:17+08:00">2026-12-30</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">工具</p><h4 id="update-searchRanking" data-i18n="updates.searchRanking.title">搜索代码，少些等待</h4><p data-i18n="updates.searchRanking.description">大范围代码检索减少无用的摘要生成和重复分词，更快找到需要的内容；排序、匹配总数和文件更新检查保持一致。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.searchRanking.note" data-i18n-inline>直接说明要找什么，或指定 <code>code_search</code>。无需额外设置。</span></p></div>
+            </article>
+            <details id="updates-more" class="disclosure update-more">
+              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">更多近期更新</span><span class="disclosure-count"><span id="updates-more-count">18</span> <span data-i18n="disclosure.count">项</span></span></summary>
+              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-conversationTimeline"><div class="update-meta"><time datetime="2026-12-29T18:11:31+08:00">2026-12-29</time></div>
               <div class="update-card"><span id="update-sessionFileList"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-conversationTimeline" data-i18n="updates.conversationTimeline.title">从右侧时间轴跳到历史输入</h4><p data-i18n="updates.conversationTimeline.description">全屏终端右侧列出当前对话的输入。点选一条即可跳到对应位置，草稿和对话上下文会保留。</p><p data-i18n="updates.sessionFileList.description" data-i18n-inline>按 &lt;kbd&gt;Esc&lt;/kbd&gt; 取消任务后可直接继续输入。&lt;code&gt;/changes&lt;/code&gt; 会列出会话中已记录的编辑路径，恢复过的文件以及只有文件名可查看的条目也能找到。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.conversationTimeline.note" data-i18n-inline>按 <kbd>Alt+T</kbd> 聚焦时间轴。窄屏用 <code>/timeline</code> 打开列表。</span></p></div>
             </article>
@@ -134,9 +140,6 @@
             <article class="update-item" aria-labelledby="update-codeStartupInput"><div class="update-meta"><time datetime="2026-12-29T15:20:30+08:00">2026-12-29</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-codeStartupInput" data-i18n="updates.codeStartupInput.title">终端启动和输入更顺畅</h4><p data-i18n="updates.codeStartupInput.description">终端按需准备代码高亮，减少进入编辑器的等待，也让连续输入更顺畅。</p></div>
             </article>
-            <details id="updates-more" class="disclosure update-more">
-              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">更多近期更新</span><span class="disclosure-count"><span id="updates-more-count">15</span> <span data-i18n="disclosure.count">项</span></span></summary>
-              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-grepRecovery"><div class="update-meta"><time datetime="2026-12-28T23:24:17+08:00">2026-12-28</time></div>
               <div class="update-card"><span id="update-findSkill"></span><span id="update-changesAI"></span><span id="update-toolSearchEfficiency"></span><span id="update-quietStatus"></span><span id="update-planImplementation"></span><span id="update-toolBatchConcurrency"></span><p class="update-module" data-i18n="updates.module.tools">工具</p><h4 id="update-grepRecovery" data-i18n="updates.grepRecovery.title">找技能、做计划、看改动</h4><p data-i18n="updates.findSkill.description" data-i18n-inline>不知道该用什么工具时，直接说你想做什么，或用 <code>/skill:find-skill</code> 找技能。Axum 会先看手头已有的工具，未经你同意不会安装。</p><p data-i18n="updates.toolBatchConcurrency.description">更新任务进度时，同批独立的文件读取和代码检索也能并行，减少等待；进度更新和写入仍按顺序执行。</p><p data-i18n="updates.changesAI.description" data-i18n-inline>直接让 AI 总结会话修改或拟提交标题，它会按需读取累计文件列表与差异，无需复制 <code>/changes</code> 预览。标题简洁聚焦实际改动，拟稿不会自动提交或改名。</p><p data-i18n="updates.grepRecovery.description" data-i18n-inline><code>/plan</code> 先只读调查，再给出分步实施方案，说明依赖和执行顺序，末尾列出 3–5 个关键文件。多文件代码与结构检索减少等待，大结果处理减少重复工作；排序、匹配总数和文件更新检查保持一致。文件筛选留空时仍搜索选定范围，后台状态和空调度列表更安静，单次工具错误仍可查看。任务受阻时说明影响和操作需求。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.grepRecovery.note" data-i18n-inline>用 <code>/plan approve</code> 批准实施。按 <code>Ctrl+O</code> 开合工具详情。</span></p></div>
             </article>

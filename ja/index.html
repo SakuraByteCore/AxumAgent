@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=1e49021c2f03">
   <script src="../theme.js?v=a673832c2cd1"></script>
-  <script src="../i18n.js?v=c186d67bfc32" defer></script>
+  <script src="../i18n.js?v=e0d10ae9aab6" defer></script>
   <script src="../app.js?v=abe5410ed5e1" defer></script>
 </head>
 <body>
@@ -125,6 +125,12 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
+            <article class="update-item" aria-labelledby="update-searchRanking"><div class="update-meta"><time datetime="2026-12-30T00:12:17+08:00">2026-12-30</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-searchRanking" data-i18n="updates.searchRanking.title">コード検索の待ち時間を短縮</h4><p data-i18n="updates.searchRanking.description">広い範囲のコード検索で不要な抜粋作成と単語処理を減らし、必要な内容をより早く見つけられます。並び順、一致総数、最新ファイルの確認は維持します。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.searchRanking.note" data-i18n-inline>探したい内容を伝えるか、<code>code_search</code> を指定してください。追加設定は不要です。</span></p></div>
+            </article>
+            <details id="updates-more" class="disclosure update-more">
+              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">ほかの最近の更新</span><span class="disclosure-count"><span id="updates-more-count">18</span> <span data-i18n="disclosure.count">件</span></span></summary>
+              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-conversationTimeline"><div class="update-meta"><time datetime="2026-12-29T18:11:31+08:00">2026-12-29</time></div>
               <div class="update-card"><span id="update-sessionFileList"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-conversationTimeline" data-i18n="updates.conversationTimeline.title">右側のタイムラインから過去の入力へ移動</h4><p data-i18n="updates.conversationTimeline.description">全画面の端末では、右側に現在の会話の入力が並びます。項目を選ぶと、下書きと会話の文脈を保ったまま該当箇所へ移動できます。</p><p data-i18n="updates.sessionFileList.description" data-i18n-inline>&lt;kbd&gt;Esc&lt;/kbd&gt; でタスクを中止し、そのまま入力に戻れます。&lt;code&gt;/changes&lt;/code&gt; ではセッション内の編集済みファイルを、元の内容に戻したものやパスのみ確認できるものも含めて一覧できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.conversationTimeline.note" data-i18n-inline><kbd>Alt+T</kbd> でタイムラインにフォーカスします。幅の狭い端末では <code>/timeline</code> で一覧を開きます。</span></p></div>
             </article>
@@ -134,9 +140,6 @@
             <article class="update-item" aria-labelledby="update-codeStartupInput"><div class="update-meta"><time datetime="2026-12-29T15:20:30+08:00">2026-12-29</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-codeStartupInput" data-i18n="updates.codeStartupInput.title">端末の起動と入力をスムーズに</h4><p data-i18n="updates.codeStartupInput.description">必要なときに構文ハイライトを準備し、エディターが開くまでの待ち時間を減らして、連続入力をスムーズにします。</p></div>
             </article>
-            <details id="updates-more" class="disclosure update-more">
-              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">ほかの最近の更新</span><span class="disclosure-count"><span id="updates-more-count">15</span> <span data-i18n="disclosure.count">件</span></span></summary>
-              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-grepRecovery"><div class="update-meta"><time datetime="2026-12-28T23:24:17+08:00">2026-12-28</time></div>
               <div class="update-card"><span id="update-findSkill"></span><span id="update-changesAI"></span><span id="update-toolSearchEfficiency"></span><span id="update-quietStatus"></span><span id="update-planImplementation"></span><span id="update-toolBatchConcurrency"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-grepRecovery" data-i18n="updates.grepRecovery.title">スキル探し、作業計画、変更の確認</h4><p data-i18n="updates.findSkill.description" data-i18n-inline>何を使うか迷ったら、やりたいことをそのまま伝えるか、<code>/skill:find-skill</code> を入力します。手元のツールを先に確認し、承認なしにインストールすることはありません。</p><p data-i18n="updates.toolBatchConcurrency.description">進捗更新と同じ一連の呼び出しでも、独立したファイル読み取りやコード検索を並行して実行し、待ち時間を減らします。進捗更新と書き込みは順番どおりです。</p><p data-i18n="updates.changesAI.description" data-i18n-inline>AI に変更の要約やコミットタイトルの作成を頼むと、累積ファイル一覧と差分を必要なときに取得します。<code>/changes</code> のプレビューをコピーする必要はありません。実際の変更を簡潔に表し、自動でコミットや名前の変更は行いません。</p><p data-i18n="updates.grepRecovery.description" data-i18n-inline><code>/plan</code> は読み取り専用の調査後に実装手順、依存関係、重要なファイルを 3～5 件示します。複数ファイルのコード・構造検索で待ち時間と大きな結果の重複処理を減らし、並び順、一致総数、最新ファイルの確認は維持します。空の絞り込みも指定範囲を検索し、背景の状態表示や空の予定一覧は静かに、ツールエラーは引き続き確認できます。作業が止まった場合は影響と操作の要否を知らせます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.grepRecovery.note" data-i18n-inline><code>/plan approve</code> で実装を承認します。<code>Ctrl+O</code> でツールの詳細を開閉できます。</span></p></div>
             </article>
