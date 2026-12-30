@@ -222,7 +222,9 @@ In the terminal, press `Alt+E` to leave idle plan mode and save the current prop
 
 The latest development build uses only the bundled template for `/plan`; a local `~/.pi/agent/plan-prompt.md` no longer overrides it. `/build` and other custom prompt commands keep their existing template behavior. Run `axum update`, then reopen the session.
 
-`/plan` now asks for a step-by-step implementation plan based on read-only code inspection. The plan explains dependencies, ordering and potential challenges, then ends with **Critical Files for Implementation**, listing 3–5 relevant files. Todo still only tracks progress, and implementation still requires explicit approval. Run `axum update`, then reopen the session.
+`/plan` starts with read-only code inspection. The proposal opens in plain language with what will change and how to tell it worked, then gives the implementation steps, dependencies, ordering and potential challenges. After you add requirements, each revision includes all outcomes you requested or confirmed and applies your edits or removals to the relevant items. It ends with **Critical Files for Implementation**, listing 3–5 relevant files. Todo only tracks progress, and implementation requires explicit approval. Run `axum update`, then reopen the session.
+
+In the terminal, a complete revision reopens the four-option review menu. Choose **Approve and implement** to put the latest proposal into action.
 
 Planning does not grant extra write or publishing permissions. Approving a proposal still uses the normal tool permissions.
 
