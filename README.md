@@ -210,7 +210,7 @@ This records progress only: it does not execute tasks or approve a proposal. It 
 
 Terminal checklists show □ for pending steps, a bold active step, and dimmed, struck-through ✔ completed steps. Wrapped lines stay aligned; long lists prioritize current work, and `/todo` still shows the full list. Tool calls avoid repeated parsing and data copies while retaining permission checks and live configuration changes.
 
-In the latest development build, consecutive independent file reads and code searches can run together even when the same batch updates progress. Progress updates and writes in that batch still run in order. Calls that need an earlier result must wait for it.
+In the latest development build, consecutive independent file reads and code searches can run together even when the same batch updates progress. Progress updates and writes in that batch still run in order. Calls that need an earlier result must wait for it. Batch dispatch avoids repeated tool-list scans, and unchanged command Hook rules reuse tool-name selections. Configuration files are still read and checked on each call; selected commands and permission checks still execute every time.
 
 ## Plan Mode
 
