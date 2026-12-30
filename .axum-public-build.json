@@ -46,17 +46,17 @@
     "downloads/axum-0.1.7.tgz": "294c6ca2040d4f811095fde5011f6bb171e048b84540e6c15ce9e941f754f92f",
     "downloads/axum-0.1.8.tgz": "36b394ca8ab684b323e8b2e30d6ddafd3c7fe1380ed3b56fca82c6fb77406e53",
     "downloads/axum-0.1.9.tgz": "67be1fa9b280cf28f3e0ab2102754381b5f965d4611dcbbabb097a2ef5bca796",
-    "downloads/axum-latest.tgz": "dc6a82f771ef76277991eb6039efb568a68f60b6e8c54f7ef075ff4cdf067afc",
-    "downloads/latest.json": "b21df1434c08612b7af0e968fae2479b2f134fd9fa2b4fe8922847b4d9137d75",
+    "downloads/axum-latest.tgz": "c7fe67d6327eb42064f8bae12442360accf9139e66b549a9d3b2bbd51d656fdb",
+    "downloads/latest.json": "0852408e9c1ef95582e449c984272e3e53919dd53fd1d7ddfc028e7e05a9d1b5",
     "downloads/versions.json": "0b85af9ce9940b13d77bb96d52bf85e67d4df4e160d54858a497da06a8f7bdee",
-    "en/index.html": "e9de7a97abe74c22f5446bbca247312ab7ddc5e50c97c70c9d6f804dd1ee1515",
-    "i18n.js": "2b7c24387c15150c0b600d1c4c5ba43aa6c0c9878054a9902958c33e622e10ae",
-    "index.html": "1805ee50b7a649e67d2b716d145ec7076d452dab1b5a4153206a499a1218f156",
-    "ja/index.html": "60d0e9bc5747eed89f254ce68e77e2bff9fa1f00eb543c58debd06b68142dfe0",
+    "en/index.html": "6b61b4760e339007f8924279860e2f5d5f72dede197812d723e22b18dc4a248b",
+    "i18n.js": "c6a5dc82c7697be4b468a69f0ce97a88ef89d08be4a364cf38b5ae1078756221",
+    "index.html": "e0f81d62f2f00fa045111e6507b81365efbfff974781d1bc1cdff33021a5268d",
+    "ja/index.html": "05679ea302b6c91c9f2077aa2ba21b0580244b2f6c45d5acc3d96f1fe5fb4616",
     "robots.txt": "00cee8d022ba8d135346b2376e54b1dcdd6d3145d3ab9858e59e420930e328a8",
     "sitemap.xml": "49488e4cf68ee7131963386386b6be5184aa9914b31697d4f82cf0065553fd07",
     "styles.css": "1e49021c2f039ef5b81f1f59b8b6b1f5c2046aad6f40b27feab93c6b4817b26b",
     "theme.js": "aff76a4b780cfe181d165d189d01ec25d44f4dfe5756ae219d0bb72619193150",
-    "zh-CN/index.html": "71a33e5e3b22386cac9dd994353758658466deb29570252a1a6318aa99093cf6"
+    "zh-CN/index.html": "5a7d90b7c921f67f4c13d2cd75ee8129ec65f3b7a4b84ccc659fa6ea0c13b15f"
   }
 }
