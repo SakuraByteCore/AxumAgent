@@ -12,7 +12,7 @@ Public packages include runtime files, user guides, skills and license notices, 
 
 ## Highlights
 
-- **Work in your terminal or browser.** Code in a project directory, resume previous sessions, or use the browser chat UI.
+- **Work in your terminal.** Code in a project directory and resume previous sessions.
 - **Configure models locally.** Manage providers, models, system prompts and Hooks with `axum web`.
 - **Plan before editing.** Review a read-only `/plan` proposal before approving implementation.
 - **Keep useful context.** Persistent memory, session history and session-local scheduled prompts help you pick up work later.
