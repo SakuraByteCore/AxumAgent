@@ -47,16 +47,16 @@
     "downloads/axum-0.1.8.tgz": "36b394ca8ab684b323e8b2e30d6ddafd3c7fe1380ed3b56fca82c6fb77406e53",
     "downloads/axum-0.1.9.tgz": "67be1fa9b280cf28f3e0ab2102754381b5f965d4611dcbbabb097a2ef5bca796",
     "downloads/axum-latest.tgz": "ed59525de951a7d44f97bb32857f04dfbb7a0e87c7c11ad0096bb8eab89a26f2",
-    "downloads/latest.json": "3a2ae76038ac0b0a121fb4d6541640e3525eecebb27b061aae0d4f78e950a406",
+    "downloads/latest.json": "69bbf457e6be57c4334e4b306ea5fe54c620605206fcea2e3d536c9e5b386282",
     "downloads/versions.json": "0b85af9ce9940b13d77bb96d52bf85e67d4df4e160d54858a497da06a8f7bdee",
-    "en/index.html": "df418ae2e89730046bc581d5215b7f2014b9bb17ebea3343c5b0c60d9b6796a0",
-    "i18n.js": "0b557489f917a1610b7da2a84cd98b8aff70031d7a4a133ed5140a892218a17b",
-    "index.html": "57dac96552d71020a7863cea92384c24cb47df65c930536fcae72a5971d18760",
-    "ja/index.html": "114330325e1257c3027724d47bb57a5d3315b40b9802bd5ef6cda2413e65938b",
+    "en/index.html": "8a9cca941a63c4be5691a11c83889aba67cafd5ef83e46dedef6aa25ae479cbd",
+    "i18n.js": "690f18f73ac23b72a8f808e2517551ed2f2e5cf7adb3f40142ffe545738003fb",
+    "index.html": "31f65500cf93ba4f678bf8700befeb7500cb377134e3bd1736bc9ed89c5b89fb",
+    "ja/index.html": "4f861a07bfb1ed52aefdc206884c4ebcea3f69dd3ad9fac7e5574547cfdd3bd0",
     "robots.txt": "00cee8d022ba8d135346b2376e54b1dcdd6d3145d3ab9858e59e420930e328a8",
     "sitemap.xml": "49488e4cf68ee7131963386386b6be5184aa9914b31697d4f82cf0065553fd07",
     "styles.css": "1e49021c2f039ef5b81f1f59b8b6b1f5c2046aad6f40b27feab93c6b4817b26b",
     "theme.js": "aff76a4b780cfe181d165d189d01ec25d44f4dfe5756ae219d0bb72619193150",
-    "zh-CN/index.html": "4e84787c2728ec20887037b1f98d35dd3955b9c5d1cbefee56c796f8200717ef"
+    "zh-CN/index.html": "029eac389f57a6c0979f1d17de16df5ee1ac24214fd9b867590b1f28e371fbde"
   }
 }
