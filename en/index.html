@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=1e49021c2f03">
   <script src="../theme.js?v=a673832c2cd1"></script>
-  <script src="../i18n.js?v=ee36e8a9da0c" defer></script>
+  <script src="../i18n.js?v=14528b63f190" defer></script>
   <script src="../app.js?v=abe5410ed5e1" defer></script>
 </head>
 <body>
@@ -125,9 +125,12 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">Recent updates</a></h3></header>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-terminalPortrait"><div class="update-meta"><time datetime="2026-12-30T23:17:43+08:00">2026-12-30</time></div>
-              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-terminalPortrait" data-i18n="updates.terminalPortrait.title">A new pink-haired terminal portrait</h4><p data-i18n="updates.terminalPortrait.description">A new character portrait greets you when you open the terminal. It scales down in narrow windows and makes way for the welcome text when space is too tight.</p></div>
+            <article class="update-item" aria-labelledby="update-terminalPortrait"><div class="update-meta"><time datetime="2026-12-31T00:05:57+08:00">2026-12-31</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-terminalPortrait" data-i18n="updates.terminalPortrait.title">A sharper startup portrait</h4><p data-i18n="updates.terminalPortrait.description">The pink twin tails, ribbons and neckline have finer detail without taking more rows. The portrait still scales down in narrow windows and hides when only the welcome text fits.</p></div>
             </article>
+            <details id="updates-more" class="disclosure update-more">
+              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">More recent updates</span><span class="disclosure-count"><span id="updates-more-count">22</span> <span data-i18n="disclosure.count">items</span></span></summary>
+              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-planPlainLanguage"><div class="update-meta"><time datetime="2026-12-30T22:28:07+08:00">2026-12-30</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-planPlainLanguage" data-i18n="updates.planPlainLanguage.title">Plans lead with what will change</h4><p data-i18n="updates.planPlainLanguage.description" data-i18n-inline><code>/plan</code> explains in plain language what will change and how to tell it worked, then lists implementation steps without a required closing section or file count. Revisions keep requested or confirmed outcomes and reopen review; implementation needs explicit approval.</p></div>
             </article>
@@ -140,9 +143,6 @@
             <article class="update-item" aria-labelledby="update-toolDispatch"><div class="update-meta"><time datetime="2026-12-30T09:17:49+08:00">2026-12-30</time></div>
               <div class="update-card"><span id="update-searchRanking"></span><p class="update-module" data-i18n="updates.module.tools">Tools</p><h4 id="update-toolDispatch" data-i18n="updates.toolDispatch.title">Less repeated work between tool calls</h4><p data-i18n="updates.toolDispatch.description">Batched calls reuse lookup and automation rules; AST searches build only needed results. Independent reads, write order, permission checks and live configuration updates remain unchanged.</p><p><strong data-i18n="updates.searchRanking.title">Faster code search and editing</strong></p><p data-i18n="updates.searchRanking.description">Code searches do less work on unrelated content, and bulk edits avoid repeated assembly to reduce waiting. Search results, fresh file checks and edit approval stay consistent.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.searchRanking.note" data-i18n-inline>Describe what to find or edit, or request <code>code_search</code> or <code>ast</code>. No extra settings are needed.</span></p></div>
             </article>
-            <details id="updates-more" class="disclosure update-more">
-              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">More recent updates</span><span class="disclosure-count"><span id="updates-more-count">18</span> <span data-i18n="disclosure.count">items</span></span></summary>
-              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-conversationTimeline"><div class="update-meta"><time datetime="2026-12-29T18:11:31+08:00">2026-12-29</time></div>
               <div class="update-card"><span id="update-sessionFileList"></span><p class="update-module" data-i18n="updates.module.terminal">Terminal</p><h4 id="update-conversationTimeline" data-i18n="updates.conversationTimeline.title">Jump to earlier prompts from the sidebar</h4><p data-i18n="updates.conversationTimeline.description">The fullscreen terminal lists your prompts in the right sidebar. Select one to jump to it while keeping your draft and conversation context.</p><p data-i18n="updates.sessionFileList.description" data-i18n-inline>Press &lt;kbd&gt;Esc&lt;/kbd&gt; to cancel a task and return to the editor. &lt;code&gt;/changes&lt;/code&gt; lists recorded edits across the session, including restored files and files with only a path available.</p><p class="update-callout"><strong data-i18n="updates.note">Note</strong> <span data-i18n="updates.conversationTimeline.note" data-i18n-inline>Press <kbd>Alt+T</kbd> to focus the timeline. In a narrow terminal, open the list with <code>/timeline</code>.</span></p></div>
             </article>

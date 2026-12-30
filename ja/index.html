@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=1e49021c2f03">
   <script src="../theme.js?v=a673832c2cd1"></script>
-  <script src="../i18n.js?v=ee36e8a9da0c" defer></script>
+  <script src="../i18n.js?v=14528b63f190" defer></script>
   <script src="../app.js?v=abe5410ed5e1" defer></script>
 </head>
 <body>
@@ -125,9 +125,12 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">最近の更新</a></h3></header>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-terminalPortrait"><div class="update-meta"><time datetime="2026-12-30T23:17:43+08:00">2026-12-30</time></div>
-              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-terminalPortrait" data-i18n="updates.terminalPortrait.title">端末にピンクのツインテールの肖像</h4><p data-i18n="updates.terminalPortrait.description">端末を開くと、文字で描いた新しい肖像が表示されます。ウィンドウの幅に合わせて縮小し、幅が足りない場合は案内だけを表示します。</p></div>
+            <article class="update-item" aria-labelledby="update-terminalPortrait"><div class="update-meta"><time datetime="2026-12-31T00:05:57+08:00">2026-12-31</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-terminalPortrait" data-i18n="updates.terminalPortrait.title">起動画面の肖像がより鮮明に</h4><p data-i18n="updates.terminalPortrait.description">ピンクのツインテールやリボン、襟元が、表示行数を増やさずにくっきり見えるようになりました。狭いウィンドウでは縮小し、幅が足りない場合は案内だけを表示します。</p></div>
             </article>
+            <details id="updates-more" class="disclosure update-more">
+              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">ほかの最近の更新</span><span class="disclosure-count"><span id="updates-more-count">22</span> <span data-i18n="disclosure.count">件</span></span></summary>
+              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-planPlainLanguage"><div class="update-meta"><time datetime="2026-12-30T22:28:07+08:00">2026-12-30</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-planPlainLanguage" data-i18n="updates.planPlainLanguage.title">計画の冒頭で何が変わるか説明</h4><p data-i18n="updates.planPlainLanguage.description" data-i18n-inline><code>/plan</code> は、何が変わり、どう確認できるかを平易な言葉で説明してから、末尾の定型節やファイル数の指定なしで実装手順を示します。改訂版は依頼または確認した結果を保って確認メニューを開き直し、明示的な承認後に実装します。</p></div>
             </article>
@@ -140,9 +143,6 @@
             <article class="update-item" aria-labelledby="update-toolDispatch"><div class="update-meta"><time datetime="2026-12-30T09:17:49+08:00">2026-12-30</time></div>
               <div class="update-card"><span id="update-searchRanking"></span><p class="update-module" data-i18n="updates.module.tools">ツール</p><h4 id="update-toolDispatch" data-i18n="updates.toolDispatch.title">続けてツールを呼び出すときの待ち時間を短縮</h4><p data-i18n="updates.toolDispatch.description">複数の呼び出しや自動化で重複する検索・照合を減らし、構造検索は表示する結果だけを作ります。読み取りの並行実行、書き込み順序、権限チェック、設定変更の即時反映は維持します。</p><p><strong data-i18n="updates.searchRanking.title">コード検索と編集をより速く</strong></p><p data-i18n="updates.searchRanking.description">コード検索では無関係な内容の処理を減らし、一括編集では繰り返しの組み立てを省いて待ち時間を短縮します。検索結果、最新ファイルの確認と編集の承認は維持します。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.searchRanking.note" data-i18n-inline>検索・編集したい内容を伝えるか、<code>code_search</code> または <code>ast</code> を指定してください。追加設定は不要です。</span></p></div>
             </article>
-            <details id="updates-more" class="disclosure update-more">
-              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">ほかの最近の更新</span><span class="disclosure-count"><span id="updates-more-count">18</span> <span data-i18n="disclosure.count">件</span></span></summary>
-              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-conversationTimeline"><div class="update-meta"><time datetime="2026-12-29T18:11:31+08:00">2026-12-29</time></div>
               <div class="update-card"><span id="update-sessionFileList"></span><p class="update-module" data-i18n="updates.module.terminal">ターミナル</p><h4 id="update-conversationTimeline" data-i18n="updates.conversationTimeline.title">右側のタイムラインから過去の入力へ移動</h4><p data-i18n="updates.conversationTimeline.description">全画面の端末では、右側に現在の会話の入力が並びます。項目を選ぶと、下書きと会話の文脈を保ったまま該当箇所へ移動できます。</p><p data-i18n="updates.sessionFileList.description" data-i18n-inline>&lt;kbd&gt;Esc&lt;/kbd&gt; でタスクを中止し、そのまま入力に戻れます。&lt;code&gt;/changes&lt;/code&gt; ではセッション内の編集済みファイルを、元の内容に戻したものやパスのみ確認できるものも含めて一覧できます。</p><p class="update-callout"><strong data-i18n="updates.note">補足</strong> <span data-i18n="updates.conversationTimeline.note" data-i18n-inline><kbd>Alt+T</kbd> でタイムラインにフォーカスします。幅の狭い端末では <code>/timeline</code> で一覧を開きます。</span></p></div>
             </article>

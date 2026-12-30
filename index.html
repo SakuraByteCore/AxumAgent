@@ -33,7 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=1e49021c2f03">
   <script src="./theme.js?v=a673832c2cd1"></script>
-  <script src="./i18n.js?v=ee36e8a9da0c" defer></script>
+  <script src="./i18n.js?v=14528b63f190" defer></script>
   <script src="./app.js?v=abe5410ed5e1" defer></script>
 </head>
 <body>
@@ -125,9 +125,12 @@
         <div class="update-release" id="updates-main" data-period="recent" role="group" aria-labelledby="updates-main-label">
           <header class="update-release-heading"><h3 id="updates-main-label"><a href="#updates-main" data-i18n="updates.recent">近期更新</a></h3></header>
           <div class="update-entries">
-            <article class="update-item" aria-labelledby="update-terminalPortrait"><div class="update-meta"><time datetime="2026-12-30T23:17:43+08:00">2026-12-30</time></div>
-              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-terminalPortrait" data-i18n="updates.terminalPortrait.title">终端换上粉色双马尾肖像</h4><p data-i18n="updates.terminalPortrait.description">打开终端时，欢迎页会显示新的字符像素肖像。窄窗口中缩小显示，空间太小时只保留欢迎信息。</p></div>
+            <article class="update-item" aria-labelledby="update-terminalPortrait"><div class="update-meta"><time datetime="2026-12-31T00:05:57+08:00">2026-12-31</time></div>
+              <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-terminalPortrait" data-i18n="updates.terminalPortrait.title">终端启动肖像更清晰</h4><p data-i18n="updates.terminalPortrait.description">粉色双马尾、发带和衣领的细节更清楚，肖像占用的行数不变。窄窗口中仍会等比缩小，空间太小则只显示欢迎信息。</p></div>
             </article>
+            <details id="updates-more" class="disclosure update-more">
+              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">更多近期更新</span><span class="disclosure-count"><span id="updates-more-count">22</span> <span data-i18n="disclosure.count">项</span></span></summary>
+              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-planPlainLanguage"><div class="update-meta"><time datetime="2026-12-30T22:28:07+08:00">2026-12-30</time></div>
               <div class="update-card"><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-planPlainLanguage" data-i18n="updates.planPlainLanguage.title">计划先说改完是什么样</h4><p data-i18n="updates.planPlainLanguage.description" data-i18n-inline><code>/plan</code> 先用大白话说明改完会怎样、怎么确认改好了，再列实施步骤，不用固定章节收尾，也不限制文件数量。修订保留你提出或确认的预期，重新打开审查菜单，仍需明确批准才实施。</p></div>
             </article>
@@ -140,9 +143,6 @@
             <article class="update-item" aria-labelledby="update-toolDispatch"><div class="update-meta"><time datetime="2026-12-30T09:17:49+08:00">2026-12-30</time></div>
               <div class="update-card"><span id="update-searchRanking"></span><p class="update-module" data-i18n="updates.module.tools">工具</p><h4 id="update-toolDispatch" data-i18n="updates.toolDispatch.title">连续调用工具，减少重复等待</h4><p data-i18n="updates.toolDispatch.description">批量调用与自动化减少重复查找和规则匹配；结构搜索只生成需要展示的结果。独立读取、写入顺序、权限检查和配置变更的即时生效保持不变。</p><p><strong data-i18n="updates.searchRanking.title">代码查找与编辑更快</strong></p><p data-i18n="updates.searchRanking.description">搜索代码时减少无关内容的处理，批量编辑多处代码时减少重复拼接，缩短等待；检索结果、实时文件检查与编辑审批保持一致。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.searchRanking.note" data-i18n-inline>直接说明要查找或编辑什么，也可指定 <code>code_search</code> 或 <code>ast</code>。无需额外设置。</span></p></div>
             </article>
-            <details id="updates-more" class="disclosure update-more">
-              <summary class="disclosure-summary"><span data-i18n="disclosure.recent">更多近期更新</span><span class="disclosure-count"><span id="updates-more-count">18</span> <span data-i18n="disclosure.count">项</span></span></summary>
-              <div class="update-entries">
             <article class="update-item" aria-labelledby="update-conversationTimeline"><div class="update-meta"><time datetime="2026-12-29T18:11:31+08:00">2026-12-29</time></div>
               <div class="update-card"><span id="update-sessionFileList"></span><p class="update-module" data-i18n="updates.module.terminal">终端</p><h4 id="update-conversationTimeline" data-i18n="updates.conversationTimeline.title">从右侧时间轴跳到历史输入</h4><p data-i18n="updates.conversationTimeline.description">全屏终端右侧列出当前对话的输入。点选一条即可跳到对应位置，草稿和对话上下文会保留。</p><p data-i18n="updates.sessionFileList.description" data-i18n-inline>按 &lt;kbd&gt;Esc&lt;/kbd&gt; 取消任务后可直接继续输入。&lt;code&gt;/changes&lt;/code&gt; 会列出会话中已记录的编辑路径，恢复过的文件以及只有文件名可查看的条目也能找到。</p><p class="update-callout"><strong data-i18n="updates.note">使用提示</strong> <span data-i18n="updates.conversationTimeline.note" data-i18n-inline>按 <kbd>Alt+T</kbd> 聚焦时间轴。窄屏用 <code>/timeline</code> 打开列表。</span></p></div>
             </article>
