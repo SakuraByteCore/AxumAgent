@@ -85,6 +85,10 @@ Not sure which tool to use? Ask in plain language, for example, “Is there a sk
 
 The runtime uses a user cache; reinstalling Axum normally preserves that cache and your configuration. No source checkout or local build is needed.
 
+### See a sharper startup portrait
+
+Reduce the font size using your terminal’s zoom controls, then open a new `axum code` session. On Android, pinch inward on the terminal; pinch outward to restore the size. The full portrait can use up to 96 columns by 56 rows. It shrinks when the window is narrow or short and disappears if it cannot fit. Axum does not change your font size.
+
 ## Commands
 
 Enter `/web` inside an `axum code` session to start settings without a model request. It defaults to `127.0.0.1` and a random free port, and attempts to open your browser. Repeating the command reuses the service; run `/web stop` before selecting another port. Reloading resources or exiting the session closes this command's service without affecting a separate `axum web`. Reopen the session after updating; `--safe` does not load this command. Same-name `*-prompt.md` dynamic commands in `~/.pi/agent/` cannot override built-in commands; non-conflicting custom commands remain available.
