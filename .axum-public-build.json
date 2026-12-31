@@ -46,17 +46,17 @@
     "downloads/axum-0.1.7.tgz": "294c6ca2040d4f811095fde5011f6bb171e048b84540e6c15ce9e941f754f92f",
     "downloads/axum-0.1.8.tgz": "36b394ca8ab684b323e8b2e30d6ddafd3c7fe1380ed3b56fca82c6fb77406e53",
     "downloads/axum-0.1.9.tgz": "67be1fa9b280cf28f3e0ab2102754381b5f965d4611dcbbabb097a2ef5bca796",
-    "downloads/axum-latest.tgz": "178503ab032da40a146f4be6d5b1a3ca8ca1e5d9304c13d9611c8c033f530f2c",
-    "downloads/latest.json": "04dd05afe287adc02b8d1b891ec5d0c178c52d98bf5c3fd29225b1a4326afd0f",
+    "downloads/axum-latest.tgz": "d049d1dde2068ffbae069e6119e64da59b737d615605fe2d15b27f0b45554e1a",
+    "downloads/latest.json": "724446801968bfa5656bff9a1f0225d3b3511dcc02745613d7c0adfc12b59446",
     "downloads/versions.json": "0b85af9ce9940b13d77bb96d52bf85e67d4df4e160d54858a497da06a8f7bdee",
-    "en/index.html": "7ad24fecee6a84d3ea368d864282f753a48c9676a7db26974bcae83a1661bc28",
-    "i18n.js": "d919e197d8facebebd01d0151a5b839390ac0cc750cdf1962dc3ff7ac2ad028c",
-    "index.html": "913d6c0ff9fd7f59f56d6f7204f9e98b26f02b5d9caa3dc793095b1a5229d6c7",
-    "ja/index.html": "f746d5c50d0a460bf5c59e6a6734c7e9faa23282e9745f6517371d2510b6afa6",
+    "en/index.html": "5119b24698a67537cd8c16218e30ebf1dd96ff1416341f95bb3d8a8686e09f09",
+    "i18n.js": "37a4f18303d0ceb6c2505efd3f91c9d320bc36e6ea062c5cdcab8a86e5d09bc0",
+    "index.html": "e5c0dbeee6c9eee5ef4b6d24f612297973fa5f5579310d644ecd76b296666638",
+    "ja/index.html": "50ca1c99dabffbf3c8c4db60da60951474ff45355818bbf608e2e485cd608a62",
     "robots.txt": "00cee8d022ba8d135346b2376e54b1dcdd6d3145d3ab9858e59e420930e328a8",
     "sitemap.xml": "49488e4cf68ee7131963386386b6be5184aa9914b31697d4f82cf0065553fd07",
     "styles.css": "1e49021c2f039ef5b81f1f59b8b6b1f5c2046aad6f40b27feab93c6b4817b26b",
     "theme.js": "aff76a4b780cfe181d165d189d01ec25d44f4dfe5756ae219d0bb72619193150",
-    "zh-CN/index.html": "b63f4f32b8c39db1c4f5291ce6f6d950b8ae3ad509f04e8a6dc270d26beba91b"
+    "zh-CN/index.html": "277e9dac5d58a23ba6640c8781b19e6024331cc06bd276ea060036d51c50ec92"
   }
 }
