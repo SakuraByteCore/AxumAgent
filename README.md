@@ -87,7 +87,9 @@ The runtime uses a user cache; reinstalling Axum normally preserves that cache a
 
 ### See a sharper startup portrait
 
-Reduce the font size using your terminal’s zoom controls, then open a new `axum code` session. On Android, pinch inward on the terminal; pinch outward to restore the size. The full portrait can use up to 96 columns by 56 rows. It shrinks when the window is narrow or short and disappears if it cannot fit. Axum does not change your font size.
+In terminals that support the Kitty graphics protocol, fullscreen `axum code` displays the original high-resolution image with its transparent background. Regular mode and terminals without support show the character-art portrait. Both shrink to fit the window and leave only the welcome information and commands if there is not enough space.
+
+To see more detail in the character art, reduce the font size using your terminal's zoom controls. In Termux on Android, pinch inward to reduce the size and outward to restore it. Axum does not change your font size.
 
 ## Commands
 
