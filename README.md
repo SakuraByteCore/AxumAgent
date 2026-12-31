@@ -222,6 +222,8 @@ In the latest development build, consecutive independent file reads and code sea
 
 Use `/plan <requirement>` to request a read-only proposal. When it is ready, review it and choose **Approve and implement**, or run `/plan approve`. `/plan review` reopens the review menu; `/plan cancel` exits without implementing the proposal.
 
+When a key decision cannot be resolved by read-only inspection, `/plan` uses a selection menu with 2–3 choices, a recommended option and **Other / custom input**. Use the arrow keys and Enter to select, or choose Other to describe your preference. Clear requirements do not need extra questions; without an interactive UI, answer in the conversation. Cancelling or leaving input empty does not select a default or approve changes. Answers refine the plan, which must keep its headings consistent with the content and preserve existing behavior; implementation still requires separate approval.
+
 If there is no proposal to review, `/plan retry` asks the agent to submit one using the current conversation. Review and approve the result when it is ready.
 
 In the terminal, press `Alt+E` to leave idle plan mode and save the current proposal. Run `/plan` to return to the saved proposal, then `/plan review` to reopen the review menu.
